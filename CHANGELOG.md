@@ -5,6 +5,21 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Cambiado (TFM-01: cuenta de prueba)
+
+- Terminada la evaluación del TFM, la cuenta de prueba vuelve a ser una cuenta normal: `npm run demo:reset` ya no le da el rol de administración. El rol de la cuenta ya creada en producción se le quita desde el panel.
+
+### Cambiado (dependencias)
+
+- Las 18 actualizaciones menores de Dependabot (PR #72): MUI, Supabase, TanStack Query, React, Zod, Vite, Vitest, ESLint y Playwright, entre otras.
+- `zod` 4.6.7 y `undici` 7.30.2: `npm audit` pasa de 14 avisos (2 altos) a ninguno, y deja de llegar el correo semanal "Seguridad / Dependencias".
+- Playwright 1.65.1, con Chromium 159: sustituye al Chromium 156 desactualizado y sin sandbox del aviso del 3 nov. Solo se usa en los tests.
+
+### Corregido (tests)
+
+- El test de Inicio "un usuario con puntuaciones…" fallaba al pasar las semanas: con su fecha fija salía también el recordatorio (UX-10), con un segundo enlace "Actualizar mis respuestas". Ahora usa una fecha relativa a hoy.
+- El E2E de agenda fallaba a final de mes: la idea guardada "para dentro de una semana" caía en el mes siguiente y el calendario abre en el actual. Ahora va a ese mes cuando hace falta.
+
 ### Cambiado (documentación de la entrega)
 
 - README: enlaces públicos a la presentación y al vídeo.

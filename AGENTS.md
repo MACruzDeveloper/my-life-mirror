@@ -71,14 +71,15 @@ No se escribe implementación antes que su test correspondiente.
 * Empezar cada módulo con un adaptador de repositorio en memoria antes que la conexión real a Supabase, salvo el propio proveedor de autenticación, que usa Supabase real también en `dev` (sin sustituto en memoria razonable, ADR-06 apartado 1).
 * Generar boilerplate repetitivo (esquemas Zod, mapeadores Entidad↔documento, dobles de test/Fakes para los puertos) cuando se pida — siempre a revisar por el usuario antes de darse por bueno.
 * Mantener actualizados los documentos de `docs/requirements-analysis/` y `docs/architecture-decisions/` cuando una decisión cambie.
-* Preparar la entrega del TFM: README con lo que pide el máster, usuario de prueba, presentación y vídeo (tablero, "Entrega del TFM").
+* Después del TFM (entregado y corregido el 30 nov. 2026): el plan por fases está en el tablero, sección "Después de la evaluación".
 
 ## 📖 Documentación y Control de Versiones
 
 * Los documentos de `docs/` se editan en su sitio y **no llevan historial de cambios** (retirados el 19 oct. 2026 para aligerar la lectura del TFM): lo que cambió queda en Git (`git log -p <archivo>`; los historiales completos siguen en la etiqueta `v1.4.1`) y, en el código, en el CHANGELOG. Si un cambio deja una lección o un resultado que importa, va al cuerpo del documento, no a un historial.
 * [docs/README.md](docs/README.md) es el mapa de la documentación: todo documento nuevo se añade ahí, y sigue sus reglas de crecimiento (una historia por funcionalidad, ADR solo para decisiones nuevas, lo pendiente solo en el tablero, nada de apartados "Próximo paso").
 * Un apartado nuevo entre dos existentes es un subapartado decimal del anterior (`### 2.1`, `### 2.2`…), nunca "2bis"/"2ter". Las referencias se escriben con la palabra: "ADR-03, apartado 6.1", sin el símbolo de sección.
-* [docs/Historial_Prompts.md](docs/Historial_Prompts.md) registra cada prompt que fija una decisión de diseño, proceso o alcance — no cada mensaje.
+* **Para quién se documenta** (desde el 30 nov. 2026, TFM corregido): la documentación es para el autor, que mantiene y continúa el proyecto; ya no se escribe para evaluar. Breve y práctica: qué es, cómo se hace y por qué importa al mantenerlo.
+* [docs/Historial_Prompts.md](docs/Historial_Prompts.md) queda cerrado el 30 nov. 2026: es un registro histórico del TFM y no se le añaden entradas.
 * `package.json` sube de versión siguiendo [SemVer](https://semver.org/lang/es/) en cada cambio significativo, y [CHANGELOG.md](CHANGELOG.md) registra los cambios siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) — el registro de cambios del código. Desde la `1.0.0` (primera entrega a producción, 29 sept. 2026): MINOR = nueva funcionalidad, PATCH = corrección, MAJOR = un cambio que obligue a migrar datos o rompa lo existente. Cada entrega a `main` es una versión con su sección en el CHANGELOG y su etiqueta (`v1.1.0`…).
 * Commits/push solo cuando el usuario lo pida explícitamente.
 

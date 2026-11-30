@@ -9,7 +9,7 @@ Para ver la app funcionando (gráficos, ideas, diario, IA, experiencias de otras
 
 ## Alcance
 
-- **Una cuenta de prueba en producción, con rol de administración** (desde el 19 oct., decisión del autor): así quien evalúa ve también el panel (usuarios, categorías, vídeos y auditoría). El email está en el README; **la contraseña no**: el autor la entrega en privado, porque con ese rol se ven y se gestionan las cuentas reales. Por lo mismo, la contraseña cumple la política de contraseñas (SEC-01), aunque la cuenta se cree con el script. Tras la evaluación, el autor elimina la cuenta.
+- **Una cuenta de prueba en producción, sin rol de administración.** Durante la evaluación del TFM (19 oct. – 30 nov.) tuvo ese rol, para que quien evaluaba viera también el panel; terminada la evaluación, vuelve a ser una cuenta normal (decisión del autor). El email está en el README; la contraseña no: el autor la facilitó en privado. Cumple la política de contraseñas (SEC-01), aunque la cuenta se cree con el script.
 - **Contenido con el que llega:**
   - seis áreas activas (ninguna sensible) y **un año de historial**, una evaluación al mes, con trayectorias distintas (una que mejora, otras que bajan, una estable);
   - tres áreas por debajo del umbral, con sus **ideas abiertas**;
@@ -18,7 +18,7 @@ Para ver la app funcionando (gráficos, ideas, diario, IA, experiencias de otras
   - un área con 8 o más y una experiencia sin compartir, para poder probar "Compartir de forma anónima";
   - los dos interruptores de IA activados.
 - **Una segunda cuenta, "otra persona"**, sin contraseña publicada, con puntuaciones altas y experiencias ya compartidas en español y en inglés: así la cuenta de prueba ve la pestaña "De otras personas" en sus ideas.
-- **Restaurable:** `npm run demo:reset` borra las dos cuentas (solo esas, por su email exacto) y las vuelve a crear con el mismo contenido. Se ejecuta a mano, con las credenciales del `.env`, y pide confirmación expresa (`-- --yes`) porque escribe en la base de datos real. La contraseña de la cuenta de prueba sale de `DEMO_USER_PASSWORD`, para que la entregada siga valiendo tras restaurar; el rol de administración se vuelve a poner al restaurar.
+- **Restaurable:** `npm run demo:reset` borra las dos cuentas (solo esas, por su email exacto) y las vuelve a crear con el mismo contenido. Se ejecuta a mano, con las credenciales del `.env`, y pide confirmación expresa (`-- --yes`) porque escribe en la base de datos real. La contraseña de la cuenta de prueba sale de `DEMO_USER_PASSWORD`, para que la entregada siga valiendo tras restaurar.
 - **Protegida contra el borrado:** si `DEMO_USER_EMAIL` está definida en el servidor, esa cuenta no se puede eliminar desde la app: se explica que es una cuenta de demostración. El resto de lo que haga quien la pruebe (puntuar, escribir, compartir, reportar) se deshace al restaurar.
 - **Fuera de alcance:** restaurarla automáticamente (exigiría la clave de servicio en GitHub Actions), impedir que se cambien sus datos, publicar la contraseña de una cuenta con rol de administración.
 
@@ -42,4 +42,4 @@ Para ver la app funcionando (gráficos, ideas, diario, IA, experiencias de otras
 
 5. Given el sembrado
    When se crea la cuenta de prueba
-   Then tiene rol de administración y su contraseña cumple la política de contraseñas; con una débil, el sembrado se niega y no crea nada
+   Then no tiene rol de administración y su contraseña cumple la política de contraseñas; con una débil, el sembrado se niega y no crea nada
