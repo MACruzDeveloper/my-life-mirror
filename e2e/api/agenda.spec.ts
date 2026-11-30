@@ -46,7 +46,17 @@ test.describe("RF-47 y RF-48: fecha para una idea, eventos y calendario", () => 
 
     await page.goto("/perfil/calendario");
     await expect(page.getByRole("heading", { name: "Calendario" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /1 anotación/ })).toHaveCount(1);
+    // "En una semana" puede caer ya en el mes siguiente (a final de mes): entonces la idea está en ese mes.
+    const today = new Date();
+    const inAWeek = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+    const ideaNextMonth = inAWeek.getMonth() !== today.getMonth();
+    if (ideaNextMonth) {
+      await page.getByRole("button", { name: "Mes siguiente" }).click();
+      await expect(page.getByRole("button", { name: /1 anotación/ })).toHaveCount(1);
+      await page.getByRole("button", { name: "Mes anterior" }).click();
+    } else {
+      await expect(page.getByRole("button", { name: /1 anotación/ })).toHaveCount(1);
+    }
 
     // Un evento hoy, con categoría.
     await page.getByLabel("¿Qué tienes?").fill("Cena con amigos");
@@ -54,7 +64,8 @@ test.describe("RF-47 y RF-48: fecha para una idea, eventos y calendario", () => 
     await expect(page.getByText(/te invitará a revisar tu nota/i)).toBeVisible();
     await page.getByRole("button", { name: "Añadir" }).click();
     await expect(page.getByRole("listitem").filter({ hasText: "Cena con amigos" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /1 anotación/ })).toHaveCount(2);
+    // En este mes: el evento de hoy y, si cae en él, la idea.
+    await expect(page.getByRole("button", { name: /1 anotación/ })).toHaveCount(ideaNextMonth ? 1 : 2);
 
     await page.reload();
     await expect(page.getByRole("listitem").filter({ hasText: "Cena con amigos" })).toBeVisible();

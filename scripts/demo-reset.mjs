@@ -7,8 +7,7 @@
 //   npm run demo:reset -- --yes     contra la base REAL del .env (producción); pide el --yes a propósito
 //
 // La contraseña sale de DEMO_USER_PASSWORD (en .env): así la que se entregó en privado sigue
-// valiendo tras restaurar. Tiene rol de administración, así que debe cumplir la política de
-// contraseñas. El email, de DEMO_USER_EMAIL (por defecto demo@example.com).
+// valiendo tras restaurar. Debe cumplir la política de contraseñas. El email, de DEMO_USER_EMAIL (por defecto demo@example.com).
 import { createServer, createServerModuleRunner } from "vite";
 import { ensureLocalSupabase } from "./local-supabase.mjs";
 
@@ -46,7 +45,7 @@ if (!host) {
   process.exit(1);
 }
 if (!password) {
-  console.error("Falta DEMO_USER_PASSWORD en .env: es la contraseña (privada) de la cuenta de prueba, que tiene rol de administración y debe cumplir la política de contraseñas.");
+  console.error("Falta DEMO_USER_PASSWORD en .env: es la contraseña (privada) de la cuenta de prueba, que debe cumplir la política de contraseñas.");
   process.exit(1);
 }
 

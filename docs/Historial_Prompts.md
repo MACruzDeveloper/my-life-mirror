@@ -295,4 +295,4 @@ Registro cronológico de los prompts/instrucciones más relevantes recibidos dur
 
 ---
 
-*Este archivo se actualiza cada vez que un prompt fija una decisión de diseño, proceso o alcance — no en cada mensaje. Es un registro: las versiones de documentos que cita (v1.1, v2.0…) son las de entonces, ya fuera de los documentos.*
+*Registro cerrado el 30 nov. 2026, al corregirse el TFM: no se le añaden más entradas. Las versiones de documentos que cita (v1.1, v2.0…) son las de entonces.*

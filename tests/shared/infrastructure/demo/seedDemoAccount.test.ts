@@ -89,16 +89,16 @@ describe("seedDemoAccount (TFM-01): la cuenta de prueba de la entrega", () => {
     expect(await context.assessmentRepository.findByUserId(first.demoUserId)).toHaveLength(first.demoUserId === second.demoUserId ? 6 * 13 : 0);
   });
 
-  it("la cuenta de prueba tiene rol de administración (para que quien evalúa vea el panel); 'otra persona', no", async () => {
+  it("ni la cuenta de prueba ni 'otra persona' tienen rol de administración (la evaluación terminó: TFM-01)", async () => {
     const { context, summary } = await seeded();
 
     const users = await context.authProvider.listAllUsers();
 
-    expect(users.find((user) => user.id === summary.demoUserId)?.rol).toBe("admin");
+    expect(users.find((user) => user.id === summary.demoUserId)?.rol).toBe("usuario");
     expect(users.find((user) => user.id === summary.donorUserId)?.rol).toBe("usuario");
   });
 
-  it("con rol de administración, la contraseña debe cumplir la política (SEC-01): con una débil no crea nada", async () => {
+  it("la contraseña debe cumplir la política (SEC-01): con una débil no crea nada", async () => {
     const context = createAppContext("test");
 
     for (const password of ["corta", "una-clave-publica", "Password1234!"]) {
