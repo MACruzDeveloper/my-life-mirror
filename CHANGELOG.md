@@ -5,6 +5,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.4.3] - 2026-12-01
+
+Mantenimiento tras la corrección del TFM: dependencias al día y sin avisos de seguridad, tests que ya no dependen de la fecha y la cuenta de prueba sin rol de administración. Sin migraciones ni variables nuevas.
+
 ### Cambiado (TFM-01: cuenta de prueba)
 
 - Terminada la evaluación del TFM, la cuenta de prueba vuelve a ser una cuenta normal: `npm run demo:reset` ya no le da el rol de administración. El rol de la cuenta ya creada en producción se le quita desde el panel.
@@ -14,6 +18,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - Las 18 actualizaciones menores de Dependabot (PR #72): MUI, Supabase, TanStack Query, React, Zod, Vite, Vitest, ESLint y Playwright, entre otras.
 - `zod` 4.6.7 y `undici` 7.30.2: `npm audit` pasa de 14 avisos (2 altos) a ninguno, y deja de llegar el correo semanal "Seguridad / Dependencias".
 - Playwright 1.65.1, con Chromium 159: sustituye al Chromium 156 desactualizado y sin sandbox del aviso del 3 nov. Solo se usa en los tests.
+
+### Corregido (seguridad)
+
+- `react-router` 7.18.7 y `cross-spawn` 7.1.2, por avisos publicados el 1 dic. que bloqueaban el merge a `main`. En la práctica no afectaban: los de `react-router` son de renderizado en servidor (la app es una SPA) y el de `cross-spawn` es de Windows y solo de desarrollo.
 
 ### Corregido (tests)
 
