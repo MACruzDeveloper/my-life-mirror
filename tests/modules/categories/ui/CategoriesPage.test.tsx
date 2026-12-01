@@ -4,6 +4,8 @@ import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router";
 import { CategoriesPage } from "@modules/categories/ui/CategoriesPage";
+import { hasCategoryPage } from "@modules/categories/ui/categoryPages";
+import { STANDARD_CATEGORIES } from "@modules/categories/domain/standardCategories";
 import { withClient } from "../../../helpers/queryClient";
 
 const LABELS = [
@@ -28,11 +30,17 @@ describe("CategoriesPage (RF-49)", () => {
     // RF-49 (hitos): Deporte ya tiene página.
     expect(screen.getByRole("link", { name: /deporte/i })).toHaveAttribute("href", "/categorias/deporte");
     expect(screen.getByRole("link", { name: /espiritualidad/i })).toHaveAttribute("href", "/categorias/espiritualidad");
-    expect(screen.queryByRole("link", { name: /finanzas/i })).not.toBeInTheDocument();
-    expect(screen.getByText("Finanzas").closest("[aria-disabled='true']")).toHaveTextContent(/próximamente/i);
-    expect(screen.getByText("Creatividad").closest("[aria-disabled='true']")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /finanzas/i })).toHaveAttribute("href", "/categorias/economia");
+    // Creada desde administración: sin clave, sin página.
+    expect(screen.queryByRole("link", { name: /creatividad/i })).not.toBeInTheDocument();
+    expect(screen.getByText("Creatividad").closest("[aria-disabled='true']")).toHaveTextContent(/próximamente/i);
+    expect(screen.getByText(/cada categoría del catálogo tiene su propia página/i)).toBeInTheDocument();
     // Una retirada no se ofrece.
     expect(screen.queryByText("Inversiones")).not.toBeInTheDocument();
+  });
+
+  it("todas las categorías estándar tienen página", () => {
+    expect(STANDARD_CATEGORIES.filter((category) => !hasCategoryPage(category.key)).map((category) => category.key)).toEqual([]);
   });
 
   it("cada tarjeta lleva el icono de su categoría; una creada desde administración, uno genérico", async () => {

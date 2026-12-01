@@ -38,9 +38,17 @@ export function CategoryPageRoute() {
 
 /** La altura de la imagen de cabecera (pedida por el autor: 740 px en escritorio). */
 const HERO_HEIGHT = { xs: 560, md: 740 };
+/** El alto del bloque del título, que deja abajo el sitio de las tarjetas (montadas sobre la imagen). */
+const TITLE_HEIGHT = { xs: 432, md: 516 };
+/** Sin imagen todavía, una cabecera más baja: un fondo liso tan alto como la foto sería un bloque vacío. */
+const HERO_HEIGHT_WITHOUT_IMAGE = { xs: 320, md: 440 };
+const TITLE_HEIGHT_WITHOUT_IMAGE = { xs: 192, md: 216 };
 
 /** Velo sobre la imagen: el azul noche de la paleta, más denso donde va el texto (arriba) que donde lo tapan las tarjetas (abajo). */
 const HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.6)} 0%, ${alpha(PALETTE.midnight, 0.6)} 60%, ${alpha(PALETTE.midnight, 0.3)} 100%)`;
+
+/** El fondo de una página sin imagen de cabecera todavía: los tonos oscuros de la paleta, con el texto blanco de siempre. */
+const HERO_WITHOUT_IMAGE = `linear-gradient(160deg, ${PALETTE.richBlack} 0%, ${alpha(PALETTE.countryBlue, 0.55)} 100%), ${PALETTE.midnight}`;
 
 /** Las dos tarjetas de arriba (nota y experiencias), en un gris suave de la paleta en lugar de blanco (decisión del autor). */
 const SECTION_SX = { p: 2, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: PALE_TINT };
@@ -86,7 +94,11 @@ export function CategoryPage() {
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
   const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
   const ownCategoryId = ownCategory?.id;
-  const isSensitive = ownCategory?.isSensitiveData === true;
+  // En las sensibles y en las excluidas de la IA (Pareja) no se comparten experiencias (RF-43).
+  // Hasta tener las categorías de la persona no se sabe si esta es sensible: mientras, sin el bloque.
+  const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
+  const heroHeight = hero ? HERO_HEIGHT : HERO_HEIGHT_WITHOUT_IMAGE;
+  const titleHeight = hero ? TITLE_HEIGHT : TITLE_HEIGHT_WITHOUT_IMAGE;
   return (
     <>
     {/*
@@ -95,24 +107,30 @@ export function CategoryPage() {
       imagen: el bloque mide lo que la imagen o, si las tarjetas son más largas, lo que ellas. Así el
       bloque siguiente nunca empieza encima de la imagen.
     */}
-    <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: HERO_HEIGHT, pb: SECTION_SPACING }}>
-      <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: HERO_HEIGHT }}>
-        <picture>
-          <source media="(min-width: 600px)" srcSet={hero.desktop} />
-          <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-        </picture>
-        <Box aria-hidden sx={{ position: "absolute", inset: 0, background: HERO_VEIL }} />
-        {/*
-          Como en la portada: la imagen está generada con IA, y se dice. Abajo a la derecha de la imagen; en
-          móvil las tarjetas la tapan por abajo, así que va arriba.
-        */}
-        <Typography variant="caption" sx={{ position: "absolute", top: { xs: 68, md: "auto" }, bottom: { md: 8 }, right: 16, color: "common.white", opacity: 0.75 }}>
-          {t("landing.imagenIA")}
-          {hero.resemblesBrands && " *"}
-        </Typography>
+    <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: heroHeight, pb: SECTION_SPACING }}>
+      <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: heroHeight }}>
+        {hero ? (
+          <>
+            <picture>
+              <source media="(min-width: 600px)" srcSet={hero.desktop} />
+              <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            </picture>
+            <Box aria-hidden sx={{ position: "absolute", inset: 0, background: HERO_VEIL }} />
+            {/*
+              Como en la portada: la imagen está generada con IA, y se dice. Abajo a la derecha de la imagen; en
+              móvil las tarjetas la tapan por abajo, así que va arriba.
+            */}
+            <Typography variant="caption" sx={{ position: "absolute", top: { xs: 68, md: "auto" }, bottom: { md: 8 }, right: 16, color: "common.white", opacity: 0.75 }}>
+              {t("landing.imagenIA")}
+              {hero.resemblesBrands && " *"}
+            </Typography>
+          </>
+        ) : (
+          <Box aria-hidden sx={{ position: "absolute", inset: 0, background: HERO_WITHOUT_IMAGE }} />
+        )}
       </Box>
       {/* El título ocupa un alto fijo, abajo del todo, justo encima de las tarjetas: empiezan siempre a la misma altura. */}
-      <Box sx={{ position: "relative", boxSizing: "border-box", height: { xs: 432, md: 516 }, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
+      <Box sx={{ position: "relative", boxSizing: "border-box", height: titleHeight, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
         <Typography variant="h4" component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4rem" }, lineHeight: 1, mb: 1 }}>
           {label.name}
         </Typography>
@@ -140,13 +158,12 @@ export function CategoryPage() {
     {/* Inspiración: vídeos curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos, no ocupa sitio. */}
     <VideosSection categoryKey={key} />
-    {/* Las categorías sensibles no comparten experiencias (RF-43): sin bloque de la comunidad. */}
-    {!isSensitive && (
+    {allowsSharing && (
       <Box sx={{ py: SECTION_SPACING }}>
         <CommunitySection categoryId={ownCategoryId} />
       </Box>
     )}
-    {hero.resemblesBrands && (
+    {hero?.resemblesBrands && (
       // Al pie: la imagen (generada con IA) tiene elementos que recuerdan a marcas reales, sin relación con la app.
       <Box component="aside" aria-labelledby="aviso-marcas" sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: 2 }}>
         <Typography id="aviso-marcas" variant="caption" component="h2" sx={{ fontWeight: 700, display: "block" }}>

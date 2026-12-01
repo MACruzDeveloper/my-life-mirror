@@ -12,7 +12,7 @@ import type { CategoryPageKey } from "./categoryPages";
  * La imagen de cabecera de cada página de categoría, en dos tamaños (como la
  * portada, UX-08): 1672 px de ancho para escritorio y 828 para móvil, en WebP.
  * Generadas con IA y elegidas por el autor (`src/assets/categories/<clave>-1672.webp`
- * y `-828.webp`); la página lo dice.
+ * y `-828.webp`); la página lo dice. Una categoría sin imagen todavía usa un fondo de la paleta.
  */
 export interface CategoryHero {
   desktop: string;
@@ -24,7 +24,7 @@ export interface CategoryHero {
   resemblesBrands?: boolean;
 }
 
-export const CATEGORY_HEROES: Record<CategoryPageKey, CategoryHero> = {
+export const CATEGORY_HEROES: Partial<Record<CategoryPageKey, CategoryHero>> = {
   aventura: { desktop: adventureDesktop, mobile: adventureMobile },
   deporte: { desktop: sportDesktop, mobile: sportMobile, resemblesBrands: true },
   espiritualidad: { desktop: spiritualityDesktop, mobile: spiritualityMobile },

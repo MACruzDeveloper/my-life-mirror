@@ -26,7 +26,7 @@ test.describe("RF-49: Categorías y viajes en Aventura", () => {
       await page.getByRole("menuitem", { name: "Categorías" }).click();
     }
     await expect(page.getByRole("heading", { level: 1, name: "Categorías" })).toBeVisible();
-    await expect(page.locator("[aria-disabled='true']").filter({ hasText: "Finanzas" })).toContainText("Próximamente");
+    await expect(page.getByRole("link", { name: /Finanzas/ })).toHaveAttribute("href", "/categorias/economia");
     await page.getByRole("link", { name: /Aventura/ }).click();
 
     await expect(page).toHaveURL(/\/categorias\/aventura$/);
@@ -63,6 +63,22 @@ test.describe("RF-49: Categorías y viajes en Aventura", () => {
     await expect(trips.getByText("Todavía no has añadido ningún viaje.")).toBeVisible();
     await expect(map.locator(VISITED_FILL)).toHaveCount(0);
     expect(external).toEqual([]);
+  });
+
+  test("una página sin imagen de cabecera (Finanzas) tiene la cabecera más baja que una con imagen (Aventura)", async ({ page }) => {
+    await new AccountPages(page).register(newUser());
+    const heroHeight = async (key: string) => {
+      await page.goto(`/categorias/${key}`);
+      const hero = page.getByTestId("category-hero");
+      await expect(hero).toBeVisible();
+      return (await hero.boundingBox())!.height;
+    };
+
+    const withImage = await heroHeight("aventura");
+    const withoutImage = await heroHeight("economia");
+
+    expect(withoutImage).toBeLessThan(withImage);
+    await expect(page.getByRole("heading", { level: 1, name: "Finanzas" })).toBeInViewport();
   });
 
   test("el servidor solo acepta países de la lista, años en rango y meses que existen", async ({ page }) => {

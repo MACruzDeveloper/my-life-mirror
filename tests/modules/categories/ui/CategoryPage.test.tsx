@@ -22,11 +22,17 @@ const LABELS = [
   { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "Nuevas experiencias y retos." } } },
   { catalogId: "k-dep", key: "deporte", translations: { es: { name: "Deporte", description: "Actividad física." } } },
   { catalogId: "k-esp", key: "espiritualidad", translations: { es: { name: "Espiritualidad", description: "Creencias y práctica espiritual." } } },
+  { catalogId: "k-eco", key: "economia", translations: { es: { name: "Finanzas", description: "Tus finanzas." } } },
+  { catalogId: "k-par", key: "pareja", aiExcluded: true, translations: { es: { name: "Pareja", description: "Tu relación de pareja." } } },
+  { catalogId: "k-sal", key: "salud", translations: { es: { name: "Salud", description: "Cómo te encuentras." } } },
 ];
 const CATEGORIES = [
   { id: "c-ave", catalogId: "k-ave", name: "Aventura", status: "active" },
   { id: "c-dep", catalogId: "k-dep", name: "Deporte", status: "inactive" },
   { id: "c-esp", catalogId: "k-esp", name: "Espiritualidad", status: "inactive", isSensitiveData: true },
+  { id: "c-eco", catalogId: "k-eco", name: "Finanzas", status: "active" },
+  { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active" },
+  { id: "c-sal", catalogId: "k-sal", name: "Salud", status: "inactive", isSensitiveData: true },
 ];
 
 /** Tres vídeos de ejemplo de Deporte, en inglés (ADM-04: vienen de la API). */
@@ -148,7 +154,7 @@ describe("CategoryPage: Aventura (RF-49)", () => {
 
   it("una categoría sin página lo dice y enlaza a Categorías", async () => {
     stubApi();
-    renderPage("economia");
+    renderPage("no-existe");
 
     expect(await screen.findByText(/todavía no tiene página/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ver todas las categorías/i })).toHaveAttribute("href", "/categorias");
@@ -312,5 +318,50 @@ describe("CategoryPage: Espiritualidad", () => {
     renderPage("espiritualidad");
     await screen.findByTestId("category-hero");
     expect(screen.queryByRole("heading", { name: /disclaimer/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("CategoryPage: las demás categorías (RF-49)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("una categoría sin imagen de cabecera tiene su página, sobre un fondo de la paleta y sin la etiqueta de imagen generada con IA", async () => {
+    stubApi();
+    renderPage("economia");
+
+    const hero = await screen.findByTestId("category-hero");
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Finanzas");
+    expect(within(hero).getByText("Tus finanzas.")).toBeInTheDocument();
+    expect(hero.querySelector("img")).not.toBeInTheDocument();
+    expect(screen.queryByText(/imagen generada con ia/i)).not.toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: /de la comunidad/i })).toBeInTheDocument();
+  });
+
+  it("mientras cargan las categorías de la persona no enseña 'De la comunidad' (podría ser sensible)", async () => {
+    const fetchMock = stubApi();
+    const answer = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => (url === "/api/categories" ? new Promise(() => {}) : answer(url, init)));
+    renderPage("salud");
+
+    await screen.findByTestId("category-hero");
+    await screen.findByRole("region", { name: /tus experiencias/i });
+    expect(screen.queryByRole("region", { name: /de la comunidad/i })).not.toBeInTheDocument();
+  });
+
+  it("una categoría con imagen sigue diciendo que está generada con IA", async () => {
+    stubApi();
+    renderPage("aventura");
+
+    const hero = await screen.findByTestId("category-hero");
+    expect(hero.querySelector("img")).toBeInTheDocument();
+    expect(within(hero).getByText(/imagen generada con ia/i)).toBeInTheDocument();
+  });
+
+  it.each(["pareja", "salud"])("%s no tiene 'De la comunidad': en ella no se puede compartir (RF-43)", async (key) => {
+    stubApi();
+    renderPage(key);
+
+    await screen.findByTestId("category-hero");
+    await screen.findByRole("region", { name: /tus experiencias/i });
+    expect(screen.queryByRole("region", { name: /de la comunidad/i })).not.toBeInTheDocument();
   });
 });

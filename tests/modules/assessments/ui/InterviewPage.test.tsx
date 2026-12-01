@@ -1435,13 +1435,13 @@ describe("InterviewPage (RF-10)", () => {
     });
   });
 
-  it("RF-49: la pregunta de una categoría con página (Aventura) enlaza a ella; las demás, no", async () => {
+  it("RF-49: la pregunta de una categoría con página enlaza a ella", async () => {
     stubFetch({ categories: [...CATEGORIES, { id: "c5", catalogId: "k-aventura", name: "Aventura", description: "...", status: "active", isSensitiveData: false }] });
     renderPage();
     await waitUntilLoaded();
 
     expect(await screen.findByRole("link", { name: "Ver tu página de Aventura" })).toHaveAttribute("href", "/categorias/aventura");
-    expect(screen.queryByRole("link", { name: /ver tu página de finanzas/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ver tu página de finanzas/i })).toHaveAttribute("href", "/categorias/economia");
   });
 
   it("la respuesta recibe un fondo suave según la banda (sin colorear el número)", async () => {
