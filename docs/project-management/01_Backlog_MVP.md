@@ -9,10 +9,38 @@ Cada tarea se especifica primero como historia de usuario Nivel 2 (Spec Anchored
 
 ---
 
+## Después de la evaluación (desde el 30 nov. 2026)
+
+El profesor valoró la privacidad desde el diseño, la IA desactivada por defecto y limitada a ideas revisadas, la separación de la lógica de negocio, las decisiones documentadas y las pruebas automatizadas. Su propuesta de siguiente paso: *"probarla con más personas ajenas a tu entorno y contrastar las decisiones sobre bienestar con un profesional del ámbito. Observa si las preguntas y sugerencias ayudan sin generar presión, sobre todo en las áreas sensibles"*. Se trabaja por fases, de menos a más riesgo; la fase 4 es alcance nuevo y se decide antes de escribirla como requisitos.
+
+**Fase 1 — Mantenimiento (v1.4.3)** ← en curso
+- [x] Arreglar el test de Inicio que falla en `develop` (dos enlaces "Actualizar mis respuestas") y bloquea el `pre-push`.
+- [x] E2E de agenda (`e2e/api/agenda.spec.ts:33`): fallaba a final de mes (la idea "para dentro de una semana" caía en el mes siguiente); corregido. El fallo suelto del 2 nov. era en otro punto y no se ha reproducido.
+- [x] [TFM-01](../user-stories/TFM-01-cuenta-de-prueba.md): la cuenta de prueba vuelve a ser sin rol de administración (decisión del autor tras la evaluación).
+- [x] Dependabot, actualizaciones menores (PR #72) y `undici` 7.30.2: `npm audit` sin avisos.
+- [ ] Dependabot: las de GitHub Actions y, de una en una, las de versión mayor (`jsdom` 30 exige Node 22.22 o superior, `@types/node`, `react-router` 8, TypeScript 7).
+- [x] Playwright 1.65.1, con Chromium 159 (aviso del 3 nov.; producción no lo usa).
+
+**Fase 2 — Robustez** (lo aprendido en noviembre)
+- [ ] Que la app distinga "servidor no disponible" de "contraseña incorrecta" (con la base pausada, el inicio de sesión dice que la contraseña es incorrecta).
+- [ ] Que `smoke:prod` detecte una base pausada.
+- [ ] Keep-alive que Supabase cuente como actividad: la consulta actual responde 200 cada 5 días y aun así llegan avisos de pausa.
+- [ ] La IA sin saldo: avisar o degradar mejor cuando se acabe el crédito (hoy cae a la idea curada sin decir nada).
+
+**Fase 3 — Completar**
+- [ ] [RF-49](../user-stories/RF-49-paginas-de-categoria-y-viajes.md): páginas de las ocho categorías que faltan (preparadas en una rama, a falta de sus imágenes).
+- [ ] Cargar cada pantalla por separado (ver "Decisiones y deuda pendientes").
+- [ ] ADM-04, resto: ideas y listas editables desde el panel; historial de vídeos por categoría; icono al crear una categoría.
+
+**Fase 4 — Validación con personas reales** (alcance nuevo: decidir antes)
+- [ ] Antes de abrirla: servidor de correo propio, verificación del email y revisión legal de la política de privacidad.
+- [ ] Ronda de pruebas con personas ajenas al entorno y contraste con un profesional del bienestar, con atención a las áreas sensibles.
+- [ ] A decidir: medir si las sugerencias ayudan o agobian (sería un requisito nuevo).
+
 ## En curso (límite WIP: 2)
 
 - [x] **RF-40b** el modelo real de IA (desde el 11 oct.; [historia RF-40](../user-stories/RF-40-ideas-personalizadas-ia.md), apartado RF-40b): adaptador de Anthropic (Claude Haiku 5.5) para las ideas y las sugerencias, tope diario por usuario y evaluación con el modelo (ADR-05, apartado 4.3.4). Hecho y evaluado; activado por el autor en producción (migración 0020 y variables en Vercel, confirmado el 14 oct.).
-- [ ] **Entrega del TFM** (hacia el 20 oct., como máximo el 26): README completo, con capturas y licencia (hecho); cuenta de prueba ([historia](../user-stories/TFM-01-cuenta-de-prueba.md): hecha y creada en producción el 11 oct.; la protección contra el borrado llega con el próximo despliegue); slides y vídeo.
+- [x] **Entrega del TFM** (entregado; corregido el 30 nov. con valoración positiva, ver "Después de la evaluación"). Hacia el 20 oct., como máximo el 26: README completo, con capturas y licencia (hecho); cuenta de prueba ([historia](../user-stories/TFM-01-cuenta-de-prueba.md): hecha y creada en producción el 11 oct.; la protección contra el borrado llega con el próximo despliegue); slides y vídeo.
 - [ ] **RF-30** líneas de ayuda siempre a mano (desde el 6 oct.; [historia](../user-stories/RF-30-lineas-ayuda.md)): pantalla pública `/ayuda` con el 024, el 112 y Find A Helpline; enlace "¿Necesitas ayuda ahora?" al pie de todas las pantallas, junto al diario y en la pestaña "De otras personas". La respuesta ética a "¿y si alguien escribe que no puede más?": ayuda ofrecida a todos, sin detectar nada (RES-09).
 
 - [ ] **Revisión de seguridad** (desde el 11 oct.; [plan](../security/01_Plan_Seguridad.md)): primera revisión completa (OWASP Top 10:2025, OWASP para LLM, MITRE ATT&CK). Hecho en código: contraseñas fuertes ([SEC-01](../user-stories/SEC-01-contrasenas-fuertes.md)), límite de intentos ([SEC-02](../user-stories/SEC-02-limite-de-intentos.md)), cabeceras y peticiones más estrictas ([SEC-03](../user-stories/SEC-03-cabeceras-y-peticiones.md)), inyección de instrucciones ([SEC-04](../user-stories/SEC-04-ia-inyeccion-de-instrucciones.md)), dependencias y copia de seguridad. Desplegada en la v1.3.0 (11 oct.) y comprobada en producción. Falta, del autor: el segundo factor en las cuentas y borrar el token clásico de GitHub (después de la entrega), las PRs de Dependabot de versión mayor (después de la entrega), y decidir la verificación del email (paso 9). Hecho por el autor el 11 oct.: migración 0021 en producción, regla de `main`, avisos y escaneo de secretos en GitHub, token *fine-grained*, prueba de Snyk.

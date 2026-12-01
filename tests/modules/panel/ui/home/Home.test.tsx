@@ -58,7 +58,9 @@ describe("Home (RF-39 / RF-14)", () => {
   });
 
   it("un usuario con puntuaciones va directo al panel con sus resultados", async () => {
-    stub([{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas", score: 7, recordedAt: "2026-09-19T10:00:00.000Z" }]);
+    // Puntuada ayer: con una fecha fija, al pasar las semanas salía también el recordatorio (UX-10) con su propio enlace.
+    const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    stub([{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas", score: 7, recordedAt: yesterday }]);
     renderHome();
 
     expect(await screen.findByText("Finanzas")).toBeInTheDocument();

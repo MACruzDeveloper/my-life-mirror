@@ -55,8 +55,7 @@ function monthsAgo(now: Date, months: number): Date {
  */
 export async function seedDemoAccount(context: AppContext, credentials: DemoCredentials): Promise<SeedSummary> {
   const email = credentials.email.trim().toLowerCase();
-  // Tiene rol de administración (TFM-01 v1.1): su contraseña, que se entrega en privado, cumple la
-  // política de contraseñas como cualquier otra. Se comprueba antes de borrar nada.
+  // Su contraseña cumple la política de contraseñas como cualquier otra (TFM-01). Se comprueba antes de borrar nada.
   const password = Password.create(credentials.password, { email, name: data.demo.name });
   if (!password.ok) throw new Error(`La contraseña de la cuenta de prueba no cumple la política de contraseñas (${password.error.rules.join(", ")})`);
   const now = context.clock.now();
@@ -116,8 +115,6 @@ export async function seedDemoAccount(context: AppContext, credentials: DemoCred
   }
 
   const demoUserId = await seedUser(email, credentials.password, data.demo.name, data.demo.categories);
-  // Para que quien evalúa vea también el panel de administración (decisión del autor del 19 oct.).
-  await context.authProvider.changeRole(demoUserId, "admin");
   ensure(await context.setAiIdeas({ userId: demoUserId, enabled: true }), "activar las ideas con IA");
   ensure(await context.setAiSuggestions({ userId: demoUserId, enabled: true }), "activar las sugerencias con IA");
 
