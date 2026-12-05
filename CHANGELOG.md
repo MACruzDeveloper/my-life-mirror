@@ -7,7 +7,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido (RF-49: páginas de todas las categorías)
 
-- Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Hasta que tengan imagen de cabecera, usan un fondo de la paleta, con una cabecera más baja que la de las páginas con foto.
+- Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Cada una con su imagen de cabecera, generada con IA y revisada a mano (sin logotipos ni texto).
 
 ### Corregido (RF-49)
 

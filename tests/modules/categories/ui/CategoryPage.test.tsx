@@ -22,7 +22,7 @@ const LABELS = [
   { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "Nuevas experiencias y retos." } } },
   { catalogId: "k-dep", key: "deporte", translations: { es: { name: "Deporte", description: "Actividad física." } } },
   { catalogId: "k-esp", key: "espiritualidad", translations: { es: { name: "Espiritualidad", description: "Creencias y práctica espiritual." } } },
-  { catalogId: "k-eco", key: "economia", translations: { es: { name: "Finanzas", description: "Tus finanzas." } } },
+  { catalogId: "k-sex", key: "sexo", translations: { es: { name: "Sexo", description: "Tu vida sexual." } } },
   { catalogId: "k-par", key: "pareja", aiExcluded: true, translations: { es: { name: "Pareja", description: "Tu relación de pareja." } } },
   { catalogId: "k-sal", key: "salud", translations: { es: { name: "Salud", description: "Cómo te encuentras." } } },
 ];
@@ -30,7 +30,7 @@ const CATEGORIES = [
   { id: "c-ave", catalogId: "k-ave", name: "Aventura", status: "active" },
   { id: "c-dep", catalogId: "k-dep", name: "Deporte", status: "inactive" },
   { id: "c-esp", catalogId: "k-esp", name: "Espiritualidad", status: "inactive", isSensitiveData: true },
-  { id: "c-eco", catalogId: "k-eco", name: "Finanzas", status: "active" },
+  { id: "c-sex", catalogId: "k-sex", name: "Sexo", status: "active", isSensitiveData: true },
   { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active" },
   { id: "c-sal", catalogId: "k-sal", name: "Salud", status: "inactive", isSensitiveData: true },
 ];
@@ -324,16 +324,17 @@ describe("CategoryPage: Espiritualidad", () => {
 describe("CategoryPage: las demás categorías (RF-49)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("una categoría sin imagen de cabecera tiene su página, sobre un fondo de la paleta y sin la etiqueta de imagen generada con IA", async () => {
+  it("una de las páginas nuevas (Sexo) tiene su imagen de cabecera, dice que está generada con IA y, al ser sensible, no tiene 'De la comunidad'", async () => {
     stubApi();
-    renderPage("economia");
+    renderPage("sexo");
 
     const hero = await screen.findByTestId("category-hero");
-    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Finanzas");
-    expect(within(hero).getByText("Tus finanzas.")).toBeInTheDocument();
-    expect(hero.querySelector("img")).not.toBeInTheDocument();
-    expect(screen.queryByText(/imagen generada con ia/i)).not.toBeInTheDocument();
-    expect(await screen.findByRole("region", { name: /de la comunidad/i })).toBeInTheDocument();
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Sexo");
+    expect(within(hero).getByText("Tu vida sexual.")).toBeInTheDocument();
+    expect(hero.querySelector("img")).toBeInTheDocument();
+    expect(within(hero).getByText(/imagen generada con ia/i)).toBeInTheDocument();
+    await screen.findByRole("region", { name: /tus experiencias/i });
+    expect(screen.queryByRole("region", { name: /de la comunidad/i })).not.toBeInTheDocument();
   });
 
   it("mientras cargan las categorías de la persona no enseña 'De la comunidad' (podría ser sensible)", async () => {

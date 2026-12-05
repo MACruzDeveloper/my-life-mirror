@@ -54,7 +54,7 @@ Para recordarlo y que me motive, aunque no cambie cómo me va ahora
 Las doce categorías estándar tienen página. Las ocho que faltaban (Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación) usan la plantilla común: descripción, tu nota, tus experiencias y los vídeos que añada la administración. No hay secciones nuevas ni cambios en el servidor o en la base de datos.
 
 - **"Próximamente"** queda solo para las categorías creadas desde el panel, que no tienen clave ni página.
-- **Sin imagen todavía:** una página sin imagen de cabecera usa un fondo de la paleta, más bajo que la foto (320 px en móvil, 440 en escritorio, frente a 560 y 740), y no lleva la etiqueta "Imagen generada con IA". Para añadir la imagen: `src/assets/categories/<clave>-1672.webp` y `-828.webp`, y una línea en `categoryHeroes.ts`; la altura vuelve sola a la de las páginas con foto.
+- **Imagen de cabecera en todas** (terminadas el 5 dic.): hechas por el autor con ChatGPT, cinco escenas realistas por categoría en franjas diagonales, con `deporte-1672.webp` adjunta como referencia de composición y luz. Antes de usarlas se tapan logotipos con PIL (una manzana en un portátil y en una tablet, entre otros) y se comprueba que la zona del título es oscura. Van en `src/assets/categories/<clave>-1672.webp` y `-828.webp`, y en `categoryHeroes.ts`, que exige una por página: una página nueva no compila sin su imagen. Tecnología lleva el aviso al pie de parecido con marcas (gafas de realidad virtual y dron), como Deporte. En Sexo, la primera versión, más sugerente, la rechazó ChatGPT; la publicada habla de romance y complicidad (manos, siluetas, dos copas), sin cuerpos.
 - **Mientras cargan las categorías de la persona**, "De la comunidad" no se enseña: hasta entonces no se sabe si la categoría es sensible.
 - **"De la comunidad"** no sale en las categorías sensibles ni en las excluidas de la IA (Pareja): en ellas no se puede compartir (RF-43).
 
@@ -64,9 +64,9 @@ Las doce categorías estándar tienen página. Las ocho que faltaban (Finanzas, 
    When se abre
    Then las doce categorías estándar son enlaces a su página y una creada desde el panel sigue como "Próximamente"
 
-2. Given una categoría sin imagen de cabecera, como Finanzas
-   When se abre su página
-   Then se ve con su título y su descripción sobre un fondo de la paleta, más bajo que una cabecera con foto, sin imagen y sin la etiqueta "Imagen generada con IA"
+2. Given una de las páginas nuevas, como Sexo
+   When se abre
+   Then se ve con su título y su descripción sobre su imagen de cabecera, con la etiqueta "Imagen generada con IA"
 
 3. Given las páginas de Pareja, Sexo y Salud
    When se abren
