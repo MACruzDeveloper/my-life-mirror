@@ -5,6 +5,15 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: páginas de todas las categorías)
+
+- Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Cada una con su imagen de cabecera, generada con IA y revisada a mano (sin logotipos ni texto).
+
+### Corregido (RF-49)
+
+- "De la comunidad" tampoco sale en las categorías excluidas de la IA (Pareja), donde no se puede compartir.
+- "De la comunidad" ya no aparece un instante en una categoría sensible mientras cargan los datos de la persona.
+
 ## [1.4.3] - 2026-12-01
 
 Mantenimiento tras la corrección del TFM: dependencias al día y sin avisos de seguridad, tests que ya no dependen de la fecha y la cuenta de prueba sin rol de administración. Sin migraciones ni variables nuevas.

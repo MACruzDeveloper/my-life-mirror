@@ -1,8 +1,9 @@
 /**
- * RF-49: las categorías del catálogo que ya tienen su propia página, por su
- * clave estable. Las demás salen en "Categorías" como "Próximamente".
+ * RF-49: las categorías del catálogo con su propia página, por su clave estable:
+ * todas las estándar. Las creadas desde el panel no tienen clave ni página, y
+ * salen en "Categorías" como "Próximamente".
  */
-export const CATEGORY_PAGES = ["aventura", "deporte", "espiritualidad", "voluntariado"] as const;
+export const CATEGORY_PAGES = ["economia", "vidaSocial", "pareja", "sexo", "deporte", "aventura", "espiritualidad", "familia", "salud", "tecnologia", "formacion", "voluntariado"] as const;
 export type CategoryPageKey = (typeof CATEGORY_PAGES)[number];
 
 export function hasCategoryPage(key: string | undefined): key is CategoryPageKey {

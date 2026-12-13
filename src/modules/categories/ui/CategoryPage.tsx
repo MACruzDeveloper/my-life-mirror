@@ -38,6 +38,8 @@ export function CategoryPageRoute() {
 
 /** La altura de la imagen de cabecera (pedida por el autor: 740 px en escritorio). */
 const HERO_HEIGHT = { xs: 560, md: 740 };
+/** El alto del bloque del título, que deja abajo el sitio de las tarjetas (montadas sobre la imagen). */
+const TITLE_HEIGHT = { xs: 432, md: 516 };
 
 /** Velo sobre la imagen: el azul noche de la paleta, más denso donde va el texto (arriba) que donde lo tapan las tarjetas (abajo). */
 const HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.6)} 0%, ${alpha(PALETTE.midnight, 0.6)} 60%, ${alpha(PALETTE.midnight, 0.3)} 100%)`;
@@ -86,7 +88,9 @@ export function CategoryPage() {
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
   const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
   const ownCategoryId = ownCategory?.id;
-  const isSensitive = ownCategory?.isSensitiveData === true;
+  // En las sensibles y en las excluidas de la IA (Pareja) no se comparten experiencias (RF-43).
+  // Hasta tener las categorías de la persona no se sabe si esta es sensible: mientras, sin el bloque.
+  const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
   return (
     <>
     {/*
@@ -112,7 +116,7 @@ export function CategoryPage() {
         </Typography>
       </Box>
       {/* El título ocupa un alto fijo, abajo del todo, justo encima de las tarjetas: empiezan siempre a la misma altura. */}
-      <Box sx={{ position: "relative", boxSizing: "border-box", height: { xs: 432, md: 516 }, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
+      <Box sx={{ position: "relative", boxSizing: "border-box", height: TITLE_HEIGHT, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
         <Typography variant="h4" component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4rem" }, lineHeight: 1, mb: 1 }}>
           {label.name}
         </Typography>
@@ -140,8 +144,7 @@ export function CategoryPage() {
     {/* Inspiración: vídeos curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos, no ocupa sitio. */}
     <VideosSection categoryKey={key} />
-    {/* Las categorías sensibles no comparten experiencias (RF-43): sin bloque de la comunidad. */}
-    {!isSensitive && (
+    {allowsSharing && (
       <Box sx={{ py: SECTION_SPACING }}>
         <CommunitySection categoryId={ownCategoryId} />
       </Box>

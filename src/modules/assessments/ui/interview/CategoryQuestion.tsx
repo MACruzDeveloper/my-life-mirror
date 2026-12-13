@@ -202,7 +202,7 @@ export function CategoryQuestion({
               <InfoOutlinedIcon fontSize="small" />
             </IconButton>
           )}
-          {/* RF-49: si la categoría tiene su propia página (Aventura), un acceso a ella. */}
+          {/* RF-49: si la categoría tiene su propia página, un acceso a ella. */}
           {hasCategoryPage(label.key) && (
             <Tooltip title={t("entrevista.verPagina", { categoria: label.name })}>
               <IconButton size="small" component={RouterLink} to={`/categorias/${label.key}`} aria-label={t("entrevista.verPagina", { categoria: label.name })} color="secondary">

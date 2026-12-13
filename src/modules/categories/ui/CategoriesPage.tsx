@@ -18,9 +18,9 @@ import { useCategoryLabelsQuery } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 
 /**
- * RF-49: todas las categorías del catálogo en tarjetas. Cada una llevará a su
- * página, con lo que la persona ha vivido en ella; por ahora solo Aventura la
- * tiene, y el resto se ve desactivado ("Próximamente"). Mobile-first: una
+ * RF-49: todas las categorías del catálogo en tarjetas. Cada una lleva a su
+ * página, con lo que la persona ha vivido en ella; las creadas desde el panel
+ * no tienen página y se ven desactivadas ("Próximamente"). Mobile-first: una
  * columna en móvil, dos desde `sm` y tres desde `md`.
  */
 export function CategoriesPage() {
