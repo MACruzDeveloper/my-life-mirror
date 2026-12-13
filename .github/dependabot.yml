@@ -15,6 +15,17 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Versiones mayores que hoy no se pueden o no conviene instalar (dic. 2026). Revisar de vez en cuando.
+    ignore:
+      # typescript-eslint solo admite TypeScript por debajo de la 6.1.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Los tipos van con la versión de Node del proyecto (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # jsdom 31 aplica las media queries con un ancho fijo de 1024 px: oculta lo que solo sale en móvil o en pantallas anchas.
+      - dependency-name: jsdom
+        update-types: ["version-update:semver-major"]
 
   # Las acciones de los workflows también son dependencias.
   - package-ecosystem: github-actions
