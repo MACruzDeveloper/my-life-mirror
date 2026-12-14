@@ -5,9 +5,29 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Vida social, la página completa)
+
+- La página de Vida social enseña la evolución de la categoría, una idea para hoy, el fin de semana o las vacaciones (con las que le cuestan a la persona, fuera) que se puede apuntar en el calendario, los próximos planes y lo que ayuda o lo pone difícil. Es el modelo para las demás categorías (`completePages.ts`).
+- **Contactos:** cada cuánto apetece verse, "Hemos quedado" (con deshacer) y "Poner fecha", que crea el plan en el calendario. Si se acerca el tiempo elegido y no hay plan, lo recuerda la campana.
+- **Sitios y planes favoritos**, dentro de "Lo que te ayuda y lo que te cuesta". Como los contactos, privados, fuera de la IA, y en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Una canción** en el centro de la imagen de cabecera, que suena al pulsarla, con la misma barra de la portada. Cada persona puede poner un archivo suyo, que se queda en su navegador.
+- **Administración → Páginas (ADM-05):** cambiar el vídeo por otro o por una imagen, su frase y la canción de cada página de categoría. Los archivos van a Supabase Storage.
+- Un vídeo corto a todo lo ancho, sin sonido, que se reproduce al llegar a él, con botón de pausa. Y, en todas las páginas de categoría, "Volver arriba" abajo a la derecha.
+- **Antes de desplegar:** ejecutar las migraciones `0036_favorites.sql` y `0037_landing_content.sql`.
+
+### Cambiado (desarrollo en local)
+
+- `npm run dev:local` crea, si faltan, una cuenta de prueba con datos y otra de administración, y enseña cómo entrar.
+
 ### Añadido (RF-49: páginas de todas las categorías)
 
 - Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Cada una con su imagen de cabecera, generada con IA y revisada a mano (sin logotipos ni texto).
+
+### Añadido (RF-49 / ADM-04: podcasts)
+
+- Las páginas de categoría tienen un bloque de **Podcasts**, debajo de los vídeos, con su duración. Se gestionan en la misma pestaña del panel, eligiendo el tipo.
+- Vida social estrena tres vídeos y tres podcasts en cada idioma: amistad, trabajo, comunidad y todas las edades.
+- **Antes de desplegar:** ejecutar la migración `0035_podcasts.sql`.
 
 ### Corregido (RF-49)
 

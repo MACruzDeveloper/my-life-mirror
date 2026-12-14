@@ -38,13 +38,22 @@ import { createAddTrip, createDeleteTrip, createListTrips } from "#modules/agend
 import { InMemoryTripRepository } from "#modules/agenda/infrastructure/InMemoryTripRepository.js";
 import { SupabaseTripRepository } from "#modules/agenda/infrastructure/SupabaseTripRepository.js";
 import type { InspirationVideoRepository } from "#modules/categories/domain/InspirationVideo.js";
+import type { LandingContentRepository, LandingFileStorage } from "#modules/categories/domain/LandingContent.js";
+import { createGetLandingContent, createListLandingContent, createPrepareLandingUpload, createUpdateLandingContent } from "#modules/categories/application/LandingContent.js";
+import { InMemoryLandingContentRepository } from "#modules/categories/infrastructure/InMemoryLandingContentRepository.js";
+import { SupabaseLandingContentRepository } from "#modules/categories/infrastructure/SupabaseLandingContentRepository.js";
+import { SupabaseLandingFileStorage } from "#modules/categories/infrastructure/SupabaseLandingFileStorage.js";
 import { createAddInspirationVideo, createDeleteInspirationVideo, createListAllInspirationVideos, createListInspirationVideos, createUpdateInspirationVideo } from "#modules/categories/application/InspirationVideos.js";
 import { InMemoryInspirationVideoRepository } from "#modules/categories/infrastructure/InMemoryInspirationVideoRepository.js";
 import { SupabaseInspirationVideoRepository } from "#modules/categories/infrastructure/SupabaseInspirationVideoRepository.js";
 import type { MilestoneRepository } from "#modules/agenda/domain/Milestone.js";
+import type { FavoriteRepository } from "#modules/agenda/domain/Favorite.js";
 import { createAddMilestone, createDeleteMilestone, createListMilestones } from "#modules/agenda/application/Milestones.js";
+import { createAddFavorite, createDeleteFavorite, createListFavorites, createSetLastMet } from "#modules/agenda/application/Favorites.js";
 import { InMemoryMilestoneRepository } from "#modules/agenda/infrastructure/InMemoryMilestoneRepository.js";
+import { InMemoryFavoriteRepository } from "#modules/agenda/infrastructure/InMemoryFavoriteRepository.js";
 import { SupabaseMilestoneRepository } from "#modules/agenda/infrastructure/SupabaseMilestoneRepository.js";
+import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
 import { SupabaseAttemptLimiter } from "#shared/infrastructure/SupabaseAttemptLimiter.js";
@@ -192,6 +201,20 @@ function createMilestoneRepository(environment: Environment): MilestoneRepositor
   if (environment === "test") return new InMemoryMilestoneRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseMilestoneRepository(url, serviceRoleKey);
+}
+
+function createFavoriteRepository(environment: Environment): FavoriteRepository {
+  if (environment === "test") return new InMemoryFavoriteRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseFavoriteRepository(url, serviceRoleKey);
+}
+
+function createLandingContentDependencies(environment: Environment): { repository: LandingContentRepository; storage: LandingFileStorage } {
+  if (environment === "test") {
+    return { repository: new InMemoryLandingContentRepository(), storage: { createUploadUrl: async (path) => `https://files.test/upload/${path}`, publicUrl: (path) => `https://files.test/${path}`, delete: async () => {} } };
+  }
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return { repository: new SupabaseLandingContentRepository(url, serviceRoleKey), storage: new SupabaseLandingFileStorage(url, serviceRoleKey) };
 }
 
 function createIdeaReactionRepository(environment: Environment): IdeaReactionRepository {
@@ -361,6 +384,10 @@ export interface AppContext {
   listCatalog: ReturnType<typeof createListCatalog>;
   listInspirationVideos: ReturnType<typeof createListInspirationVideos>;
   listAllInspirationVideos: ReturnType<typeof createListAllInspirationVideos>;
+  getLandingContent: ReturnType<typeof createGetLandingContent>;
+  listLandingContent: ReturnType<typeof createListLandingContent>;
+  prepareLandingUpload: ReturnType<typeof createPrepareLandingUpload>;
+  updateLandingContent: ReturnType<typeof createUpdateLandingContent>;
   addInspirationVideo: ReturnType<typeof createAddInspirationVideo>;
   deleteInspirationVideo: ReturnType<typeof createDeleteInspirationVideo>;
   updateInspirationVideo: ReturnType<typeof createUpdateInspirationVideo>;
@@ -396,6 +423,10 @@ export interface AppContext {
   addMilestone: ReturnType<typeof createAddMilestone>;
   listMilestones: ReturnType<typeof createListMilestones>;
   deleteMilestone: ReturnType<typeof createDeleteMilestone>;
+  addFavorite: ReturnType<typeof createAddFavorite>;
+  listFavorites: ReturnType<typeof createListFavorites>;
+  setLastMet: ReturnType<typeof createSetLastMet>;
+  deleteFavorite: ReturnType<typeof createDeleteFavorite>;
   setIdeaReaction: ReturnType<typeof createSetIdeaReaction>;
   listIdeaReactions: ReturnType<typeof createListIdeaReactions>;
   /** RF-40: si hay un proveedor de IA configurado (la interfaz solo ofrece la opción entonces). */
@@ -426,7 +457,9 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const eventRepository = createEventRepository(environment);
   const tripRepository = createTripRepository(environment);
   const inspirationVideoRepository = createInspirationVideoRepository(environment);
+  const landingContent = createLandingContentDependencies(environment);
   const milestoneRepository = createMilestoneRepository(environment);
+  const favoriteRepository = createFavoriteRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -460,15 +493,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       eventRepository,
       tripRepository,
       milestoneRepository,
+      favoriteRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -482,6 +516,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listCatalog: createListCatalog(categoryCatalogRepository),
     listInspirationVideos: createListInspirationVideos(inspirationVideoRepository),
     listAllInspirationVideos: createListAllInspirationVideos(inspirationVideoRepository),
+    getLandingContent: createGetLandingContent(landingContent),
+    listLandingContent: createListLandingContent(landingContent),
+    prepareLandingUpload: createPrepareLandingUpload(landingContent.storage),
+    updateLandingContent: createUpdateLandingContent(landingContent),
     addInspirationVideo: createAddInspirationVideo({ repository: inspirationVideoRepository, clock }),
     deleteInspirationVideo: createDeleteInspirationVideo(inspirationVideoRepository),
     updateInspirationVideo: createUpdateInspirationVideo(inspirationVideoRepository),
@@ -526,6 +564,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     addMilestone: createAddMilestone({ milestoneRepository, clock }),
     listMilestones: createListMilestones(milestoneRepository),
     deleteMilestone: createDeleteMilestone(milestoneRepository),
+    addFavorite: createAddFavorite({ favoriteRepository, clock }),
+    listFavorites: createListFavorites(favoriteRepository),
+    setLastMet: createSetLastMet({ favoriteRepository, clock }),
+    deleteFavorite: createDeleteFavorite(favoriteRepository),
     setIdeaReaction: createSetIdeaReaction({ ideaReactionRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listIdeaReactions: createListIdeaReactions(ideaReactionRepository),
     aiIdeasAvailable: ideaProvider.writer !== undefined,

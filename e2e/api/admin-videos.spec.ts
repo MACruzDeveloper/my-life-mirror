@@ -1,23 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import { createAdmin } from "./pages/admin";
 import { AccountPages } from "./pages/AccountPages";
 import { newUser } from "./pages/users";
-
-/**
- * Una cuenta de administración en el Supabase local: el rol solo se concede con la clave de servicio,
- * nunca desde la app (RNF-13). Estas variables las pone `npm run test:e2e:api`, y solo apuntan a la base local.
- */
-async function createAdmin() {
-  const user = newUser();
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/admin/users`, {
-    method: "POST",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ email: user.email, password: user.password, email_confirm: true, app_metadata: { rol: "admin" } }),
-  });
-  expect(response.ok).toBe(true);
-  return user;
-}
 
 // ADM-04: los vídeos de inspiración se gestionan desde el panel, por categoría e idioma.
 test("administración añade un vídeo en español a Deporte, se ve en su página y, al quitarlo, desaparece", async ({ page }, testInfo) => {
@@ -36,11 +21,11 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   await page.getByRole("option", { name: "Español" }).click();
   await form.getByLabel(/Enlace de YouTube/).fill(`https://www.youtube.com/watch?v=${youtubeId}`);
   await form.getByLabel(/Título/).fill("Lo que el ejercicio hace por tu cerebro");
-  await form.getByRole("button", { name: "Añadir vídeo" }).click();
+  await form.getByRole("button", { name: "Añadir", exact: true }).click();
   // La lista se pagina: se filtra por la categoría, como haría una persona.
   await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
   await page.getByRole("option", { name: "Deporte" }).click();
-  await expect(page.getByRole("table", { name: "Vídeos de inspiración" })).toContainText("Lo que el ejercicio hace por tu cerebro");
+  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).toContainText("Lo que el ejercicio hace por tu cerebro");
 
   // Editar: cambiarle el idioma (un error al añadirlo) y volver a dejarlo como estaba.
   const row = page.getByRole("row").filter({ hasText: "Lo que el ejercicio hace por tu cerebro" });
@@ -69,7 +54,7 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
   await page.getByRole("option", { name: "Deporte" }).click();
   await page.getByRole("button", { name: "Borrar «Lo que el ejercicio hace por tu cerebro»" }).click();
-  await expect(page.getByRole("table", { name: "Vídeos de inspiración" })).not.toContainText("Lo que el ejercicio hace por tu cerebro");
+  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).not.toContainText("Lo que el ejercicio hace por tu cerebro");
 
   // Sin vídeos en español, vuelven los de ejemplo en inglés.
   await page.goto("/categorias/deporte");
@@ -80,6 +65,6 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
 test("una cuenta sin rol de administración no puede añadir vídeos (403)", async ({ page }) => {
   await new AccountPages(page).register(newUser());
 
-  const response = await page.request.post("/api/admin/videos", { data: { categoryKey: "deporte", locale: "es", youtubeUrl: "BHY0FxzoKZE", title: "x" } });
+  const response = await page.request.post("/api/admin/videos", { data: { kind: "video", categoryKey: "deporte", locale: "es", youtubeUrl: "BHY0FxzoKZE", title: "x" } });
   expect(response.status()).toBe(403);
 });

@@ -9,10 +9,9 @@
 // La contraseña sale de DEMO_USER_PASSWORD (en .env): así la que se entregó en privado sigue
 // valiendo tras restaurar. Debe cumplir la política de contraseñas. El email, de DEMO_USER_EMAIL (por defecto demo@example.com).
 import { createServer, createServerModuleRunner } from "vite";
+import { LOCAL_PASSWORD } from "./local-accounts.mjs";
 import { ensureLocalSupabase } from "./local-supabase.mjs";
 
-// Solo para el Supabase local: no es la de producción.
-const LOCAL_PASSWORD = "Faro-Verde-Marea-83";
 const args = process.argv.slice(2);
 const local = args.includes("--local");
 const confirmed = args.includes("--yes");

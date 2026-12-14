@@ -2,17 +2,17 @@ import { useId, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
-import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
 import { agendaItems } from "@modules/agenda/ui/calendarMonth";
+import { UpcomingList } from "@modules/agenda/ui/UpcomingList";
 import { useEvents } from "@modules/agenda/ui/queries";
 import { pendingFollowUps, readDismissedFollowUps, saveDismissedFollowUps } from "@modules/agenda/ui/followUps";
 import { useIdeaReactions } from "@modules/recommendations/ui/ideaReactions";
-import { dayFromToday, formatDay } from "@modules/recommendations/ui/planDates";
+import { dayFromToday } from "@modules/recommendations/ui/planDates";
 
 /** Cuántas cosas próximas se enseñan en Inicio; el resto, en el calendario. */
 const MAX_UPCOMING = 3;
@@ -78,24 +78,7 @@ export function AgendaSummary({ categoryNames }: { categoryNames: Record<string,
               {t("calendario.proximamente")}
             </Typography>
           </Box>
-          <Box component="ul" sx={{ listStyle: "none", m: 0, mt: 1, p: 0, display: "flex", flexDirection: "column", gap: 1 }}>
-            {upcoming.map((item) => {
-              const categoryName = item.kind === "idea" ? (categoryNames[item.idea.categoryId] ?? "") : "";
-              return (
-                <Box component="li" key={item.kind === "event" ? item.event.id : `${item.idea.categoryId}-${item.idea.templateKey}`} sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, columnGap: 1.5 }}>
-                  <Typography variant="body2" color="text.secondary" sx={{ flex: { sm: "0 0 130px" } }}>
-                    {formatDay(item.day, i18n.language)}
-                  </Typography>
-                  <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
-                    {item.kind === "event" ? item.event.title : t(`recomendaciones.plantillas.${item.idea.templateKey}`, { categoria: categoryName })}
-                  </Typography>
-                </Box>
-              );
-            })}
-          </Box>
-          <Link component={RouterLink} to="/perfil/calendario" variant="body2" sx={{ display: "inline-block", mt: 1.5 }}>
-            {t("calendario.verCalendario")}
-          </Link>
+          <UpcomingList items={upcoming} categoryNameOf={(categoryId) => categoryNames[categoryId] ?? ""} />
         </Box>
       )}
     </>

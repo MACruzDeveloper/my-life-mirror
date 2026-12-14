@@ -15,10 +15,23 @@ import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useCategoryLabel } from "./categoryLabels";
 import { hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
+import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
+import { ContactsSection } from "@modules/agenda/ui/favorites/ContactsSection";
+import { PlacesAndPlans } from "@modules/agenda/ui/favorites/PlacesAndPlans";
+import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
+import { CATEGORY_MEDIA, CATEGORY_SONGS, type CategoryMedia } from "./categoryMedia";
+import { LandingSection } from "./landing/LandingSection";
+import { MediaBanner } from "./landing/MediaBanner";
+import { COMPLETE_PAGES } from "./completePages";
+import { EvolutionSection } from "./landing/EvolutionSection";
+import { HeroSong } from "./landing/HeroSong";
+import { HelpSection } from "./landing/HelpSection";
+import { PlansSection } from "./landing/PlansSection";
 import { VideosSection } from "./landing/VideosSection";
 import { SECTION_SPACING } from "./landing/landingLayout";
 import { CommunitySection } from "./landing/CommunitySection";
-import { useCategories, useCategoryLabelsQuery } from "./queries";
+import { useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
+import type { Locale } from "@shared/domain/locales";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 
 /**
@@ -54,11 +67,12 @@ const EXPERIENCES_SHOWN = 2;
  * Lo común a todas: la descripción, la última nota (con enlace a la
  * entrevista) y las experiencias del diario. Lo propio de cada una va debajo:
  * en Aventura, los viajes y los retos superados; en Deporte, las carreras y
- * marcas (los hitos). Nada de esta página cambia una puntuación.
+ * marcas (los hitos); en Vida social, los contactos. Nada de esta página cambia una puntuación.
  */
 export function CategoryPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { key } = useParams();
+  const landing = useLandingContent(key ?? "", { enabled: hasCategoryPage(key) });
   const labels = useCategoryLabelsQuery();
   const categories = useCategories();
   const { categoryLabel } = useCategoryLabel();
@@ -85,6 +99,10 @@ export function CategoryPage() {
 
   const label = categoryLabel(entry.catalogId);
   const hero = CATEGORY_HEROES[key];
+  // Lo que cambió administración (ADM-05) o, si no cambió nada o no se pudo saber, lo de la app. Mientras llega, nada: no se ve uno y luego otro.
+  const media: CategoryMedia | undefined = landing.isPending ? undefined : (landing.data?.media ?? CATEGORY_MEDIA[key]);
+  const song = landing.isPending ? undefined : (landing.data?.songUrl ?? CATEGORY_SONGS[key]);
+  const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
   const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
   const ownCategoryId = ownCategory?.id;
@@ -124,6 +142,12 @@ export function CategoryPage() {
           {label.description}
         </Typography>
       </Box>
+      {/* La canción, en el centro de la imagen: entre la cabecera de la app y el título, que nunca toca. */}
+      {song && (
+        <Box sx={{ position: "absolute", top: { xs: 208, md: 290 }, left: 0, right: 0, px: 2, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>
+          <HeroSong key={key} categoryKey={key} appSong={song} />
+        </Box>
+      )}
       <Box sx={{ position: "relative", maxWidth: 1100, mx: "auto", px: 2, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" }, gap: 2 }}>
         <LatestScore catalogId={entry.catalogId} categoryName={label.name} />
         <DiaryEntries catalogId={entry.catalogId} />
@@ -141,9 +165,25 @@ export function CategoryPage() {
         <MilestonesSection categoryKey={key} />
       </Box>
     )}
-    {/* Inspiración: vídeos curados por el autor y lo que comparten otras personas (RF-43). */}
-    {/* Con su propio espacio: sin vídeos, no ocupa sitio. */}
-    <VideosSection categoryKey={key} />
+    {/* La página completa (Fase 2): los bloques comunes y, en medio, lo propio de la categoría. */}
+    {COMPLETE_PAGES.includes(key) && (
+      <>
+        <EvolutionSection catalogId={entry.catalogId} categoryName={label.name} />
+        <PlansSection categoryKey={key} category={ownCategory} categoryName={label.name} />
+      </>
+    )}
+    {/* Con `key`: si cambia el archivo, el vídeo empieza de nuevo. */}
+    {media && <MediaBanner key={media.url} media={media} text={phrase} />}
+    {key === "vidaSocial" && (
+      <LandingSection icon={PeopleOutlinedIcon} title={t("contactos.titulo")} intro={t("contactos.intro")}>
+        <ContactsSection categoryId={ownCategoryId} />
+      </LandingSection>
+    )}
+    {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
+    {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
+    <VideosSection categoryKey={key} kind="video" />
+    {COMPLETE_PAGES.includes(key) && <HelpSection category={ownCategory}>{key === "vidaSocial" && <PlacesAndPlans />}</HelpSection>}
+    <VideosSection categoryKey={key} kind="podcast" />
     {allowsSharing && (
       <Box sx={{ py: SECTION_SPACING }}>
         <CommunitySection categoryId={ownCategoryId} />
@@ -160,6 +200,7 @@ export function CategoryPage() {
         </Typography>
       </Box>
     )}
+    <ScrollToTopButton side="right" />
     </>
   );
 }

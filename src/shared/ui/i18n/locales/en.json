@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add contacts, places or plans in Social life, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible; only you can see it, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -559,22 +559,49 @@
     "acciones_reauth_failed": "Wrong confirmation password",
     "nombreEnIdioma": "Name ({{idioma}})",
     "descripcionEnIdioma": "Description ({{idioma}})",
-    "pestanaVideos": "Videos",
+    "pestanaVideos": "Videos and podcasts",
+    "pestanaPaginas": "Pages",
+    "paginas": {
+      "intro": "The full-width block and the song of each category page. Every change is live right away, on everyone's page.",
+      "categoria": "Page",
+      "bloque": "Video or image",
+      "bloqueAyuda": "A short video (mp4 or webm; it loops without sound) or an image (webp, jpg or png), landscape, around 1600 × 750 pixels and up to 20 MB.",
+      "subirBloque": "Upload video or image",
+      "cancion": "Song",
+      "cancionAyuda": "An mp3 or m4a file, up to 20 MB. Without a song, the page doesn't show the play button.",
+      "subirCancion": "Upload song",
+      "frase": "Block phrase",
+      "fraseEn": "Phrase ({{idioma}})",
+      "fraseAyuda": "Leave it empty to use the app's one, if any.",
+      "guardarFrase": "Save the phrase",
+      "deLaApp": "It's the app's one.",
+      "deLaAppBloque": "It's the app's one.",
+      "ninguno": "This page has none.",
+      "ninguna": "This page has none.",
+      "volver": "Back to the app's one",
+      "volverCancion": "Back to the app's one",
+      "quitar": "Remove",
+      "derechos": "Only upload your own material, or material with a licence that allows using it in the app.",
+      "guardado": "Saved: it's already on the page.",
+      "subiendo": "Uploading the file…",
+      "errorArchivo": "It couldn't be uploaded. Check that the file type is one of those listed and that it isn't over 20 MB.",
+      "error": "It couldn't be saved. Try again."
+    },
     "videos": {
-      "intro": "The \"For inspiration\" videos on each category page, by language. The page shows those in the person's language; if there are none in that language, those in another one. At most 6 per category and language.",
-      "anadirTitulo": "Add a video",
+      "intro": "The \"For inspiration\" videos and the podcasts on each category page, by language. The page shows the 3 most recent of each type in the person's language; if there are none in that language, those in another one. At most 6 of each type per category and language.",
+      "anadirTitulo": "Add a video or podcast",
       "categoria": "Category",
       "idioma": "Language",
       "enlace": "YouTube link",
       "titulo": "Title",
-      "anadir": "Add video",
-      "ninguno": "No videos yet.",
-      "lista": "Inspiration videos",
+      "anadir": "Add",
+      "ninguno": "No videos or podcasts yet.",
+      "lista": "Videos and podcasts",
       "quitar": "Delete “{{titulo}}”",
-      "errorRepetido": "That video is already on that page (same category and language).",
-      "errorDatos": "Couldn't save it. Check the YouTube link and the title (up to 120 characters), and that the page doesn't already have 6 videos.",
+      "errorRepetido": "That link is already on that page (same category and language).",
+      "errorDatos": "Couldn't save it. Check the YouTube link, the title (up to 120 characters) and the length, and that the page doesn't already have 6 of that type.",
       "errorQuitar": "Couldn't delete it. Please try again.",
-      "editarTitulo": "Edit the video",
+      "editarTitulo": "Edit the video or podcast",
       "guardarCambios": "Save changes",
       "cancelar": "Cancel",
       "filtrar": "Filter by category",
@@ -584,7 +611,13 @@
       "verEnYoutube": "Watch “{{titulo}}” on YouTube",
       "editar": "Edit “{{titulo}}”",
       "porPagina": "Per page",
-      "mostrando": "{{from}}–{{to}} of {{count}}"
+      "mostrando": "{{from}}–{{to}} of {{count}}",
+      "tipo": "Type",
+      "tipos": {
+        "video": "Video",
+        "podcast": "Podcast"
+      },
+      "duracion": "Length (min)"
     },
     "anadirPagina": "Its page will appear in Categories as “Coming soon”.",
     "retirarCategoria": "Retire “{{nombre}}”"
@@ -1095,6 +1128,157 @@
     "avisoRueda": "Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map",
     "avisoDosDedos": "Use two fingers to move the map"
   },
+  "ideasMomento": {
+    "titulo": "An idea for…",
+    "momentos": {
+      "today": "Today",
+      "weekend": "The weekend",
+      "holidays": "The holidays"
+    },
+    "otra": "Another idea",
+    "dia": "Day",
+    "apuntar": "Add to my calendar",
+    "apuntada": "Added for {{fecha}}.",
+    "ideas": {
+      "vidaSocial": {
+        "today": {
+          "1": {
+            "titulo": "Write to someone I miss",
+            "texto": "Send a short message to someone you miss. “I thought of you” is enough."
+          },
+          "2": {
+            "titulo": "Call someone for a while",
+            "texto": "Call someone while you walk or cook: ten minutes of chat, for no reason at all."
+          },
+          "3": {
+            "titulo": "Chat with someone in the neighbourhood",
+            "texto": "Stop for a moment to chat with someone from your day: next door, at the bakery or at work."
+          },
+          "4": {
+            "titulo": "Share something that made me laugh",
+            "texto": "Share an old photo, a song or something that made you laugh with someone you already talk to often."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Coffee or a walk with someone",
+            "texto": "Suggest a coffee or a walk to someone you feel at ease with. Short and easy: an hour is a good plan."
+          },
+          "2": {
+            "titulo": "Lunch at home",
+            "texto": "Invite people over for lunch or a snack: everyone brings something and nobody has to show off."
+          },
+          "3": {
+            "titulo": "Film or game with someone I trust",
+            "texto": "Spend some quiet time with someone you trust, at home or on a video call: a film, a game or cooking the same thing."
+          },
+          "4": {
+            "titulo": "Neighbourhood activity",
+            "texto": "See what's on near home these days: a market, a workshop, a small concert or a volunteer group."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Visit someone who lives far away",
+            "texto": "Use a few days off to visit someone who lives far away, even for just one night."
+          },
+          "2": {
+            "titulo": "Getaway with friends",
+            "texto": "Put together a simple getaway with friends: somewhere close, few plans and time to talk."
+          },
+          "3": {
+            "titulo": "Reunion with people from another time",
+            "texto": "Bring together people from another time: school, an old job or your home town."
+          },
+          "4": {
+            "titulo": "A long, unhurried conversation",
+            "texto": "Keep a long stretch for that person you always talk to in a rush, in person or from afar."
+          }
+        }
+      }
+    }
+  },
+  "proximosPlanes": {
+    "titulo": "Your next plans",
+    "ninguno": "You have nothing planned in this category. You could start with one of the ideas on this page."
+  },
+  "queAyuda": {
+    "titulo": "What helps you and what's hard",
+    "ayuda": "Helps you",
+    "dificil": "Makes it hard",
+    "ninguna": "You haven't ticked anything yet.",
+    "cambiar": "Change it in the interview"
+  },
+  "contactos": {
+    "titulo": "Contacts",
+    "intro": "The people you like being with, and how often you'd like to meet.",
+    "privado": "A first name or nickname is enough, no surnames or phone numbers. Only you can see it: it isn't sent to the AI, isn't shared and doesn't change your score.",
+    "anadirTitulo": "Add a contact",
+    "nombre": "Name",
+    "ejemplo": "E.g. Marta, or The old gang",
+    "frecuencia": "How often would you like to meet?",
+    "frecuenciaAyuda": "No pressure: if it's getting close and you have nothing planned, the bell will remind you.",
+    "sinFrecuencia": "Not decided",
+    "frecuencias": {
+      "7": "Every week",
+      "14": "Every two weeks",
+      "30": "Every month",
+      "90": "Every three months",
+      "180": "Every six months"
+    },
+    "anadir": "Add",
+    "ninguno": "You haven't added anyone yet.",
+    "ponerFecha": "Set a date",
+    "ponerFechaCon": "Set a date: {{nombre}}",
+    "apuntar": "Add",
+    "quedarCon": "Meet {{nombre}}",
+    "planeado": "Planned for {{fecha}}",
+    "hemosQuedado": "We met up",
+    "hemosQuedadoCon": "We met up: {{nombre}}",
+    "deshacer": "Undo",
+    "hoy": "You met today",
+    "ultimaVez": "You met on {{fecha}}",
+    "pronto": "You might like to meet soon",
+    "borrar": "Delete “{{nombre}}”",
+    "error": "The change couldn't be saved. Please try again."
+  },
+  "sitiosPlanes": {
+    "titulo": "Your favourite places and plans",
+    "ninguno": "You haven't added any yet.",
+    "anadirTitulo": "Add a place or a plan",
+    "tipo": "Type",
+    "tipos": {
+      "place": "Place",
+      "plan": "Plan"
+    },
+    "ejemplos": {
+      "place": "E.g. The café on the square",
+      "plan": "E.g. Thursday dinner"
+    }
+  },
+  "mediaCategoria": {
+    "pausar": "Pause the video",
+    "reproducir": "Play the video",
+    "frases": {
+      "vidaSocial": "Good times start with “how are you?”."
+    }
+  },
+  "cancion": {
+    "escuchar": "Play the song",
+    "pausar": "Pause the song",
+    "cerrar": "Close the player",
+    "cambiar": "Change the song",
+    "titulo": "Your song",
+    "ayuda": "Is there a song that brings back good memories? Choose the audio file on your device (mp3, m4a…) and it will play here.",
+    "ahoraTuya": "Now playing yours: {{nombre}}",
+    "ahoraApp": "Now playing the app's song.",
+    "elegir": "Choose a file",
+    "volver": "Back to the app's song",
+    "privado": "The file stays in this browser: it isn't uploaded anywhere, so it won't play on your other devices.",
+    "errorTipo": "That isn't an audio file.",
+    "errorTamano": "The file is too large: {{megas}} MB at most.",
+    "errorGuardar": "Your browser couldn't save it. It may be out of space or in private mode."
+  },
   "avisos": {
     "titulo": "Notifications",
     "botonNuevos_one": "Notifications: {{count}} new",
@@ -1104,7 +1288,8 @@
     "idea": "You planned to try an idea for {{categoria}} on {{fecha}}.",
     "revisar_one": "{{categoria}} hasn't been reviewed for {{count}} week. Is it still the same?",
     "revisar_other": "{{categoria}} hasn't been reviewed for {{count}} weeks. Is it still the same?",
-    "perfil": "Complete your profile: choose an avatar and, if you like, your occupation and hobbies, so ideas fit you better."
+    "perfil": "Complete your profile: choose an avatar and, if you like, your occupation and hobbies, so ideas fit you better.",
+    "quedar": "How about meeting {{nombre}}? You'd like to meet {{frecuencia}} and there's nothing in your calendar."
   },
   "perfilIa": {
     "titulo": "How the AI sees you",
@@ -1125,6 +1310,12 @@
     "intro": "Video talks that might give you ideas or a push. Chosen by the app's author.",
     "reproducir": "Play “{{titulo}}”",
     "aviso": "Images and videos come from YouTube: when you play one, YouTube knows you visited (no tracking cookies until you press play)."
+  },
+  "podcasts": {
+    "titulo": "Podcasts",
+    "intro": "Longer conversations to listen to at your own pace, if you want to go deeper.",
+    "minutos": "{{minutos}} min",
+    "horas": "{{horas}} h {{minutos}} min"
   },
   "comunidad": {
     "titulo": "From the community",

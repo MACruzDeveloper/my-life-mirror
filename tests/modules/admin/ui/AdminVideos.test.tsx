@@ -10,7 +10,7 @@ const LABELS = [
   { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "d" } } },
   { catalogId: "k-new", translations: { es: { name: "Creada a mano", description: "d" } } },
 ];
-const video = (id: string, categoryKey: string, title: string, locale = "en") => ({ id, categoryKey, locale, youtubeId: `${id}AAAAAAAAAA`.slice(0, 11), title });
+const video = (id: string, categoryKey: string, title: string, locale = "en") => ({ id, kind: "video", categoryKey, locale, youtubeId: `${id}AAAAAAAAAA`.slice(0, 11), title });
 const VIDEOS = [video("v1", "deporte", "The brain-changing benefits of exercise"), video("v2", "aventura", "Try something new for 30 days")];
 
 function stubFetch({ videos = VIDEOS, writeResponse = { ok: true, status: 200, body: {} as unknown } } = {}) {
@@ -42,7 +42,7 @@ describe("AdminVideos (ADM-04)", () => {
     expect(within(row).getByRole("link", { name: /ver en youtube/i })).toHaveAttribute("href", "https://www.youtube.com/watch?v=v1AAAAAAAAA");
   });
 
-  it("añade un vídeo eligiendo categoría (solo las del catálogo con clave) e idioma, con el enlace de YouTube", async () => {
+  it("añade un podcast eligiendo tipo, duración, categoría (solo las del catálogo con clave) e idioma, con el enlace de YouTube", async () => {
     const fetchMock = stubFetch({ writeResponse: { ok: true, status: 201, body: {} } });
     render(withClient(<AdminVideos />));
     await rowOf("The brain-changing benefits of exercise");
@@ -51,14 +51,18 @@ describe("AdminVideos (ADM-04)", () => {
     expect(screen.queryByRole("option", { name: "Creada a mano" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("option", { name: "Deporte" }));
     choose(/^idioma/i, "Español");
+    // La duración solo se pide en los podcasts.
+    expect(screen.queryByLabelText(/duración/i)).not.toBeInTheDocument();
+    choose(/^tipo/i, "Podcast");
+    fireEvent.change(screen.getByLabelText(/duración/i), { target: { value: "45" } });
     fireEvent.change(screen.getByLabelText(/enlace de youtube/i), { target: { value: "https://youtu.be/AAAAAAAAAAA" } });
     fireEvent.change(screen.getByLabelText(/título/i), { target: { value: "Correr" } });
-    fireEvent.click(screen.getByRole("button", { name: /añadir vídeo/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^añadir$/i }));
 
     await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(true));
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
     expect(post[0]).toBe("/api/admin/videos");
-    expect(JSON.parse(post[1]!.body as string)).toEqual({ categoryKey: "deporte", locale: "es", youtubeUrl: "https://youtu.be/AAAAAAAAAAA", title: "Correr" });
+    expect(JSON.parse(post[1]!.body as string)).toEqual({ kind: "podcast", categoryKey: "deporte", locale: "es", youtubeUrl: "https://youtu.be/AAAAAAAAAAA", title: "Correr", minutes: 45 });
   });
 
   it("editar rellena el formulario con el vídeo y guarda con PATCH", async () => {
@@ -75,7 +79,7 @@ describe("AdminVideos (ADM-04)", () => {
 
     await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === "PATCH")).toBe(true));
     const patch = fetchMock.mock.calls.find(([, init]) => init?.method === "PATCH")!;
-    expect(JSON.parse(patch[1]!.body as string)).toEqual({ id: "v1", categoryKey: "deporte", locale: "en", youtubeUrl: "v1AAAAAAAAA", title: "Exercise and the brain" });
+    expect(JSON.parse(patch[1]!.body as string)).toEqual({ id: "v1", kind: "video", categoryKey: "deporte", locale: "en", youtubeUrl: "v1AAAAAAAAA", title: "Exercise and the brain" });
   });
 
   it("si el vídeo ya está en esa página, lo dice", async () => {
@@ -87,7 +91,7 @@ describe("AdminVideos (ADM-04)", () => {
     choose(/^idioma/i, "Inglés");
     fireEvent.change(screen.getByLabelText(/enlace de youtube/i), { target: { value: "v1AAAAAAAAA" } });
     fireEvent.change(screen.getByLabelText(/título/i), { target: { value: "Otra vez" } });
-    fireEvent.click(screen.getByRole("button", { name: /añadir vídeo/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^añadir$/i }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/ya está en esa página/i);
   });

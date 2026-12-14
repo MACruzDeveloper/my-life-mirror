@@ -7,14 +7,15 @@ import { alpha } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { AdminAudit } from "./AdminAudit";
 import { AdminCategories } from "./AdminCategories";
+import { AdminLandings } from "./AdminLandings";
 import { AdminUsers } from "./AdminUsers";
 import { AdminVideos } from "./AdminVideos";
 
-type AdminTab = "usuarios" | "categorias" | "videos" | "auditoria";
+type AdminTab = "usuarios" | "categorias" | "videos" | "paginas" | "auditoria";
 
 /**
- * Panel de administración (ADM-01/02/03/04): usuarios, catálogo de categorías,
- * vídeos de inspiración y auditoría. Esta pantalla no es la barrera de seguridad — solo refleja lo
+ * Panel de administración (ADM-01/02/03/04/05): usuarios, catálogo de categorías,
+ * vídeos de inspiración, contenido de las páginas y auditoría. Esta pantalla no es la barrera de seguridad — solo refleja lo
  * que responde la API: un 403 no muestra datos. La protección real vive en el
  * servidor (sesión + rol en cada caso de uso + contraseña en lo sensible).
  */
@@ -45,11 +46,13 @@ export function AdminPage() {
         <Tab label={t("admin.pestanaUsuarios")} value="usuarios" />
         <Tab label={t("admin.pestanaCategorias")} value="categorias" />
         <Tab label={t("admin.pestanaVideos")} value="videos" />
+        <Tab label={t("admin.pestanaPaginas")} value="paginas" />
         <Tab label={t("admin.pestanaAuditoria")} value="auditoria" />
       </Tabs>
       {tab === "usuarios" && <AdminUsers />}
       {tab === "categorias" && <AdminCategories />}
       {tab === "videos" && <AdminVideos />}
+      {tab === "paginas" && <AdminLandings />}
       {tab === "auditoria" && <AdminAudit />}
     </Box>
   );

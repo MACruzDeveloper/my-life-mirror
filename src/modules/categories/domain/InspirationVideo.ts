@@ -1,10 +1,15 @@
+/** Lo que se puede añadir a una página: un vídeo corto o un podcast (para quien quiera profundizar). Los dos, en YouTube. */
+export const MEDIA_KINDS = ["video", "podcast"] as const;
+export type MediaKind = (typeof MEDIA_KINDS)[number];
+
 /**
- * ADM-04 / RF-49: un vídeo de inspiración de la página de una categoría, en un
+ * ADM-04 / RF-49: un vídeo (o podcast) de inspiración de la página de una categoría, en un
  * idioma. Lo añade administración (contenido curado: nunca el usuario ni la
  * IA). El título va tal como se publicó, en el idioma del vídeo.
  */
 export interface InspirationVideo {
   readonly id: string;
+  readonly kind: MediaKind;
   /** Clave estable de la categoría estándar (`deporte`, `aventura`…). */
   readonly categoryKey: string;
   /** El idioma del vídeo (`es`, `en`). */
@@ -12,13 +17,16 @@ export interface InspirationVideo {
   /** El identificador de 11 caracteres de YouTube; nunca un enlace. */
   readonly youtubeId: string;
   readonly title: string;
+  /** Lo que dura, en minutos: solo en los podcasts, para saberlo antes de empezar. */
+  readonly minutes?: number;
   readonly createdAt: Date;
 }
 
 export const MAX_VIDEO_TITLE_LENGTH = 120;
-/** Por categoría e idioma, guardados en el panel. */
+export const MAX_PODCAST_MINUTES = 600;
+/** Por categoría, idioma y tipo, guardados en el panel. */
 export const MAX_VIDEOS_PER_PAGE = 6;
-/** Los que enseña la página de la categoría: una fila de tres, los más recientes. */
+/** Los que enseña la página de la categoría, de cada tipo: una fila de tres, los más recientes. */
 export const VIDEOS_SHOWN = 3;
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;

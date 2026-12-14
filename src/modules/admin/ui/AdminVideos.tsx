@@ -23,6 +23,7 @@ import YouTubeIcon from "@mui/icons-material/YouTube";
 import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX, ADMIN_TABLE_HEAD_SX } from "./adminStyles";
 import { useTranslation } from "react-i18next";
 import { getJson } from "@shared/ui/api/getJson";
+import { MAX_PODCAST_MINUTES, MEDIA_KINDS } from "@modules/categories/domain/InspirationVideo";
 import { SUPPORTED_LOCALES } from "@shared/domain/locales";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { INSPIRATION_VIDEOS_KEY, type InspirationVideoDto, useCategoryLabelsQuery } from "@modules/categories/ui/queries";
@@ -34,10 +35,10 @@ const ROWS_PER_PAGE = [5, 10, 25];
 /** "Todas" en el filtro: un valor propio (con "" el desplegable se ve vacío). */
 const ALL = "all";
 
-const EMPTY_FORM = { categoryKey: "", locale: "", youtubeUrl: "", title: "" };
+const EMPTY_FORM = { kind: "video", categoryKey: "", locale: "", youtubeUrl: "", title: "", minutes: "" };
 
 /**
- * ADM-04: los vídeos de inspiración de las páginas de categoría, por categoría
+ * ADM-04: los vídeos y podcasts de las páginas de categoría, por categoría
  * e idioma. Añadir con el enlace de YouTube (el servidor guarda solo el
  * identificador), editar y borrar; la lista se filtra por categoría y se pagina.
  * Solo refleja lo que responde la API: el permiso lo decide el servidor.
@@ -67,12 +68,14 @@ export function AdminVideos() {
   };
   const filtered = (Array.isArray(videos.data) ? videos.data : [])
     .filter((video) => filter === ALL || video.categoryKey === filter)
-    .sort((a, b) => categoryName(a.categoryKey).localeCompare(categoryName(b.categoryKey)) || a.locale.localeCompare(b.locale));
+    .sort((a, b) => categoryName(a.categoryKey).localeCompare(categoryName(b.categoryKey)) || b.kind.localeCompare(a.kind) || a.locale.localeCompare(b.locale));
   // La página pedida, sin pasar de la última que existe (al borrar o cambiar el número de filas, nunca una página vacía).
   const lastPage = Math.max(0, Math.ceil(filtered.length / rowsPerPage) - 1);
   const currentPage = Math.min(page, lastPage);
   const shown = filtered.slice(currentPage * rowsPerPage, (currentPage + 1) * rowsPerPage);
-  const complete = Object.values(form).every((value) => value.trim().length > 0);
+  // La duración es opcional; todo lo demás, obligatorio.
+  const { minutes, ...required } = form;
+  const complete = Object.values(required).every((value) => value.trim().length > 0);
 
   function refresh() {
     void queryClient.invalidateQueries({ queryKey: ADMIN_VIDEOS_KEY });
@@ -87,7 +90,7 @@ export function AdminVideos() {
   function startEditing(video: InspirationVideoDto) {
     setError(undefined);
     setEditingId(video.id);
-    setForm({ categoryKey: video.categoryKey, locale: video.locale, youtubeUrl: video.youtubeId, title: video.title });
+    setForm({ kind: video.kind, minutes: video.minutes?.toString() ?? "", categoryKey: video.categoryKey, locale: video.locale, youtubeUrl: video.youtubeId, title: video.title });
     // El formulario está arriba: con la lista larga quedaba fuera de la vista y parecía que no pasaba nada.
     formRef.current?.scrollIntoView?.({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     titleRef.current?.focus({ preventScroll: true });
@@ -96,13 +99,14 @@ export function AdminVideos() {
   async function submit(submitEvent: React.FormEvent) {
     submitEvent.preventDefault();
     if (!complete) return;
+    const fields = { ...required, ...(form.kind === "podcast" && minutes ? { minutes: Number(minutes) } : {}) };
     setSubmitting(true);
     setError(undefined);
     try {
       const response = await fetch("/api/admin/videos", {
         method: editingId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editingId ? { id: editingId, ...form } : form),
+        body: JSON.stringify(editingId ? { id: editingId, ...fields } : fields),
       });
       if (response.ok) {
         resetForm();
@@ -140,7 +144,7 @@ export function AdminVideos() {
       <Typography variant="body2" color="text.secondary">
         {t("admin.videos.intro")}
       </Typography>
-      {/* Media anchura para todo: categoría e idioma arriba, el título y el enlace debajo, alineados con el idioma; el botón, a la derecha del enlace. */}
+      {/* Media anchura para todo: tipo y duración, categoría e idioma, y el título y el enlace debajo; el botón, a la derecha del enlace. */}
       <Box
         component="form"
         ref={formRef}
@@ -153,6 +157,18 @@ export function AdminVideos() {
           <Typography variant="subtitle1" component="h2" sx={{ ...ADMIN_BLOCK_TITLE_SX, mb: 0 }}>
             {formTitle}
           </Typography>
+        </Box>
+        <Box sx={{ gridColumn: 1, display: "flex", gap: 1.5 }}>
+          <TextField select label={t("admin.videos.tipo")} size="small" required sx={{ flex: 1, minWidth: 0 }} {...field("kind")}>
+            {MEDIA_KINDS.map((kind) => (
+              <MenuItem key={kind} value={kind}>
+                {t(`admin.videos.tipos.${kind}`)}
+              </MenuItem>
+            ))}
+          </TextField>
+          {form.kind === "podcast" && (
+            <TextField type="number" label={t("admin.videos.duracion")} size="small" sx={{ width: 160, flexShrink: 0 }} slotProps={{ htmlInput: { min: 1, max: MAX_PODCAST_MINUTES, step: 1 } }} {...field("minutes")} />
+          )}
         </Box>
         <Box sx={{ gridColumn: 1, display: "flex", flexWrap: { xs: "wrap", sm: "nowrap" }, gap: 1.5 }}>
           <TextField select label={t("admin.videos.categoria")} size="small" required sx={{ flex: 1, minWidth: 0 }} {...field("categoryKey")}>
@@ -172,7 +188,7 @@ export function AdminVideos() {
         </Box>
         <TextField label={t("admin.videos.titulo")} inputRef={titleRef} size="small" required sx={{ gridColumn: 1 }} slotProps={{ htmlInput: { maxLength: MAX_TITLE } }} {...field("title")} />
         <TextField label={t("admin.videos.enlace")} size="small" required placeholder="https://www.youtube.com/watch?v=…" sx={{ gridColumn: 1 }} slotProps={{ htmlInput: { maxLength: 500 } }} {...field("youtubeUrl")} />
-        <Box sx={{ gridColumn: { xs: 1, md: 2 }, gridRow: { md: 4 }, display: "flex", gap: 1 }}>
+        <Box sx={{ gridColumn: { xs: 1, md: 2 }, gridRow: { md: 5 }, display: "flex", gap: 1 }}>
           <Button type="submit" variant="contained" color="secondary" disabled={!complete || submitting}>
             {editingId ? t("admin.videos.guardarCambios") : t("admin.videos.anadir")}
           </Button>
@@ -219,6 +235,7 @@ export function AdminVideos() {
             <TableHead sx={ADMIN_TABLE_HEAD_SX}>
               <TableRow>
                 <TableCell>{t("admin.videos.categoria")}</TableCell>
+                <TableCell>{t("admin.videos.tipo")}</TableCell>
                 <TableCell>{t("admin.videos.idioma")}</TableCell>
                 <TableCell>{t("admin.videos.titulo")}</TableCell>
                 <TableCell>
@@ -234,6 +251,7 @@ export function AdminVideos() {
               {shown.map((video) => (
                 <TableRow key={video.id} selected={video.id === editingId}>
                   <TableCell>{categoryName(video.categoryKey)}</TableCell>
+                  <TableCell>{t(`admin.videos.tipos.${video.kind}`)}</TableCell>
                   <TableCell>{languageName(video.locale)}</TableCell>
                   <TableCell lang={video.locale}>{video.title}</TableCell>
                   <TableCell>

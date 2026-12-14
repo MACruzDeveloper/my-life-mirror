@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades contactos, sitios o planes en Vida social, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: es información que puede ser de otras personas, así que pon lo mínimo; solo la ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -559,22 +559,49 @@
     "acciones_reauth_failed": "Contraseña de confirmación incorrecta",
     "nombreEnIdioma": "Nombre ({{idioma}})",
     "descripcionEnIdioma": "Descripción ({{idioma}})",
-    "pestanaVideos": "Vídeos",
+    "pestanaVideos": "Vídeos y podcasts",
+    "pestanaPaginas": "Páginas",
+    "paginas": {
+      "intro": "El bloque a todo lo ancho y la canción de cada página de categoría. Cada cambio se ve al momento, en la página de todo el mundo.",
+      "categoria": "Página",
+      "bloque": "Vídeo o imagen",
+      "bloqueAyuda": "Vídeo corto (mp4 o webm; se reproduce en bucle y sin sonido) o imagen (webp, jpg o png), apaisado, de unos 1600 × 750 píxeles y hasta 20 MB.",
+      "subirBloque": "Subir vídeo o imagen",
+      "cancion": "Canción",
+      "cancionAyuda": "Un audio en mp3 o m4a, de hasta 20 MB. Sin canción, la página no enseña el botón de reproducir.",
+      "subirCancion": "Subir canción",
+      "frase": "Frase del bloque",
+      "fraseEn": "Frase ({{idioma}})",
+      "fraseAyuda": "Vacía, se usa la de la app, si tiene.",
+      "guardarFrase": "Guardar la frase",
+      "deLaApp": "Es la de la app.",
+      "deLaAppBloque": "Es el de la app.",
+      "ninguno": "Esta página no tiene ninguno.",
+      "ninguna": "Esta página no tiene ninguna.",
+      "volver": "Volver al de la app",
+      "volverCancion": "Volver a la de la app",
+      "quitar": "Quitar",
+      "derechos": "Sube solo material tuyo o con una licencia que permita usarlo en la app.",
+      "guardado": "Guardado: ya se ve en la página.",
+      "subiendo": "Subiendo el archivo…",
+      "errorArchivo": "No se ha podido subir. Revisa que el tipo de archivo sea uno de los indicados y que no pase de 20 MB.",
+      "error": "No se ha podido guardar. Inténtalo de nuevo."
+    },
     "videos": {
-      "intro": "Los vídeos de \"Para inspirarte\" de cada página de categoría, por idioma. La página enseña los del idioma de la persona; si no hay ninguno en ese idioma, los de otro. Como mucho 6 por categoría e idioma.",
-      "anadirTitulo": "Añadir un vídeo",
+      "intro": "Los vídeos de \"Para inspirarte\" y los podcasts de cada página de categoría, por idioma. La página enseña los 3 más recientes de cada tipo, en el idioma de la persona; si no hay ninguno en ese idioma, los de otro. Como mucho 6 de cada tipo por categoría e idioma.",
+      "anadirTitulo": "Añadir un vídeo o podcast",
       "categoria": "Categoría",
       "idioma": "Idioma",
       "enlace": "Enlace de YouTube",
       "titulo": "Título",
-      "anadir": "Añadir vídeo",
-      "ninguno": "Todavía no hay vídeos.",
-      "lista": "Vídeos de inspiración",
+      "anadir": "Añadir",
+      "ninguno": "Todavía no hay vídeos ni podcasts.",
+      "lista": "Vídeos y podcasts",
       "quitar": "Borrar «{{titulo}}»",
-      "errorRepetido": "Ese vídeo ya está en esa página (misma categoría e idioma).",
-      "errorDatos": "No se ha podido guardar. Revisa el enlace de YouTube y el título (hasta 120 caracteres), y que no haya ya 6 vídeos en esa página.",
+      "errorRepetido": "Ese enlace ya está en esa página (misma categoría e idioma).",
+      "errorDatos": "No se ha podido guardar. Revisa el enlace de YouTube, el título (hasta 120 caracteres) y la duración, y que no haya ya 6 de ese tipo en esa página.",
       "errorQuitar": "No se ha podido borrar. Inténtalo de nuevo.",
-      "editarTitulo": "Editar el vídeo",
+      "editarTitulo": "Editar el vídeo o podcast",
       "guardarCambios": "Guardar cambios",
       "cancelar": "Cancelar",
       "filtrar": "Filtrar por categoría",
@@ -584,7 +611,13 @@
       "verEnYoutube": "Ver en YouTube «{{titulo}}»",
       "editar": "Editar «{{titulo}}»",
       "porPagina": "Por página",
-      "mostrando": "{{from}}–{{to}} de {{count}}"
+      "mostrando": "{{from}}–{{to}} de {{count}}",
+      "tipo": "Tipo",
+      "tipos": {
+        "video": "Vídeo",
+        "podcast": "Podcast"
+      },
+      "duracion": "Duración (min)"
     },
     "anadirPagina": "Su página aparecerá en Categorías como «Próximamente».",
     "retirarCategoria": "Retirar «{{nombre}}»"
@@ -1095,6 +1128,157 @@
     "avisoRueda": "Usa Ctrl + rueda (⌘ + rueda en Mac) para acercar o alejar el mapa",
     "avisoDosDedos": "Usa dos dedos para mover el mapa"
   },
+  "ideasMomento": {
+    "titulo": "Una idea para…",
+    "momentos": {
+      "today": "Hoy",
+      "weekend": "El fin de semana",
+      "holidays": "Las vacaciones"
+    },
+    "otra": "Otra idea",
+    "dia": "Día",
+    "apuntar": "Apuntar en mi calendario",
+    "apuntada": "Apuntada para el {{fecha}}.",
+    "ideas": {
+      "vidaSocial": {
+        "today": {
+          "1": {
+            "titulo": "Escribir a alguien que echo de menos",
+            "texto": "Manda un mensaje corto a alguien que echas de menos. Con un «me he acordado de ti» basta."
+          },
+          "2": {
+            "titulo": "Llamar a alguien un rato",
+            "texto": "Llama a alguien mientras paseas o cocinas: diez minutos de charla, sin ningún motivo."
+          },
+          "3": {
+            "titulo": "Charlar con alguien del barrio",
+            "texto": "Párate un momento a charlar con alguien de tu día a día: del portal, de la panadería o del trabajo."
+          },
+          "4": {
+            "titulo": "Compartir algo que me haya hecho reír",
+            "texto": "Comparte una foto antigua, una canción o algo que te haya hecho reír con alguien con quien ya hablas a menudo."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Café o paseo con alguien",
+            "texto": "Propón un café o un paseo a alguien con quien te sientas a gusto. Corto y fácil: una hora es un buen plan."
+          },
+          "2": {
+            "titulo": "Comida en casa",
+            "texto": "Invita a comer o a merendar en casa: cada cual trae algo y nadie tiene que lucirse."
+          },
+          "3": {
+            "titulo": "Película o juego con alguien de confianza",
+            "texto": "Pasa un rato tranquilo con alguien de confianza, en casa o por videollamada: una película, un juego o cocinar lo mismo."
+          },
+          "4": {
+            "titulo": "Actividad en el barrio",
+            "texto": "Mira qué hay estos días cerca de casa: un mercado, un taller, un concierto pequeño o un grupo de voluntariado."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Visitar a alguien que vive lejos",
+            "texto": "Aprovecha unos días libres para visitar a alguien que vive lejos, aunque sea una sola noche."
+          },
+          "2": {
+            "titulo": "Escapada con amistades",
+            "texto": "Organiza una escapada sencilla con amistades: un sitio cercano, pocos planes y tiempo para hablar."
+          },
+          "3": {
+            "titulo": "Reencuentro con gente de otra época",
+            "texto": "Junta a gente de otra época: del instituto, de un antiguo trabajo o del pueblo."
+          },
+          "4": {
+            "titulo": "Una conversación larga y sin prisa",
+            "texto": "Guarda un rato largo para esa persona con la que siempre habláis deprisa, en persona o a distancia."
+          }
+        }
+      }
+    }
+  },
+  "proximosPlanes": {
+    "titulo": "Tus próximos planes",
+    "ninguno": "No tienes nada apuntado en esta categoría. Puedes empezar por una idea de las de esta página."
+  },
+  "queAyuda": {
+    "titulo": "Lo que te ayuda y lo que te cuesta",
+    "ayuda": "Te ayuda",
+    "dificil": "Te lo pone difícil",
+    "ninguna": "Todavía no has marcado nada.",
+    "cambiar": "Cambiar en la entrevista"
+  },
+  "contactos": {
+    "titulo": "Contactos",
+    "intro": "La gente con la que te gusta estar, y cada cuánto os gustaría veros.",
+    "privado": "Basta un nombre o un apodo, sin apellidos ni teléfonos. Solo lo ves tú: no se envía a la IA, no se comparte y no cambia tu nota.",
+    "anadirTitulo": "Añadir un contacto",
+    "nombre": "Nombre",
+    "ejemplo": "Ej.: Marta, o Los del pueblo",
+    "frecuencia": "¿Cada cuánto te gustaría veros?",
+    "frecuenciaAyuda": "Sin compromiso: si se acerca y no tienes nada apuntado, te lo recordamos en la campana.",
+    "sinFrecuencia": "Sin decidir",
+    "frecuencias": {
+      "7": "Cada semana",
+      "14": "Cada dos semanas",
+      "30": "Cada mes",
+      "90": "Cada tres meses",
+      "180": "Cada medio año"
+    },
+    "anadir": "Añadir",
+    "ninguno": "Todavía no has añadido a nadie.",
+    "ponerFecha": "Poner fecha",
+    "ponerFechaCon": "Poner fecha: {{nombre}}",
+    "apuntar": "Apuntar",
+    "quedarCon": "Quedar con {{nombre}}",
+    "planeado": "Planeado para el {{fecha}}",
+    "hemosQuedado": "Hemos quedado",
+    "hemosQuedadoCon": "Hemos quedado: {{nombre}}",
+    "deshacer": "Deshacer",
+    "hoy": "Os habéis visto hoy",
+    "ultimaVez": "Os visteis el {{fecha}}",
+    "pronto": "Quizá os apetezca veros pronto",
+    "borrar": "Borrar «{{nombre}}»",
+    "error": "No se ha podido guardar el cambio. Inténtalo de nuevo."
+  },
+  "sitiosPlanes": {
+    "titulo": "Tus sitios y planes favoritos",
+    "ninguno": "Todavía no has añadido ninguno.",
+    "anadirTitulo": "Añadir un sitio o un plan",
+    "tipo": "Tipo",
+    "tipos": {
+      "place": "Sitio",
+      "plan": "Plan"
+    },
+    "ejemplos": {
+      "place": "Ej.: El café de la plaza",
+      "plan": "Ej.: Cena de los jueves"
+    }
+  },
+  "mediaCategoria": {
+    "pausar": "Pausar el vídeo",
+    "reproducir": "Reproducir el vídeo",
+    "frases": {
+      "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?»."
+    }
+  },
+  "cancion": {
+    "escuchar": "Escuchar la canción",
+    "pausar": "Pausar la canción",
+    "cerrar": "Cerrar el reproductor",
+    "cambiar": "Cambiar la canción",
+    "titulo": "Tu canción",
+    "ayuda": "¿Hay una canción que te trae buenos recuerdos? Elige el archivo de audio en tu dispositivo (mp3, m4a…) y sonará aquí.",
+    "ahoraTuya": "Ahora suena la tuya: {{nombre}}",
+    "ahoraApp": "Ahora suena la de la app.",
+    "elegir": "Elegir un archivo",
+    "volver": "Volver a la de la app",
+    "privado": "El archivo se queda en este navegador: no se sube a ningún sitio, así que no sonará en tus otros dispositivos.",
+    "errorTipo": "Ese archivo no es de audio.",
+    "errorTamano": "El archivo es demasiado grande: como mucho, {{megas}} MB.",
+    "errorGuardar": "Tu navegador no ha podido guardarlo. Puede que no quede espacio o que estés en modo privado."
+  },
   "avisos": {
     "titulo": "Avisos",
     "botonNuevos_one": "Avisos: {{count}} nuevo",
@@ -1104,7 +1288,8 @@
     "idea": "Tenías pensado probar una idea de {{categoria}} para el {{fecha}}.",
     "revisar_one": "{{categoria}} lleva {{count}} semana sin revisarse. ¿Sigue igual?",
     "revisar_other": "{{categoria}} lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
-    "perfil": "Completa tu perfil: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti."
+    "perfil": "Completa tu perfil: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
+    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario."
   },
   "perfilIa": {
     "titulo": "Así te ve la IA",
@@ -1125,6 +1310,12 @@
     "intro": "Charlas en vídeo que pueden darte ideas o ganas. Las eligió quien hizo la app.",
     "reproducir": "Reproducir «{{titulo}}»",
     "aviso": "Las imágenes y los vídeos vienen de YouTube: al reproducir uno, YouTube recibe tu visita (sin cookies de seguimiento hasta que lo pulsas)."
+  },
+  "podcasts": {
+    "titulo": "Podcasts",
+    "intro": "Conversaciones más largas, para escuchar con calma si quieres profundizar.",
+    "minutos": "{{minutos}} min",
+    "horas": "{{horas}} h {{minutos}} min"
   },
   "comunidad": {
     "titulo": "De la comunidad",

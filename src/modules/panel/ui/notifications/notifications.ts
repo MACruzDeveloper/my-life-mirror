@@ -1,12 +1,14 @@
 import type { EventDto } from "@modules/agenda/ui/calendarMonth";
 import { pendingFollowUps } from "@modules/agenda/ui/followUps";
+import type { FavoriteDto } from "@modules/agenda/ui/favoriteQueries";
+import { meetingStatus } from "@modules/agenda/ui/meetingReminders";
 import type { IdeaReactionDto } from "@modules/recommendations/ui/ideaReactions";
 import { dayFromToday } from "@modules/recommendations/ui/planDates";
 import { type ScoredCategory, staleCategories } from "../home/staleCategories";
 
 /**
- * Un aviso de la campana. Todos son avisos que la app ya daba en Inicio,
- * reunidos en un sitio; ninguno sale de la app (sin correo ni notificaciones
+ * Un aviso de la campana. Reúne los que la app ya daba en Inicio y el de
+ * quedar con un contacto (RF-49); ninguno sale de la app (sin correo ni notificaciones
  * del sistema, RF-22 sigue fuera de alcance). `id` es estable: sirve para
  * saber cuáles ya se vieron.
  */
@@ -14,6 +16,7 @@ export type AppNotification =
   | { kind: "event"; id: string; title: string; categories: string[]; link: string }
   | { kind: "idea"; id: string; category: string; day: string; link: string }
   | { kind: "stale"; id: string; category: string; weeks: number; link: string }
+  | { kind: "meet"; id: string; name: string; everyDays: number; link: string }
   | { kind: "profile"; id: string; link: string };
 
 /** Lo que mira el aviso de completar el perfil; `null`, todavía sin perfil; `undefined`, aún no ha llegado. */
@@ -29,6 +32,8 @@ interface NotificationSources {
   reactions: readonly IdeaReactionDto[];
   latestScores: readonly ScoredCategory[];
   profile?: ProfileSummary;
+  /** RF-49: los favoritos de Vida social; solo cuentan las personas. */
+  favorites?: readonly FavoriteDto[];
 }
 
 /** Sin avatar, profesión ni aficiones: lo que hace la app más suya (y las ideas, más a su medida) está sin descubrir. */
@@ -40,20 +45,26 @@ function isProfileBare(profile: ProfileSummary): boolean {
 /**
  * Los avisos, en este orden: completar el perfil (si no tiene avatar,
  * profesión ni aficiones), revisar la nota tras un evento (RF-48), ideas
- * guardadas cuya fecha ha llegado (RF-47) y categorías sin revisar desde hace
+ * guardadas cuya fecha ha llegado (RF-47), contactos con los que apetecía quedar y
+ * sin nada en el calendario (RF-49) y categorías sin revisar desde hace
  * más de un mes (UX-10).
  */
-export function buildNotifications({ now, categoryNames, events, dismissedFollowUps, reactions, latestScores, profile }: NotificationSources): AppNotification[] {
+export function buildNotifications({ now, categoryNames, events, dismissedFollowUps, reactions, latestScores, profile, favorites = [] }: NotificationSources): AppNotification[] {
   const today = dayFromToday(0, now);
   const afterEvents: AppNotification[] = pendingFollowUps(events, categoryNames, dismissedFollowUps, now).map(({ event, categories }) => ({ kind: "event", id: `event:${event.id}`, title: event.title, categories, link: "/perfil/entrevista" }));
   const dueIdeas: AppNotification[] = reactions
     .filter((reaction) => reaction.reaction === "saved" && reaction.plannedFor !== undefined && reaction.plannedFor <= today)
     .map((reaction) => ({ kind: "idea", id: `idea:${reaction.categoryId}:${reaction.templateKey}`, category: categoryNames[reaction.categoryId] ?? "", day: reaction.plannedFor!, link: "/inicio" }));
+  const meetings: AppNotification[] = favorites.flatMap((contact): AppNotification[] => {
+    const { remind, dueOn } = meetingStatus(contact, events, today);
+    // Con la fecha en el id: después de verse, la próxima vez es un aviso nuevo.
+    return contact.kind === "person" && contact.everyDays && remind ? [{ kind: "meet", id: `meet:${contact.id}:${dueOn}`, name: contact.name, everyDays: contact.everyDays, link: "/categorias/vidaSocial#contactos" }] : [];
+  });
   const stale: AppNotification[] = staleCategories(latestScores, now).map((category) => {
     const recordedAt = latestScores.find((latest) => latest.categoryId === category.categoryId)?.recordedAt ?? "";
     // Con la fecha de la nota en el id: si se vuelve a puntuar y vuelve a pasar un mes, es un aviso nuevo.
     return { kind: "stale", id: `stale:${category.categoryId}:${recordedAt}`, category: category.categoryName, weeks: category.weeks, link: "/perfil/entrevista" };
   });
   const completeProfile: AppNotification[] = isProfileBare(profile) ? [{ kind: "profile", id: "profile:complete", link: "/perfil" }] : [];
-  return [...completeProfile, ...afterEvents, ...dueIdeas, ...stale];
+  return [...completeProfile, ...afterEvents, ...dueIdeas, ...meetings, ...stale];
 }

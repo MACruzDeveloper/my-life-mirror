@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { InMemoryEventRepository } from "@modules/agenda/infrastructure/InMemoryEventRepository";
 import { InMemoryTripRepository } from "@modules/agenda/infrastructure/InMemoryTripRepository";
 import { InMemoryMilestoneRepository } from "@modules/agenda/infrastructure/InMemoryMilestoneRepository";
+import { InMemoryFavoriteRepository } from "@modules/agenda/infrastructure/InMemoryFavoriteRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryExperienceRepository } from "@modules/assessments/infrastructure/InMemoryExperienceRepository";
@@ -49,6 +50,7 @@ async function setup() {
     eventRepository: new InMemoryEventRepository(),
     tripRepository: new InMemoryTripRepository(),
     milestoneRepository: new InMemoryMilestoneRepository(),
+    favoriteRepository: new InMemoryFavoriteRepository(),
     experienceRepository: new InMemoryExperienceRepository(),
     auditRepository,
     registerUser: createRegisterUser(authProvider, updateProfile),
