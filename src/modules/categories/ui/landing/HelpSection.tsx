@@ -9,7 +9,7 @@ import { Link as RouterLink } from "react-router";
 import type { CategoryDto } from "../queries";
 import { LandingSection } from "./LandingSection";
 
-/** RF-49: lo que la persona marcó en la entrevista en "¿Qué te ayuda?" (RF-41) y "¿Qué te lo pone difícil?" (RF-42). Aquí se lee; se cambia allí. `children`: lo propio de la categoría (en Vida social, los sitios y planes). */
+/** RF-49: lo que la persona marcó en la entrevista en "¿Qué te ayuda?" (RF-41) y "¿Qué te lo pone difícil?" (RF-42). Aquí se lee; se cambia allí. `children`: los sitios y planes favoritos. */
 export function HelpSection({ category, children }: { category?: CategoryDto; children?: ReactNode }) {
   const { t } = useTranslation();
   const groups = [

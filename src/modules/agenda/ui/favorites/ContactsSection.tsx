@@ -15,6 +15,7 @@ import { dayFromToday, formatDay } from "@modules/recommendations/ui/planDates";
 import { type FavoriteDto, useFavoriteActions, useFavorites } from "../favoriteQueries";
 import { type MeetingStatus, meetingStatus } from "../meetingReminders";
 import { useEventActions, useEvents } from "../queries";
+import { useDoneToday } from "./useDoneToday";
 
 /** El ancla de esta sección: a ella lleva el aviso de la campana. */
 export const CONTACTS_ANCHOR = "contactos";
@@ -38,8 +39,7 @@ export function ContactsSection({ categoryId }: { categoryId?: string }) {
   const [everyDays, setEveryDays] = useState("");
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
-  // El último "Hemos quedado" y la fecha que había antes, para deshacerlo.
-  const [undo, setUndo] = useState<{ id: string; previous: string | null }>();
+  const doneToday = useDoneToday();
   const contacts = (Array.isArray(favorites.data) ? favorites.data : []).filter((favorite) => favorite.kind === "person");
   const eventList = Array.isArray(events.data) ? events.data : [];
 
@@ -53,25 +53,13 @@ export function ContactsSection({ categoryId }: { categoryId?: string }) {
     if (!name.trim()) return;
     setSending(true);
     const frequency = MEETING_FREQUENCIES.find((option) => String(option) === everyDays);
-    const added = await actions.addFavorite({ kind: "person", name: name.trim(), ...(frequency ? { everyDays: frequency } : {}) });
+    const added = await actions.addFavorite({ categoryKey: "vidaSocial", kind: "person", name: name.trim(), ...(frequency ? { everyDays: frequency } : {}) });
     setSending(false);
     setFailed(!added);
     if (added) {
       setName("");
       setEveryDays("");
     }
-  }
-
-  async function markMet(contact: FavoriteDto) {
-    const saved = await actions.setLastMet(contact.id, dayFromToday(0));
-    setFailed(!saved);
-    if (saved) setUndo({ id: contact.id, previous: contact.lastMetOn ?? null });
-  }
-
-  async function undoMet({ id, previous }: { id: string; previous: string | null }) {
-    const saved = await actions.setLastMet(id, previous);
-    setFailed(!saved);
-    if (saved) setUndo(undefined);
   }
 
   async function plan(contact: FavoriteDto, day: string) {
@@ -130,8 +118,8 @@ export function ContactsSection({ categoryId }: { categoryId?: string }) {
               status={meetingStatus(contact, eventList)}
               canPlan={!events.isPending && categoryId !== undefined}
               onPlan={(day) => void plan(contact, day)}
-              onMet={() => void markMet(contact)}
-              onUndo={undo?.id === contact.id ? () => void undoMet(undo) : undefined}
+              onMet={() => void doneToday.mark(contact).then((saved) => setFailed(!saved))}
+              onUndo={doneToday.canUndo(contact.id) ? () => void doneToday.undo().then((saved) => setFailed(!saved)) : undefined}
               onDelete={() => void actions.deleteFavorite(contact.id).then((deleted) => setFailed(!deleted))}
             />
           ))}

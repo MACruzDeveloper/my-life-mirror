@@ -15,6 +15,11 @@ import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useCategoryLabel } from "./categoryLabels";
 import { hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
+import { ActivateFirst } from "@modules/agenda/ui/favorites/ActivateFirst";
+import { CalmMoments } from "@modules/agenda/ui/favorites/CalmMoments";
+import { ExploreSection } from "./landing/ExploreSection";
+import { MeditateNow } from "./landing/MeditateNow";
+import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import { ContactsSection } from "@modules/agenda/ui/favorites/ContactsSection";
 import { PlacesAndPlans } from "@modules/agenda/ui/favorites/PlacesAndPlans";
@@ -67,7 +72,8 @@ const EXPERIENCES_SHOWN = 2;
  * Lo común a todas: la descripción, la última nota (con enlace a la
  * entrevista) y las experiencias del diario. Lo propio de cada una va debajo:
  * en Aventura, los viajes y los retos superados; en Deporte, las carreras y
- * marcas (los hitos); en Vida social, los contactos. Nada de esta página cambia una puntuación.
+ * marcas (los hitos); en Vida social, los contactos; en Espiritualidad, meditar, los
+ * momentos de calma y "Para explorar". Nada de esta página cambia una puntuación.
  */
 export function CategoryPage() {
   const { t, i18n } = useTranslation();
@@ -106,6 +112,8 @@ export function CategoryPage() {
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
   const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
   const ownCategoryId = ownCategory?.id;
+  // En una sensible sin activar no se guarda nada (RF-04); el servidor lo comprueba también.
+  const canSave = ownCategory !== undefined && (ownCategory.isSensitiveData !== true || ownCategory.status === "active");
   // En las sensibles y en las excluidas de la IA (Pareja) no se comparten experiencias (RF-43).
   // Hasta tener las categorías de la persona no se sabe si esta es sensible: mientras, sin el bloque.
   const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
@@ -179,10 +187,19 @@ export function CategoryPage() {
         <ContactsSection categoryId={ownCategoryId} />
       </LandingSection>
     )}
+    {key === "espiritualidad" && (
+      <>
+        <LandingSection icon={SpaOutlinedIcon} title={t("momentosCalma.titulo")} intro={t("momentosCalma.intro")}>
+          {canSave ? <CalmMoments categoryKey={key} /> : ownCategory && <ActivateFirst />}
+        </LandingSection>
+      </>
+    )}
     {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
     <VideosSection categoryKey={key} kind="video" />
-    {COMPLETE_PAGES.includes(key) && <HelpSection category={ownCategory}>{key === "vidaSocial" && <PlacesAndPlans />}</HelpSection>}
+    {COMPLETE_PAGES.includes(key) && <HelpSection category={ownCategory}>{canSave ? <PlacesAndPlans categoryKey={key} /> : ownCategory && <ActivateFirst />}</HelpSection>}
+    {key === "espiritualidad" && <MeditateNow categoryKey={key} canSave={canSave} />}
+    <ExploreSection categoryKey={key} />
     <VideosSection categoryKey={key} kind="podcast" />
     {allowsSharing && (
       <Box sx={{ py: SECTION_SPACING }}>

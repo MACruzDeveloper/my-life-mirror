@@ -67,9 +67,9 @@ async function setup() {
   await tripRepository.save({ id: "t-ana", userId: ana.id, countryCode: "PT", year: 2015, month: 6, createdAt: new Date("2026-10-14T10:00:00Z") });
   await tripRepository.save({ id: "t-luis", userId: luis.id, countryCode: "FR", year: 2020, createdAt: new Date("2026-10-14T10:00:00Z") });
   await milestoneRepository.save({ id: "m-ana", userId: ana.id, categoryKey: "deporte", title: "Primer 10K", year: 2019, month: 4, createdAt: new Date("2026-10-16T10:00:00Z") });
-  await favoriteRepository.save({ id: "f-ana", userId: ana.id, kind: "person", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01", createdAt: new Date("2026-10-16T10:00:00Z") });
-  await favoriteRepository.save({ id: "f-ana-2", userId: ana.id, kind: "place", name: "El café", createdAt: new Date("2026-10-15T10:00:00Z") });
-  await favoriteRepository.save({ id: "f-luis", userId: luis.id, kind: "plan", name: "Cine", createdAt: new Date("2026-10-16T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-ana", userId: ana.id, kind: "person", categoryKey: "vidaSocial", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01", createdAt: new Date("2026-10-16T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-ana-2", userId: ana.id, kind: "place", categoryKey: "espiritualidad", name: "El café", createdAt: new Date("2026-10-15T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-luis", userId: luis.id, kind: "plan", categoryKey: "vidaSocial", name: "Cine", createdAt: new Date("2026-10-16T10:00:00Z") });
   await milestoneRepository.save({ id: "m-luis", userId: luis.id, categoryKey: "aventura", title: "Kilimanjaro", year: 2020, createdAt: new Date("2026-10-16T10:00:00Z") });
   await eventRepository.save({ id: "ev-luis", userId: luis.id, title: "Cena", day: "2026-10-25", categoryIds: [], createdAt: new Date("2026-10-13T10:00:00Z") });
   await ideaReactionRepository.save({ userId: luis.id, categoryId: categoriesLuis[0].id, templateKey: "general.1", reaction: "discarded", reactedAt: new Date("2026-10-12T10:00:00Z") });
@@ -118,7 +118,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     // RF-48: sus eventos, con el nombre de sus categorías (las que sigan existiendo); no los de otra persona.
     // RF-49: sus viajes.
     expect(data.trips).toEqual([{ country: "PT", year: 2015, month: 6 }]);
-    expect(data.favorites).toEqual([{ kind: "place", name: "El café" }, { kind: "person", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01" }]);
+    expect(data.favorites).toEqual([{ category: "espiritualidad", kind: "place", name: "El café" }, { category: "vidaSocial", kind: "person", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01" }]);
     expect(data.milestones).toEqual([{ category: "deporte", title: "Primer 10K", year: 2019, month: 4 }]);
     expect(data.events).toEqual([{ title: "Boda de Marta", day: "2026-10-24", categories: ["Finanzas"] }]);
   });

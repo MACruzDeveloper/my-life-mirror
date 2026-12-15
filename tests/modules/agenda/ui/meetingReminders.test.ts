@@ -3,7 +3,7 @@ import { meetingStatus } from "@modules/agenda/ui/meetingReminders";
 import type { FavoriteDto } from "@modules/agenda/ui/favoriteQueries";
 
 const TODAY = "2026-12-13";
-const marta: FavoriteDto = { id: "f1", kind: "person", name: "Ana", everyDays: 30, lastMetOn: "2026-11-20", addedOn: "2026-10-01" };
+const marta: FavoriteDto = { id: "f1", kind: "person", categoryKey: "vidaSocial", name: "Ana", everyDays: 30, lastMetOn: "2026-11-20", addedOn: "2026-10-01" };
 const event = (title: string, day: string) => ({ id: title, title, day });
 
 describe("cuándo recordar que apetecía verse (RF-49)", () => {

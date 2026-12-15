@@ -1,0 +1,69 @@
+# Historia: las páginas completas de cada categoría (RF-49, Fase 2)
+
+**Referencias:** RF-49 ([páginas y viajes](RF-49-paginas-de-categoria-y-viajes.md), [hitos](RF-49-hitos.md)), RF-48 (calendario), RF-41 y RF-42 (qué ayuda, qué lo pone difícil), RF-04 (consentimiento), RF-05 (exportar y borrar), ADM-04 y ADM-05 (administración), RN-04, RES-09, RD-09, CAT-01.
+
+Un solo documento para todas: lo común una vez y, debajo, un apartado corto por categoría. Cada categoría nueva añade aquí el suyo.
+
+Como persona que se puntúa en una categoría
+Quiero que su página me enseñe cómo voy, me dé ideas y guarde lo que me ayuda
+Para pasar de mirar la nota a hacer algo
+
+## Lo común a todas
+
+Una página está "completa" cuando está en `completePages.ts`, y necesita sus 12 ideas en `plannedIdeas.json` (un test lo comprueba).
+
+- **Cabecera:** imagen, nota, experiencias y, en el centro, **la canción**. Solo suena al pulsarla, y cada persona puede poner un archivo suyo, que se queda en su navegador (IndexedDB) y la app no recibe.
+- **Tu evolución:** la gráfica de esta categoría. Sin notas, no sale.
+- **Una idea para…** hoy, el fin de semana o las vacaciones: cuatro por momento, del catálogo curado y sin IA. No salen las que chocan con lo que la persona marcó como difícil, y siempre queda alguna. Se apunta en el calendario con un día ya propuesto, y sale en **Tus próximos planes** (los 3 siguientes de la categoría).
+- **Vídeo o imagen a todo lo ancho**, con una frase (`mediaCategoria.frases.<clave>`). El vídeo va sin sonido y en bucle, con botón de pausa, y no arranca solo si se pide menos movimiento. Si la imagen es de IA, se dice.
+- **Vídeos y podcasts:** tres de cada por idioma, curados por el autor (migraciones con su lista).
+- **Lo que te ayuda y lo que te cuesta**, con **tus sitios y planes favoritos** de esa categoría.
+- **De la comunidad**, salvo en las sensibles y en Pareja.
+- **Administración → Páginas (ADM-05):** en cualquier página se puede cambiar el vídeo por otro o por una imagen, la frase en cada idioma y la canción. Los archivos van a Supabase Storage, en el depósito público `landing`.
+
+**Favoritos** (tabla `favorites`, migraciones 0036 y 0038): cada uno es de una página (`category_key`). Los sitios y planes van en todas; las personas, solo en Vida social; las prácticas, solo en Espiritualidad. Guardan lo mínimo, son privados, nunca van a la IA y están en la exportación y en el borrado. **En una categoría sensible solo se guarda con ella activa**, que es lo que pide el consentimiento: lo comprueba el servidor (409) y la página invita a activarla. Borrar se puede siempre.
+
+**Sin presión** (RN-04): nada de esto cambia la nota; no hay rachas ni colores de aviso. Nunca suenan dos audios a la vez.
+
+## Vida social
+
+- **Contactos:** nombre o apodo (sin apellidos ni teléfonos), cada cuánto apetece verse y "Hemos quedado", que se puede deshacer. "Poner fecha" crea "Quedar con…" en el calendario.
+- **Recordatorio en la campana** (`meetingReminders.ts`): una semana antes de cumplirse el tiempo elegido (dos días si es cada semana), solo si no hay un plan con su nombre. Se calcula al abrir la app: no hay correos ni avisos del móvil.
+- Canción: "Happy Whistling Ukulele"; vídeo de amigos en un jardín (Mixkit).
+
+## Espiritualidad
+
+Es sensible (RGPD, art. 9). Abierta a todas las creencias, siempre que sean legales y con buen fin.
+
+- **Tus momentos de calma:** meditación, yoga, respiración, silencio, naturaleza, agradecer o lo que se escriba, cada cuánto y "Hecho hoy". Sin recordatorios.
+- **Medita ahora:** 3, 5, 10 o 20 minutos, con música lenta (la kalimba, no la canción de la página) o en silencio. Tiene una campana al empezar y al terminar, hecha con osciladores, y un círculo para respirar. El tiempo se cuenta por la hora de final, porque en segundo plano el navegador retrasa los temporizadores, y la pantalla se mantiene encendida si se puede. Al acabar, se puede apuntar como hecho hoy. Va sobre una imagen de un rincón para meditar, con un velo oscuro.
+- **Para explorar** (`exploreTopics.json`): qué es y cómo suele ser la meditación, el yoga, el kundalini, los templos budistas, los retiros (con cómo elegir uno serio), el reiki y las constelaciones. Informa, no recomienda. El reiki y las constelaciones avisan de que no sustituyen a un médico ni a un psicólogo; el kundalini y los retiros, de que se vaya poco a poco. Un test lo comprueba.
+- **Fuera:** la ayahuasca y, por ahora, las religiones y rezar.
+- Imagen: un hombre flotando en el universo, con la energía saliendo del pecho (en la cabecera ya hay alguien meditando). Frase: «Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.» Canción: "Space Ambience".
+
+## Criterios de aceptación
+
+1. Given una idea para el fin de semana
+   When se apunta en el calendario
+   Then sale en "Tus próximos planes", el sábado
+2. Given la canción de la app
+   When la persona elige un archivo de audio suyo
+   Then suena el suyo, también al recargar, y nada se envía al servidor
+3. Given una cuenta de administración que sube una imagen para la página
+   When otra persona la abre
+   Then ve la imagen en lugar del vídeo; y si no es administración, cambiarla da 403
+4. Given un favorito de otra cuenta
+   When se intenta cambiar o borrar
+   Then 404, y no cambia
+5. Given favoritos guardados
+   When la persona exporta sus datos o borra su cuenta
+   Then salen en la exportación, con su categoría, y se borran
+6. Given "Marta", cada mes, sin verse desde hace 23 días y sin ningún plan con su nombre
+   When se abre la app
+   Then la campana propone quedar; con una fecha puesta, no avisa
+7. Given Espiritualidad sin activar
+   When se intenta guardar un momento de calma
+   Then el servidor responde 409 y la página invita a activarla; activada, "Hecho hoy" sigue al recargar
+8. Given una meditación de 3 minutos
+   When se acaba el tiempo
+   Then para la música, suena la campana y se puede apuntar como hecha hoy

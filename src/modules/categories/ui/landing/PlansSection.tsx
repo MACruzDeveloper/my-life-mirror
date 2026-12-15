@@ -62,6 +62,8 @@ function PlannedIdea({ categoryKey, category }: { categoryKey: CategoryPageKey; 
   // La primera idea cambia cada día; "Otra idea" avanza desde ahí.
   const [position, setPosition] = useState(() => Math.floor(Date.now() / DAY_MS));
   const [day, setDay] = useState(() => suggestedDay("today"));
+  // En una sensible sin activar (sin consentimiento), el plan se apunta sin decir de qué categoría es, como en el calendario.
+  const eventCategories = category && !(category.isSensitiveData && category.status === "inactive") ? [category.id] : [];
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ addedFor?: string; failed?: boolean }>({});
   const ideas = plannedIdeasFor(categoryKey, moment, category?.difficultyTags ?? []);
@@ -78,7 +80,7 @@ function PlannedIdea({ categoryKey, category }: { categoryKey: CategoryPageKey; 
   async function handleSubmit(submitEvent: React.FormEvent) {
     submitEvent.preventDefault();
     setSending(true);
-    const added = await addEvent({ title: t(`ideasMomento.ideas.${idea}.titulo`), day, categoryIds: category ? [category.id] : [] });
+    const added = await addEvent({ title: t(`ideasMomento.ideas.${idea}.titulo`), day, categoryIds: eventCategories });
     setSending(false);
     setResult(added ? { addedFor: day } : { failed: true });
   }

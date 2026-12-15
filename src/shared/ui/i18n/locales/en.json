@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add contacts, places or plans in Social life, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible; only you can see it, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1195,6 +1195,62 @@
             "texto": "Keep a long stretch for that person you always talk to in a rush, in person or from afar."
           }
         }
+      },
+      "espiritualidad": {
+        "today": {
+          "1": {
+            "titulo": "Five minutes of silence",
+            "texto": "Sit in silence for five minutes, phone away. You don't have to empty your mind: just being there is enough."
+          },
+          "2": {
+            "titulo": "Ten breaths by the window",
+            "texto": "Open the window and take ten slow breaths, letting the air out more slowly than it comes in."
+          },
+          "3": {
+            "titulo": "Look at the sky for a while",
+            "texto": "Go out and look at the sky for a moment, at sunrise, at sunset or at night, doing nothing else."
+          },
+          "4": {
+            "titulo": "Write three things I'm grateful for",
+            "texto": "Write down three things from today you're grateful for, however small."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Nature walk without headphones",
+            "texto": "Take a walk in nature without headphones and find five different sounds."
+          },
+          "2": {
+            "titulo": "Try a yoga class",
+            "texto": "Try a gentle yoga class, at a centre or with a video at home. Comfortable clothes are enough."
+          },
+          "3": {
+            "titulo": "Visit a calming place",
+            "texto": "Visit a place that invites calm: a garden, a temple, a monastery or a chapel, whatever you believe in."
+          },
+          "4": {
+            "titulo": "An afternoon without screens",
+            "texto": "Give yourself an afternoon without screens: read something inspiring, listen to music or draw, unhurried."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Watch the sunrise",
+            "texto": "Get up early one day to watch the sunrise from a beautiful spot, with something warm in your hands."
+          },
+          "2": {
+            "titulo": "A short retreat",
+            "texto": "Spend one or two days on a quiet retreat: yoga, silence or nature. Further down, in “To explore”, we explain how to choose a serious one."
+          },
+          "3": {
+            "titulo": "A night of stars",
+            "texto": "Get away from the city lights one night and spend a good while looking at the stars."
+          },
+          "4": {
+            "titulo": "A book that makes me think",
+            "texto": "Choose a book that makes you think about what matters and read it slowly during your days off."
+          }
+        }
       }
     }
   },
@@ -1252,15 +1308,117 @@
       "plan": "Plan"
     },
     "ejemplos": {
-      "place": "E.g. The café on the square",
-      "plan": "E.g. Thursday dinner"
+      "vidaSocial": {
+        "place": "E.g. The café on the square",
+        "plan": "E.g. Thursday dinner"
+      },
+      "espiritualidad": {
+        "place": "E.g. The viewpoint at sunrise",
+        "plan": "E.g. Tuesday yoga"
+      }
+    }
+  },
+  "activarPrimero": {
+    "texto": "To save anything here, turn this category on first: it's specially protected information and we need your consent.",
+    "enlace": "Turn it on in Categories"
+  },
+  "meditar": {
+    "titulo": "Meditate now",
+    "intro": "Pick a length and get comfortable. You don't have to empty your mind: if it wanders, come back to your breath.",
+    "cuanto": "How long?",
+    "minutos": "{{minutos}} min",
+    "conMusica": "With music",
+    "empezar": "Start",
+    "queda": "Time left",
+    "respira": "If it helps, follow the circle: breathe in as it grows and let the air out slowly as it shrinks.",
+    "pausar": "Pause",
+    "seguir": "Continue",
+    "dejarlo": "Stop",
+    "terminado": "{{minutos}} minutes for you. Stay a moment longer if you like.",
+    "apuntar": "Add it to your moments of calm",
+    "apuntado": "Added.",
+    "otraVez": "Start again"
+  },
+  "momentosCalma": {
+    "titulo": "Your moments of calm",
+    "intro": "What helps you pause and come back to yourself, and how often you feel like it.",
+    "anadirTitulo": "Add a moment",
+    "nombre": "What feels good to you?",
+    "ejemplo": "E.g. Meditation",
+    "opciones": {
+      "meditation": "Meditation",
+      "yoga": "Yoga",
+      "breathing": "Breathing",
+      "silence": "Silence",
+      "nature": "Being in nature",
+      "gratitude": "Being grateful"
+    },
+    "frecuencia": "How often do you feel like it?",
+    "frecuenciaAyuda": "No pressure: no reminders, no streaks.",
+    "frecuencias": {
+      "1": "Every day",
+      "3": "Every two or three days",
+      "7": "Every week",
+      "30": "Every month"
+    },
+    "privado": "Only you can see it: it isn't sent to the AI, isn't shared and doesn't change your score.",
+    "ninguno": "You haven't added any yet.",
+    "hechoHoy": "Done today",
+    "hechoHoyDe": "Done today: {{nombre}}",
+    "hoy": "Done today",
+    "ultimaVez": "Last time, {{fecha}}"
+  },
+  "explorar": {
+    "titulo": "To explore",
+    "intro": "What each thing is and what it's usually like, in case you're curious. Every belief has a place here; we don't recommend any in particular.",
+    "avisos": {
+      "notTherapy": "There is no evidence that it cures or treats anything. You may find it interesting as an experience, but it doesn't replace a doctor or a psychologist: never stop a treatment because of it.",
+      "goSlow": "It can be intense. Take it slowly and, if you have a health problem, there's a pregnancy or you're going through a hard time, check with a professional first."
+    },
+    "temas": {
+      "meditation": {
+        "titulo": "Meditation",
+        "que": "Paying attention to one thing, such as your breath, and coming back to it when your mind wanders.",
+        "como": "There are many ways: in silence, guided, walking or with a mantra. You can do it on a chair, with no special posture or beliefs. At first, five minutes is plenty, and getting distracted is part of the practice."
+      },
+      "yoga": {
+        "titulo": "Yoga",
+        "que": "Postures, breathing and attention, with roots in India.",
+        "como": "Classes last 60 to 90 minutes and usually end with relaxation. To start, look for a gentle or beginners' class (hatha or yin) and tell the teacher about any injury. You don't need to be flexible."
+      },
+      "kundalini": {
+        "titulo": "Kundalini yoga",
+        "que": "A yoga focused on energy, with intense breathing, chanting and meditation.",
+        "como": "Sessions mix repeated movements, fast breathing, mantras and rest. Some people leave full of energy; others feel dizzy or emotional. The “energy rising up the spine” is a belief of this tradition, not something that has been measured."
+      },
+      "temples": {
+        "titulo": "Buddhist temples and centres",
+        "que": "Places to learn about Buddhism, meditate or spend some time in silence, whether or not you're a believer.",
+        "como": "Many welcome visitors and offer open meditations; check their website first. It's usual to speak quietly, wear comfortable clothes that cover shoulders and knees, take your shoes off where asked and check before taking photos. Donations are usually voluntary."
+      },
+      "retreats": {
+        "titulo": "Retreats",
+        "que": "A few days away from your routine to meditate, do yoga, walk or be in silence.",
+        "como": "For your first one, a weekend is better than ten days. To choose a serious one: programme, price and cancellation terms in writing; the name and training of whoever leads it; reviews outside their own website; and freedom to rest or leave whenever you want. Be wary if they promise to cure you, push you to pay more, ask you to cut ties with your people or offer substances."
+      },
+      "reiki": {
+        "titulo": "Reiki",
+        "que": "A practice of Japanese origin in which someone places their hands on you, or close to you, with the idea of passing on energy.",
+        "como": "You lie down, fully clothed, for 45 to 60 minutes in a quiet setting. Many people describe it as a relaxing time. That energy is a belief: it hasn't been shown to exist."
+      },
+      "constellations": {
+        "titulo": "Family constellations",
+        "que": "An exercise, usually in a group, in which other people stand in for your family so you can look at an issue from outside.",
+        "como": "The facilitator places the participants and what comes up is discussed. It can stir strong emotions, and whatever appears is an interpretation, not a fact about your family. If you want to work on something that hurts, a registered psychologist is a better place."
+      }
     }
   },
   "mediaCategoria": {
     "pausar": "Pause the video",
     "reproducir": "Play the video",
     "frases": {
-      "vidaSocial": "Good times start with “how are you?”."
+      "vidaSocial": "Good times start with “how are you?”.",
+      "espiritualidad": "Only you can release all your energy and discover what you're capable of."
     }
   },
   "cancion": {

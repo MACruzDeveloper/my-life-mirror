@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades contactos, sitios o planes en Vida social, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: es información que puede ser de otras personas, así que pon lo mínimo; solo la ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1195,6 +1195,62 @@
             "texto": "Guarda un rato largo para esa persona con la que siempre habláis deprisa, en persona o a distancia."
           }
         }
+      },
+      "espiritualidad": {
+        "today": {
+          "1": {
+            "titulo": "Cinco minutos de silencio",
+            "texto": "Siéntate cinco minutos en silencio, con el móvil lejos. No hay que dejar la mente en blanco: basta con estar."
+          },
+          "2": {
+            "titulo": "Diez respiraciones junto a la ventana",
+            "texto": "Abre la ventana y haz diez respiraciones lentas, soltando el aire más despacio de lo que entra."
+          },
+          "3": {
+            "titulo": "Mirar el cielo un rato",
+            "texto": "Sal a mirar el cielo un momento, al amanecer, al atardecer o de noche, sin hacer nada más."
+          },
+          "4": {
+            "titulo": "Escribir tres cosas que agradezco",
+            "texto": "Escribe tres cosas de hoy que agradeces, por pequeñas que sean."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Paseo por la naturaleza sin auriculares",
+            "texto": "Da un paseo por la naturaleza sin auriculares y busca cinco sonidos distintos."
+          },
+          "2": {
+            "titulo": "Probar una clase de yoga",
+            "texto": "Prueba una clase de yoga suave, en un centro o con un vídeo en casa. Con ropa cómoda basta."
+          },
+          "3": {
+            "titulo": "Visitar un lugar que dé calma",
+            "texto": "Visita un lugar que invite a la calma: un jardín, un templo, un monasterio o una ermita, creas en lo que creas."
+          },
+          "4": {
+            "titulo": "Una tarde sin pantallas",
+            "texto": "Regálate una tarde sin pantallas: lee algo que te inspire, escucha música o dibuja, sin prisa."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Ver amanecer",
+            "texto": "Madruga un día para ver amanecer desde un sitio bonito, con algo caliente en la mano."
+          },
+          "2": {
+            "titulo": "Un retiro corto",
+            "texto": "Dedica uno o dos días a un retiro tranquilo: yoga, silencio o naturaleza. Más abajo, en «Para explorar», te contamos cómo elegir uno serio."
+          },
+          "3": {
+            "titulo": "Una noche de estrellas",
+            "texto": "Aléjate una noche de las luces de la ciudad y quédate un buen rato mirando las estrellas."
+          },
+          "4": {
+            "titulo": "Un libro que me haga pensar",
+            "texto": "Elige un libro que te haga pensar en lo importante y léelo sin prisa durante los días libres."
+          }
+        }
       }
     }
   },
@@ -1252,15 +1308,117 @@
       "plan": "Plan"
     },
     "ejemplos": {
-      "place": "Ej.: El café de la plaza",
-      "plan": "Ej.: Cena de los jueves"
+      "vidaSocial": {
+        "place": "Ej.: El café de la plaza",
+        "plan": "Ej.: Cena de los jueves"
+      },
+      "espiritualidad": {
+        "place": "Ej.: El mirador al amanecer",
+        "plan": "Ej.: Yoga de los martes"
+      }
+    }
+  },
+  "activarPrimero": {
+    "texto": "Para guardar algo aquí, activa antes esta categoría: es información especialmente protegida y necesitamos tu consentimiento.",
+    "enlace": "Activar en Categorías"
+  },
+  "meditar": {
+    "titulo": "Medita ahora",
+    "intro": "Elige un rato y ponte a gusto. No hay que dejar la mente en blanco: si se va, vuelve a la respiración.",
+    "cuanto": "¿Cuánto rato?",
+    "minutos": "{{minutos}} min",
+    "conMusica": "Con música",
+    "empezar": "Empezar",
+    "queda": "Tiempo que queda",
+    "respira": "Si te ayuda, sigue el círculo: coge aire cuando crece y suéltalo despacio cuando baja.",
+    "pausar": "Pausar",
+    "seguir": "Seguir",
+    "dejarlo": "Dejarlo",
+    "terminado": "{{minutos}} minutos para ti. Quédate un momento más, si te apetece.",
+    "apuntar": "Apuntarlo en tus momentos de calma",
+    "apuntado": "Apuntado.",
+    "otraVez": "Volver a empezar"
+  },
+  "momentosCalma": {
+    "titulo": "Tus momentos de calma",
+    "intro": "Lo que te ayuda a parar y volver a ti, y cada cuánto te apetece.",
+    "anadirTitulo": "Añadir un momento",
+    "nombre": "¿Qué te sienta bien?",
+    "ejemplo": "Ej.: Meditación",
+    "opciones": {
+      "meditation": "Meditación",
+      "yoga": "Yoga",
+      "breathing": "Respiración",
+      "silence": "Silencio",
+      "nature": "Estar en la naturaleza",
+      "gratitude": "Agradecer"
+    },
+    "frecuencia": "¿Cada cuánto te apetece?",
+    "frecuenciaAyuda": "Sin compromiso: no hay avisos ni rachas.",
+    "frecuencias": {
+      "1": "Cada día",
+      "3": "Cada dos o tres días",
+      "7": "Cada semana",
+      "30": "Cada mes"
+    },
+    "privado": "Solo lo ves tú: no se envía a la IA, no se comparte y no cambia tu nota.",
+    "ninguno": "Todavía no has añadido ninguno.",
+    "hechoHoy": "Hecho hoy",
+    "hechoHoyDe": "Hecho hoy: {{nombre}}",
+    "hoy": "Hecho hoy",
+    "ultimaVez": "La última vez, el {{fecha}}"
+  },
+  "explorar": {
+    "titulo": "Para explorar",
+    "intro": "Qué es cada cosa y cómo suele ser, por si sientes curiosidad. Todas las creencias tienen sitio; no recomendamos ninguna en concreto.",
+    "avisos": {
+      "notTherapy": "No hay pruebas de que cure ni trate nada. Puede interesarte como experiencia, pero no sustituye a un médico ni a un psicólogo: no dejes nunca un tratamiento por esto.",
+      "goSlow": "Puede ser intenso. Ve poco a poco y, si tienes algún problema de salud, hay un embarazo o estás pasando por un mal momento, consulta antes con un profesional."
+    },
+    "temas": {
+      "meditation": {
+        "titulo": "Meditación",
+        "que": "Prestar atención a una sola cosa, como la respiración, y volver a ella cuando la mente se va.",
+        "como": "Hay muchas formas: en silencio, guiada, caminando o con un mantra. Se puede hacer en una silla, sin postura especial ni creencias. Al principio, cinco minutos ya son un buen rato, y distraerse es parte de la práctica."
+      },
+      "yoga": {
+        "titulo": "Yoga",
+        "que": "Posturas, respiración y atención, con raíces en la India.",
+        "como": "Las clases duran entre 60 y 90 minutos y suelen acabar con una relajación. Para empezar, busca una clase suave o de iniciación (hatha o yin) y dile a quien la da si tienes alguna lesión. No hace falta ser flexible."
+      },
+      "kundalini": {
+        "titulo": "Kundalini yoga",
+        "que": "Un yoga centrado en la energía, con respiraciones intensas, cantos y meditación.",
+        "como": "Las sesiones mezclan movimientos repetidos, respiraciones rápidas, mantras y descanso. Hay quien sale con mucha energía y quien se marea o se emociona. La «energía que sube por la columna» es una creencia de esta tradición, no algo que se haya podido medir."
+      },
+      "temples": {
+        "titulo": "Templos y centros budistas",
+        "que": "Lugares para conocer el budismo, meditar o estar un rato en silencio, sin necesidad de ser creyente.",
+        "como": "Muchos reciben visitas y ofrecen meditaciones abiertas; mira antes su web. Lo habitual es hablar bajo, llevar ropa cómoda que cubra hombros y rodillas, descalzarse donde lo pidan y preguntar antes de hacer fotos. El donativo suele ser voluntario."
+      },
+      "retreats": {
+        "titulo": "Retiros",
+        "que": "Unos días fuera de la rutina para meditar, hacer yoga, caminar o estar en silencio.",
+        "como": "Para el primero, mejor un fin de semana que diez días. Para elegir uno serio: programa, precio y condiciones de cancelación por escrito; nombre y formación de quien lo guía; opiniones fuera de su propia web; y libertad para descansar o irte cuando quieras. Desconfía si prometen curarte, si te presionan para pagar más, si te piden cortar con tu gente o si ofrecen sustancias."
+      },
+      "reiki": {
+        "titulo": "Reiki",
+        "que": "Una práctica de origen japonés en la que otra persona pone las manos sobre ti, o cerca, con la idea de transmitir energía.",
+        "como": "Te tumbas, con la ropa puesta, entre 45 y 60 minutos, en un ambiente tranquilo. Mucha gente lo describe como un rato de relajación. Esa energía es una creencia: no se ha podido demostrar que exista."
+      },
+      "constellations": {
+        "titulo": "Constelaciones familiares",
+        "que": "Una dinámica, normalmente en grupo, en la que otras personas representan a tu familia para mirar un tema desde fuera.",
+        "como": "Quien guía coloca a los participantes y se comenta lo que aparece. Puede remover emociones fuertes, y lo que salga es una interpretación, no un hecho sobre tu familia. Si lo que quieres es trabajar algo que te duele, un psicólogo colegiado es mejor sitio."
+      }
     }
   },
   "mediaCategoria": {
     "pausar": "Pausar el vídeo",
     "reproducir": "Reproducir el vídeo",
     "frases": {
-      "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?»."
+      "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?».",
+      "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz."
     }
   },
   "cancion": {

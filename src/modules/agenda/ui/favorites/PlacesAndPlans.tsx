@@ -15,8 +15,8 @@ import { useFavoriteActions, useFavorites } from "../favoriteQueries";
 type Kind = "place" | "plan";
 const ICONS = { place: PlaceOutlinedIcon, plan: EventOutlinedIcon };
 
-/** RF-49 (Vida social): los sitios y planes favoritos, dentro de "Lo que te ayuda y lo que te cuesta". Privados, como los contactos. */
-export function PlacesAndPlans() {
+/** RF-49: los sitios y planes favoritos de una categoría, dentro de "Lo que te ayuda y lo que te cuesta". Privados, como los contactos. */
+export function PlacesAndPlans({ categoryKey }: { categoryKey: string }) {
   const { t } = useTranslation();
   const favorites = useFavorites();
   const actions = useFavoriteActions();
@@ -24,13 +24,13 @@ export function PlacesAndPlans() {
   const [name, setName] = useState("");
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const list = (Array.isArray(favorites.data) ? favorites.data : []).flatMap((favorite) => (favorite.kind === "person" ? [] : [{ ...favorite, kind: favorite.kind }]));
+  const list = (Array.isArray(favorites.data) ? favorites.data : []).flatMap((favorite) => ((favorite.kind === "place" || favorite.kind === "plan") && favorite.categoryKey === categoryKey ? [{ ...favorite, kind: favorite.kind }] : []));
 
   async function handleSubmit(submitEvent: React.FormEvent) {
     submitEvent.preventDefault();
     if (!name.trim()) return;
     setSending(true);
-    const added = await actions.addFavorite({ kind, name: name.trim() });
+    const added = await actions.addFavorite({ categoryKey, kind, name: name.trim() });
     setSending(false);
     setFailed(!added);
     if (added) setName("");
@@ -73,7 +73,7 @@ export function PlacesAndPlans() {
         </TextField>
         <TextField
           label={t("contactos.nombre")}
-          placeholder={t(`sitiosPlanes.ejemplos.${kind}`)}
+          placeholder={t(`sitiosPlanes.ejemplos.${categoryKey}.${kind}`)}
           value={name}
           onChange={(changeEvent) => setName(changeEvent.target.value)}
           size="small"

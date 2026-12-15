@@ -1,13 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
-import type { Favorite, FavoriteKind, FavoriteRepository, MeetingFrequency } from "../domain/Favorite.js";
+import type { Favorite, FavoriteKind, FavoriteRepository } from "../domain/Favorite.js";
 
 interface FavoriteRow {
   id: string;
   user_id: string;
   kind: FavoriteKind;
+  category_key: string;
   name: string;
-  every_days: MeetingFrequency | null;
+  every_days: Favorite["everyDays"] | null;
   last_met_on: string | null;
   created_at: string;
 }
@@ -15,7 +16,7 @@ interface FavoriteRow {
 /** Un id que no es un uuid no existe (y Postgres respondería con un error, no con "no encontrado"). */
 const UUID = /^[0-9a-f-]{36}$/i;
 
-/** Adaptador real (migración 0036). Sin test propio: solo mapea filas, como el resto de adaptadores Supabase. */
+/** Adaptador real (migraciones 0036 y 0038). Sin test propio: solo mapea filas, como el resto de adaptadores Supabase. */
 export class SupabaseFavoriteRepository implements FavoriteRepository {
   private readonly client: SupabaseClient;
 
@@ -24,12 +25,13 @@ export class SupabaseFavoriteRepository implements FavoriteRepository {
   }
 
   async findByUserId(userId: string): Promise<Favorite[]> {
-    const { data, error } = await this.client.from("favorites").select("id, user_id, kind, name, every_days, last_met_on, created_at").eq("user_id", userId);
+    const { data, error } = await this.client.from("favorites").select("id, user_id, kind, category_key, name, every_days, last_met_on, created_at").eq("user_id", userId);
     if (error) throw new Error(`No se pudieron leer los favoritos: ${error.message}`);
     return (data as FavoriteRow[]).map((row) => ({
       id: row.id,
       userId: row.user_id,
       kind: row.kind,
+      categoryKey: row.category_key,
       name: row.name,
       everyDays: row.every_days ?? undefined,
       lastMetOn: row.last_met_on ?? undefined,
@@ -42,6 +44,7 @@ export class SupabaseFavoriteRepository implements FavoriteRepository {
       id: favorite.id,
       user_id: favorite.userId,
       kind: favorite.kind,
+      category_key: favorite.categoryKey,
       name: favorite.name,
       every_days: favorite.everyDays ?? null,
       last_met_on: favorite.lastMetOn ?? null,

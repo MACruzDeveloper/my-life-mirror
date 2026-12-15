@@ -36,7 +36,7 @@ export interface UserDataExport {
   /** RF-49: sus hitos, con la clave de la página de categoría (aventura, deporte). */
   milestones: { category: string; title: string; year: number; month?: number }[];
   /** RF-49: sus personas, sitios y planes favoritos. */
-  favorites: { kind: string; name: string; everyDays?: number; lastMetOn?: string }[];
+  favorites: { category: string; kind: string; name: string; everyDays?: number; lastMetOn?: string }[];
   /** RF-44: el diario de experiencias, de la más antigua a la más reciente. */
   experiences: { category: string; text: string; createdAt: string; sharedAt?: string; reportedAt?: string }[];
 }
@@ -119,7 +119,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
         .map(({ categoryKey, title, year, month }) => ({ category: categoryKey, title, year, ...(month !== undefined ? { month } : {}) })),
       favorites: [...favorites]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
-        .map(({ kind, name, everyDays, lastMetOn }) => ({ kind, name, ...(everyDays ? { everyDays } : {}), ...(lastMetOn ? { lastMetOn } : {}) })),
+        .map(({ categoryKey, kind, name, everyDays, lastMetOn }) => ({ category: categoryKey, kind, name, ...(everyDays ? { everyDays } : {}), ...(lastMetOn ? { lastMetOn } : {}) })),
       experiences: [...experiences]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         .map((experience) => ({

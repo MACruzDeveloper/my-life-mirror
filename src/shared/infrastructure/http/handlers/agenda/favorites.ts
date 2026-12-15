@@ -5,6 +5,7 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
 import { FAVORITE_KINDS, MAX_FAVORITE_NAME_LENGTH } from "#modules/agenda/domain/Favorite.js";
 
 const AddFavoriteSchema = z.object({
+  categoryKey: z.string().max(40),
   kind: z.enum(FAVORITE_KINDS),
   /** El caso de uso recorta espacios y comprueba la longitud de nuevo. */
   name: z.string().max(MAX_FAVORITE_NAME_LENGTH + 20),
@@ -17,9 +18,10 @@ const SetLastMetSchema = z.object({
 });
 
 /**
- * Controlador HTTP — RF-49, los favoritos de Vida social (`/api/agenda/favorites`):
- * GET lista los propios, POST añade uno, PATCH apunta "Hemos quedado" y DELETE
- * `?id=` borra uno suyo. El usuario sale siempre de la sesión, nunca del cuerpo.
+ * Controlador HTTP — RF-49, los favoritos de las páginas de categoría
+ * (`/api/agenda/favorites`): GET lista los propios, POST añade uno, PATCH apunta
+ * "Hemos quedado" o "Hecho hoy" y DELETE `?id=` borra uno suyo. En una categoría
+ * sensible sin activar, POST y PATCH responden 409 (falta el consentimiento). El usuario sale siempre de la sesión, nunca del cuerpo.
  */
 export default sessionHandler({
   route: "/api/agenda/favorites",

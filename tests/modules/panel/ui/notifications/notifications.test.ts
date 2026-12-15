@@ -54,7 +54,7 @@ describe("avisos de la campana (dentro de la app)", () => {
   });
 
   it("recuerda quedar con un contacto cuando se acerca el tiempo elegido y no hay nada apuntado", () => {
-    const base = { now: NOW, categoryNames: NAMES, dismissedFollowUps: [], reactions: [], latestScores: [], favorites: [{ id: "f1", kind: "person" as const, name: "Marta", everyDays: 30 as const, lastMetOn: "2026-09-20", addedOn: "2026-09-01" }] };
+    const base = { now: NOW, categoryNames: NAMES, dismissedFollowUps: [], reactions: [], latestScores: [], favorites: [{ id: "f1", kind: "person" as const, categoryKey: "vidaSocial", name: "Marta", everyDays: 30 as const, lastMetOn: "2026-09-20", addedOn: "2026-09-01" }] };
 
     expect(buildNotifications({ ...base, events: [] })).toEqual([{ kind: "meet", id: "meet:f1:2026-10-20", name: "Marta", everyDays: 30, link: "/categorias/vidaSocial#contactos" }]);
     expect(buildNotifications({ ...base, events: [{ id: "e1", title: "Cine con Marta", day: "2026-10-18" }] })).toEqual([]);

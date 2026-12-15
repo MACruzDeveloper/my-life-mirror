@@ -10,5 +10,17 @@
   {"key": "vidaSocial.holidays.1", "category": "vidaSocial", "moment": "holidays", "clashesWith": ["salirDeCasa", "cambiosDeRutina", "darElPrimerPaso"]},
   {"key": "vidaSocial.holidays.2", "category": "vidaSocial", "moment": "holidays", "clashesWith": ["salirDeCasa", "actividadesEnGrupo", "cambiosDeRutina"]},
   {"key": "vidaSocial.holidays.3", "category": "vidaSocial", "moment": "holidays", "clashesWith": ["sitiosConGente", "actividadesEnGrupo", "darElPrimerPaso"]},
-  {"key": "vidaSocial.holidays.4", "category": "vidaSocial", "moment": "holidays", "clashesWith": []}
+  {"key": "vidaSocial.holidays.4", "category": "vidaSocial", "moment": "holidays", "clashesWith": []},
+  {"key": "espiritualidad.today.1", "category": "espiritualidad", "moment": "today", "clashesWith": []},
+  {"key": "espiritualidad.today.2", "category": "espiritualidad", "moment": "today", "clashesWith": []},
+  {"key": "espiritualidad.today.3", "category": "espiritualidad", "moment": "today", "clashesWith": ["salirDeCasa"]},
+  {"key": "espiritualidad.today.4", "category": "espiritualidad", "moment": "today", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "espiritualidad.weekend.1", "category": "espiritualidad", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "espiritualidad.weekend.2", "category": "espiritualidad", "moment": "weekend", "clashesWith": []},
+  {"key": "espiritualidad.weekend.3", "category": "espiritualidad", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "espiritualidad.weekend.4", "category": "espiritualidad", "moment": "weekend", "clashesWith": ["pocoTiempoLibre"]},
+  {"key": "espiritualidad.holidays.1", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa", "cambiosDeRutina"]},
+  {"key": "espiritualidad.holidays.2", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa", "actividadesEnGrupo", "cambiosDeRutina"]},
+  {"key": "espiritualidad.holidays.3", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
+  {"key": "espiritualidad.holidays.4", "category": "espiritualidad", "moment": "holidays", "clashesWith": []}
 ]

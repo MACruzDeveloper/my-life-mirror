@@ -5,6 +5,16 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Espiritualidad, la página completa)
+
+- Espiritualidad tiene los mismos bloques que Vida social, con sus 12 ideas, su imagen y su frase, su canción, tres vídeos y tres podcasts por idioma, y tres bloques propios:
+  - **Medita ahora:** 3, 5, 10 o 20 minutos, con música o en silencio, con una campana al empezar y al terminar.
+  - **Tus momentos de calma:** lo que sienta bien, cada cuánto, y "Hecho hoy". Sin recordatorios ni rachas.
+  - **Para explorar:** qué son la meditación, el yoga, el kundalini, los templos budistas, los retiros, el reiki y las constelaciones familiares, con sus avisos.
+- "Tus sitios y planes favoritos" es ahora de cada página. En una categoría sensible solo se guarda con ella activa (con consentimiento); lo comprueba el servidor. La política de privacidad lo explica y la exportación dice de qué categoría es cada uno.
+- Nunca suenan dos audios a la vez en la misma página.
+- **Antes de desplegar:** ejecutar la migración `0038_espiritualidad.sql`.
+
 ### Añadido (RF-49: Vida social, la página completa)
 
 - La página de Vida social enseña la evolución de la categoría, una idea para hoy, el fin de semana o las vacaciones (con las que le cuestan a la persona, fuera) que se puede apuntar en el calendario, los próximos planes y lo que ayuda o lo pone difícil. Es el modelo para las demás categorías (`completePages.ts`).

@@ -8,6 +8,7 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import PauseRoundedIcon from "@mui/icons-material/PauseRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import { useTranslation } from "react-i18next";
+import { pauseOtherAudio } from "../audio/pauseOtherAudio";
 import { prefersReducedMotion } from "../motion";
 import { PALETTE } from "../theme";
 
@@ -50,6 +51,7 @@ export function AudioPlayer({ source, playLabel, pauseLabel, closeLabel, StartBu
   function play() {
     const audio = audioRef.current;
     if (!audio) return;
+    pauseOtherAudio(audio);
     // Un archivo que el navegador no sabe leer: se queda parado, sin error en la consola.
     void audio.play()?.catch(() => setPlayingSource(undefined));
     setPlayingSource(source);

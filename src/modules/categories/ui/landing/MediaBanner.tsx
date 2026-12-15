@@ -52,17 +52,22 @@ export function MediaBanner({ media, text }: { media: CategoryMedia; text?: stri
       {media.kind === "video" ? (
         <Box component="video" ref={videoRef} src={media.url} poster={media.poster} muted loop playsInline preload={media.poster ? "none" : "metadata"} aria-hidden tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} sx={fill} />
       ) : (
-        <Box component="img" src={media.url} alt="" loading="lazy" sx={fill} />
+        <Box component="img" src={media.url} alt="" loading="lazy" sx={{ ...fill, objectPosition: media.position }} />
+      )}
+      {media.kind === "image" && media.aiGenerated && (
+        <Typography variant="caption" sx={{ position: "absolute", top: 8, right: 16, zIndex: 1, color: "common.white", opacity: 0.85 }}>
+          {t("landing.imagenIA")}
+        </Typography>
       )}
       {/* Velo, más denso abajo: ahí va la frase. */}
       <Box aria-hidden sx={{ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.1)} 30%, ${alpha(PALETTE.midnight, 0.8)} 100%)` }} />
-      <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, maxWidth: 1100, mx: "auto", px: 2, pb: 3, display: "flex", alignItems: "center", gap: 2 }}>
+      <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 5, md: 8 }, display: "flex", alignItems: "center", gap: 2 }}>
         {media.kind === "video" && (
           <IconButton onClick={toggle} aria-label={t(playing ? "mediaCategoria.pausar" : "mediaCategoria.reproducir")} sx={{ color: "common.white", border: 1, borderColor: "common.white", "&:hover": { bgcolor: alpha(PALETTE.midnight, 0.5) } }}>
             {playing ? <PauseIcon /> : <PlayArrowIcon />}
           </IconButton>
         )}
-        <Typography component="p" sx={{ color: "common.white", fontSize: { xs: "1.25rem", md: "1.75rem" }, lineHeight: 1.25, fontWeight: 600, pr: { xs: 7, md: 0 } }}>
+        <Typography component="p" sx={{ color: "common.white", fontSize: { xs: "1.25rem", md: "1.75rem" }, lineHeight: 1.25, fontWeight: 300, maxWidth: { md: "50%" }, pr: { xs: 7, md: 0 } }}>
           {text}
         </Typography>
       </Box>
