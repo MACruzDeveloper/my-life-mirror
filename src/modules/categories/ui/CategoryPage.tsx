@@ -18,6 +18,8 @@ import { CATEGORY_HEROES } from "./categoryHeroes";
 import { ActivateFirst } from "@modules/agenda/ui/favorites/ActivateFirst";
 import { CalmMoments } from "@modules/agenda/ui/favorites/CalmMoments";
 import { ExploreSection } from "./landing/ExploreSection";
+import { MoneySection } from "@modules/finances/ui/MoneySection";
+import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
 import { MeditateNow } from "./landing/MeditateNow";
 import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
@@ -73,7 +75,7 @@ const EXPERIENCES_SHOWN = 2;
  * entrevista) y las experiencias del diario. Lo propio de cada una va debajo:
  * en Aventura, los viajes y los retos superados; en Deporte, las carreras y
  * marcas (los hitos); en Vida social, los contactos; en Espiritualidad, meditar, los
- * momentos de calma y "Para explorar". Nada de esta página cambia una puntuación.
+ * momentos de calma y "Para explorar"; en Finanzas, Tu dinero, la calculadora y las inversiones. Nada de esta página cambia una puntuación.
  */
 export function CategoryPage() {
   const { t, i18n } = useTranslation();
@@ -167,6 +169,8 @@ export function CategoryPage() {
         <TripsSection />
       </Box>
     )}
+    {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
+    {key === "economia" && <MoneySection />}
     {/* Los hitos: en Aventura, después de los viajes; en Deporte, lo propio de la página. Las demás no tienen. */}
     {isMilestoneCategory(key) && (
       <Box sx={{ py: SECTION_SPACING }}>
@@ -194,6 +198,7 @@ export function CategoryPage() {
         </LandingSection>
       </>
     )}
+    {key === "economia" && <CalculatorSection />}
     {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
     <VideosSection categoryKey={key} kind="video" />

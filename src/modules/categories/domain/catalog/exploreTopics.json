@@ -5,5 +5,12 @@
   {"key": "temples", "category": "espiritualidad"},
   {"key": "retreats", "category": "espiritualidad", "notice": "goSlow"},
   {"key": "reiki", "category": "espiritualidad", "notice": "notTherapy"},
-  {"key": "constellations", "category": "espiritualidad", "notice": "notTherapy"}
+  {"key": "constellations", "category": "espiritualidad", "notice": "notTherapy"},
+  {"key": "deposits", "category": "economia"},
+  {"key": "treasuryBills", "category": "economia"},
+  {"key": "bonds", "category": "economia"},
+  {"key": "indexFunds", "category": "economia"},
+  {"key": "sp500", "category": "economia"},
+  {"key": "pensionPlans", "category": "economia"},
+  {"key": "crypto", "category": "economia", "notice": "highRisk"}
 ]

@@ -41,6 +41,16 @@ Es sensible (RGPD, art. 9). Abierta a todas las creencias, siempre que sean lega
 - **Fuera:** la ayahuasca y, por ahora, las religiones y rezar.
 - Imagen: un hombre flotando en el universo, con la energía saliendo del pecho (en la cabecera ya hay alguien meditando). Frase: «Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.» Canción: "Space Ambience".
 
+## Finanzas
+
+Clave `economia`, no sensible. Lo más importante va lo primero, justo debajo de la cabecera.
+
+- **Tu dinero** (módulo `finances`, tabla `finance_entries`, `/api/agenda/finances` porque no caben más funciones): pestañas de ingresos, gastos, lo que tienes, lo que debes y objetivos de ahorro. Ingresos y gastos, al mes o al año; las deudas, con lo pendiente y una cuota que cuenta como gasto; los objetivos, con lo ahorrado, una fecha y los meses que faltan con lo que queda cada mes. Arriba, el resumen: ingresos, gastos, lo que queda (y el % ahorrado) y el patrimonio neto. Cantidades en céntimos; se escriben en formato español o inglés.
+- Solo nombres y cantidades: nunca cuentas bancarias. Privado, fuera de la IA, en la exportación y el borrado. Las recomendaciones (demasiados gastos, pocos ingresos) llegarán como reglas fijas, nunca como consejo financiero ni con IA.
+- **Calculadora:** «Si invierto» (inicial, cada mes, años y rendimiento, con interés compuesto mensual) y «Si dejo de pagar» (un gasto de la tabla o el que se escriba). El rendimiento lo elige la persona, con referencias (depósito ~2 %, renta fija ~3 %, bolsa mundial ~7 %), y un aviso de que no es una previsión.
+- **Inversiones: qué ofrece el mercado** (el bloque "Para explorar", con su título y su introducción): depósitos, letras del Tesoro, renta fija, fondos indexados, S&P 500, planes de pensiones y criptomonedas (con aviso de riesgo muy alto). Riesgo, liquidez y coste; explica, no recomienda.
+- Sin canción (administración puede poner una). Frase: «El dinero no lo es todo, pero decidir a dónde va te da libertad.» Imagen: una pareja pensativa en el despacho de casa, ante una pizarra con sus cuentas (ingresos, gastos y ahorro).
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -67,3 +77,9 @@ Es sensible (RGPD, art. 9). Abierta a todas las creencias, siempre que sean lega
 8. Given una meditación de 3 minutos
    When se acaba el tiempo
    Then para la música, suena la campana y se puede apuntar como hecha hoy
+9. Given un sueldo de 2.000 € al mes y un gasto de 600 € al año
+   When se abre Tu dinero, también tras recargar
+   Then queda 1.950 € al mes (el 98 %), y en la calculadora ese gasto da 600 € al año
+10. Given una fila de Tu dinero de otra cuenta
+    When se intenta cambiar o borrar
+    Then 404, y no cambia

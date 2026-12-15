@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Finanzas, la página completa)
+
+- Finanzas tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tu dinero:** ingresos, gastos, lo que tienes, lo que debes y objetivos de ahorro, con el resumen de cada mes y el patrimonio neto. Solo nombres y cantidades, privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Calculadora:** «Si invierto» y «Si dejo de pagar», con rendimientos de referencia y su aviso.
+  - **Inversiones: qué ofrece el mercado:** de los depósitos a las criptomonedas, con riesgo, liquidez y coste. "Para explorar" tiene ahora una introducción por página.
+- **Antes de desplegar:** ejecutar la migración `0039_finanzas.sql`.
+
 ### Añadido (RF-49: Espiritualidad, la página completa)
 
 - Espiritualidad tiene los mismos bloques que Vida social, con sus 12 ideas, su imagen y su frase, su canción, tres vídeos y tres podcasts por idioma, y tres bloques propios:

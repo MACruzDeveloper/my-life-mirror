@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1251,6 +1251,62 @@
             "texto": "Elige un libro que te haga pensar en lo importante y léelo sin prisa durante los días libres."
           }
         }
+      },
+      "economia": {
+        "today": {
+          "1": {
+            "titulo": "Apuntar los gastos de hoy",
+            "texto": "Antes de dormir, apunta lo que has gastado hoy, sin juzgarte: solo mirar a dónde ha ido."
+          },
+          "2": {
+            "titulo": "Revisar una suscripción",
+            "texto": "Mira una suscripción que pagas cada mes y pregúntate si la has usado este mes. Si no, apúntala para darla de baja."
+          },
+          "3": {
+            "titulo": "Esperar un día antes de comprar",
+            "texto": "Si hoy te apetece comprar algo que no tenías pensado, espera a mañana. Si lo sigues queriendo, adelante."
+          },
+          "4": {
+            "titulo": "Cocinar en vez de pedir",
+            "texto": "Prepara la cena con lo que tienes en casa en vez de pedir comida a domicilio."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Una hora para tus cuentas",
+            "texto": "Dedica una hora a rellenar Tu dinero: lo que entra, lo que sale y tus deudas. Saberlo ya quita peso."
+          },
+          "2": {
+            "titulo": "Un plan gratis",
+            "texto": "Busca un plan gratis cerca: un museo con entrada libre, una ruta, un mercadillo o música en la calle."
+          },
+          "3": {
+            "titulo": "Vender lo que no usas",
+            "texto": "Elige tres cosas que ya no usas y ponlas a la venta de segunda mano."
+          },
+          "4": {
+            "titulo": "Hablar de un objetivo común",
+            "texto": "Habla con tu pareja o con quien vivas de algo para lo que os gustaría ahorrar juntos, sin reproches: solo a dónde queréis llegar."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Ponerle nombre a un objetivo",
+            "texto": "Ponle nombre, cantidad y fecha a algo que quieras conseguir y añádelo como objetivo en Tu dinero."
+          },
+          "2": {
+            "titulo": "Aprender lo básico de invertir",
+            "texto": "Lee o escucha algo sobre fondos indexados o letras del Tesoro, sin prisa por decidir nada."
+          },
+          "3": {
+            "titulo": "Comparar las facturas fijas",
+            "texto": "Compara lo que pagas de luz, teléfono o seguros con otras ofertas: cambiar una sola puede ahorrar bastante al año."
+          },
+          "4": {
+            "titulo": "Vacaciones con presupuesto",
+            "texto": "Decide antes de salir cuánto quieres gastar en las vacaciones; disfrutarás más sin sustos a la vuelta."
+          }
+        }
       }
     }
   },
@@ -1315,6 +1371,10 @@
       "espiritualidad": {
         "place": "Ej.: El mirador al amanecer",
         "plan": "Ej.: Yoga de los martes"
+      },
+      "economia": {
+        "place": "Ej.: La biblioteca (libros y cursos gratis)",
+        "plan": "Ej.: Repasar las cuentas el día 1"
       }
     }
   },
@@ -1370,10 +1430,10 @@
   },
   "explorar": {
     "titulo": "Para explorar",
-    "intro": "Qué es cada cosa y cómo suele ser, por si sientes curiosidad. Todas las creencias tienen sitio; no recomendamos ninguna en concreto.",
     "avisos": {
       "notTherapy": "No hay pruebas de que cure ni trate nada. Puede interesarte como experiencia, pero no sustituye a un médico ni a un psicólogo: no dejes nunca un tratamiento por esto.",
-      "goSlow": "Puede ser intenso. Ve poco a poco y, si tienes algún problema de salud, hay un embarazo o estás pasando por un mal momento, consulta antes con un profesional."
+      "goSlow": "Puede ser intenso. Ve poco a poco y, si tienes algún problema de salud, hay un embarazo o estás pasando por un mal momento, consulta antes con un profesional.",
+      "highRisk": "Riesgo muy alto: su precio puede caer más de la mitad en poco tiempo, y no lo cubre ningún fondo de garantía. Desconfía de las promesas de ganancias rápidas: es la forma más común de estafa."
     },
     "temas": {
       "meditation": {
@@ -1410,7 +1470,49 @@
         "titulo": "Constelaciones familiares",
         "que": "Una dinámica, normalmente en grupo, en la que otras personas representan a tu familia para mirar un tema desde fuera.",
         "como": "Quien guía coloca a los participantes y se comenta lo que aparece. Puede remover emociones fuertes, y lo que salga es una interpretación, no un hecho sobre tu familia. Si lo que quieres es trabajar algo que te duele, un psicólogo colegiado es mejor sitio."
+      },
+      "deposits": {
+        "titulo": "Depósitos y cuentas remuneradas",
+        "que": "Dejas el dinero en un banco a cambio de un interés fijo.",
+        "como": "Riesgo: muy bajo; en la UE, el fondo de garantía cubre hasta 100.000 € por persona y banco. Rendimiento: suele quedar cerca de la inflación, a veces por debajo. Liquidez: la cuenta, cuando quieras; el depósito, al vencer (sacarlo antes suele tener penalización). Coste: normalmente ninguno. Es el sitio habitual del colchón para imprevistos."
+      },
+      "treasuryBills": {
+        "titulo": "Letras del Tesoro",
+        "que": "Le prestas dinero al Estado de 3 a 12 meses.",
+        "como": "Riesgo: muy bajo. Rendimiento: depende de los tipos de interés del momento; mira el último en la web del Tesoro Público. Liquidez: el dinero queda hasta el vencimiento (venderlas antes es posible, pero puede dar alguna pérdida). Coste: sin comisiones si las compras directamente en el Tesoro; los bancos pueden cobrar."
+      },
+      "bonds": {
+        "titulo": "Renta fija y fondos de bonos",
+        "que": "Prestas dinero a Estados o empresas a cambio de un interés, directamente o con un fondo.",
+        "como": "Riesgo: bajo o medio; más cuanto más largo es el plazo o menos solvente quien pide el dinero. Liquidez: los fondos se venden en pocos días. Coste: en fondos, entre el 0,1 % y el 1 % al año. Mezclada con bolsa, suaviza las caídas."
+      },
+      "indexFunds": {
+        "titulo": "Fondos indexados",
+        "que": "Copian un índice entero (cientos o miles de empresas) en vez de elegir unas pocas.",
+        "como": "Riesgo: medio o alto según el índice; en un año malo pueden bajar un 30 % o más, así que se suelen pensar a 10 años o más. Liquidez: se venden en pocos días. Coste: bajo, del 0,1 % al 0,5 % al año, frente al 1-2 % de muchos fondos que intentan batir al mercado. En España, pasar de un fondo a otro no paga impuestos hasta que vendes (traspaso)."
+      },
+      "sp500": {
+        "titulo": "S&P 500",
+        "que": "Un índice con las 500 empresas más grandes de Estados Unidos; se invierte en él con un fondo o un ETF que lo copia.",
+        "como": "Riesgo: alto a corto plazo (en 2008 cayó cerca de un 40 %) y todo en una sola economía y en dólares. Rendimiento: históricamente, en torno a un 7-10 % al año de media en periodos largos, con años muy malos por medio. Liquidez y coste: como un fondo indexado. Un índice mundial reparte entre más países."
+      },
+      "pensionPlans": {
+        "titulo": "Planes de pensiones",
+        "que": "Ahorro para la jubilación con ventaja fiscal al aportar.",
+        "como": "En España se desgravan hasta 1.500 € al año (más en los planes de empresa). A cambio, el dinero no se saca hasta la jubilación salvo casos concretos (paro de larga duración, enfermedad grave o aportaciones de hace más de 10 años), y al cobrarlo tributa como un sueldo. Coste: muchos cobran entre el 1 % y el 1,5 % al año; los hay indexados más baratos."
+      },
+      "crypto": {
+        "titulo": "Criptomonedas",
+        "que": "Monedas digitales, como bitcoin, sin un banco central detrás.",
+        "como": "Rendimiento: muy variable; ha tenido subidas enormes y caídas de más del 70 %. Liquidez: se venden al momento en una plataforma, pero algunas plataformas han quebrado con el dinero de sus clientes dentro. Coste: comisiones al comprar, al vender y por la custodia. En la UE, las plataformas necesitan autorización (reglamento MiCA): comprueba que la tenga."
       }
+    },
+    "titulos": {
+      "economia": "Inversiones: qué ofrece el mercado"
+    },
+    "intros": {
+      "espiritualidad": "Qué es cada cosa y cómo suele ser, por si sientes curiosidad. Todas las creencias tienen sitio; no recomendamos ninguna en concreto.",
+      "economia": "Qué es cada opción, cuánto riesgo tiene, cuándo puedes sacar el dinero y qué suele costar. Es información, no un consejo: no recomendamos ninguna, y lo que rindió en el pasado no garantiza nada. Antes de invertir, conviene tener un colchón para imprevistos."
     }
   },
   "mediaCategoria": {
@@ -1418,7 +1520,8 @@
     "reproducir": "Reproducir el vídeo",
     "frases": {
       "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?».",
-      "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz."
+      "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.",
+      "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad."
     }
   },
   "cancion": {
@@ -1490,5 +1593,128 @@
     "texto": "No se ha podido mostrar esta pantalla. Lo que ya habías guardado sigue a salvo: recarga la página o vuelve al inicio.",
     "recargar": "Recargar",
     "irInicio": "Ir al inicio"
+  },
+  "finanzas": {
+    "titulo": "Tu dinero",
+    "intro": "Lo que entra, lo que sale, lo que tienes y lo que debes, en una tabla sencilla. Con saberlo ya se decide mejor.",
+    "privado": "Solo nombres y cantidades que escribas tú: nunca números de cuenta ni claves del banco. Solo lo ves tú, no se envía a la IA y se borra con tu cuenta.",
+    "pestanas": {
+      "income": "Ingresos",
+      "expense": "Gastos",
+      "asset": "Lo que tienes",
+      "debt": "Lo que debes",
+      "goal": "Objetivos"
+    },
+    "anadirTitulo": {
+      "income": "Añadir un ingreso",
+      "expense": "Añadir un gasto",
+      "asset": "Añadir algo que tienes",
+      "debt": "Añadir una deuda",
+      "goal": "Añadir un objetivo de ahorro"
+    },
+    "editarTitulo": "Cambiar esta fila",
+    "campos": {
+      "nombre": "Nombre",
+      "cantidad": {
+        "income": "Cantidad",
+        "expense": "Cantidad",
+        "asset": "Valor",
+        "debt": "Pendiente",
+        "goal": "Objetivo"
+      },
+      "periodo": "Cada cuánto",
+      "cuota": "Cuota al mes",
+      "ahorrado": "Ya ahorrado",
+      "fecha": "Para cuándo"
+    },
+    "periodos": {
+      "monthly": "Al mes",
+      "yearly": "Al año"
+    },
+    "porPeriodo": {
+      "monthly": "al mes",
+      "yearly": "al año"
+    },
+    "ejemplos": {
+      "income": "Ej.: Sueldo",
+      "expense": "Ej.: Alquiler",
+      "asset": "Ej.: Ahorros, casa, herencia",
+      "debt": "Ej.: Hipoteca, préstamo del coche",
+      "goal": "Ej.: Colchón para imprevistos"
+    },
+    "anadir": "Añadir",
+    "guardar": "Guardar cambios",
+    "cancelar": "Cancelar",
+    "errores": {
+      "cantidad": "Escribe un nombre y una cantidad, por ejemplo 1.250,50.",
+      "guardar": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "ninguno": {
+      "income": "Todavía no hay ingresos. Empieza por tu sueldo u otro ingreso fijo.",
+      "expense": "Todavía no hay gastos. Empieza por los fijos: casa, luz, teléfono, suscripciones.",
+      "asset": "Nada todavía: ahorros, una casa, un coche, una herencia…",
+      "debt": "Sin deudas apuntadas. Si tienes hipoteca o algún préstamo, añade lo que queda y su cuota.",
+      "goal": "Sin objetivos todavía. Ponle nombre y cantidad a algo que quieras conseguir."
+    },
+    "total": {
+      "income": "Total al mes",
+      "expense": "Total al mes",
+      "asset": "Total",
+      "debt": "Total"
+    },
+    "cuotaDe": "Cuota: {{cantidad}} al mes (cuenta como gasto)",
+    "editar": "Cambiar {{nombre}}",
+    "borrar": "Borrar {{nombre}}",
+    "objetivo": {
+      "conseguido": "¡Conseguido!",
+      "sinMargen": "con lo que te queda al mes no llega todavía",
+      "meses_one": "{{count}} mes más con lo que te queda al mes",
+      "meses_other": "{{count}} meses más con lo que te queda al mes",
+      "progreso": "{{nombre}}: {{porcentaje}} %",
+      "llevas": "Llevas {{ahorrado}} ({{porcentaje}} %)",
+      "para": "para {{fecha}}"
+    },
+    "resumen": {
+      "titulo": "Resumen de cada mes",
+      "ingresos": "Ingresos al mes",
+      "gastos": "Gastos al mes",
+      "gastosDetalle": "Con las cuotas de las deudas",
+      "teQueda": "Te queda al mes",
+      "ahorras": "Ahorras el {{porcentaje}} % de lo que entra",
+      "patrimonio": "Patrimonio neto",
+      "patrimonioDetalle": "Lo que tienes menos lo que debes"
+    },
+    "calculadora": {
+      "titulo": "Calculadora",
+      "intro": "Para ver qué pasa con tu dinero con el tiempo: si lo inviertes o si dejas de pagar algo que no usas.",
+      "modos": {
+        "invest": "Si invierto",
+        "cut": "Si dejo de pagar"
+      },
+      "inicial": "Para empezar",
+      "cadaMes": "Cada mes (opcional)",
+      "deTusGastos": "Elige uno de tus gastos",
+      "dejoDePagar": "Lo que dejo de pagar al mes",
+      "dejoDePagarEjemplo": "Ej.: 50 (dos suscripciones)",
+      "anios": "Durante",
+      "nAnios_one": "{{count}} año",
+      "nAnios_other": "{{count}} años",
+      "rendimiento": "Rendimiento al año",
+      "referencias": {
+        "deposito": "Depósito o letras: ~{{porcentaje}} %",
+        "rentaFija": "Renta fija: ~{{porcentaje}} %",
+        "bolsa": "Bolsa mundial, media histórica: ~{{porcentaje}} %"
+      },
+      "resultados": {
+        "pones": "Lo que pones",
+        "podriaSer": "Podría llegar a",
+        "rendimiento": "De ello, rendimiento",
+        "alAnio": "Ahorras al año",
+        "enAnios_one": "En {{count}} año",
+        "enAnios_other": "En {{count}} años",
+        "invertido": "Si además lo inviertes"
+      },
+      "aviso": "Es una cuenta, no una previsión ni un consejo: la bolsa tiene años malos (un -30 % es posible), y lo que rindió en el pasado no garantiza nada. Desconfía de quien prometa un 20 % al año sin riesgo. Sin contar impuestos, comisiones ni inflación."
+    }
   }
 }

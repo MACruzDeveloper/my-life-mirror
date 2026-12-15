@@ -55,7 +55,7 @@ export function MediaBanner({ media, text }: { media: CategoryMedia; text?: stri
         <Box component="img" src={media.url} alt="" loading="lazy" sx={{ ...fill, objectPosition: media.position }} />
       )}
       {media.kind === "image" && media.aiGenerated && (
-        <Typography variant="caption" sx={{ position: "absolute", top: 8, right: 16, zIndex: 1, color: "common.white", opacity: 0.85 }}>
+        <Typography variant="caption" sx={{ position: "absolute", top: 8, right: 16, zIndex: 1, color: "common.white", opacity: 0.85, textShadow: `0 0 4px ${PALETTE.midnight}, 0 1px 2px ${PALETTE.midnight}` }}>
           {t("landing.imagenIA")}
         </Typography>
       )}

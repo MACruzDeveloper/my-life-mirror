@@ -4,6 +4,7 @@ import { InMemoryEventRepository } from "@modules/agenda/infrastructure/InMemory
 import { InMemoryTripRepository } from "@modules/agenda/infrastructure/InMemoryTripRepository";
 import { InMemoryMilestoneRepository } from "@modules/agenda/infrastructure/InMemoryMilestoneRepository";
 import { InMemoryFavoriteRepository } from "@modules/agenda/infrastructure/InMemoryFavoriteRepository";
+import { InMemoryFinanceRepository } from "@modules/finances/infrastructure/InMemoryFinanceRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryExperienceRepository } from "@modules/assessments/infrastructure/InMemoryExperienceRepository";
@@ -51,6 +52,7 @@ async function setup() {
     tripRepository: new InMemoryTripRepository(),
     milestoneRepository: new InMemoryMilestoneRepository(),
     favoriteRepository: new InMemoryFavoriteRepository(),
+    financeRepository: new InMemoryFinanceRepository(),
     experienceRepository: new InMemoryExperienceRepository(),
     auditRepository,
     registerUser: createRegisterUser(authProvider, updateProfile),

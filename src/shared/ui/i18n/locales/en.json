@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1251,6 +1251,62 @@
             "texto": "Choose a book that makes you think about what matters and read it slowly during your days off."
           }
         }
+      },
+      "economia": {
+        "today": {
+          "1": {
+            "titulo": "Write down today's spending",
+            "texto": "Before bed, write down what you spent today, without judging yourself: just look at where it went."
+          },
+          "2": {
+            "titulo": "Check one subscription",
+            "texto": "Look at one subscription you pay monthly and ask yourself if you used it this month. If not, note it down to cancel."
+          },
+          "3": {
+            "titulo": "Wait a day before buying",
+            "texto": "If you feel like buying something you hadn't planned today, wait until tomorrow. If you still want it, go ahead."
+          },
+          "4": {
+            "titulo": "Cook instead of ordering",
+            "texto": "Make dinner with what you have at home instead of ordering takeaway."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "An hour for your accounts",
+            "texto": "Spend an hour filling in Your money: what comes in, what goes out and what you owe. Just knowing lightens the load."
+          },
+          "2": {
+            "titulo": "A free plan",
+            "texto": "Find a free plan nearby: a museum with free entry, a walk, a market or street music."
+          },
+          "3": {
+            "titulo": "Sell what you don't use",
+            "texto": "Pick three things you no longer use and put them up for sale second-hand."
+          },
+          "4": {
+            "titulo": "Talk about a shared goal",
+            "texto": "Talk with your partner or the people you live with about something you'd like to save for together, without blame: just where you want to get to."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Give a goal a name",
+            "texto": "Give a name, an amount and a date to something you want to achieve, and add it as a goal in Your money."
+          },
+          "2": {
+            "titulo": "Learn the basics of investing",
+            "texto": "Read or listen to something about index funds or treasury bills, with no rush to decide anything."
+          },
+          "3": {
+            "titulo": "Compare your fixed bills",
+            "texto": "Compare what you pay for energy, phone or insurance with other offers: switching just one can save quite a bit a year."
+          },
+          "4": {
+            "titulo": "Holidays on a budget",
+            "texto": "Decide before you leave how much you want to spend on the holidays; you'll enjoy it more with no surprises when you get back."
+          }
+        }
       }
     }
   },
@@ -1315,6 +1371,10 @@
       "espiritualidad": {
         "place": "E.g. The viewpoint at sunrise",
         "plan": "E.g. Tuesday yoga"
+      },
+      "economia": {
+        "place": "E.g.: The library (free books and courses)",
+        "plan": "E.g.: Go over the accounts on the 1st"
       }
     }
   },
@@ -1370,10 +1430,10 @@
   },
   "explorar": {
     "titulo": "To explore",
-    "intro": "What each thing is and what it's usually like, in case you're curious. Every belief has a place here; we don't recommend any in particular.",
     "avisos": {
       "notTherapy": "There is no evidence that it cures or treats anything. You may find it interesting as an experience, but it doesn't replace a doctor or a psychologist: never stop a treatment because of it.",
-      "goSlow": "It can be intense. Take it slowly and, if you have a health problem, there's a pregnancy or you're going through a hard time, check with a professional first."
+      "goSlow": "It can be intense. Take it slowly and, if you have a health problem, there's a pregnancy or you're going through a hard time, check with a professional first.",
+      "highRisk": "Very high risk: its price can fall by more than half in a short time, and no guarantee scheme covers it. Be wary of promises of quick gains: they're the most common form of scam."
     },
     "temas": {
       "meditation": {
@@ -1410,7 +1470,49 @@
         "titulo": "Family constellations",
         "que": "An exercise, usually in a group, in which other people stand in for your family so you can look at an issue from outside.",
         "como": "The facilitator places the participants and what comes up is discussed. It can stir strong emotions, and whatever appears is an interpretation, not a fact about your family. If you want to work on something that hurts, a registered psychologist is a better place."
+      },
+      "deposits": {
+        "titulo": "Deposits and savings accounts",
+        "que": "You leave money in a bank in exchange for a fixed interest rate.",
+        "como": "Risk: very low; in the EU, the deposit guarantee covers up to €100,000 per person and bank. Return: usually close to inflation, sometimes below. Access: the account, whenever you want; a fixed-term deposit, when it matures (taking it out early usually carries a penalty). Cost: usually none. It's the usual home for an emergency fund."
+      },
+      "treasuryBills": {
+        "titulo": "Treasury bills",
+        "que": "You lend money to the government for 3 to 12 months.",
+        "como": "Risk: very low. Return: depends on current interest rates; check the latest on the treasury's website. Access: the money stays until maturity (selling early is possible, but may mean a small loss). Cost: no fees if you buy directly from the treasury; banks may charge."
+      },
+      "bonds": {
+        "titulo": "Bonds and bond funds",
+        "que": "You lend money to governments or companies for interest, directly or through a fund.",
+        "como": "Risk: low or medium; higher the longer the term or the less solvent the borrower. Access: funds can be sold within a few days. Cost: funds charge between 0.1% and 1% a year. Mixed with stocks, they soften falls."
+      },
+      "indexFunds": {
+        "titulo": "Index funds",
+        "que": "They copy a whole index (hundreds or thousands of companies) instead of picking a few.",
+        "como": "Risk: medium or high depending on the index; in a bad year they can fall 30% or more, so they're usually thought of over 10 years or more. Access: they can be sold within a few days. Cost: low, 0.1% to 0.5% a year, compared with 1-2% for many funds trying to beat the market. In Spain, switching from one fund to another isn't taxed until you sell."
+      },
+      "sp500": {
+        "titulo": "S&P 500",
+        "que": "An index of the 500 largest US companies; you invest in it through a fund or an ETF that copies it.",
+        "como": "Risk: high in the short term (it fell nearly 40% in 2008), all in one economy and in dollars. Return: historically around 7-10% a year on average over long periods, with very bad years in between. Access and cost: like an index fund. A global index spreads across more countries."
+      },
+      "pensionPlans": {
+        "titulo": "Pension plans",
+        "que": "Retirement savings with a tax advantage when you pay in.",
+        "como": "In Spain, up to €1,500 a year is tax-deductible (more in company plans). In exchange, the money stays until retirement except in specific cases (long-term unemployment, serious illness or contributions older than 10 years), and it's taxed like a salary when you take it out. Cost: many charge 1% to 1.5% a year; cheaper index-based ones exist."
+      },
+      "crypto": {
+        "titulo": "Cryptocurrencies",
+        "que": "Digital currencies, like bitcoin, with no central bank behind them.",
+        "como": "Return: very volatile; there have been huge rises and falls of more than 70%. Access: they can be sold instantly on a platform, but some platforms have gone bust with their customers' money inside. Cost: fees to buy, sell and hold them. In the EU, platforms need authorisation (the MiCA regulation): check that yours has it."
       }
+    },
+    "titulos": {
+      "economia": "Investing: what's on offer"
+    },
+    "intros": {
+      "espiritualidad": "What each thing is and what it's usually like, in case you're curious. Every belief has a place here; we don't recommend any in particular.",
+      "economia": "What each option is, how risky it is, when you can take your money out and what it usually costs. It's information, not advice: we don't recommend any of them, and past returns guarantee nothing. Before investing, it helps to have an emergency fund."
     }
   },
   "mediaCategoria": {
@@ -1418,7 +1520,8 @@
     "reproducir": "Play the video",
     "frases": {
       "vidaSocial": "Good times start with “how are you?”.",
-      "espiritualidad": "Only you can release all your energy and discover what you're capable of."
+      "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
+      "economia": "Money isn't everything, but deciding where it goes gives you freedom."
     }
   },
   "cancion": {
@@ -1490,5 +1593,128 @@
     "texto": "This screen could not be shown. Everything you had already saved is safe: reload the page or go back to the start.",
     "recargar": "Reload",
     "irInicio": "Go to the start"
+  },
+  "finanzas": {
+    "titulo": "Your money",
+    "intro": "What comes in, what goes out, what you own and what you owe, in one simple table. Just knowing it helps you decide better.",
+    "privado": "Only names and amounts you write: never account numbers or bank passwords. Only you can see it, it isn't sent to the AI and it's deleted with your account.",
+    "pestanas": {
+      "income": "Income",
+      "expense": "Expenses",
+      "asset": "What you own",
+      "debt": "What you owe",
+      "goal": "Goals"
+    },
+    "anadirTitulo": {
+      "income": "Add income",
+      "expense": "Add an expense",
+      "asset": "Add something you own",
+      "debt": "Add a debt",
+      "goal": "Add a savings goal"
+    },
+    "editarTitulo": "Change this row",
+    "campos": {
+      "nombre": "Name",
+      "cantidad": {
+        "income": "Amount",
+        "expense": "Amount",
+        "asset": "Value",
+        "debt": "Still owed",
+        "goal": "Target"
+      },
+      "periodo": "How often",
+      "cuota": "Monthly payment",
+      "ahorrado": "Saved so far",
+      "fecha": "By when"
+    },
+    "periodos": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "porPeriodo": {
+      "monthly": "a month",
+      "yearly": "a year"
+    },
+    "ejemplos": {
+      "income": "E.g.: Salary",
+      "expense": "E.g.: Rent",
+      "asset": "E.g.: Savings, home, inheritance",
+      "debt": "E.g.: Mortgage, car loan",
+      "goal": "E.g.: Emergency fund"
+    },
+    "anadir": "Add",
+    "guardar": "Save changes",
+    "cancelar": "Cancel",
+    "errores": {
+      "cantidad": "Write a name and an amount, for example 1,250.50.",
+      "guardar": "It couldn't be saved. Please try again."
+    },
+    "ninguno": {
+      "income": "No income yet. Start with your salary or another regular income.",
+      "expense": "No expenses yet. Start with the fixed ones: housing, energy, phone, subscriptions.",
+      "asset": "Nothing yet: savings, a home, a car, an inheritance…",
+      "debt": "No debts added. If you have a mortgage or a loan, add what's left and its monthly payment.",
+      "goal": "No goals yet. Give a name and an amount to something you'd like to achieve."
+    },
+    "total": {
+      "income": "Monthly total",
+      "expense": "Monthly total",
+      "asset": "Total",
+      "debt": "Total"
+    },
+    "cuotaDe": "Payment: {{cantidad}} a month (counts as an expense)",
+    "editar": "Change {{nombre}}",
+    "borrar": "Delete {{nombre}}",
+    "objetivo": {
+      "conseguido": "Done!",
+      "sinMargen": "what you have left each month isn't enough yet",
+      "meses_one": "{{count}} more month with what you have left each month",
+      "meses_other": "{{count}} more months with what you have left each month",
+      "progreso": "{{nombre}}: {{porcentaje}}%",
+      "llevas": "{{ahorrado}} saved ({{porcentaje}}%)",
+      "para": "by {{fecha}}"
+    },
+    "resumen": {
+      "titulo": "Monthly summary",
+      "ingresos": "Monthly income",
+      "gastos": "Monthly expenses",
+      "gastosDetalle": "Including debt payments",
+      "teQueda": "Left each month",
+      "ahorras": "You save {{porcentaje}}% of what comes in",
+      "patrimonio": "Net worth",
+      "patrimonioDetalle": "What you own minus what you owe"
+    },
+    "calculadora": {
+      "titulo": "Calculator",
+      "intro": "To see what happens to your money over time: if you invest it, or if you stop paying for something you don't use.",
+      "modos": {
+        "invest": "If I invest",
+        "cut": "If I stop paying"
+      },
+      "inicial": "To start with",
+      "cadaMes": "Every month (optional)",
+      "deTusGastos": "Pick one of your expenses",
+      "dejoDePagar": "What I stop paying each month",
+      "dejoDePagarEjemplo": "E.g.: 50 (two subscriptions)",
+      "anios": "For",
+      "nAnios_one": "{{count}} year",
+      "nAnios_other": "{{count}} years",
+      "rendimiento": "Yearly return",
+      "referencias": {
+        "deposito": "Deposit or bills: ~{{porcentaje}}%",
+        "rentaFija": "Bonds: ~{{porcentaje}}%",
+        "bolsa": "Global stocks, historical average: ~{{porcentaje}}%"
+      },
+      "resultados": {
+        "pones": "What you put in",
+        "podriaSer": "It could reach",
+        "rendimiento": "Of which, return",
+        "alAnio": "You save each year",
+        "enAnios_one": "In {{count}} year",
+        "enAnios_other": "In {{count}} years",
+        "invertido": "If you also invest it"
+      },
+      "aviso": "It's a calculation, not a forecast or advice: stock markets have bad years (-30% is possible), and past returns guarantee nothing. Be wary of anyone promising 20% a year with no risk. Taxes, fees and inflation aren't included."
+    }
   }
 }

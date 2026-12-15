@@ -9,14 +9,17 @@ import { useTranslation } from "react-i18next";
 import { exploreTopicsFor } from "@modules/categories/domain/exploreTopics";
 import { LandingSection } from "./LandingSection";
 
-/** RF-49: qué es cada cosa y cómo suele ser, para quien tenga curiosidad. Informa: no recomienda ni promete nada. Sin temas, no ocupa sitio. */
+/**
+ * RF-49: qué es cada cosa y cómo suele ser, para quien tenga curiosidad. Informa: no recomienda ni promete nada. Sin temas, no ocupa sitio.
+ * Cada página, con su introducción; el título, el común salvo que la página tenga el suyo (Finanzas: las inversiones).
+ */
 export function ExploreSection({ categoryKey }: { categoryKey: string }) {
   const { t } = useTranslation();
   const topics = exploreTopicsFor(categoryKey);
   if (topics.length === 0) return null;
 
   return (
-    <LandingSection icon={ExploreOutlinedIcon} title={t("explorar.titulo")} intro={t("explorar.intro")}>
+    <LandingSection icon={ExploreOutlinedIcon} title={t(`explorar.titulos.${categoryKey}`, { defaultValue: t("explorar.titulo") })} intro={t(`explorar.intros.${categoryKey}`)}>
       <Box sx={{ border: 1, borderColor: "divider" }}>
         {topics.map(({ key, notice }) => (
           <Accordion key={key} disableGutters elevation={0} square>

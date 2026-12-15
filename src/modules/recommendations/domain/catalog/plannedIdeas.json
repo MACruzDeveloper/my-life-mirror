@@ -22,5 +22,17 @@
   {"key": "espiritualidad.holidays.1", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa", "cambiosDeRutina"]},
   {"key": "espiritualidad.holidays.2", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa", "actividadesEnGrupo", "cambiosDeRutina"]},
   {"key": "espiritualidad.holidays.3", "category": "espiritualidad", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
-  {"key": "espiritualidad.holidays.4", "category": "espiritualidad", "moment": "holidays", "clashesWith": []}
+  {"key": "espiritualidad.holidays.4", "category": "espiritualidad", "moment": "holidays", "clashesWith": []},
+  {"key": "economia.today.1", "category": "economia", "moment": "today", "clashesWith": ["apuntarYRegistrar", "mirarMisCuentas"]},
+  {"key": "economia.today.2", "category": "economia", "moment": "today", "clashesWith": ["mirarMisCuentas"]},
+  {"key": "economia.today.3", "category": "economia", "moment": "today", "clashesWith": []},
+  {"key": "economia.today.4", "category": "economia", "moment": "today", "clashesWith": []},
+  {"key": "economia.weekend.1", "category": "economia", "moment": "weekend", "clashesWith": ["mirarMisCuentas", "apuntarYRegistrar", "pocoTiempoLibre"]},
+  {"key": "economia.weekend.2", "category": "economia", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "economia.weekend.3", "category": "economia", "moment": "weekend", "clashesWith": []},
+  {"key": "economia.weekend.4", "category": "economia", "moment": "weekend", "clashesWith": ["hablarDeLoQueSiento"]},
+  {"key": "economia.holidays.1", "category": "economia", "moment": "holidays", "clashesWith": ["mirarMisCuentas"]},
+  {"key": "economia.holidays.2", "category": "economia", "moment": "holidays", "clashesWith": []},
+  {"key": "economia.holidays.3", "category": "economia", "moment": "holidays", "clashesWith": ["mirarMisCuentas", "llamarPorTelefono"]},
+  {"key": "economia.holidays.4", "category": "economia", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]}
 ]
