@@ -3,12 +3,13 @@ import events from "#shared/infrastructure/http/handlers/agenda/events.js";
 import favorites from "#shared/infrastructure/http/handlers/agenda/favorites.js";
 import finances from "#shared/infrastructure/http/handlers/agenda/finances.js";
 import learning from "#shared/infrastructure/http/handlers/agenda/learning.js";
+import sport from "#shared/infrastructure/http/handlers/agenda/sport.js";
 import milestones from "#shared/infrastructure/http/handlers/agenda/milestones.js";
 import trips from "#shared/infrastructure/http/handlers/agenda/trips.js";
 
 /**
- * Función serverless de `/api/agenda/events` (RF-48), `/api/agenda/trips`, `/api/agenda/milestones` `/api/agenda/favorites` (RF-49, los viajes, los hitos y los favoritos: son recuerdos de la persona, como sus eventos) y `/api/agenda/finances` y `/api/agenda/learning` (RF-49, Tu dinero de Finanzas y los retos de Formación: no son agenda, pero no caben más funciones). Es la duodécima: el plan
+ * Función serverless de `/api/agenda/events` (RF-48), `/api/agenda/trips`, `/api/agenda/milestones` `/api/agenda/favorites` (RF-49, los viajes, los hitos y los favoritos: son recuerdos de la persona, como sus eventos) y `/api/agenda/finances`, `/api/agenda/learning` y `/api/agenda/sport` (RF-49, Tu dinero de Finanzas, los retos de Formación y el punto de partida de Deporte: no son agenda, pero no caben más funciones). Es la duodécima: el plan
  * Hobby no admite más, así que cualquier acción nueva de la agenda va aquí, y
  * una capacidad nueva tendría que compartir función con otra (ver createRouter).
  */
-export default createRouter("/api/agenda/", { events, trips, milestones, favorites, finances, learning });
+export default createRouter("/api/agenda/", { events, trips, milestones, favorites, finances, learning, sport });

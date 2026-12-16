@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1363,6 +1363,62 @@
             "texto": "Look at which courses, enrolments or exams open after the holidays and note down the dates."
           }
         }
+      },
+      "deporte": {
+        "today": {
+          "1": {
+            "titulo": "A ten-minute walk",
+            "texto": "Go for a brisk ten-minute walk, even just around the block. It counts, a lot."
+          },
+          "2": {
+            "titulo": "Stretch before bed",
+            "texto": "Five minutes of gentle stretching at home: neck, back and legs, without forcing."
+          },
+          "3": {
+            "titulo": "Stairs instead of the lift",
+            "texto": "Today, take every flight of stairs you come across, at your own pace."
+          },
+          "4": {
+            "titulo": "One song, get moving",
+            "texto": "Put on a song you like and move until it ends. No worrying about how it looks."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "A trial class",
+            "texto": "Many gyms and clubs offer a free trial class. Pick one from the list and ask."
+          },
+          "2": {
+            "titulo": "A short trail",
+            "texto": "Find an easy hiking trail near home, one or two hours long."
+          },
+          "3": {
+            "titulo": "An easy bike ride",
+            "texto": "Grab a bike (yours, rented or shared) and go for a relaxed ride somewhere flat."
+          },
+          "4": {
+            "titulo": "Move with someone",
+            "texto": "Suggest a game, a long walk or a class together to someone: it's easier that way."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Try a new sport",
+            "texto": "Use the time to try something you wouldn't do at home: paddleboarding, kayaking, climbing…"
+          },
+          "2": {
+            "titulo": "Swim in the sea or a pool",
+            "texto": "A few lengths or an unhurried swim, early in the morning or at sunset."
+          },
+          "3": {
+            "titulo": "Explore on foot",
+            "texto": "Walk around wherever you are: it's exercise and you get to know it better."
+          },
+          "4": {
+            "titulo": "Find where to sign up after",
+            "texto": "Look up classes or groups near home and note when they start."
+          }
+        }
       }
     }
   },
@@ -1435,6 +1491,10 @@
       "formacion": {
         "place": "E.g.: The official language school",
         "plan": "E.g.: Study for an hour on Tuesdays"
+      },
+      "deporte": {
+        "place": "E.g.: The public pool",
+        "plan": "E.g.: Walk with Ana on Tuesdays"
       }
     }
   },
@@ -1619,7 +1679,8 @@
       "vidaSocial": "Good times start with “how are you?”.",
       "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
       "economia": "Money isn't everything, but deciding where it goes gives you freedom.",
-      "formacion": "You don't need to know everything: just learn something every day."
+      "formacion": "You don't need to know everything: just learn something every day.",
+      "deporte": "You don't have to be fast or strong: you just have to start."
     }
   },
   "cancion": {
@@ -2042,6 +2103,212 @@
           "titulo": "An instrument or an art",
           "texto": "Painting, pottery, music or photography: learning something new keeps your mind active, and you make friends."
         }
+      }
+    }
+  },
+  "deporte": {
+    "titulo": "Find your sport",
+    "intro": "Any movement counts, and you don't need to start hard. Tell us where you're starting from and we'll show you what fits best first.",
+    "partida": {
+      "titulo": "Where you're starting from",
+      "actual": {
+        "pregunta": "Do you exercise now?",
+        "none": "Not at all",
+        "sometimes": "Now and then",
+        "routine": "Regularly"
+      },
+      "dias": {
+        "pregunta": "How many days a week could you?",
+        "1": "1",
+        "2": "2",
+        "3": "3 or more"
+      },
+      "compania": {
+        "pregunta": "How do you prefer it?",
+        "group": "In a group",
+        "solo": "On my own",
+        "any": "Either"
+      },
+      "intensidad": {
+        "pregunta": "What are you looking for?",
+        "gentle": "Something gentle, easy on the back and joints",
+        "moderate": "Moderate",
+        "intense": "Intense"
+      },
+      "guardar": "Save",
+      "cambiar": "Change",
+      "cancelar": "Cancel",
+      "resumen": "{{actual}} · {{dias}} days a week · {{compania}} · {{intensidad}}",
+      "error": "It couldn't be saved. Please try again.",
+      "privado": "Only you can see this and it's only used to order the list: it isn't sent to the AI or shared."
+    },
+    "aviso": "If you have pain, an injury or haven't moved much in a long time, check with a health professional first.",
+    "filtros": {
+      "etiqueta": "Filter sports",
+      "todos": "All",
+      "group": "In a group",
+      "solo": "On your own",
+      "water": "In the water",
+      "outdoor": "Outdoors",
+      "home": "At home",
+      "adapted": "Adapted sport"
+    },
+    "adaptadoInfo": "Many clubs and federations have adapted sport groups. Ask at your local sports centre or council.",
+    "rasgos": {
+      "group": "In a group",
+      "solo": "Individual",
+      "both": "Solo or in a group",
+      "impacto": {
+        "low": "Low impact",
+        "medium": "Medium impact",
+        "high": "High impact"
+      },
+      "adaptado": "Adapted version too"
+    },
+    "encaja": "Fits what you're looking for",
+    "verTodos": "See all ({{count}})",
+    "verMenos": "See less",
+    "ninguno": "No sports with this filter.",
+    "deportes": {
+      "swimming": {
+        "nombre": "Swimming",
+        "empezar": "Start with 20 minutes at your own pace, stopping whenever you need. Many public pools run adult classes for every level."
+      },
+      "aquagym": {
+        "nombre": "Aqua aerobics",
+        "empezar": "A class in the water, with music and in a group: the water supports your body and you don't need to be a strong swimmer."
+      },
+      "walking": {
+        "nombre": "Brisk walking",
+        "empezar": "The easiest way to start: 20 or 30 minutes at a good pace, two or three days a week. All you need is comfortable shoes."
+      },
+      "nordicWalking": {
+        "nombre": "Nordic walking",
+        "empezar": "Walking with poles also works your arms and back. Groups and clubs often lend you poles on the first day."
+      },
+      "hiking": {
+        "nombre": "Hiking",
+        "empezar": "Pick a short, waymarked route of two or three hours at most. Hiking clubs organise outings for every level."
+      },
+      "yoga": {
+        "nombre": "Yoga",
+        "empezar": "Try a beginners' or gentle class. Tell the teacher about any discomfort and don't force any pose."
+      },
+      "pilates": {
+        "nombre": "Pilates",
+        "empezar": "It works your posture and core strength, with no jumping. Start in small groups, where you get more correction."
+      },
+      "taiChi": {
+        "nombre": "Tai chi",
+        "empezar": "Slow, gentle movements, often outdoors and in a group. You can learn it at any age."
+      },
+      "cycling": {
+        "nombre": "Cycling",
+        "empezar": "Start on flat paths or cycle lanes, 30 or 40 minutes. Check that the saddle is at the right height."
+      },
+      "indoorCycling": {
+        "nombre": "Indoor cycling",
+        "empezar": "Stationary bike classes with music, in a group. You can set the resistance: go easy in your first one."
+      },
+      "tableTennis": {
+        "nombre": "Table tennis",
+        "empezar": "Fun from day one and easy to play with anyone. Many community centres have tables."
+      },
+      "golf": {
+        "nombre": "Golf",
+        "empezar": "You walk a lot without noticing. Many courses offer beginner lessons with equipment included."
+      },
+      "petanque": {
+        "nombre": "Pétanque",
+        "empezar": "Outdoors, in a group and for any age. All you need is a park with a court and someone to play with."
+      },
+      "rowing": {
+        "nombre": "Rowing",
+        "empezar": "Done as a team at clubs, which usually run courses for beginners. A great full-body workout."
+      },
+      "kayaking": {
+        "nombre": "Kayaking",
+        "empezar": "Start with a guided trip on calm water. Clubs rent out the equipment."
+      },
+      "paddleSurf": {
+        "nombre": "Stand-up paddleboarding",
+        "empezar": "Standing on a board on calm water: balance and calm. One lesson is enough to get going."
+      },
+      "dance": {
+        "nombre": "Dance",
+        "empezar": "Salsa, bachata, street dance or swing: you learn to move while having fun. You don't need a partner to sign up."
+      },
+      "strength": {
+        "nombre": "Strength training",
+        "empezar": "Ask someone to show you the technique before adding weight. Two days a week is enough to start."
+      },
+      "functionalTraining": {
+        "nombre": "Functional training",
+        "empezar": "Bodyweight exercises in a group, often in parks. Everyone adjusts the intensity."
+      },
+      "tennis": {
+        "nombre": "Tennis",
+        "empezar": "A beginner lesson saves you bad habits from the start. Public courts can be rented by the hour."
+      },
+      "padel": {
+        "nombre": "Padel",
+        "empezar": "Quick to learn and always played with three others. Many clubs organise matches by level."
+      },
+      "badminton": {
+        "nombre": "Badminton",
+        "empezar": "Faster than it looks and easy to start. It's played on indoor courts at sports centres."
+      },
+      "volleyball": {
+        "nombre": "Volleyball",
+        "empezar": "Indoors or on the beach, always as a team. There are leagues for adult beginners."
+      },
+      "skating": {
+        "nombre": "Skating",
+        "empezar": "Start with protective gear on flat ground. Some schools run adult classes."
+      },
+      "climbing": {
+        "nombre": "Climbing",
+        "empezar": "Start at a climbing wall with an intro class: they teach you how to belay and how to fall."
+      },
+      "surfing": {
+        "nombre": "Surfing",
+        "empezar": "A surf school with an instructor is the safe way to start, on a soft board and small waves."
+      },
+      "skiing": {
+        "nombre": "Skiing",
+        "empezar": "A few lessons on the first day make all the difference. Resorts offer beginner courses with equipment."
+      },
+      "martialArts": {
+        "nombre": "Martial arts",
+        "empezar": "Judo, karate, taekwondo or kung fu: discipline and technique before strength. Many schools let you try a class."
+      },
+      "boxing": {
+        "nombre": "Fitness boxing",
+        "empezar": "No sparring: technique, bag work and skipping. A great release, and a full workout."
+      },
+      "running": {
+        "nombre": "Running",
+        "empezar": "Alternate walking and running (say, 1 minute running and 2 walking) and build up little by little."
+      },
+      "hiit": {
+        "nombre": "High-intensity interval training",
+        "empezar": "Short, very intense intervals with rests. Best once you have some base fitness, with someone correcting your technique."
+      },
+      "football": {
+        "nombre": "Football",
+        "empezar": "Five or seven-a-side with friends or in amateur leagues. Warm up well before every match."
+      },
+      "basketball": {
+        "nombre": "Basketball",
+        "empezar": "A game at your local court or in an adult league. The key is finding a group."
+      },
+      "handball": {
+        "nombre": "Handball",
+        "empezar": "Fast-paced and team-based. Some clubs have veterans' and beginners' teams."
+      },
+      "rugby": {
+        "nombre": "Rugby",
+        "empezar": "Many clubs have teams for adult beginners, and non-contact versions (touch rugby)."
       }
     }
   }

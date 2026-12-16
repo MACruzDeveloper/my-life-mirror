@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Deporte, la página completa)
+
+- Deporte tiene los bloques comunes, con sus 12 ideas, su frase, y tres vídeos y tres podcasts por idioma (con testimonios de gente que empezó tarde), además de sus hitos y un bloque nuevo:
+  - **Encuentra tu deporte:** tu punto de partida (si haces deporte, cuántos días, en grupo o por tu cuenta y qué buscas) y 35 deportes ordenados por tus respuestas y tu edad, sin quitar ninguno, con filtros y deporte adaptado. Son preferencias, nunca datos de salud; privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0041_deporte.sql`.
+
 ### Añadido (RF-49: Formación, la página completa)
 
 - Formación tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:

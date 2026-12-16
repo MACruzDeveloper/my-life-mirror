@@ -22,6 +22,7 @@ import { MoneySection } from "@modules/finances/ui/MoneySection";
 import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
 import { LearningGoalsSection } from "@modules/learning/ui/LearningGoalsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
+import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
 import { MeditateNow } from "./landing/MeditateNow";
 import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
@@ -175,6 +176,8 @@ export function CategoryPage() {
     {key === "economia" && <MoneySection />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
+    {/* En Deporte, encontrar el deporte va antes que los hitos. */}
+    {key === "deporte" && <SportFinderSection />}
     {/* Los hitos: en Aventura, después de los viajes; en Deporte, lo propio de la página. Las demás no tienen. */}
     {isMilestoneCategory(key) && (
       <Box sx={{ py: SECTION_SPACING }}>

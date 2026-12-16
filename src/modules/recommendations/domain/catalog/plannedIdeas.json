@@ -46,5 +46,17 @@
   {"key": "formacion.holidays.1", "category": "formacion", "moment": "holidays", "clashesWith": ["actividadesEnGrupo", "darElPrimerPaso"]},
   {"key": "formacion.holidays.2", "category": "formacion", "moment": "holidays", "clashesWith": []},
   {"key": "formacion.holidays.3", "category": "formacion", "moment": "holidays", "clashesWith": ["darElPrimerPaso"]},
-  {"key": "formacion.holidays.4", "category": "formacion", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]}
+  {"key": "formacion.holidays.4", "category": "formacion", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "deporte.today.1", "category": "deporte", "moment": "today", "clashesWith": []},
+  {"key": "deporte.today.2", "category": "deporte", "moment": "today", "clashesWith": []},
+  {"key": "deporte.today.3", "category": "deporte", "moment": "today", "clashesWith": []},
+  {"key": "deporte.today.4", "category": "deporte", "moment": "today", "clashesWith": []},
+  {"key": "deporte.weekend.1", "category": "deporte", "moment": "weekend", "clashesWith": ["darElPrimerPaso", "actividadesEnGrupo"]},
+  {"key": "deporte.weekend.2", "category": "deporte", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "deporte.weekend.3", "category": "deporte", "moment": "weekend", "clashesWith": []},
+  {"key": "deporte.weekend.4", "category": "deporte", "moment": "weekend", "clashesWith": ["actividadesEnGrupo", "darElPrimerPaso"]},
+  {"key": "deporte.holidays.1", "category": "deporte", "moment": "holidays", "clashesWith": ["darElPrimerPaso"]},
+  {"key": "deporte.holidays.2", "category": "deporte", "moment": "holidays", "clashesWith": []},
+  {"key": "deporte.holidays.3", "category": "deporte", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
+  {"key": "deporte.holidays.4", "category": "deporte", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]}
 ]

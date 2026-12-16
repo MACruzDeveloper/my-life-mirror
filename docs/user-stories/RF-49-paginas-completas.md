@@ -61,6 +61,16 @@ Clave `formacion`, no sensible. Los retos van lo primero, justo debajo de la cab
 - **Caminos para formarte** (el bloque "Para explorar"): carrera, acceso para mayores de 25, 40 y 45, FP, oposiciones, certificados de idiomas, cursos gratis en línea y becas. Duración, coste y requisitos en España; ninguno mejor que otro, y para cualquier edad.
 - Sin canción. Frase: «No hace falta saberlo todo: basta con aprender algo cada día.» Imagen: una clase en una academia moderna e informal, con madera y plantas, alumnos jóvenes y una profesora ante una pizarra: «¿Cómo aprende una IA?».
 
+## Deporte
+
+Clave `deporte`, no sensible. Encontrar un deporte va lo primero, antes de los hitos (que ya tenía). El caso que lo inspiró: 38 años, sin rutina, le suele doler la espalda y no sabe qué elegir.
+
+- **Tu punto de partida** (módulo `sport`, tabla `sport_profiles`, `/api/agenda/sport` porque no caben más funciones): si hace deporte (nada, de vez en cuando, con rutina), cuántos días podría (1, 2, 3 o más), en grupo o por su cuenta, y qué busca (algo suave que cuide espalda y articulaciones, moderado, intenso). Son preferencias, no datos de salud: nunca se pregunta por una dolencia ni por una discapacidad. Privado, fuera de la IA, en la exportación y el borrado.
+- **Encuentra tu deporte:** 35 deportes (`sport/domain/catalog/sports.json`) con su icono, en grupo o individual, impacto, dónde se practica, si hay versión adaptada y cómo empezar sin agobio. Ordenados por las respuestas y la edad del perfil (desde los 55, primero lo de bajo impacto), **sin quitar ninguno**; los tres primeros, "Encaja con lo que buscas". Filtros: en grupo, por tu cuenta, en el agua, al aire libre, en casa y deporte adaptado (cualquiera puede pulsarlo; no se pregunta a nadie si tiene una discapacidad).
+- Nunca un consejo médico: un aviso neutro para quien tenga dolor, una lesión o lleve tiempo sin moverse. Sin rachas, calorías ni peso; "cualquier movimiento cuenta".
+- Testimonios reales, no inventados: vídeos de gente que empezó tarde o sin ganas, y lo que comparten otras personas en la comunidad.
+- Canción con energía: "House I Aquabeat" (FreePD, CC0). Frase: «No tienes que ser rápido ni fuerte: solo empezar.» Vídeo: una clase de estiramientos en grupo (Pexels, uso comercial sin atribución), en bucle y sin sonido.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -99,3 +109,9 @@ Clave `formacion`, no sensible. Los retos van lo primero, justo debajo de la cab
 12. Given la profesión «Sanidad» en el perfil
     When se abre Formación
     Then las ideas para Sanidad salen antes que las de cualquiera; sin profesión, solo las de cualquiera y un enlace a Mi perfil
+13. Given 38 años, sin rutina y buscando algo suave
+    When se guarda el punto de partida, también tras recargar
+    Then la natación sale la primera, con "Encaja con lo que buscas", y el rugby sigue en la lista
+14. Given 65 años en el perfil y sin responder
+    When se abre Deporte
+    Then la natación y el senderismo salen antes que el rugby o el entrenamiento de alta intensidad

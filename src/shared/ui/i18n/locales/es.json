@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1363,6 +1363,62 @@
             "texto": "Mira qué cursos, matrículas u oposiciones abren después de las vacaciones y apunta las fechas."
           }
         }
+      },
+      "deporte": {
+        "today": {
+          "1": {
+            "titulo": "Diez minutos de paseo",
+            "texto": "Sal a caminar diez minutos a buen paso, aunque sea a la vuelta a la manzana. Cuenta, y mucho."
+          },
+          "2": {
+            "titulo": "Estirar antes de dormir",
+            "texto": "Cinco minutos de estiramientos suaves en casa: cuello, espalda y piernas, sin forzar."
+          },
+          "3": {
+            "titulo": "Escaleras en vez de ascensor",
+            "texto": "Hoy, todas las escaleras que te encuentres, a tu ritmo."
+          },
+          "4": {
+            "titulo": "Una canción, a moverte",
+            "texto": "Pon una canción que te guste y muévete mientras dure. Sin mirar cómo queda."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Una clase de prueba",
+            "texto": "Muchos gimnasios y clubes dejan probar una clase gratis. Elige una del catálogo y pregunta."
+          },
+          "2": {
+            "titulo": "Una ruta corta",
+            "texto": "Busca una ruta de senderismo fácil cerca de casa, de una o dos horas."
+          },
+          "3": {
+            "titulo": "Bici sin prisa",
+            "texto": "Coge una bici (tuya, alquilada o compartida) y da una vuelta tranquila por un sitio llano."
+          },
+          "4": {
+            "titulo": "Moverte con alguien",
+            "texto": "Propón a alguien un partido, un paseo largo o una clase juntos: así cuesta menos."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Probar un deporte nuevo",
+            "texto": "Aprovecha para probar algo que no harías en casa: pádel surf, piragua, escalada…"
+          },
+          "2": {
+            "titulo": "Nadar en el mar o la piscina",
+            "texto": "Unos largos o un rato nadando sin prisa, a primera hora o al atardecer."
+          },
+          "3": {
+            "titulo": "Conocer el lugar andando",
+            "texto": "Recorre a pie el sitio donde estás: es ejercicio y lo conoces mejor."
+          },
+          "4": {
+            "titulo": "Mirar dónde apuntarte a la vuelta",
+            "texto": "Busca qué clases o grupos hay cerca de casa y apunta cuándo empiezan."
+          }
+        }
       }
     }
   },
@@ -1435,6 +1491,10 @@
       "formacion": {
         "place": "Ej.: La escuela oficial de idiomas",
         "plan": "Ej.: Estudiar una hora los martes"
+      },
+      "deporte": {
+        "place": "Ej.: La piscina municipal",
+        "plan": "Ej.: Caminar con Ana los martes"
       }
     }
   },
@@ -1619,7 +1679,8 @@
       "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?».",
       "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.",
       "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad.",
-      "formacion": "No hace falta saberlo todo: basta con aprender algo cada día."
+      "formacion": "No hace falta saberlo todo: basta con aprender algo cada día.",
+      "deporte": "No tienes que ser rápido ni fuerte: solo empezar."
     }
   },
   "cancion": {
@@ -2042,6 +2103,212 @@
           "titulo": "Un instrumento o un arte",
           "texto": "Pintura, cerámica, música o fotografía: aprender algo nuevo mantiene la mente activa, y se hacen amigos."
         }
+      }
+    }
+  },
+  "deporte": {
+    "titulo": "Encuentra tu deporte",
+    "intro": "Cualquier movimiento cuenta, y no hace falta empezar fuerte. Cuéntanos tu punto de partida y te enseñamos primero lo que mejor encaja.",
+    "partida": {
+      "titulo": "Tu punto de partida",
+      "actual": {
+        "pregunta": "¿Haces deporte ahora?",
+        "none": "Nada",
+        "sometimes": "De vez en cuando",
+        "routine": "Con rutina"
+      },
+      "dias": {
+        "pregunta": "¿Cuántos días a la semana podrías?",
+        "1": "1",
+        "2": "2",
+        "3": "3 o más"
+      },
+      "compania": {
+        "pregunta": "¿Cómo lo prefieres?",
+        "group": "En grupo",
+        "solo": "Por mi cuenta",
+        "any": "Me da igual"
+      },
+      "intensidad": {
+        "pregunta": "¿Qué buscas?",
+        "gentle": "Algo suave, que cuide espalda y articulaciones",
+        "moderate": "Moderado",
+        "intense": "Intenso"
+      },
+      "guardar": "Guardar",
+      "cambiar": "Cambiar",
+      "cancelar": "Cancelar",
+      "resumen": "{{actual}} · {{dias}} días a la semana · {{compania}} · {{intensidad}}",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privado": "Solo lo ves tú y solo sirve para ordenar la lista: no se envía a la IA ni se comparte."
+    },
+    "aviso": "Si tienes dolor, una lesión o hace mucho que no te mueves, consúltalo antes con un profesional sanitario.",
+    "filtros": {
+      "etiqueta": "Filtrar deportes",
+      "todos": "Todos",
+      "group": "En grupo",
+      "solo": "Por tu cuenta",
+      "water": "En el agua",
+      "outdoor": "Al aire libre",
+      "home": "En casa",
+      "adapted": "Deporte adaptado"
+    },
+    "adaptadoInfo": "Muchos clubes y federaciones tienen grupos de deporte adaptado. Pregunta en el polideportivo o en el ayuntamiento de tu zona.",
+    "rasgos": {
+      "group": "En grupo",
+      "solo": "Individual",
+      "both": "Solo o en grupo",
+      "impacto": {
+        "low": "Impacto bajo",
+        "medium": "Impacto medio",
+        "high": "Impacto alto"
+      },
+      "adaptado": "También adaptado"
+    },
+    "encaja": "Encaja con lo que buscas",
+    "verTodos": "Ver todos ({{count}})",
+    "verMenos": "Ver menos",
+    "ninguno": "Ningún deporte con este filtro.",
+    "deportes": {
+      "swimming": {
+        "nombre": "Natación",
+        "empezar": "Empieza con 20 minutos a tu ritmo, parando cuando lo necesites. Muchas piscinas municipales tienen cursos para adultos de todos los niveles."
+      },
+      "aquagym": {
+        "nombre": "Aquagym",
+        "empezar": "Una clase en el agua, con música y en grupo: el agua sostiene el cuerpo y no hace falta saber nadar bien."
+      },
+      "walking": {
+        "nombre": "Caminar a paso ligero",
+        "empezar": "Lo más fácil para empezar: 20 o 30 minutos a buen paso, dos o tres días a la semana. Solo necesitas un calzado cómodo."
+      },
+      "nordicWalking": {
+        "nombre": "Marcha nórdica",
+        "empezar": "Caminar con bastones mueve también brazos y espalda. Hay grupos y clubes que prestan los bastones el primer día."
+      },
+      "hiking": {
+        "nombre": "Senderismo",
+        "empezar": "Elige una ruta corta y señalizada, de dos o tres horas como mucho. Los clubes de montaña organizan salidas para todos los niveles."
+      },
+      "yoga": {
+        "nombre": "Yoga",
+        "empezar": "Prueba una clase de iniciación o suave. Avisa al profesor de cualquier molestia y no fuerces ninguna postura."
+      },
+      "pilates": {
+        "nombre": "Pilates",
+        "empezar": "Trabaja la postura y la fuerza del centro del cuerpo, sin saltos. Empieza en grupos pequeños, donde corrigen más."
+      },
+      "taiChi": {
+        "nombre": "Taichí",
+        "empezar": "Movimientos lentos y suaves, muchas veces al aire libre y en grupo. Se aprende a cualquier edad."
+      },
+      "cycling": {
+        "nombre": "Bicicleta",
+        "empezar": "Empieza por caminos llanos o carriles bici, 30 o 40 minutos. Revisa que el sillín esté a la altura correcta."
+      },
+      "indoorCycling": {
+        "nombre": "Ciclo indoor",
+        "empezar": "Clases en bici estática con música, en grupo. Puedes regular la resistencia: en la primera, ve suave."
+      },
+      "tableTennis": {
+        "nombre": "Tenis de mesa",
+        "empezar": "Divertido desde el primer día y fácil de practicar con cualquiera. Muchos centros cívicos tienen mesas."
+      },
+      "golf": {
+        "nombre": "Golf",
+        "empezar": "Caminas mucho sin darte cuenta. Muchos campos tienen clases de iniciación con el material incluido."
+      },
+      "petanque": {
+        "nombre": "Petanca",
+        "empezar": "Al aire libre, en grupo y para cualquier edad. Basta un parque con pistas y alguien con quien jugar."
+      },
+      "rowing": {
+        "nombre": "Remo",
+        "empezar": "Se practica en equipo y en clubes, que suelen tener cursos para quien empieza. Muy completo para todo el cuerpo."
+      },
+      "kayaking": {
+        "nombre": "Piragüismo",
+        "empezar": "Empieza con una salida guiada en aguas tranquilas. Los clubes alquilan el material."
+      },
+      "paddleSurf": {
+        "nombre": "Pádel surf",
+        "empezar": "De pie sobre una tabla en aguas tranquilas: equilibrio y calma. Una clase basta para empezar."
+      },
+      "dance": {
+        "nombre": "Baile",
+        "empezar": "Salsa, bachata, danza urbana o swing: aprendes a moverte mientras te diviertes. No hace falta pareja para apuntarte."
+      },
+      "strength": {
+        "nombre": "Fuerza (pesas o máquinas)",
+        "empezar": "Pide que te enseñen la técnica antes de cargar peso. Dos días por semana bastan para empezar."
+      },
+      "functionalTraining": {
+        "nombre": "Entrenamiento funcional",
+        "empezar": "Ejercicios con tu propio peso y en grupo, muchas veces en parques. Cada uno adapta la intensidad."
+      },
+      "tennis": {
+        "nombre": "Tenis",
+        "empezar": "Una clase de iniciación te ahorra vicios desde el principio. Hay pistas municipales que se alquilan por horas."
+      },
+      "padel": {
+        "nombre": "Pádel",
+        "empezar": "Se aprende rápido y siempre se juega con otras tres personas. Muchos clubes organizan partidos por niveles."
+      },
+      "badminton": {
+        "nombre": "Bádminton",
+        "empezar": "Más rápido de lo que parece y fácil para empezar. Se juega en pistas cubiertas de polideportivos."
+      },
+      "volleyball": {
+        "nombre": "Voleibol",
+        "empezar": "En pista o en la playa, siempre en equipo. Hay ligas para adultos que empiezan."
+      },
+      "skating": {
+        "nombre": "Patinaje",
+        "empezar": "Empieza con protecciones y en un sitio llano. Hay escuelas con clases para adultos."
+      },
+      "climbing": {
+        "nombre": "Escalada",
+        "empezar": "Empieza en un rocódromo, con una clase de iniciación: te enseñan a asegurarte y a caer."
+      },
+      "surfing": {
+        "nombre": "Surf",
+        "empezar": "Una escuela con monitor es la forma segura de empezar, con tabla blanda y en olas pequeñas."
+      },
+      "skiing": {
+        "nombre": "Esquí",
+        "empezar": "Unas clases el primer día marcan la diferencia. Las estaciones tienen cursos de iniciación con el material."
+      },
+      "martialArts": {
+        "nombre": "Artes marciales",
+        "empezar": "Judo, kárate, taekwondo o kung-fu: disciplina y técnica antes que fuerza. Muchas escuelas dejan probar una clase."
+      },
+      "boxing": {
+        "nombre": "Boxeo de forma",
+        "empezar": "Sin combate: técnica, saco y comba. Un buen desahogo, y muy completo."
+      },
+      "running": {
+        "nombre": "Correr",
+        "empezar": "Alterna caminar y correr (por ejemplo, 1 minuto corriendo y 2 andando) y ve alargando poco a poco."
+      },
+      "hiit": {
+        "nombre": "Entrenamiento de alta intensidad",
+        "empezar": "Intervalos cortos y muy intensos con descansos. Mejor cuando ya tienes algo de base, y con alguien que corrija la técnica."
+      },
+      "football": {
+        "nombre": "Fútbol",
+        "empezar": "Fútbol 7 o sala con amigos o en ligas de aficionados. Calienta bien antes de cada partido."
+      },
+      "basketball": {
+        "nombre": "Baloncesto",
+        "empezar": "Un partido en la cancha del barrio o en una liga de adultos. Lo importante es encontrar un grupo."
+      },
+      "handball": {
+        "nombre": "Balonmano",
+        "empezar": "Rápido y en equipo. Hay clubes con equipos de veteranos y de iniciación."
+      },
+      "rugby": {
+        "nombre": "Rugby",
+        "empezar": "Muchos clubes tienen equipos para adultos que empiezan, y versiones sin placaje (rugby touch)."
       }
     }
   }
