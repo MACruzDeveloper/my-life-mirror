@@ -20,6 +20,8 @@ import { CalmMoments } from "@modules/agenda/ui/favorites/CalmMoments";
 import { ExploreSection } from "./landing/ExploreSection";
 import { MoneySection } from "@modules/finances/ui/MoneySection";
 import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
+import { LearningGoalsSection } from "@modules/learning/ui/LearningGoalsSection";
+import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { MeditateNow } from "./landing/MeditateNow";
 import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
@@ -171,6 +173,8 @@ export function CategoryPage() {
     )}
     {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
     {key === "economia" && <MoneySection />}
+    {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
+    {key === "formacion" && <LearningGoalsSection />}
     {/* Los hitos: en Aventura, después de los viajes; en Deporte, lo propio de la página. Las demás no tienen. */}
     {isMilestoneCategory(key) && (
       <Box sx={{ py: SECTION_SPACING }}>
@@ -199,6 +203,7 @@ export function CategoryPage() {
       </>
     )}
     {key === "economia" && <CalculatorSection />}
+    {key === "formacion" && <SuggestionsSection />}
     {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
     <VideosSection categoryKey={key} kind="video" />

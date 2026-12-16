@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Formación, la página completa)
+
+- Formación tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tus retos de aprendizaje:** idiomas, cursos, carreras, FP, oposiciones, certificados, carnés y libros, con fecha límite y estado; lo conseguido queda como logro. Privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Ideas para formarte:** según la profesión del perfil y para cualquiera; cada una se apunta como reto.
+  - **Caminos para formarte:** de la carrera y las vías para mayores de 25, 40 y 45 a las becas.
+- **Antes de desplegar:** ejecutar la migración `0040_formacion.sql`.
+
 ### Añadido (RF-49: Finanzas, la página completa)
 
 - Finanzas tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:

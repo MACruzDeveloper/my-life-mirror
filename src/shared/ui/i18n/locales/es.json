@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1307,6 +1307,62 @@
             "texto": "Decide antes de salir cuánto quieres gastar en las vacaciones; disfrutarás más sin sustos a la vuelta."
           }
         }
+      },
+      "formacion": {
+        "today": {
+          "1": {
+            "titulo": "Diez minutos de idioma",
+            "texto": "Practica diez minutos un idioma: una aplicación, un pódcast o una canción con la letra delante."
+          },
+          "2": {
+            "titulo": "Aprender algo pequeño",
+            "texto": "Busca cómo se hace algo que siempre has querido saber (un atajo del teclado, una receta, un nudo) y pruébalo."
+          },
+          "3": {
+            "titulo": "Leer un capítulo",
+            "texto": "Lee un capítulo de un libro que te enseñe algo. Al terminar, apunta en una frase lo que te llevas."
+          },
+          "4": {
+            "titulo": "Explicárselo a alguien",
+            "texto": "Cuéntale a alguien algo que hayas aprendido esta semana: explicarlo es la mejor forma de no olvidarlo."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "La primera lección",
+            "texto": "Busca un curso gratis en línea de algo que te interese y haz solo la primera lección."
+          },
+          "2": {
+            "titulo": "Pasar por la biblioteca",
+            "texto": "Además de libros, muchas bibliotecas tienen cursos, clubes de lectura e intercambio de idiomas gratis."
+          },
+          "3": {
+            "titulo": "Ponerle fecha a un reto",
+            "texto": "Elige algo que quieras aprender, ponle una fecha y divide el camino en pasos de una semana."
+          },
+          "4": {
+            "titulo": "Una charla o un museo",
+            "texto": "Ve a una charla, un museo o una visita guiada sobre algo de lo que no sepas nada."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Un taller de pocos días",
+            "texto": "Apúntate a un taller corto: cocina, fotografía, cerámica, un deporte nuevo."
+          },
+          "2": {
+            "titulo": "Un libro de otro mundo",
+            "texto": "Elige para estas vacaciones un libro de divulgación de un tema del que no sepas nada."
+          },
+          "3": {
+            "titulo": "Veinte frases del lugar",
+            "texto": "Si viajas, aprende antes veinte frases del idioma del sitio y úsalas allí."
+          },
+          "4": {
+            "titulo": "Mirar los plazos de después",
+            "texto": "Mira qué cursos, matrículas u oposiciones abren después de las vacaciones y apunta las fechas."
+          }
+        }
       }
     }
   },
@@ -1375,6 +1431,10 @@
       "economia": {
         "place": "Ej.: La biblioteca (libros y cursos gratis)",
         "plan": "Ej.: Repasar las cuentas el día 1"
+      },
+      "formacion": {
+        "place": "Ej.: La escuela oficial de idiomas",
+        "plan": "Ej.: Estudiar una hora los martes"
       }
     }
   },
@@ -1505,14 +1565,51 @@
         "titulo": "Criptomonedas",
         "que": "Monedas digitales, como bitcoin, sin un banco central detrás.",
         "como": "Rendimiento: muy variable; ha tenido subidas enormes y caídas de más del 70 %. Liquidez: se venden al momento en una plataforma, pero algunas plataformas han quebrado con el dinero de sus clientes dentro. Coste: comisiones al comprar, al vender y por la custodia. En la UE, las plataformas necesitan autorización (reglamento MiCA): comprueba que la tenga."
+      },
+      "university": {
+        "titulo": "Carrera universitaria",
+        "que": "Grados de cuatro años (algunos más) en universidades públicas o privadas, presenciales o a distancia.",
+        "como": "Duración: cuatro años a tiempo completo; a distancia o a tiempo parcial vas a tu ritmo. Coste en la pública: desde casi gratis en algunas comunidades hasta unos 2.500 € al año, sin contar becas; en la privada, bastante más. Acceso: bachillerato y la prueba de acceso, una FP de grado superior o las vías para mayores."
+      },
+      "adultAccess": {
+        "titulo": "Acceso para mayores de 25, 40 y 45",
+        "que": "Caminos para entrar en la universidad sin bachillerato, pensados para quien empieza más tarde.",
+        "como": "Mayores de 25: un examen de conocimientos. Mayores de 40: se valora la experiencia laboral relacionada con la carrera, con una entrevista. Mayores de 45: una prueba y una entrevista. Cada universidad publica sus fechas, normalmente en primavera."
+      },
+      "vocationalTraining": {
+        "titulo": "Formación profesional (FP)",
+        "que": "Estudios prácticos para un oficio, con prácticas en empresas: grado básico, medio y superior.",
+        "como": "Duración: dos años por ciclo; muchos se pueden hacer a distancia o por módulos sueltos si trabajas. Coste: gratis o casi en los centros públicos. Un grado superior da acceso a la universidad. Si ya tienes experiencia, puedes acreditar lo que sabes y conseguir parte del título."
+      },
+      "publicExams": {
+        "titulo": "Oposiciones",
+        "que": "Exámenes para conseguir un puesto en la Administración: desde auxiliar administrativo hasta docencia, sanidad, bomberos o policía.",
+        "como": "Duración: de unos meses a varios años de estudio, según el puesto. Requisitos: dependen del grupo (ESO, bachillerato, FP o carrera). Las convocatorias salen en los boletines oficiales. Las plazas son limitadas: ayuda un plan de estudio constante y no dejar de lado el resto de tu vida."
+      },
+      "languageCertificates": {
+        "titulo": "Certificados oficiales de idiomas",
+        "que": "Un título que demuestra tu nivel según el marco europeo: A1 y A2 (básico), B1 y B2 (intermedio), C1 y C2 (avanzado).",
+        "como": "Las escuelas oficiales de idiomas son públicas y baratas, y examinan también a quien estudia por su cuenta. Cada idioma tiene además exámenes internacionales reconocidos. Subir un nivel suele llevar entre 150 y 200 horas de estudio, según el idioma y la persona."
+      },
+      "freeOnlineCourses": {
+        "titulo": "Cursos gratuitos en línea",
+        "que": "Cursos de universidades y organismos públicos que puedes hacer desde casa, a tu ritmo.",
+        "como": "Coste: muchos son gratis; el certificado, a veces, se paga aparte. Duración: de unas horas a varias semanas. Lo difícil es terminarlos: ayuda ponerte un día y una hora fijos, o hacerlo con alguien."
+      },
+      "scholarships": {
+        "titulo": "Becas y ayudas",
+        "que": "Dinero público o privado para pagar la matrícula, el material, el transporte o la residencia.",
+        "como": "Las becas generales del Ministerio cubren la universidad, la FP y otros estudios; se piden una vez al año, normalmente en primavera, y dependen de la renta y de las notas. Las comunidades, los ayuntamientos y algunas fundaciones tienen las suyas. Los cursos para personas en paro o que trabajan suelen ser gratis."
       }
     },
     "titulos": {
-      "economia": "Inversiones: qué ofrece el mercado"
+      "economia": "Inversiones: qué ofrece el mercado",
+      "formacion": "Caminos para formarte"
     },
     "intros": {
       "espiritualidad": "Qué es cada cosa y cómo suele ser, por si sientes curiosidad. Todas las creencias tienen sitio; no recomendamos ninguna en concreto.",
-      "economia": "Qué es cada opción, cuánto riesgo tiene, cuándo puedes sacar el dinero y qué suele costar. Es información, no un consejo: no recomendamos ninguna, y lo que rindió en el pasado no garantiza nada. Antes de invertir, conviene tener un colchón para imprevistos."
+      "economia": "Qué es cada opción, cuánto riesgo tiene, cuándo puedes sacar el dinero y qué suele costar. Es información, no un consejo: no recomendamos ninguna, y lo que rindió en el pasado no garantiza nada. Antes de invertir, conviene tener un colchón para imprevistos.",
+      "formacion": "Qué es cada opción, cuánto suele durar y qué hace falta. Ninguna es mejor que otra, y no hay una edad para empezar. Los datos son de España."
     }
   },
   "mediaCategoria": {
@@ -1521,7 +1618,8 @@
     "frases": {
       "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?».",
       "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.",
-      "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad."
+      "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad.",
+      "formacion": "No hace falta saberlo todo: basta con aprender algo cada día."
     }
   },
   "cancion": {
@@ -1715,6 +1813,236 @@
         "invertido": "Si además lo inviertes"
       },
       "aviso": "Es una cuenta, no una previsión ni un consejo: la bolsa tiene años malos (un -30 % es posible), y lo que rindió en el pasado no garantiza nada. Desconfía de quien prometa un 20 % al año sin riesgo. Sin contar impuestos, comisiones ni inflación."
+    }
+  },
+  "formacion": {
+    "titulo": "Tus retos de aprendizaje",
+    "intro": "Lo que quieres aprender, para cuándo y cómo vas. Un reto con fecha se cumple más que un «algún día».",
+    "privado": "Solo lo ves tú: no se envía a la IA ni se comparte.",
+    "anadirTitulo": "Nuevo reto",
+    "editarTitulo": "Cambiar el reto",
+    "campos": {
+      "tipo": "Tipo",
+      "titulo": "Qué quieres conseguir",
+      "fecha": "Para cuándo",
+      "estado": "Estado"
+    },
+    "ejemplo": "Ej.: Sacarme el B2 de inglés",
+    "tipos": {
+      "language": "Idioma",
+      "course": "Curso",
+      "degree": "Carrera universitaria",
+      "vocational": "Formación profesional",
+      "publicExam": "Oposición",
+      "certificate": "Certificado",
+      "license": "Carné",
+      "book": "Libro para aprender"
+    },
+    "estados": {
+      "pending": "Pendiente",
+      "inProgress": "En marcha",
+      "achieved": "Conseguido"
+    },
+    "anadir": "Añadir",
+    "guardar": "Guardar",
+    "cancelar": "Cancelar",
+    "editar": "Cambiar «{{titulo}}»",
+    "borrar": "Borrar «{{titulo}}»",
+    "conseguir": "Marcar «{{titulo}}» como conseguido",
+    "errores": {
+      "titulo": "Escribe qué quieres conseguir.",
+      "guardar": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "abiertos": "En marcha y pendientes",
+    "ninguno": "Todavía no tienes retos. Apunta el primero: algo pequeño también cuenta.",
+    "conseguidos": "Lo que ya has conseguido",
+    "conseguidoEl": "Conseguido el {{fecha}}",
+    "plazo": {
+      "hoy": "Es hoy",
+      "faltan_one": "Falta {{count}} día",
+      "faltan_other": "Faltan {{count}} días",
+      "paso_one": "La fecha pasó hace {{count}} día",
+      "paso_other": "La fecha pasó hace {{count}} días"
+    },
+    "sugerencias": {
+      "titulo": "Ideas para formarte",
+      "intro": "Lo que suele servir en tu profesión y lo que le sirve a cualquiera. Son ideas, no un plan: quédate con lo que te apetezca.",
+      "paraTi": "Para tu profesión: {{profesion}}",
+      "paraTodos": "Para cualquiera",
+      "sinProfesion": "Si añades tu profesión en Mi perfil, aquí verás también ideas para ella.",
+      "irAlPerfil": "Ir a Mi perfil",
+      "apuntar": "Apuntar como reto",
+      "apuntado": "Ya está en tus retos",
+      "temas": {
+        "languages": {
+          "titulo": "Un idioma",
+          "texto": "Con un nivel oficial (A2, B1, B2, C1) tienes una meta clara y un título que lo demuestra. Las escuelas oficiales de idiomas son la opción pública y barata."
+        },
+        "publicSpeaking": {
+          "titulo": "Hablar en público",
+          "texto": "Sirve en el trabajo y fuera de él: presentar, defender una idea, brindar en una boda. Se aprende practicando en grupos pequeños."
+        },
+        "digitalSkills": {
+          "titulo": "Competencias digitales",
+          "texto": "Correo, documentos en la nube, videollamadas, trámites en línea y seguridad básica. Muchos ayuntamientos y bibliotecas dan cursos gratis."
+        },
+        "firstAid": {
+          "titulo": "Primeros auxilios",
+          "texto": "En unas horas aprendes qué hacer ante un atragantamiento, una quemadura o una parada cardiaca. Hay cursos cortos en muchas asociaciones y ayuntamientos."
+        },
+        "personalFinance": {
+          "titulo": "Finanzas personales",
+          "texto": "Presupuesto, ahorro, deudas e inversión básica: entender lo que firmas evita sustos."
+        },
+        "responsibleAi": {
+          "titulo": "Usar la IA con criterio",
+          "texto": "Qué hace bien, en qué se equivoca y qué datos no conviene darle. Útil en casi cualquier trabajo."
+        },
+        "accessibility": {
+          "titulo": "Accesibilidad digital",
+          "texto": "Webs y aplicaciones que pueda usar todo el mundo, también con un lector de pantalla. Cada vez más empresas están obligadas por ley."
+        },
+        "cloud": {
+          "titulo": "Nube y despliegue",
+          "texto": "Servidores, contenedores y servicios en la nube. Los proveedores grandes tienen certificaciones por niveles."
+        },
+        "cybersecurity": {
+          "titulo": "Ciberseguridad",
+          "texto": "Proteger sistemas y datos: de lo básico (contraseñas, copias de seguridad) a certificaciones profesionales. Un perfil muy buscado."
+        },
+        "dataAnalysis": {
+          "titulo": "Análisis de datos",
+          "texto": "Ordenar datos, sacar conclusiones y enseñarlas en gráficos. Se empieza con hojas de cálculo y se sigue con SQL o Python."
+        },
+        "projectManagement": {
+          "titulo": "Gestión de proyectos",
+          "texto": "Planificar, repartir el trabajo y llegar a tiempo, con métodos clásicos o ágiles. Hay certificaciones reconocidas en todo el mundo."
+        },
+        "uxDesign": {
+          "titulo": "Diseño de experiencia de usuario",
+          "texto": "Investigar qué necesita la gente y diseñar pantallas fáciles de usar. Mezcla psicología, diseño y pruebas con usuarios."
+        },
+        "signLanguage": {
+          "titulo": "Lengua de signos",
+          "texto": "Para comunicarte en tu trabajo con personas sordas. Hay cursos por niveles en las asociaciones de personas sordas."
+        },
+        "inclusiveEducation": {
+          "titulo": "Atención a la diversidad",
+          "texto": "Herramientas para el alumnado con necesidades educativas especiales, con altas capacidades o que llega de otro país."
+        },
+        "advancedLifeSupport": {
+          "titulo": "Soporte vital avanzado",
+          "texto": "Reanimación en equipo, con medicación y desfibrilador. Suele pedirse renovarlo cada pocos años."
+        },
+        "patientCommunication": {
+          "titulo": "Comunicación con pacientes y familias",
+          "texto": "Dar malas noticias, escuchar y explicar con palabras sencillas. Mejora la atención y reduce el desgaste."
+        },
+        "spreadsheets": {
+          "titulo": "Hojas de cálculo a fondo",
+          "texto": "Fórmulas, tablas dinámicas y gráficos. Ahorra horas cada semana en casi cualquier oficina."
+        },
+        "dataProtection": {
+          "titulo": "Protección de datos",
+          "texto": "Qué dice la ley sobre los datos personales y cómo cumplirla en el día a día. Cada vez más puestos lo piden."
+        },
+        "sales": {
+          "titulo": "Venta y negociación",
+          "texto": "Escuchar qué necesita el cliente, presentar bien y cerrar acuerdos sin presionar."
+        },
+        "customerExperience": {
+          "titulo": "Atención al cliente",
+          "texto": "Tratar las quejas con calma, recordar preferencias y conseguir que la gente quiera volver. Combina bien con un segundo idioma."
+        },
+        "foodSafety": {
+          "titulo": "Manipulación de alimentos y alérgenos",
+          "texto": "Obligatorio en muchos trabajos con comida. Es un curso corto, y lo de los alérgenos puede salvar a alguien."
+        },
+        "workSafety": {
+          "titulo": "Prevención de riesgos laborales",
+          "texto": "Del curso básico al de técnico: trabajar seguro y cuidar a tu equipo. En muchos sectores es obligatorio."
+        },
+        "energyEfficiency": {
+          "titulo": "Eficiencia energética y autoconsumo",
+          "texto": "Aislamiento, bombas de calor, placas solares y rehabilitación de viviendas: un sector que crece."
+        },
+        "professionalDriving": {
+          "titulo": "Conducción profesional",
+          "texto": "Los carnés de camión y autobús, la cualificación para conducir de forma profesional o el de mercancías peligrosas abren más puestos."
+        },
+        "logistics": {
+          "titulo": "Gestión logística",
+          "texto": "Almacenes, rutas e inventarios: planificar para que todo llegue a tiempo. Útil para pasar de conducir a coordinar."
+        },
+        "automation": {
+          "titulo": "Automatización y robótica",
+          "texto": "Autómatas programables, sensores y robots: la base de la industria actual."
+        },
+        "digitalMarketing": {
+          "titulo": "Marketing digital",
+          "texto": "Redes sociales, buscadores, correo y medir qué funciona. Útil también si tienes un negocio propio."
+        },
+        "financialAdvice": {
+          "titulo": "Certificación en asesoramiento financiero",
+          "texto": "Quien informa o asesora sobre productos de inversión necesita una certificación reconocida por el supervisor."
+        },
+        "mediation": {
+          "titulo": "Mediación",
+          "texto": "Resolver conflictos con acuerdos, sin llegar a juicio: familiar, civil o mercantil. Hay un registro oficial de mediadores."
+        },
+        "programmingForResearch": {
+          "titulo": "Programación para investigar",
+          "texto": "Python o R para analizar datos, repetir análisis y hacer gráficos. Ahorra mucho trabajo a mano."
+        },
+        "scienceCommunication": {
+          "titulo": "Divulgación científica",
+          "texto": "Contar lo que investigas para que lo entienda cualquiera: charlas, artículos, vídeos."
+        },
+        "organicFarming": {
+          "titulo": "Agricultura ecológica y regenerativa",
+          "texto": "Cuidar el suelo, ahorrar agua y vender con certificación ecológica."
+        },
+        "phytosanitaryLicense": {
+          "titulo": "Carné de aplicador de fitosanitarios",
+          "texto": "Obligatorio para comprar y usar productos fitosanitarios. Tiene un nivel básico y otro cualificado."
+        },
+        "dementiaCare": {
+          "titulo": "Atención a personas con demencia",
+          "texto": "Entender la enfermedad, comunicarte sin discutir y cuidar también de ti."
+        },
+        "socialCareCertificate": {
+          "titulo": "Certificado de atención sociosanitaria",
+          "texto": "Un certificado oficial para trabajar cuidando a personas en casa o en residencias."
+        },
+        "healthyCooking": {
+          "titulo": "Cocina sencilla y de aprovechamiento",
+          "texto": "Planificar menús, cocinar para varios días y tirar menos comida."
+        },
+        "studyTechniques": {
+          "titulo": "Técnicas de estudio",
+          "texto": "Repasar en días espaciados, ponerte a prueba y planificar: estudias menos horas y recuerdas más."
+        },
+        "careerGuidance": {
+          "titulo": "Orientación profesional",
+          "texto": "Descubrir qué se te da bien y qué salidas tiene. Los servicios públicos de empleo y las universidades la ofrecen gratis."
+        },
+        "cvAndInterviews": {
+          "titulo": "Currículum y entrevistas",
+          "texto": "Un currículum claro y practicar las entrevistas en voz alta. Funciona mucho mejor de lo que parece."
+        },
+        "professionalCertificates": {
+          "titulo": "Certificados de profesionalidad",
+          "texto": "Títulos oficiales de oficios, muchos gratis a través del servicio público de empleo y con prácticas en empresas."
+        },
+        "seniorUniversity": {
+          "titulo": "Universidad para mayores",
+          "texto": "Muchas universidades tienen programas sin requisitos de acceso: historia, arte, ciencia… y compañeros con las mismas ganas."
+        },
+        "musicOrArt": {
+          "titulo": "Un instrumento o un arte",
+          "texto": "Pintura, cerámica, música o fotografía: aprender algo nuevo mantiene la mente activa, y se hacen amigos."
+        }
+      }
     }
   }
 }

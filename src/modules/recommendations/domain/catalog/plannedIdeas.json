@@ -34,5 +34,17 @@
   {"key": "economia.holidays.1", "category": "economia", "moment": "holidays", "clashesWith": ["mirarMisCuentas"]},
   {"key": "economia.holidays.2", "category": "economia", "moment": "holidays", "clashesWith": []},
   {"key": "economia.holidays.3", "category": "economia", "moment": "holidays", "clashesWith": ["mirarMisCuentas", "llamarPorTelefono"]},
-  {"key": "economia.holidays.4", "category": "economia", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]}
+  {"key": "economia.holidays.4", "category": "economia", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
+  {"key": "formacion.today.1", "category": "formacion", "moment": "today", "clashesWith": []},
+  {"key": "formacion.today.2", "category": "formacion", "moment": "today", "clashesWith": []},
+  {"key": "formacion.today.3", "category": "formacion", "moment": "today", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "formacion.today.4", "category": "formacion", "moment": "today", "clashesWith": []},
+  {"key": "formacion.weekend.1", "category": "formacion", "moment": "weekend", "clashesWith": ["darElPrimerPaso"]},
+  {"key": "formacion.weekend.2", "category": "formacion", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "formacion.weekend.3", "category": "formacion", "moment": "weekend", "clashesWith": []},
+  {"key": "formacion.weekend.4", "category": "formacion", "moment": "weekend", "clashesWith": ["salirDeCasa", "sitiosConGente"]},
+  {"key": "formacion.holidays.1", "category": "formacion", "moment": "holidays", "clashesWith": ["actividadesEnGrupo", "darElPrimerPaso"]},
+  {"key": "formacion.holidays.2", "category": "formacion", "moment": "holidays", "clashesWith": []},
+  {"key": "formacion.holidays.3", "category": "formacion", "moment": "holidays", "clashesWith": ["darElPrimerPaso"]},
+  {"key": "formacion.holidays.4", "category": "formacion", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]}
 ]

@@ -12,5 +12,12 @@
   {"key": "indexFunds", "category": "economia"},
   {"key": "sp500", "category": "economia"},
   {"key": "pensionPlans", "category": "economia"},
-  {"key": "crypto", "category": "economia", "notice": "highRisk"}
+  {"key": "crypto", "category": "economia", "notice": "highRisk"},
+  {"key": "university", "category": "formacion"},
+  {"key": "adultAccess", "category": "formacion"},
+  {"key": "vocationalTraining", "category": "formacion"},
+  {"key": "publicExams", "category": "formacion"},
+  {"key": "languageCertificates", "category": "formacion"},
+  {"key": "freeOnlineCourses", "category": "formacion"},
+  {"key": "scholarships", "category": "formacion"}
 ]

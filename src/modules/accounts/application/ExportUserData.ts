@@ -7,6 +7,7 @@ import type { TripRepository } from "#modules/agenda/domain/Trip.js";
 import type { MilestoneRepository } from "#modules/agenda/domain/Milestone.js";
 import type { FavoriteRepository } from "#modules/agenda/domain/Favorite.js";
 import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
+import type { LearningGoalRepository } from "#modules/learning/domain/LearningGoal.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -39,6 +40,7 @@ export interface UserDataExport {
   /** RF-49: sus personas, sitios y planes favoritos. */
   favorites: { category: string; kind: string; name: string; everyDays?: number; lastMetOn?: string }[];
   /** RF-49 (Finanzas): las filas de Tu dinero, en céntimos y con los campos de su tipo. */
+  learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
   finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
   /** RF-44: el diario de experiencias, de la más antigua a la más reciente. */
   experiences: { category: string; text: string; createdAt: string; sharedAt?: string; reportedAt?: string }[];
@@ -58,6 +60,7 @@ interface Dependencies {
   milestoneRepository: MilestoneRepository;
   favoriteRepository: FavoriteRepository;
   financeRepository: FinanceRepository;
+  learningGoalRepository: LearningGoalRepository;
   clock: Clock;
 }
 
@@ -69,9 +72,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -85,6 +88,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       milestoneRepository.findByUserId(user.id),
       favoriteRepository.findByUserId(user.id),
       financeRepository.findByUserId(user.id),
+      learningGoalRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -136,6 +140,9 @@ export function createExportUserData({ profileRepository, categoryRepository, co
           ...(savedCents !== undefined ? { savedCents } : {}),
           ...(dueOn !== undefined ? { dueOn } : {}),
         })),
+      learningGoals: [...learningGoals]
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+        .map(({ kind, title, status, dueOn, achievedOn }) => ({ kind, title, status, ...(dueOn !== undefined ? { dueOn } : {}), ...(achievedOn !== undefined ? { achievedOn } : {}) })),
       experiences: [...experiences]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         .map((experience) => ({

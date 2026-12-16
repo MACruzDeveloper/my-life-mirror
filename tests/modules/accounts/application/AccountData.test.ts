@@ -17,6 +17,7 @@ import { InMemoryTripRepository } from "@modules/agenda/infrastructure/InMemoryT
 import { InMemoryMilestoneRepository } from "@modules/agenda/infrastructure/InMemoryMilestoneRepository";
 import { InMemoryFavoriteRepository } from "@modules/agenda/infrastructure/InMemoryFavoriteRepository";
 import { InMemoryFinanceRepository } from "@modules/finances/infrastructure/InMemoryFinanceRepository";
+import { InMemoryLearningGoalRepository } from "@modules/learning/infrastructure/InMemoryLearningGoalRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryRecommendationRepository } from "@modules/recommendations/infrastructure/InMemoryRecommendationRepository";
@@ -40,7 +41,8 @@ async function setup() {
   const milestoneRepository = new InMemoryMilestoneRepository();
   const favoriteRepository = new InMemoryFavoriteRepository();
   const financeRepository = new InMemoryFinanceRepository();
-  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository };
+  const learningGoalRepository = new InMemoryLearningGoalRepository();
+  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository };
 
   const ana = await authProvider.register("ana@ejemplo.com", "Bici-Azul-Lluvia-47");
   const luis = await authProvider.register("luis@ejemplo.com", "abcdefgh");
@@ -73,6 +75,9 @@ async function setup() {
   await favoriteRepository.save({ id: "f-ana-2", userId: ana.id, kind: "place", categoryKey: "espiritualidad", name: "El café", createdAt: new Date("2026-10-15T10:00:00Z") });
   await financeRepository.save({ id: "fi-ana", userId: ana.id, kind: "debt", name: "Hipoteca", amountCents: 9_000_000, monthlyPaymentCents: 50_000, createdAt: new Date("2026-12-15T10:00:00Z") });
   await financeRepository.save({ id: "fi-ana-2", userId: ana.id, kind: "goal", name: "Viaje", amountCents: 300_000, savedCents: 50_000, dueOn: "2027-08-01", createdAt: new Date("2026-12-14T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-ana", userId: ana.id, kind: "license", title: "Carné de moto", status: "achieved", achievedOn: "2026-12-10", createdAt: new Date("2026-12-16T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-ana-2", userId: ana.id, kind: "language", title: "Advanced de inglés", status: "inProgress", dueOn: "2027-03-15", createdAt: new Date("2026-12-01T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-luis", userId: luis.id, kind: "book", title: "Sapiens", status: "pending", createdAt: new Date("2026-12-16T10:00:00Z") });
   await financeRepository.save({ id: "fi-luis", userId: luis.id, kind: "income", name: "Salario", amountCents: 200_000, period: "monthly", createdAt: new Date("2026-12-15T10:00:00Z") });
   await favoriteRepository.save({ id: "f-luis", userId: luis.id, kind: "plan", categoryKey: "vidaSocial", name: "Cine", createdAt: new Date("2026-10-16T10:00:00Z") });
   await milestoneRepository.save({ id: "m-luis", userId: luis.id, categoryKey: "aventura", title: "Kilimanjaro", year: 2020, createdAt: new Date("2026-10-16T10:00:00Z") });
@@ -125,6 +130,10 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     expect(data.trips).toEqual([{ country: "PT", year: 2015, month: 6 }]);
     expect(data.favorites).toEqual([{ category: "espiritualidad", kind: "place", name: "El café" }, { category: "vidaSocial", kind: "person", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01" }]);
     // RF-49 (Finanzas): sus filas de Tu dinero, con los campos de su tipo.
+    expect(data.learningGoals).toEqual([
+      { kind: "language", title: "Advanced de inglés", status: "inProgress", dueOn: "2027-03-15" },
+      { kind: "license", title: "Carné de moto", status: "achieved", achievedOn: "2026-12-10" },
+    ]);
     expect(data.finances).toEqual([{ kind: "goal", name: "Viaje", amountCents: 300_000, savedCents: 50_000, dueOn: "2027-08-01" }, { kind: "debt", name: "Hipoteca", amountCents: 9_000_000, monthlyPaymentCents: 50_000 }]);
     expect(data.milestones).toEqual([{ category: "deporte", title: "Primer 10K", year: 2019, month: 4 }]);
     expect(data.events).toEqual([{ title: "Boda de Marta", day: "2026-10-24", categories: ["Finanzas"] }]);
@@ -189,7 +198,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
 
 describe("DeleteAccount (RF-05, derecho al olvido)", () => {
   it("con la contraseña correcta borra evaluaciones, categorías, consentimientos, perfil y la cuenta de acceso", async () => {
-    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, luis } = await setup();
+    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, luis } = await setup();
 
     const result = await deleteAccount({ userId: ana.id, email: ana.email, password: "Bici-Azul-Lluvia-47" });
 
@@ -210,6 +219,8 @@ describe("DeleteAccount (RF-05, derecho al olvido)", () => {
     expect(await favoriteRepository.findByUserId(luis.id)).toHaveLength(1);
     expect(await financeRepository.findByUserId(ana.id)).toEqual([]);
     expect(await financeRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await learningGoalRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await learningGoalRepository.findByUserId(luis.id)).toHaveLength(1);
     expect(await experienceRepository.findByUserId(ana.id)).toEqual([]);
     expect(await assessmentRepository.findByUserId(ana.id)).toEqual([]);
     expect(await categoryRepository.findByUserId(ana.id)).toEqual([]);

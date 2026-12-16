@@ -57,6 +57,10 @@ import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js
 import { createAddFinanceEntry, createDeleteFinanceEntry, createListFinanceEntries, createUpdateFinanceEntry } from "#modules/finances/application/Finances.js";
 import { InMemoryFinanceRepository } from "#modules/finances/infrastructure/InMemoryFinanceRepository.js";
 import { SupabaseFinanceRepository } from "#modules/finances/infrastructure/SupabaseFinanceRepository.js";
+import type { LearningGoalRepository } from "#modules/learning/domain/LearningGoal.js";
+import { createAddLearningGoal, createDeleteLearningGoal, createListLearningGoals, createUpdateLearningGoal } from "#modules/learning/application/LearningGoals.js";
+import { InMemoryLearningGoalRepository } from "#modules/learning/infrastructure/InMemoryLearningGoalRepository.js";
+import { SupabaseLearningGoalRepository } from "#modules/learning/infrastructure/SupabaseLearningGoalRepository.js";
 import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
@@ -211,6 +215,12 @@ function createFinanceRepository(environment: Environment): FinanceRepository {
   if (environment === "test") return new InMemoryFinanceRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseFinanceRepository(url, serviceRoleKey);
+}
+
+function createLearningGoalRepository(environment: Environment): LearningGoalRepository {
+  if (environment === "test") return new InMemoryLearningGoalRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseLearningGoalRepository(url, serviceRoleKey);
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
@@ -437,6 +447,10 @@ export interface AppContext {
   updateFinanceEntry: ReturnType<typeof createUpdateFinanceEntry>;
   listFinanceEntries: ReturnType<typeof createListFinanceEntries>;
   deleteFinanceEntry: ReturnType<typeof createDeleteFinanceEntry>;
+  addLearningGoal: ReturnType<typeof createAddLearningGoal>;
+  updateLearningGoal: ReturnType<typeof createUpdateLearningGoal>;
+  listLearningGoals: ReturnType<typeof createListLearningGoals>;
+  deleteLearningGoal: ReturnType<typeof createDeleteLearningGoal>;
   addFavorite: ReturnType<typeof createAddFavorite>;
   listFavorites: ReturnType<typeof createListFavorites>;
   setLastMet: ReturnType<typeof createSetLastMet>;
@@ -475,6 +489,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const milestoneRepository = createMilestoneRepository(environment);
   const favoriteRepository = createFavoriteRepository(environment);
   const financeRepository = createFinanceRepository(environment);
+  const learningGoalRepository = createLearningGoalRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -510,15 +525,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       milestoneRepository,
       favoriteRepository,
       financeRepository,
+      learningGoalRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -584,6 +600,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     updateFinanceEntry: createUpdateFinanceEntry(financeRepository),
     listFinanceEntries: createListFinanceEntries(financeRepository),
     deleteFinanceEntry: createDeleteFinanceEntry(financeRepository),
+    addLearningGoal: createAddLearningGoal({ learningGoalRepository, clock }),
+    updateLearningGoal: createUpdateLearningGoal({ learningGoalRepository, clock }),
+    listLearningGoals: createListLearningGoals(learningGoalRepository),
+    deleteLearningGoal: createDeleteLearningGoal(learningGoalRepository),
     addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listFavorites: createListFavorites(favoriteRepository),
     setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),

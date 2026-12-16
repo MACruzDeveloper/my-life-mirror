@@ -3,6 +3,7 @@ import meditationMusic from "../../../assets/audio/meditation-kalimba.m4a";
 import spiritualitySong from "../../../assets/audio/espiritualidad-space-ambience.m4a";
 import spiritualityImage from "../../../assets/categories/espiritualidad-energia.webp";
 import financesImage from "../../../assets/categories/economia-pizarra.webp";
+import learningImage from "../../../assets/categories/formacion-academia.webp";
 import socialPoster from "../../../assets/categories/vidaSocial-friends.webp";
 import socialVideo from "../../../assets/categories/vidaSocial-friends.mp4";
 import socialSong from "../../../assets/audio/vidaSocial-ukulele.mp3";
@@ -22,7 +23,7 @@ export type CategoryMedia =
  *
  * Procedencia: "Group of friends talking sitting in a garden" (Mixkit 42722, Mixkit Stock
  * Video Free License), recortado y comprimido. Solo vídeos con esa licencia: los
- * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad y Finanzas las generó
+ * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad, Finanzas y Formación las generó
  * el autor con ChatGPT (en la de Finanzas se tapó un reflejo con forma de logotipo en el portátil).
  */
 export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
@@ -30,6 +31,8 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },
+  // Una clase en una academia informal, con la pizarra «¿Cómo aprende una IA?» (ChatGPT). En móvil, la profesora y la pizarra.
+  formacion: { kind: "image", url: learningImage, aiGenerated: true, position: "60% 40%" },
 };
 
 /**

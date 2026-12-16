@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1307,6 +1307,62 @@
             "texto": "Decide before you leave how much you want to spend on the holidays; you'll enjoy it more with no surprises when you get back."
           }
         }
+      },
+      "formacion": {
+        "today": {
+          "1": {
+            "titulo": "Ten minutes of a language",
+            "texto": "Practise a language for ten minutes: an app, a podcast or a song with the lyrics in front of you."
+          },
+          "2": {
+            "titulo": "Learn something small",
+            "texto": "Look up how to do something you've always wanted to know (a keyboard shortcut, a recipe, a knot) and try it."
+          },
+          "3": {
+            "titulo": "Read a chapter",
+            "texto": "Read a chapter of a book that teaches you something. When you finish, write down in one sentence what you take away."
+          },
+          "4": {
+            "titulo": "Explain it to someone",
+            "texto": "Tell someone something you've learnt this week: explaining it is the best way not to forget it."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "The first lesson",
+            "texto": "Find a free online course on something that interests you and do just the first lesson."
+          },
+          "2": {
+            "titulo": "Drop by the library",
+            "texto": "Besides books, many libraries have free courses, book clubs and language exchanges."
+          },
+          "3": {
+            "titulo": "Put a date on a goal",
+            "texto": "Pick something you want to learn, give it a date and split the way there into one-week steps."
+          },
+          "4": {
+            "titulo": "A talk or a museum",
+            "texto": "Go to a talk, a museum or a guided tour about something you know nothing about."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A short workshop",
+            "texto": "Sign up for a short workshop: cooking, photography, pottery, a new sport."
+          },
+          "2": {
+            "titulo": "A book from another world",
+            "texto": "Pick a popular-science book for these holidays on a subject you know nothing about."
+          },
+          "3": {
+            "titulo": "Twenty local phrases",
+            "texto": "If you're travelling, learn twenty phrases of the local language beforehand and use them there."
+          },
+          "4": {
+            "titulo": "Check what opens next",
+            "texto": "Look at which courses, enrolments or exams open after the holidays and note down the dates."
+          }
+        }
       }
     }
   },
@@ -1375,6 +1431,10 @@
       "economia": {
         "place": "E.g.: The library (free books and courses)",
         "plan": "E.g.: Go over the accounts on the 1st"
+      },
+      "formacion": {
+        "place": "E.g.: The official language school",
+        "plan": "E.g.: Study for an hour on Tuesdays"
       }
     }
   },
@@ -1505,14 +1565,51 @@
         "titulo": "Cryptocurrencies",
         "que": "Digital currencies, like bitcoin, with no central bank behind them.",
         "como": "Return: very volatile; there have been huge rises and falls of more than 70%. Access: they can be sold instantly on a platform, but some platforms have gone bust with their customers' money inside. Cost: fees to buy, sell and hold them. In the EU, platforms need authorisation (the MiCA regulation): check that yours has it."
+      },
+      "university": {
+        "titulo": "University degree",
+        "que": "Four-year degrees (some longer) at public or private universities, on campus or online.",
+        "como": "Length: four years full time; online or part time you go at your own pace. Cost at a public university in Spain: from almost free in some regions to about €2,500 a year, before grants; private ones cost much more. Entry: upper secondary school and the entrance exam, a higher vocational qualification or the routes for older adults."
+      },
+      "adultAccess": {
+        "titulo": "Entry for over-25s, 40s and 45s",
+        "que": "Routes into university in Spain without upper secondary school, designed for people who start later.",
+        "como": "Over 25: a knowledge exam. Over 40: work experience related to the degree is assessed, with an interview. Over 45: a test and an interview. Each university publishes its dates, usually in spring."
+      },
+      "vocationalTraining": {
+        "titulo": "Vocational training",
+        "que": "Practical studies for a trade, with work placements: basic, intermediate and higher level.",
+        "como": "Length: two years per course; many can be done online or module by module if you work. Cost: free or almost free at public centres in Spain. A higher-level qualification gives access to university. If you already have experience, you can get what you know accredited and earn part of the qualification."
+      },
+      "publicExams": {
+        "titulo": "Civil service exams",
+        "que": "Competitive exams for a public-sector job in Spain: from administrative assistant to teaching, healthcare, firefighting or police.",
+        "como": "Length: from a few months to several years of study, depending on the post. Requirements: depend on the group (secondary school, upper secondary, vocational or a degree). Calls are published in official gazettes. Places are limited: a steady study plan helps, without putting the rest of your life on hold."
+      },
+      "languageCertificates": {
+        "titulo": "Official language certificates",
+        "que": "A certificate that proves your level on the European framework: A1 and A2 (basic), B1 and B2 (intermediate), C1 and C2 (advanced).",
+        "como": "Public official language schools in Spain are cheap and also examine people who study on their own. Each language also has recognised international exams. Moving up one level usually takes 150 to 200 hours of study, depending on the language and the person."
+      },
+      "freeOnlineCourses": {
+        "titulo": "Free online courses",
+        "que": "Courses from universities and public bodies that you can take from home, at your own pace.",
+        "como": "Cost: many are free; the certificate is sometimes paid for separately. Length: from a few hours to several weeks. The hard part is finishing: setting a fixed day and time, or doing it with someone, helps."
+      },
+      "scholarships": {
+        "titulo": "Grants and financial aid",
+        "que": "Public or private money to pay for tuition, materials, transport or accommodation.",
+        "como": "In Spain, the Ministry's general grants cover university, vocational training and other studies; you apply once a year, usually in spring, and they depend on income and grades. Regions, councils and some foundations have their own. Courses for people who are unemployed or working are often free."
       }
     },
     "titulos": {
-      "economia": "Investing: what's on offer"
+      "economia": "Investing: what's on offer",
+      "formacion": "Ways to study"
     },
     "intros": {
       "espiritualidad": "What each thing is and what it's usually like, in case you're curious. Every belief has a place here; we don't recommend any in particular.",
-      "economia": "What each option is, how risky it is, when you can take your money out and what it usually costs. It's information, not advice: we don't recommend any of them, and past returns guarantee nothing. Before investing, it helps to have an emergency fund."
+      "economia": "What each option is, how risky it is, when you can take your money out and what it usually costs. It's information, not advice: we don't recommend any of them, and past returns guarantee nothing. Before investing, it helps to have an emergency fund.",
+      "formacion": "What each option is, how long it usually takes and what you need. None is better than another, and there's no age to start. The details are for Spain."
     }
   },
   "mediaCategoria": {
@@ -1521,7 +1618,8 @@
     "frases": {
       "vidaSocial": "Good times start with “how are you?”.",
       "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
-      "economia": "Money isn't everything, but deciding where it goes gives you freedom."
+      "economia": "Money isn't everything, but deciding where it goes gives you freedom.",
+      "formacion": "You don't need to know everything: just learn something every day."
     }
   },
   "cancion": {
@@ -1715,6 +1813,236 @@
         "invertido": "If you also invest it"
       },
       "aviso": "It's a calculation, not a forecast or advice: stock markets have bad years (-30% is possible), and past returns guarantee nothing. Be wary of anyone promising 20% a year with no risk. Taxes, fees and inflation aren't included."
+    }
+  },
+  "formacion": {
+    "titulo": "Your learning goals",
+    "intro": "What you want to learn, by when and how it's going. A goal with a date gets done more often than a \"someday\".",
+    "privado": "Only you can see this: it isn't sent to the AI or shared.",
+    "anadirTitulo": "New goal",
+    "editarTitulo": "Edit the goal",
+    "campos": {
+      "tipo": "Type",
+      "titulo": "What you want to achieve",
+      "fecha": "By when",
+      "estado": "Status"
+    },
+    "ejemplo": "E.g.: Pass the B2 English exam",
+    "tipos": {
+      "language": "Language",
+      "course": "Course",
+      "degree": "University degree",
+      "vocational": "Vocational training",
+      "publicExam": "Civil service exam",
+      "certificate": "Certificate",
+      "license": "Licence",
+      "book": "Book to learn from"
+    },
+    "estados": {
+      "pending": "Not started",
+      "inProgress": "In progress",
+      "achieved": "Achieved"
+    },
+    "anadir": "Add",
+    "guardar": "Save",
+    "cancelar": "Cancel",
+    "editar": "Edit \"{{titulo}}\"",
+    "borrar": "Delete \"{{titulo}}\"",
+    "conseguir": "Mark \"{{titulo}}\" as achieved",
+    "errores": {
+      "titulo": "Write what you want to achieve.",
+      "guardar": "It couldn't be saved. Please try again."
+    },
+    "abiertos": "In progress and not started",
+    "ninguno": "You have no goals yet. Add your first one: something small counts too.",
+    "conseguidos": "What you've already achieved",
+    "conseguidoEl": "Achieved on {{fecha}}",
+    "plazo": {
+      "hoy": "It's today",
+      "faltan_one": "{{count}} day left",
+      "faltan_other": "{{count}} days left",
+      "paso_one": "The date passed {{count}} day ago",
+      "paso_other": "The date passed {{count}} days ago"
+    },
+    "sugerencias": {
+      "titulo": "Ideas for learning",
+      "intro": "What tends to help in your line of work and what helps anyone. They're ideas, not a plan: keep whatever appeals to you.",
+      "paraTi": "For your line of work: {{profesion}}",
+      "paraTodos": "For anyone",
+      "sinProfesion": "If you add your occupation in My profile, you'll also see ideas for it here.",
+      "irAlPerfil": "Go to My profile",
+      "apuntar": "Add as a goal",
+      "apuntado": "Already in your goals",
+      "temas": {
+        "languages": {
+          "titulo": "A language",
+          "texto": "Aiming for an official level (A2, B1, B2, C1) gives you a clear goal and a certificate to prove it. Public language schools are usually the cheapest option."
+        },
+        "publicSpeaking": {
+          "titulo": "Public speaking",
+          "texto": "Useful at work and beyond: presenting, defending an idea, giving a toast at a wedding. You learn it by practising in small groups."
+        },
+        "digitalSkills": {
+          "titulo": "Digital skills",
+          "texto": "Email, cloud documents, video calls, online paperwork and basic security. Many councils and libraries run free courses."
+        },
+        "firstAid": {
+          "titulo": "First aid",
+          "texto": "In a few hours you learn what to do with choking, a burn or a cardiac arrest. Many associations and councils run short courses."
+        },
+        "personalFinance": {
+          "titulo": "Personal finance",
+          "texto": "Budgeting, saving, debt and basic investing: understanding what you sign saves you nasty surprises."
+        },
+        "responsibleAi": {
+          "titulo": "Using AI wisely",
+          "texto": "What it does well, where it gets things wrong and which data you shouldn't give it. Useful in almost any job."
+        },
+        "accessibility": {
+          "titulo": "Digital accessibility",
+          "texto": "Websites and apps everyone can use, screen readers included. More and more companies are required to by law."
+        },
+        "cloud": {
+          "titulo": "Cloud and deployment",
+          "texto": "Servers, containers and cloud services. The big providers offer certifications by level."
+        },
+        "cybersecurity": {
+          "titulo": "Cybersecurity",
+          "texto": "Protecting systems and data: from the basics (passwords, backups) to professional certifications. A profile in high demand."
+        },
+        "dataAnalysis": {
+          "titulo": "Data analysis",
+          "texto": "Organising data, drawing conclusions and showing them in charts. Start with spreadsheets, then move on to SQL or Python."
+        },
+        "projectManagement": {
+          "titulo": "Project management",
+          "texto": "Planning, sharing out the work and delivering on time, with classic or agile methods. There are certifications recognised worldwide."
+        },
+        "uxDesign": {
+          "titulo": "User experience design",
+          "texto": "Finding out what people need and designing screens that are easy to use. A mix of psychology, design and user testing."
+        },
+        "signLanguage": {
+          "titulo": "Sign language",
+          "texto": "To communicate with deaf people at work. Deaf associations run courses by level."
+        },
+        "inclusiveEducation": {
+          "titulo": "Inclusive education",
+          "texto": "Tools for pupils with special educational needs, gifted pupils and those arriving from another country."
+        },
+        "advancedLifeSupport": {
+          "titulo": "Advanced life support",
+          "texto": "Team resuscitation with drugs and a defibrillator. It usually has to be renewed every few years."
+        },
+        "patientCommunication": {
+          "titulo": "Talking with patients and families",
+          "texto": "Breaking bad news, listening and explaining in plain words. It improves care and reduces burnout."
+        },
+        "spreadsheets": {
+          "titulo": "Spreadsheets in depth",
+          "texto": "Formulas, pivot tables and charts. Saves hours every week in almost any office."
+        },
+        "dataProtection": {
+          "titulo": "Data protection",
+          "texto": "What the law says about personal data and how to comply day to day. More and more jobs ask for it."
+        },
+        "sales": {
+          "titulo": "Sales and negotiation",
+          "texto": "Listening to what the customer needs, presenting well and closing deals without pushing."
+        },
+        "customerExperience": {
+          "titulo": "Customer service",
+          "texto": "Handling complaints calmly, remembering preferences and making people want to come back. Goes well with a second language."
+        },
+        "foodSafety": {
+          "titulo": "Food handling and allergens",
+          "texto": "Required in many jobs with food. It's a short course, and knowing about allergens can save someone's life."
+        },
+        "workSafety": {
+          "titulo": "Health and safety at work",
+          "texto": "From the basic course to the technician level: working safely and looking after your team. Required in many sectors."
+        },
+        "energyEfficiency": {
+          "titulo": "Energy efficiency and solar",
+          "texto": "Insulation, heat pumps, solar panels and home retrofits: a growing sector."
+        },
+        "professionalDriving": {
+          "titulo": "Professional driving",
+          "texto": "Lorry and bus licences, the professional driver qualification or the dangerous goods licence open up more jobs."
+        },
+        "logistics": {
+          "titulo": "Logistics management",
+          "texto": "Warehouses, routes and stock: planning so everything arrives on time. Useful for moving from driving to coordinating."
+        },
+        "automation": {
+          "titulo": "Automation and robotics",
+          "texto": "Programmable controllers, sensors and robots: the backbone of today's industry."
+        },
+        "digitalMarketing": {
+          "titulo": "Digital marketing",
+          "texto": "Social media, search engines, email and measuring what works. Useful too if you run your own business."
+        },
+        "financialAdvice": {
+          "titulo": "Financial advice certification",
+          "texto": "Anyone who informs or advises on investment products needs a certification recognised by the regulator."
+        },
+        "mediation": {
+          "titulo": "Mediation",
+          "texto": "Settling disputes through agreement, without going to court: family, civil or commercial. There's an official register of mediators."
+        },
+        "programmingForResearch": {
+          "titulo": "Programming for research",
+          "texto": "Python or R to analyse data, repeat analyses and make charts. Saves a lot of manual work."
+        },
+        "scienceCommunication": {
+          "titulo": "Science communication",
+          "texto": "Explaining your research so anyone can follow it: talks, articles, videos."
+        },
+        "organicFarming": {
+          "titulo": "Organic and regenerative farming",
+          "texto": "Looking after the soil, saving water and selling with organic certification."
+        },
+        "phytosanitaryLicense": {
+          "titulo": "Pesticide user licence",
+          "texto": "Required to buy and use plant protection products. There's a basic and a qualified level."
+        },
+        "dementiaCare": {
+          "titulo": "Dementia care",
+          "texto": "Understanding the illness, communicating without arguing and looking after yourself too."
+        },
+        "socialCareCertificate": {
+          "titulo": "Social care certificate",
+          "texto": "An official certificate to work caring for people at home or in care homes."
+        },
+        "healthyCooking": {
+          "titulo": "Simple, no-waste cooking",
+          "texto": "Planning menus, batch cooking and throwing away less food."
+        },
+        "studyTechniques": {
+          "titulo": "Study techniques",
+          "texto": "Spaced review, testing yourself and planning: you study fewer hours and remember more."
+        },
+        "careerGuidance": {
+          "titulo": "Career guidance",
+          "texto": "Finding out what you're good at and where it can lead. Public employment services and universities offer it for free."
+        },
+        "cvAndInterviews": {
+          "titulo": "CV and interviews",
+          "texto": "A clear CV and practising interviews out loud. It works much better than it seems."
+        },
+        "professionalCertificates": {
+          "titulo": "Vocational certificates",
+          "texto": "Official qualifications for trades, many free through the public employment service and with work placements."
+        },
+        "seniorUniversity": {
+          "titulo": "University for older adults",
+          "texto": "Many universities run programmes with no entry requirements: history, art, science… and classmates just as keen."
+        },
+        "musicOrArt": {
+          "titulo": "An instrument or an art",
+          "texto": "Painting, pottery, music or photography: learning something new keeps your mind active, and you make friends."
+        }
+      }
     }
   }
 }

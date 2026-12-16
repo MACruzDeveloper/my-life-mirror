@@ -6,6 +6,7 @@ import type { TripRepository } from "#modules/agenda/domain/Trip.js";
 import type { MilestoneRepository } from "#modules/agenda/domain/Milestone.js";
 import type { FavoriteRepository } from "#modules/agenda/domain/Favorite.js";
 import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
+import type { LearningGoalRepository } from "#modules/learning/domain/LearningGoal.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
 import type { RecommendationRepository } from "#modules/recommendations/domain/RecommendationRepository.js";
@@ -35,6 +36,8 @@ export interface EraseUserDependencies {
   favoriteRepository: FavoriteRepository;
   /** RF-49 (Finanzas): su tabla de Tu dinero. */
   financeRepository: FinanceRepository;
+  /** RF-49 (Formación): sus retos de aprendizaje. */
+  learningGoalRepository: LearningGoalRepository;
 }
 
 /**
@@ -45,7 +48,7 @@ export interface EraseUserDependencies {
  * camino se puede repetir (todos los pasos son repetibles) y nunca quedan
  * datos huérfanos sin una cuenta que pueda pedir su borrado.
  */
-export function createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository }: EraseUserDependencies) {
+export function createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository }: EraseUserDependencies) {
   return async function eraseUser(userId: string): Promise<void> {
     await personalizedIdeaRepository.deleteByUserId(userId);
     await ideaReactionRepository.deleteByUserId(userId);
@@ -54,6 +57,7 @@ export function createEraseUser({ authProvider, profileRepository, categoryRepos
     await milestoneRepository.deleteByUserId(userId);
     await favoriteRepository.deleteByUserId(userId);
     await financeRepository.deleteByUserId(userId);
+    await learningGoalRepository.deleteByUserId(userId);
     await experienceRepository.deleteByUserId(userId);
     await recommendationRepository.deleteByUserId(userId);
     await assessmentRepository.deleteByUserId(userId);

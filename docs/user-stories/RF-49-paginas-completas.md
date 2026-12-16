@@ -51,6 +51,16 @@ Clave `economia`, no sensible. Lo más importante va lo primero, justo debajo de
 - **Inversiones: qué ofrece el mercado** (el bloque "Para explorar", con su título y su introducción): depósitos, letras del Tesoro, renta fija, fondos indexados, S&P 500, planes de pensiones y criptomonedas (con aviso de riesgo muy alto). Riesgo, liquidez y coste; explica, no recomienda.
 - Sin canción (administración puede poner una). Frase: «El dinero no lo es todo, pero decidir a dónde va te da libertad.» Imagen: una pareja pensativa en el despacho de casa, ante una pizarra con sus cuentas (ingresos, gastos y ahorro).
 
+## Formación
+
+Clave `formacion`, no sensible. Los retos van lo primero, justo debajo de la cabecera.
+
+- **Tus retos de aprendizaje** (módulo `learning`, tabla `learning_goals`, `/api/agenda/learning` porque no caben más funciones): qué quieres conseguir, el tipo (idioma, curso, carrera, FP, oposición, certificado, carné o libro para aprender), una fecha límite si se quiere y el estado (pendiente, en marcha, conseguido). Con fecha, los días que faltan; si pasó, se dice sin reproches. Lo conseguido queda debajo con su día, que pone el servidor. Privado, fuera de la IA, en la exportación y el borrado.
+- Los carnés (coche, moto, barco…) van aquí, como un reto con examen. Los libros, solo los de aprender: la lectura por gusto no entra. Los exámenes, conferencias o ferias se apuntan en "Tus próximos planes", como cualquier evento; no hay un calendario público.
+- **Ideas para formarte:** con la profesión del perfil (RF-46), primero las suyas (al menos dos por profesión) y aparte las que sirven a cualquiera (idiomas, hablar en público, competencias digitales…). Genéricas, sin marcas ni enlaces; catálogo en `learning/domain/catalog/learningSuggestions.json`. Cada una se apunta como reto con un botón. La profesión solo ordena lo que se ve en la pantalla.
+- **Caminos para formarte** (el bloque "Para explorar"): carrera, acceso para mayores de 25, 40 y 45, FP, oposiciones, certificados de idiomas, cursos gratis en línea y becas. Duración, coste y requisitos en España; ninguno mejor que otro, y para cualquier edad.
+- Sin canción. Frase: «No hace falta saberlo todo: basta con aprender algo cada día.» Imagen: una clase en una academia moderna e informal, con madera y plantas, alumnos jóvenes y una profesora ante una pizarra: «¿Cómo aprende una IA?».
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -83,3 +93,9 @@ Clave `economia`, no sensible. Lo más importante va lo primero, justo debajo de
 10. Given una fila de Tu dinero de otra cuenta
     When se intenta cambiar o borrar
     Then 404, y no cambia
+11. Given un reto «Sacarme el B2 de inglés» y la idea «Primeros auxilios» apuntada como reto
+    When se marca «Primeros auxilios» como conseguido y se recarga
+    Then los dos siguen, y el segundo está en «Lo que ya has conseguido» con su día
+12. Given la profesión «Sanidad» en el perfil
+    When se abre Formación
+    Then las ideas para Sanidad salen antes que las de cualquiera; sin profesión, solo las de cualquiera y un enlace a Mi perfil

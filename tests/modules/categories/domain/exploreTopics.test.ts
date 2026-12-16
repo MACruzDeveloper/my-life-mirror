@@ -4,7 +4,7 @@ import es from "@shared/ui/i18n/locales/es.json";
 import en from "@shared/ui/i18n/locales/en.json";
 
 describe("'Para explorar' (RF-49)", () => {
-  it.each(["espiritualidad", "economia"])("en %s, cada tema tiene sus textos en los dos idiomas, la página su introducción, y los avisos existen", (categoryKey) => {
+  it.each(["espiritualidad", "economia", "formacion"])("en %s, cada tema tiene sus textos en los dos idiomas, la página su introducción, y los avisos existen", (categoryKey) => {
     const topics = exploreTopicsFor(categoryKey);
     expect(topics.length).toBeGreaterThan(0);
     for (const { explorar } of [es, en]) {
