@@ -71,6 +71,15 @@ Clave `deporte`, no sensible. Encontrar un deporte va lo primero, antes de los h
 - Testimonios reales, no inventados: vídeos de gente que empezó tarde o sin ganas, y lo que comparten otras personas en la comunidad.
 - Canción con energía: "House I Aquabeat" (FreePD, CC0). Frase: «No tienes que ser rápido ni fuerte: solo empezar.» Vídeo: una clase de estiramientos en grupo (Pexels, uso comercial sin atribución), en bucle y sin sonido.
 
+## Aventura
+
+Clave `aventura`, no sensible. Ya tenía el mapa de viajes y los retos superados; entre los dos va un bloque nuevo.
+
+- **Experiencias para probar** (módulo `adventure`): 36 actividades (`adventure/domain/catalog/activities.json`) de aire, agua, tierra y nieve, del paseo en globo al paracaidismo, con lo que suele emocionar, la edad mínima habitual y un precio orientativo. Sin caza: es matar animales y exige licencias; el tiro deportivo sí, con monitor y en un club. Un masonry (2, 3 o 4 columnas, sin hueco; estilos en `skin.css`, clases `mlm-activity…`) con miniaturas generadas con IA por el autor (tres láminas de ChatGPT, recortadas y revisadas: se tapó una pegatina en la balsa y la diana con silueta pasó a ser redonda). Filtros: por medio, tranquilas, con adrenalina y «Quiero probarlas».
+- **La ventana de cada una:** qué es, qué necesitas, qué mirar antes de reservar (titulación, seguro, opiniones, mal tiempo) y «Buscar cerca de ti» en Google Maps. **Sin empresas concretas**: no las conocemos, caducan y cada persona vive en un sitio. Un aviso neutro: la edad y el precio son orientativos, y ante dudas de salud, un profesional.
+- **Quiero probarlo** (tabla `adventure_wishes`, `/api/agenda/adventure` porque no caben más funciones): solo la clave de la actividad. Destaca la tarjeta y tiene su filtro. Privado, fuera de la IA, en la exportación y el borrado. **Lo he hecho** la apunta en «Retos superados» con el mes actual.
+- Canción con misterio y ritmo: "Expedition" (FreePD, CC0). Frase: «No hace falta ir lejos: basta con hacer algo por primera vez.» Vídeo: un grupo haciendo rafting en un río (Pexels), en bucle y sin sonido.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -115,3 +124,9 @@ Clave `deporte`, no sensible. Encontrar un deporte va lo primero, antes de los h
 14. Given 65 años en el perfil y sin responder
     When se abre Deporte
     Then la natación y el senderismo salen antes que el rugby o el entrenamiento de alta intensidad
+15. Given el rafting marcado con «Quiero probarlo»
+    When se recarga y se pulsa el filtro «Quiero probarlas»
+    Then sale solo el rafting; y «Lo he hecho» lo apunta en «Retos superados»
+16. Given una clave que no está en el catálogo (por ejemplo, «hunting»)
+    When se intenta guardar
+    Then el servidor la rechaza

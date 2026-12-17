@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1419,6 +1419,62 @@
             "texto": "Look up classes or groups near home and note when they start."
           }
         }
+      },
+      "aventura": {
+        "today": {
+          "1": {
+            "titulo": "A different route",
+            "texto": "Head home along a street you never take and notice something new."
+          },
+          "2": {
+            "titulo": "A dish you don't know",
+            "texto": "Cook or order something you've never tried."
+          },
+          "3": {
+            "titulo": "Look at the sky",
+            "texto": "Tonight, switch off the lights for a moment and find the Moon or a star from your window."
+          },
+          "4": {
+            "titulo": "Pick your next experience",
+            "texto": "Look through the experiences on this page and save one you're curious about, even if it's for next year."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "A town an hour away",
+            "texto": "Pick a town or a spot less than an hour away and go and explore it with no plan."
+          },
+          "2": {
+            "titulo": "A new trail",
+            "texto": "Find a hiking route you haven't done that ends at a viewpoint."
+          },
+          "3": {
+            "titulo": "Try something for the first time",
+            "texto": "Kayaking, a zipline or a climbing gym: a short activity of a couple of hours."
+          },
+          "4": {
+            "titulo": "Plan your next getaway",
+            "texto": "From the sofa: choose a place, see how to get there and write down a date."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A night under the stars",
+            "texto": "Find a place with little light or an observatory and spend a night looking at the sky."
+          },
+          "2": {
+            "titulo": "One from your list",
+            "texto": "Pick one of your \"I want to try it\" and book it for these days."
+          },
+          "3": {
+            "titulo": "A new place on the map",
+            "texto": "If you can travel, go somewhere you've never been and add it to your map when you're back."
+          },
+          "4": {
+            "titulo": "Tourist in your own city",
+            "texto": "A museum, a neighbourhood or a viewpoint in your city that you don't know yet."
+          }
+        }
       }
     }
   },
@@ -1495,6 +1551,10 @@
       "deporte": {
         "place": "E.g.: The public pool",
         "plan": "E.g.: Walk with Ana on Tuesdays"
+      },
+      "aventura": {
+        "place": "E.g.: The reservoir viewpoint",
+        "plan": "E.g.: Go rafting in summer"
       }
     }
   },
@@ -1680,7 +1740,8 @@
       "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
       "economia": "Money isn't everything, but deciding where it goes gives you freedom.",
       "formacion": "You don't need to know everything: just learn something every day.",
-      "deporte": "You don't have to be fast or strong: you just have to start."
+      "deporte": "You don't have to be fast or strong: you just have to start.",
+      "aventura": "You don't have to go far: just do something for the first time."
     }
   },
   "cancion": {
@@ -2309,6 +2370,274 @@
       "rugby": {
         "nombre": "Rugby",
         "empezar": "Many clubs have teams for adult beginners, and non-contact versions (touch rugby)."
+      }
+    }
+  },
+  "aventura": {
+    "titulo": "Experiences to try",
+    "intro": "From a hot-air balloon ride to a skydive. Open each one to see what you need, and save the ones you fancy for when you feel ready.",
+    "filtros": {
+      "etiqueta": "Filter experiences",
+      "todas": "All",
+      "favoritas": "I want to try",
+      "air": "Air",
+      "water": "Water",
+      "land": "Land",
+      "snow": "Snow",
+      "calm": "Relaxed",
+      "high": "Adrenaline"
+    },
+    "ninguna": "None match this filter.",
+    "sinFavoritas": "You haven't saved any yet. Open one you're curious about and tap \"I want to try it\".",
+    "verTodas": "See all ({{count}})",
+    "verMenos": "See less",
+    "abrir": "See {{nombre}}",
+    "marcada": "I want to try it",
+    "emocion": {
+      "calm": "Relaxed",
+      "medium": "Some excitement",
+      "high": "Lots of adrenaline"
+    },
+    "precio": {
+      "1": "Affordable",
+      "2": "Mid-priced",
+      "3": "Pricier"
+    },
+    "edad": "From about age {{count}}",
+    "ventana": {
+      "necesitas": "What you need",
+      "antes": "Before booking, check",
+      "consejos": {
+        "1": "That the guides or instructors are officially qualified.",
+        "2": "That the price includes accident insurance and equipment.",
+        "3": "Recent reviews from other people.",
+        "4": "What happens if the weather is bad: whether they move the date or refund you."
+      },
+      "aviso": "Age and price are a rough guide: each company sets its own conditions. If you have doubts because of your health, a pregnancy or an injury, ask a professional first.",
+      "buscar": "Search near you",
+      "buscarNota": "Opens Google Maps in a new tab.",
+      "quiero": "I want to try it",
+      "hecho": "I've done it",
+      "hechoApuntado": "Added to \"Challenges you've overcome\".",
+      "error": "Couldn't save. Please try again.",
+      "cerrar": "Close"
+    },
+    "actividades": {
+      "hotAirBalloon": {
+        "nombre": "Hot-air balloon ride",
+        "descripcion": "You lift off at sunrise and float silently over the landscape for about an hour.",
+        "necesitas": "An early start, comfortable clothes and closed shoes. If the wind isn't right, the date moves.",
+        "buscar": "hot air balloon ride"
+      },
+      "zipline": {
+        "nombre": "Zipline",
+        "descripcion": "You cross a valley or a river hanging from a cable in a harness. Short, and very memorable.",
+        "necesitas": "Comfortable clothes and trainers. They provide the harness and helmet; there is usually a weight limit.",
+        "buscar": "zipline"
+      },
+      "paragliding": {
+        "nombre": "Tandem paragliding",
+        "descripcion": "You fly seated in front of an experienced pilot, looking down on the landscape.",
+        "necesitas": "Just the will: the pilot does the flying. Warm clothes, hiking shoes and an eye on the weather.",
+        "buscar": "tandem paragliding"
+      },
+      "indoorSkydiving": {
+        "nombre": "Indoor skydiving",
+        "descripcion": "You feel free fall inside a vertical wind tunnel, without jumping from a plane.",
+        "necesitas": "A ten-minute briefing first. They give you the suit, helmet and goggles.",
+        "buscar": "indoor skydiving"
+      },
+      "bungeeJumping": {
+        "nombre": "Bungee jumping",
+        "descripcion": "You jump off a bridge tied to ropes that slow the fall. A few seconds of pure adrenaline.",
+        "necesitas": "Follow the team's instructions. There is usually a minimum and maximum weight.",
+        "buscar": "bungee jumping"
+      },
+      "hangGliding": {
+        "nombre": "Tandem hang gliding",
+        "descripcion": "You fly lying down next to an instructor, like a bird, riding the mountain wind.",
+        "necesitas": "A first flight with an instructor; no experience needed. Warm clothes and closed shoes.",
+        "buscar": "tandem hang gliding"
+      },
+      "skydiving": {
+        "nombre": "Tandem skydiving",
+        "descripcion": "You jump from a small plane strapped to an instructor: almost a minute of free fall, then the parachute.",
+        "necesitas": "A briefing and following the instructor. Minors usually need permission and there is a weight limit.",
+        "buscar": "tandem skydiving"
+      },
+      "kayaking": {
+        "nombre": "Kayaking",
+        "descripcion": "You paddle at your own pace on a calm river, a reservoir or along the coast.",
+        "necesitas": "Being able to swim and not minding getting wet. They lend you the kayak, paddle and life jacket.",
+        "buscar": "kayak rental"
+      },
+      "snorkeling": {
+        "nombre": "Snorkeling",
+        "descripcion": "You float in the sea with a mask and snorkel, watching fish and the seabed near the shore.",
+        "necesitas": "Being able to swim. Mask, snorkel and fins: rented or bought cheaply.",
+        "buscar": "snorkeling"
+      },
+      "paddleSurf": {
+        "nombre": "Stand-up paddleboarding",
+        "descripcion": "Standing on a large board, you paddle on calm water. You pick it up in no time.",
+        "necesitas": "Being able to swim. Board, paddle and life jacket are rented by the hour.",
+        "buscar": "paddle board rental"
+      },
+      "sailing": {
+        "nombre": "Sailing",
+        "descripcion": "You spend a morning or a day on a sailboat, helping with the sails or just watching the sea.",
+        "necesitas": "Nothing special: the skipper sails the boat. Non-slip shoes and sun protection.",
+        "buscar": "sailing trip"
+      },
+      "whaleWatching": {
+        "nombre": "Whale and dolphin watching",
+        "descripcion": "You go out by boat to see dolphins and whales in the wild, keeping your distance.",
+        "necesitas": "Choose a company that respects the animals and keeps its distance. A warm layer and, if you get seasick, ask at a pharmacy.",
+        "buscar": "whale watching"
+      },
+      "rafting": {
+        "nombre": "Rafting",
+        "descripcion": "You run a river's rapids in a raft with other people and a guide. Team paddling and lots of laughs.",
+        "necesitas": "Being able to swim. They provide wetsuit, helmet and life jacket; bring a swimsuit and a change of clothes.",
+        "buscar": "rafting"
+      },
+      "canyoning": {
+        "nombre": "Canyoning",
+        "descripcion": "You descend a canyon following the river: jumps into pools, rock slides and some abseiling.",
+        "necesitas": "Being able to swim and some fitness. They provide wetsuit, helmet and harness.",
+        "buscar": "canyoning"
+      },
+      "scubaDiving": {
+        "nombre": "Try scuba diving",
+        "descripcion": "Your first dive with a tank, in shallow water, with an instructor right next to you.",
+        "necesitas": "Being able to swim and sometimes a health questionnaire. No certificate needed: it's a first try.",
+        "buscar": "try scuba diving"
+      },
+      "surfing": {
+        "nombre": "Surfing",
+        "descripcion": "A lesson on a beach with small waves: you learn to paddle and stand up on the board.",
+        "necesitas": "Being able to swim. Board and wetsuit come with the lesson; the first ones are best in a group with an instructor.",
+        "buscar": "surf school"
+      },
+      "coasteering": {
+        "nombre": "Coasteering",
+        "descripcion": "You travel along the coast over rocks, swimming, scrambling and jumping into the sea.",
+        "necesitas": "Being a good swimmer. Wetsuit, helmet and life jacket are included; the sea has to be calm.",
+        "buscar": "coasteering"
+      },
+      "kitesurfing": {
+        "nombre": "Kitesurfing",
+        "descripcion": "A large kite pulls you along on a board. The first lessons are on the sand and in shallow water.",
+        "necesitas": "Being able to swim. Several lessons with a school before going on your own; gear comes with the course.",
+        "buscar": "kitesurf school"
+      },
+      "hydrospeed": {
+        "nombre": "Riverboarding",
+        "descripcion": "You ride a river's rapids lying on a float board with fins, right at water level.",
+        "necesitas": "Being a good swimmer. Wetsuit, helmet, fins and board are included.",
+        "buscar": "riverboarding"
+      },
+      "hiking": {
+        "nombre": "Hiking",
+        "descripcion": "You walk a marked trail through hills or along the coast, at whatever pace you like.",
+        "necesitas": "Comfortable shoes, water and a look at the weather. Start with short, marked routes.",
+        "buscar": "hiking trails"
+      },
+      "stargazing": {
+        "nombre": "Stargazing",
+        "descripcion": "A night somewhere without lights, sometimes with a telescope and someone explaining the sky.",
+        "necesitas": "Warm clothes, even in summer. Better without a full moon: you see more stars.",
+        "buscar": "stargazing"
+      },
+      "horseRiding": {
+        "nombre": "Horse riding",
+        "descripcion": "A gentle ride through the countryside or along a beach, with a guide alongside you.",
+        "necesitas": "Long trousers and closed shoes. You don't need to know how to ride: the guide explains the basics.",
+        "buscar": "horse riding"
+      },
+      "archery": {
+        "nombre": "Archery",
+        "descripcion": "You learn to draw the bow and aim at a target. It takes focus and calm.",
+        "necesitas": "An introductory lesson at a club or archery range; they lend you the equipment.",
+        "buscar": "archery"
+      },
+      "escapeRoom": {
+        "nombre": "Escape room",
+        "descripcion": "With your group, one hour to get out of a room by solving clues. Adventure without leaving the city.",
+        "necesitas": "A taste for team puzzles. You book as a group and there are themes for all ages.",
+        "buscar": "escape room"
+      },
+      "multiDayTrek": {
+        "nombre": "Multi-day trek",
+        "descripcion": "You walk several stages in a row, sleeping in hostels or mountain huts: the Camino de Santiago is the best known.",
+        "necesitas": "A light backpack, worn-in shoes and planned stages. You can go on your own or with an agency.",
+        "buscar": "multi-day hiking routes"
+      },
+      "viaFerrata": {
+        "nombre": "Via ferrata",
+        "descripcion": "You climb a rock face using steps and a steel cable you stay clipped to the whole time.",
+        "necesitas": "Helmet, harness and lanyard: with a guide, they lend them. Start with easy ones.",
+        "buscar": "via ferrata"
+      },
+      "climbing": {
+        "nombre": "Climbing",
+        "descripcion": "You climb a wall on a rope, indoors or on real rock, while someone belays you from below.",
+        "necesitas": "An introductory class at a climbing gym: they lend you climbing shoes and a harness.",
+        "buscar": "climbing gym"
+      },
+      "caving": {
+        "nombre": "Caving",
+        "descripcion": "You go into a cave with a guide: narrow passages, rock formations and total silence.",
+        "necesitas": "Clothes you don't mind getting dirty. They lend the helmet and light; beginner trips need no experience.",
+        "buscar": "caving tour"
+      },
+      "mountainBiking": {
+        "nombre": "Mountain biking",
+        "descripcion": "Bike routes along dirt tracks and trails, at your pace or with a group.",
+        "necesitas": "A bike (you can rent one), a helmet and water. Start on wide tracks with little climbing.",
+        "buscar": "mountain bike rental"
+      },
+      "paintball": {
+        "nombre": "Paintball",
+        "descripcion": "Two teams, a field with obstacles and paint balls. More laughing than strategy.",
+        "necesitas": "Old clothes with long sleeves. Mask and marker are included; best in a group.",
+        "buscar": "paintball"
+      },
+      "sportShooting": {
+        "nombre": "Sport shooting",
+        "descripcion": "You shoot at a target at a shooting club, always with an instructor next to you and every safety rule in place.",
+        "necesitas": "To try it, a supervised session at a club: no licence needed. To keep going you do need one, and it takes time.",
+        "buscar": "shooting range"
+      },
+      "snowshoeing": {
+        "nombre": "Snowshoeing",
+        "descripcion": "You walk on snow with snowshoes that stop you sinking in. White, silent landscapes.",
+        "necesitas": "Warm, waterproof clothes and sunglasses. Snowshoes and poles can be rented.",
+        "buscar": "snowshoeing"
+      },
+      "dogSledding": {
+        "nombre": "Dog sledding",
+        "descripcion": "A sled ride pulled by dogs, with a guide who knows and looks after them.",
+        "necesitas": "Warm clothes. Choose a company that treats its dogs well: ask how many rides they do a day.",
+        "buscar": "dog sledding"
+      },
+      "skiing": {
+        "nombre": "Skiing",
+        "descripcion": "You glide down snowy slopes. With a few lessons, you're enjoying it within days.",
+        "necesitas": "Snow clothes, gloves and goggles. Skis, boots and helmet can be rented; the lift pass is your ticket.",
+        "buscar": "ski school"
+      },
+      "snowboarding": {
+        "nombre": "Snowboarding",
+        "descripcion": "You ride down the slope on a board. The first days are for falling and laughing.",
+        "necesitas": "Snow clothes, gloves and goggles. Board, boots and helmet can be rented; first lessons help a lot.",
+        "buscar": "snowboard school"
+      },
+      "iceClimbing": {
+        "nombre": "Ice climbing",
+        "descripcion": "You climb a frozen waterfall with ice axes and crampons, with a mountain guide.",
+        "necesitas": "Always with a certified mountain guide. They bring the technical gear; you bring plenty of warm clothes.",
+        "buscar": "guided ice climbing"
       }
     }
   }

@@ -1,0 +1,254 @@
+[
+  {
+    "key": "hotAirBalloon",
+    "element": "air",
+    "thrill": "calm",
+    "minAge": 6,
+    "price": 3
+  },
+  {
+    "key": "zipline",
+    "element": "air",
+    "thrill": "medium",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "paragliding",
+    "element": "air",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 2
+  },
+  {
+    "key": "indoorSkydiving",
+    "element": "air",
+    "thrill": "medium",
+    "minAge": 4,
+    "price": 2
+  },
+  {
+    "key": "bungeeJumping",
+    "element": "air",
+    "thrill": "high",
+    "minAge": 14,
+    "price": 2
+  },
+  {
+    "key": "hangGliding",
+    "element": "air",
+    "thrill": "high",
+    "minAge": 14,
+    "price": 3
+  },
+  {
+    "key": "skydiving",
+    "element": "air",
+    "thrill": "high",
+    "minAge": 16,
+    "price": 3
+  },
+  {
+    "key": "kayaking",
+    "element": "water",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "snorkeling",
+    "element": "water",
+    "thrill": "calm",
+    "minAge": 6,
+    "price": 1
+  },
+  {
+    "key": "paddleSurf",
+    "element": "water",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "sailing",
+    "element": "water",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 2
+  },
+  {
+    "key": "whaleWatching",
+    "element": "water",
+    "thrill": "calm",
+    "minAge": 3,
+    "price": 2
+  },
+  {
+    "key": "rafting",
+    "element": "water",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 2
+  },
+  {
+    "key": "canyoning",
+    "element": "water",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 2
+  },
+  {
+    "key": "scubaDiving",
+    "element": "water",
+    "thrill": "medium",
+    "minAge": 10,
+    "price": 2
+  },
+  {
+    "key": "surfing",
+    "element": "water",
+    "thrill": "medium",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "coasteering",
+    "element": "water",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 2
+  },
+  {
+    "key": "kitesurfing",
+    "element": "water",
+    "thrill": "high",
+    "minAge": 12,
+    "price": 2
+  },
+  {
+    "key": "hydrospeed",
+    "element": "water",
+    "thrill": "high",
+    "minAge": 14,
+    "price": 2
+  },
+  {
+    "key": "hiking",
+    "element": "land",
+    "thrill": "calm",
+    "minAge": 6,
+    "price": 1
+  },
+  {
+    "key": "stargazing",
+    "element": "land",
+    "thrill": "calm",
+    "minAge": 6,
+    "price": 1
+  },
+  {
+    "key": "horseRiding",
+    "element": "land",
+    "thrill": "calm",
+    "minAge": 6,
+    "price": 2
+  },
+  {
+    "key": "archery",
+    "element": "land",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "escapeRoom",
+    "element": "land",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "multiDayTrek",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 1
+  },
+  {
+    "key": "viaFerrata",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 10,
+    "price": 1
+  },
+  {
+    "key": "climbing",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 6,
+    "price": 1
+  },
+  {
+    "key": "caving",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "mountainBiking",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 10,
+    "price": 1
+  },
+  {
+    "key": "paintball",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 12,
+    "price": 1
+  },
+  {
+    "key": "sportShooting",
+    "element": "land",
+    "thrill": "medium",
+    "minAge": 18,
+    "price": 2
+  },
+  {
+    "key": "snowshoeing",
+    "element": "snow",
+    "thrill": "calm",
+    "minAge": 8,
+    "price": 1
+  },
+  {
+    "key": "dogSledding",
+    "element": "snow",
+    "thrill": "calm",
+    "minAge": 4,
+    "price": 2
+  },
+  {
+    "key": "skiing",
+    "element": "snow",
+    "thrill": "medium",
+    "minAge": 4,
+    "price": 3
+  },
+  {
+    "key": "snowboarding",
+    "element": "snow",
+    "thrill": "medium",
+    "minAge": 8,
+    "price": 3
+  },
+  {
+    "key": "iceClimbing",
+    "element": "snow",
+    "thrill": "high",
+    "minAge": 16,
+    "price": 2
+  }
+]

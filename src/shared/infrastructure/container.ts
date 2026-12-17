@@ -65,6 +65,10 @@ import type { SportProfileRepository } from "#modules/sport/domain/SportProfile.
 import { createGetSportProfile, createSaveSportProfile } from "#modules/sport/application/SportProfile.js";
 import { InMemorySportProfileRepository } from "#modules/sport/infrastructure/InMemorySportProfileRepository.js";
 import { SupabaseSportProfileRepository } from "#modules/sport/infrastructure/SupabaseSportProfileRepository.js";
+import type { AdventureWishRepository } from "#modules/adventure/domain/AdventureWish.js";
+import { createAddAdventureWish, createListAdventureWishes, createRemoveAdventureWish } from "#modules/adventure/application/AdventureWishes.js";
+import { InMemoryAdventureWishRepository } from "#modules/adventure/infrastructure/InMemoryAdventureWishRepository.js";
+import { SupabaseAdventureWishRepository } from "#modules/adventure/infrastructure/SupabaseAdventureWishRepository.js";
 import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
@@ -231,6 +235,12 @@ function createSportProfileRepository(environment: Environment): SportProfileRep
   if (environment === "test") return new InMemorySportProfileRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseSportProfileRepository(url, serviceRoleKey);
+}
+
+function createAdventureWishRepository(environment: Environment): AdventureWishRepository {
+  if (environment === "test") return new InMemoryAdventureWishRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseAdventureWishRepository(url, serviceRoleKey);
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
@@ -463,6 +473,9 @@ export interface AppContext {
   deleteLearningGoal: ReturnType<typeof createDeleteLearningGoal>;
   getSportProfile: ReturnType<typeof createGetSportProfile>;
   saveSportProfile: ReturnType<typeof createSaveSportProfile>;
+  listAdventureWishes: ReturnType<typeof createListAdventureWishes>;
+  addAdventureWish: ReturnType<typeof createAddAdventureWish>;
+  removeAdventureWish: ReturnType<typeof createRemoveAdventureWish>;
   addFavorite: ReturnType<typeof createAddFavorite>;
   listFavorites: ReturnType<typeof createListFavorites>;
   setLastMet: ReturnType<typeof createSetLastMet>;
@@ -503,6 +516,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const financeRepository = createFinanceRepository(environment);
   const learningGoalRepository = createLearningGoalRepository(environment);
   const sportProfileRepository = createSportProfileRepository(environment);
+  const adventureWishRepository = createAdventureWishRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -540,15 +554,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       financeRepository,
       learningGoalRepository,
       sportProfileRepository,
+      adventureWishRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -620,6 +635,9 @@ export function createAppContext(environment: Environment = detectEnvironment())
     deleteLearningGoal: createDeleteLearningGoal(learningGoalRepository),
     getSportProfile: createGetSportProfile(sportProfileRepository),
     saveSportProfile: createSaveSportProfile({ sportProfileRepository, clock }),
+    listAdventureWishes: createListAdventureWishes(adventureWishRepository),
+    addAdventureWish: createAddAdventureWish({ adventureWishRepository, clock }),
+    removeAdventureWish: createRemoveAdventureWish(adventureWishRepository),
     addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listFavorites: createListFavorites(favoriteRepository),
     setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),

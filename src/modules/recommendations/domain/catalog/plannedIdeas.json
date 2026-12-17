@@ -58,5 +58,17 @@
   {"key": "deporte.holidays.1", "category": "deporte", "moment": "holidays", "clashesWith": ["darElPrimerPaso"]},
   {"key": "deporte.holidays.2", "category": "deporte", "moment": "holidays", "clashesWith": []},
   {"key": "deporte.holidays.3", "category": "deporte", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
-  {"key": "deporte.holidays.4", "category": "deporte", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]}
+  {"key": "deporte.holidays.4", "category": "deporte", "moment": "holidays", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "aventura.today.1", "category": "aventura", "moment": "today", "clashesWith": []},
+  {"key": "aventura.today.2", "category": "aventura", "moment": "today", "clashesWith": []},
+  {"key": "aventura.today.3", "category": "aventura", "moment": "today", "clashesWith": []},
+  {"key": "aventura.today.4", "category": "aventura", "moment": "today", "clashesWith": []},
+  {"key": "aventura.weekend.1", "category": "aventura", "moment": "weekend", "clashesWith": ["salirDeCasa", "cambiosDeRutina"]},
+  {"key": "aventura.weekend.2", "category": "aventura", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "aventura.weekend.3", "category": "aventura", "moment": "weekend", "clashesWith": ["salirDeCasa", "darElPrimerPaso"]},
+  {"key": "aventura.weekend.4", "category": "aventura", "moment": "weekend", "clashesWith": []},
+  {"key": "aventura.holidays.1", "category": "aventura", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
+  {"key": "aventura.holidays.2", "category": "aventura", "moment": "holidays", "clashesWith": ["darElPrimerPaso"]},
+  {"key": "aventura.holidays.3", "category": "aventura", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
+  {"key": "aventura.holidays.4", "category": "aventura", "moment": "holidays", "clashesWith": []}
 ]

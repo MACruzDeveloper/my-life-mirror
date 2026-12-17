@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Aventura, la página completa)
+
+- Aventura tiene los bloques comunes, con sus 12 ideas, su frase, su canción y su vídeo, y tres vídeos y tres podcasts por idioma, además del mapa de viajes, los retos superados y un bloque nuevo:
+  - **Experiencias para probar:** 36 actividades, del paseo en globo al paracaidismo, en un masonry con filtros. Cada una abre una ventana con qué necesitas, qué mirar antes de reservar y una búsqueda en Google Maps. «Quiero probarlo» las guarda (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y «Lo he hecho» las apunta en Retos superados.
+- **Antes de desplegar:** ejecutar la migración `0042_aventura.sql`.
+
 ### Añadido (RF-49: Deporte, la página completa)
 
 - Deporte tiene los bloques comunes, con sus 12 ideas, su frase, y tres vídeos y tres podcasts por idioma (con testimonios de gente que empezó tarde), además de sus hitos y un bloque nuevo:

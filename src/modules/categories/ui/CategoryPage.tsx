@@ -23,6 +23,7 @@ import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
 import { LearningGoalsSection } from "@modules/learning/ui/LearningGoalsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
+import { ActivitiesSection } from "@modules/adventure/ui/ActivitiesSection";
 import { MeditateNow } from "./landing/MeditateNow";
 import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
@@ -172,6 +173,8 @@ export function CategoryPage() {
         <TripsSection />
       </Box>
     )}
+    {/* En Aventura, después del mapa, las experiencias para probar (y debajo, los retos superados: "Lo he hecho" los apunta ahí). */}
+    {key === "aventura" && <ActivitiesSection />}
     {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
     {key === "economia" && <MoneySection />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}

@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (sexo, espiritualidad, salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1419,6 +1419,62 @@
             "texto": "Busca qué clases o grupos hay cerca de casa y apunta cuándo empiezan."
           }
         }
+      },
+      "aventura": {
+        "today": {
+          "1": {
+            "titulo": "Un camino distinto",
+            "texto": "Vuelve a casa por una calle por la que nunca pasas y fíjate en algo nuevo."
+          },
+          "2": {
+            "titulo": "Un plato que no conoces",
+            "texto": "Cocina o pide algo que no hayas probado nunca."
+          },
+          "3": {
+            "titulo": "Mirar el cielo",
+            "texto": "Esta noche, apaga las luces un momento y busca la Luna o alguna estrella desde la ventana."
+          },
+          "4": {
+            "titulo": "Elegir tu próxima experiencia",
+            "texto": "Mira las experiencias de esta página y marca una que te dé curiosidad, aunque sea para dentro de un año."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Un pueblo a una hora",
+            "texto": "Elige un pueblo o un rincón a menos de una hora y ve a conocerlo sin plan."
+          },
+          "2": {
+            "titulo": "Una ruta nueva",
+            "texto": "Busca una ruta de senderismo que no hayas hecho y que acabe en un mirador."
+          },
+          "3": {
+            "titulo": "Probar algo por primera vez",
+            "texto": "Kayak, tirolina o rocódromo: una actividad corta, de un par de horas."
+          },
+          "4": {
+            "titulo": "Planear la próxima escapada",
+            "texto": "Desde el sofá: elige un sitio, mira cómo llegar y apunta una fecha."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Una noche bajo las estrellas",
+            "texto": "Busca un sitio con poca luz o un observatorio y dedica una noche a mirar el cielo."
+          },
+          "2": {
+            "titulo": "Una de tu lista",
+            "texto": "Elige una de tus «Quiero probarlo» y resérvala para estos días."
+          },
+          "3": {
+            "titulo": "Un sitio nuevo en el mapa",
+            "texto": "Si puedes viajar, ve a un lugar donde no hayas estado y añádelo a tu mapa al volver."
+          },
+          "4": {
+            "titulo": "Turista en tu ciudad",
+            "texto": "Un museo, un barrio o un mirador de tu ciudad que todavía no conozcas."
+          }
+        }
       }
     }
   },
@@ -1495,6 +1551,10 @@
       "deporte": {
         "place": "Ej.: La piscina municipal",
         "plan": "Ej.: Caminar con Ana los martes"
+      },
+      "aventura": {
+        "place": "Ej.: El mirador del embalse",
+        "plan": "Ej.: Hacer rafting en verano"
       }
     }
   },
@@ -1680,7 +1740,8 @@
       "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.",
       "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad.",
       "formacion": "No hace falta saberlo todo: basta con aprender algo cada día.",
-      "deporte": "No tienes que ser rápido ni fuerte: solo empezar."
+      "deporte": "No tienes que ser rápido ni fuerte: solo empezar.",
+      "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez."
     }
   },
   "cancion": {
@@ -2309,6 +2370,274 @@
       "rugby": {
         "nombre": "Rugby",
         "empezar": "Muchos clubes tienen equipos para adultos que empiezan, y versiones sin placaje (rugby touch)."
+      }
+    }
+  },
+  "aventura": {
+    "titulo": "Experiencias para probar",
+    "intro": "De un paseo en globo a un salto en paracaídas. Abre cada una para ver qué necesitas y guarda las que te apetezcan para cuando te animes.",
+    "filtros": {
+      "etiqueta": "Filtrar experiencias",
+      "todas": "Todas",
+      "favoritas": "Quiero probarlas",
+      "air": "Aire",
+      "water": "Agua",
+      "land": "Tierra",
+      "snow": "Nieve",
+      "calm": "Tranquilas",
+      "high": "Con adrenalina"
+    },
+    "ninguna": "No hay ninguna con este filtro.",
+    "sinFavoritas": "Todavía no has marcado ninguna. Abre una que te dé curiosidad y pulsa «Quiero probarlo».",
+    "verTodas": "Ver todas ({{count}})",
+    "verMenos": "Ver menos",
+    "abrir": "Ver {{nombre}}",
+    "marcada": "Quiero probarlo",
+    "emocion": {
+      "calm": "Tranquila",
+      "medium": "Algo de emoción",
+      "high": "Mucha adrenalina"
+    },
+    "precio": {
+      "1": "Económica",
+      "2": "Precio medio",
+      "3": "Más cara"
+    },
+    "edad": "Desde unos {{count}} años",
+    "ventana": {
+      "necesitas": "Qué necesitas",
+      "antes": "Antes de reservar, mira",
+      "consejos": {
+        "1": "Que los guías o monitores tengan titulación oficial.",
+        "2": "Que el precio incluya el seguro de accidentes y el material.",
+        "3": "Opiniones recientes de otras personas.",
+        "4": "Qué pasa si hace mal tiempo: si cambian la fecha o devuelven el dinero."
+      },
+      "aviso": "La edad y el precio son orientativos: cada empresa pone sus condiciones. Si tienes dudas por tu salud, un embarazo o una lesión, pregunta antes a un profesional.",
+      "buscar": "Buscar cerca de ti",
+      "buscarNota": "Se abre Google Maps en otra pestaña.",
+      "quiero": "Quiero probarlo",
+      "hecho": "Lo he hecho",
+      "hechoApuntado": "Apuntado en «Retos superados».",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "cerrar": "Cerrar"
+    },
+    "actividades": {
+      "hotAirBalloon": {
+        "nombre": "Paseo en globo",
+        "descripcion": "Subes al amanecer y flotas en silencio sobre el paisaje durante una hora, más o menos.",
+        "necesitas": "Madrugar, ropa cómoda y calzado cerrado. Si el viento no acompaña, se cambia la fecha.",
+        "buscar": "vuelo en globo"
+      },
+      "zipline": {
+        "nombre": "Tirolina",
+        "descripcion": "Cruzas un valle o un río colgado de un cable, con un arnés. Dura poco y se recuerda mucho.",
+        "necesitas": "Ropa cómoda y zapatillas. El arnés y el casco los ponen ellos; suele haber un peso máximo.",
+        "buscar": "tirolina"
+      },
+      "paragliding": {
+        "nombre": "Parapente biplaza",
+        "descripcion": "Vuelas sentado delante de un piloto con experiencia, viendo el paisaje desde arriba.",
+        "necesitas": "Solo ganas: el piloto lleva el vuelo. Ropa de abrigo, calzado de montaña y mirar el tiempo.",
+        "buscar": "parapente biplaza"
+      },
+      "indoorSkydiving": {
+        "nombre": "Túnel de viento",
+        "descripcion": "Sientes la caída libre dentro de un túnel con aire hacia arriba, sin saltar de ningún avión.",
+        "necesitas": "Una explicación de diez minutos antes de entrar. Te dan el mono, el casco y las gafas.",
+        "buscar": "túnel de viento"
+      },
+      "bungeeJumping": {
+        "nombre": "Puenting",
+        "descripcion": "Saltas desde un puente atado con cuerdas que frenan la caída. Unos segundos de pura adrenalina.",
+        "necesitas": "Seguir las indicaciones del equipo. Suele haber un peso mínimo y máximo.",
+        "buscar": "puenting"
+      },
+      "hangGliding": {
+        "nombre": "Ala delta biplaza",
+        "descripcion": "Vuelas tumbado junto a un instructor, como un pájaro, aprovechando el viento de la montaña.",
+        "necesitas": "Un vuelo de bautismo con instructor; no hace falta experiencia. Ropa de abrigo y calzado cerrado.",
+        "buscar": "ala delta biplaza"
+      },
+      "skydiving": {
+        "nombre": "Paracaidismo en tándem",
+        "descripcion": "Saltas de una avioneta enganchado a un instructor: casi un minuto de caída libre y luego el paracaídas.",
+        "necesitas": "Una explicación previa y seguir al instructor. Los menores suelen necesitar permiso y hay límite de peso.",
+        "buscar": "salto en paracaídas tándem"
+      },
+      "kayaking": {
+        "nombre": "Kayak",
+        "descripcion": "Remas a tu ritmo por un río tranquilo, un embalse o la costa, sin ruido.",
+        "necesitas": "Saber nadar y no tener miedo a mojarte. Te dejan el kayak, la pala y el chaleco.",
+        "buscar": "alquiler de kayak"
+      },
+      "snorkeling": {
+        "nombre": "Snorkel",
+        "descripcion": "Flotas en el mar con gafas y tubo y miras los peces y el fondo, cerca de la orilla.",
+        "necesitas": "Saber nadar. Gafas, tubo y aletas: se alquilan o se compran por poco.",
+        "buscar": "snorkel"
+      },
+      "paddleSurf": {
+        "nombre": "Pádel surf",
+        "descripcion": "De pie sobre una tabla grande, remas en aguas tranquilas. Se aprende en un rato.",
+        "necesitas": "Saber nadar. Tabla, remo y chaleco se alquilan por horas.",
+        "buscar": "alquiler paddle surf"
+      },
+      "sailing": {
+        "nombre": "Navegar en velero",
+        "descripcion": "Pasas una mañana o un día en un velero, ayudando con las velas o solo mirando el mar.",
+        "necesitas": "Nada especial: el patrón lleva el barco. Calzado que no resbale y protección para el sol.",
+        "buscar": "paseo en velero"
+      },
+      "whaleWatching": {
+        "nombre": "Avistamiento de cetáceos",
+        "descripcion": "Sales en barco a ver delfines y ballenas en su hábitat, guardando la distancia.",
+        "necesitas": "Elegir una empresa que respete a los animales y la distancia. Algo de abrigo y, si te mareas, preguntar en la farmacia.",
+        "buscar": "avistamiento de cetáceos"
+      },
+      "rafting": {
+        "nombre": "Rafting",
+        "descripcion": "Bajas un río con rápidos en una balsa con más gente y un guía. Se rema en equipo y se ríe mucho.",
+        "necesitas": "Saber nadar. Neopreno, casco y chaleco los ponen ellos; lleva bañador y algo para cambiarte.",
+        "buscar": "rafting"
+      },
+      "canyoning": {
+        "nombre": "Barranquismo",
+        "descripcion": "Bajas un cañón siguiendo el río: saltos a pozas, toboganes de roca y algún rápel.",
+        "necesitas": "Saber nadar y algo de forma física. El neopreno, el casco y el arnés los ponen ellos.",
+        "buscar": "barranquismo"
+      },
+      "scubaDiving": {
+        "nombre": "Bautismo de buceo",
+        "descripcion": "Tu primera inmersión con botella, a poca profundidad y con un instructor a tu lado.",
+        "necesitas": "Saber nadar y, a veces, un cuestionario de salud. No hace falta título: es una primera prueba.",
+        "buscar": "bautismo de buceo"
+      },
+      "surfing": {
+        "nombre": "Surf",
+        "descripcion": "Una clase en una playa con olas pequeñas: aprendes a remar y a ponerte de pie en la tabla.",
+        "necesitas": "Saber nadar. Tabla y neopreno van con la clase; las primeras, mejor en grupo y con monitor.",
+        "buscar": "escuela de surf"
+      },
+      "coasteering": {
+        "nombre": "Coasteering",
+        "descripcion": "Recorres la costa entre rocas, nadando, trepando y saltando al mar.",
+        "necesitas": "Saber nadar bien. Neopreno, casco y chaleco van incluidos; hace falta que el mar esté en calma.",
+        "buscar": "coasteering"
+      },
+      "kitesurfing": {
+        "nombre": "Kitesurf",
+        "descripcion": "Una cometa grande tira de ti sobre una tabla. Las primeras clases son en la arena y en aguas poco profundas.",
+        "necesitas": "Saber nadar. Varias clases con escuela antes de ir por tu cuenta; el material va con el curso.",
+        "buscar": "escuela de kitesurf"
+      },
+      "hydrospeed": {
+        "nombre": "Hidrospeed",
+        "descripcion": "Bajas los rápidos de un río tumbado sobre un flotador, con aletas, muy cerca del agua.",
+        "necesitas": "Saber nadar bien. Neopreno, casco, aletas y flotador van incluidos.",
+        "buscar": "hidrospeed"
+      },
+      "hiking": {
+        "nombre": "Senderismo",
+        "descripcion": "Caminas por un sendero señalizado, por el monte o la costa, al ritmo que quieras.",
+        "necesitas": "Calzado cómodo, agua y mirar el tiempo. Empieza por rutas cortas y marcadas.",
+        "buscar": "rutas de senderismo"
+      },
+      "stargazing": {
+        "nombre": "Observar las estrellas",
+        "descripcion": "Una noche en un sitio sin luces, a veces con telescopio y alguien que te explica el cielo.",
+        "necesitas": "Ropa de abrigo, aunque sea verano. Mejor sin luna llena: se ven más estrellas.",
+        "buscar": "observación de estrellas"
+      },
+      "horseRiding": {
+        "nombre": "Paseo a caballo",
+        "descripcion": "Una ruta tranquila a caballo por el campo o la playa, con un guía que va contigo.",
+        "necesitas": "Pantalón largo y calzado cerrado. No hace falta saber montar: el guía te explica lo básico.",
+        "buscar": "paseo a caballo"
+      },
+      "archery": {
+        "nombre": "Tiro con arco",
+        "descripcion": "Aprendes a tensar el arco y a apuntar a una diana. Pide concentración y calma.",
+        "necesitas": "Una clase de iniciación en un club o campo de tiro con arco; el material te lo dejan.",
+        "buscar": "tiro con arco"
+      },
+      "escapeRoom": {
+        "nombre": "Sala de escape",
+        "descripcion": "Con tu grupo, una hora para salir de una sala resolviendo pistas. Aventura sin salir de la ciudad.",
+        "necesitas": "Ganas de pensar en equipo. Se reserva por grupo y hay temáticas para todas las edades.",
+        "buscar": "escape room"
+      },
+      "multiDayTrek": {
+        "nombre": "Travesía de varios días",
+        "descripcion": "Caminas varias etapas seguidas, durmiendo en albergues o refugios: el Camino de Santiago es la más conocida.",
+        "necesitas": "Mochila ligera, calzado ya usado y preparar las etapas. Se puede hacer por tu cuenta o con una agencia.",
+        "buscar": "rutas de varios días con albergues"
+      },
+      "viaFerrata": {
+        "nombre": "Vía ferrata",
+        "descripcion": "Subes por una pared de roca con escalones y un cable de acero al que vas siempre enganchado.",
+        "necesitas": "Casco, arnés y disipador: con guía, te los dejan. Las primeras, de dificultad baja.",
+        "buscar": "vía ferrata"
+      },
+      "climbing": {
+        "nombre": "Escalada",
+        "descripcion": "Subes por una pared con cuerda, en un rocódromo o en roca, mientras alguien te asegura desde abajo.",
+        "necesitas": "Una clase de iniciación en un rocódromo: allí te dejan los pies de gato y el arnés.",
+        "buscar": "rocódromo"
+      },
+      "caving": {
+        "nombre": "Espeleología",
+        "descripcion": "Entras en una cueva con un guía: pasos estrechos, formaciones de roca y un silencio total.",
+        "necesitas": "Ropa que se pueda manchar. El casco y la luz te los dejan; las de iniciación no piden experiencia.",
+        "buscar": "espeleología"
+      },
+      "mountainBiking": {
+        "nombre": "Bici de montaña",
+        "descripcion": "Rutas en bici por pistas y caminos de tierra, a tu ritmo o con un grupo.",
+        "necesitas": "Bici (se alquila), casco y agua. Empieza por pistas anchas y con poco desnivel.",
+        "buscar": "alquiler bicicleta de montaña"
+      },
+      "paintball": {
+        "nombre": "Paintball",
+        "descripcion": "Dos equipos, un campo con obstáculos y bolas de pintura. Más risa que estrategia.",
+        "necesitas": "Ropa vieja y manga larga. Máscara y marcadora van incluidas; mejor en grupo.",
+        "buscar": "paintball"
+      },
+      "sportShooting": {
+        "nombre": "Tiro deportivo",
+        "descripcion": "Disparas a una diana en un club de tiro, siempre con un monitor al lado y con todas las normas de seguridad.",
+        "necesitas": "Para probar, una sesión con monitor en un club: no hace falta licencia. Para seguir, sí, y es un trámite largo.",
+        "buscar": "club de tiro deportivo"
+      },
+      "snowshoeing": {
+        "nombre": "Raquetas de nieve",
+        "descripcion": "Caminas sobre la nieve con unas raquetas que no te dejan hundirte. Paisajes blancos y en silencio.",
+        "necesitas": "Ropa de abrigo e impermeable y gafas de sol. Raquetas y bastones se alquilan.",
+        "buscar": "rutas con raquetas de nieve"
+      },
+      "dogSledding": {
+        "nombre": "Trineo con perros",
+        "descripcion": "Un paseo en trineo tirado por perros, con un guía que los conoce y los cuida.",
+        "necesitas": "Ropa de abrigo. Elige una empresa que cuide bien de sus perros: pregunta cuántas salidas hacen al día.",
+        "buscar": "trineo con perros"
+      },
+      "skiing": {
+        "nombre": "Esquí",
+        "descripcion": "Bajas por pistas de nieve. Con unas clases, en pocos días ya se disfruta.",
+        "necesitas": "Ropa de nieve, guantes y gafas. Esquís, botas y casco se alquilan; el forfait es la entrada a las pistas.",
+        "buscar": "escuela de esquí"
+      },
+      "snowboarding": {
+        "nombre": "Snowboard",
+        "descripcion": "Bajas la pista sobre una tabla. Los primeros días son de caerse y reírse.",
+        "necesitas": "Ropa de nieve, guantes y gafas. Tabla, botas y casco se alquilan; las primeras clases ayudan mucho.",
+        "buscar": "escuela de snowboard"
+      },
+      "iceClimbing": {
+        "nombre": "Escalada en hielo",
+        "descripcion": "Subes por una cascada helada con piolets y crampones, con un guía de montaña.",
+        "necesitas": "Siempre con un guía de montaña titulado. Ellos llevan el material técnico; tú, mucha ropa de abrigo.",
+        "buscar": "escalada en hielo con guía"
       }
     }
   }
