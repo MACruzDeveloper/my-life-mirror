@@ -63,6 +63,7 @@ Clave `formacion`, no sensible. Los retos van lo primero, justo debajo de la cab
 - Los carnés (coche, moto, barco…) van aquí, como un reto con examen. Los libros, solo los de aprender: la lectura por gusto no entra. Los exámenes, conferencias o ferias se apuntan en "Tus próximos planes", como cualquier evento; no hay un calendario público.
 - **Ideas para formarte:** con la profesión del perfil (RF-46), primero las suyas (al menos dos por profesión) y aparte las que sirven a cualquiera (idiomas, hablar en público, competencias digitales…). Genéricas, sin marcas ni enlaces; catálogo en `learning/domain/catalog/learningSuggestions.json`. Cada una se apunta como reto con un botón. La profesión solo ordena lo que se ve en la pantalla.
 - **Caminos para formarte** (el bloque "Para explorar"): carrera, acceso para mayores de 25, 40 y 45, FP, oposiciones, certificados de idiomas, cursos gratis en línea y becas. Duración, coste y requisitos en España; ninguno mejor que otro, y para cualquier edad.
+- **Aprender a tocar** (18 dic.): 12 instrumentos y la voz (`learning/domain/catalog/instruments.json`), con lo que cuesta empezar, si se puede practicar en casa sin molestar y lo que hay que gastar; orientativo y sin marcas. Filtros que se suman (fácil para empezar, en casa sin molestar). Cada uno se apunta como reto de tipo instrumento (migración 0048) o busca clases cerca en Google Maps; debajo, consejos para empezar (escuelas municipales de música, alquilar antes de comprar, un poco cada día, tocar con más gente). No guarda nada propio.
 - Sin canción. Frase: «No hace falta saberlo todo: basta con aprender algo cada día.» Imagen: una clase en una academia moderna e informal, con madera y plantas, alumnos jóvenes y una profesora ante una pizarra: «¿Cómo aprende una IA?».
 
 ## Deporte
@@ -158,3 +159,6 @@ Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también pa
 19. Given Pareja activada con su consentimiento, «Con pareja» y diez años juntos
     When se recarga
     Then sigue elegido, con «10 años», un enlace a los planes de «Renovar», esa etapa elegida en ellos, el aviso de violencia con el 016 y el bloque de intimidad, que se ve también sin pareja
+20. Given la página de Formación
+    When se marcan «Fácil para empezar» y «En casa sin molestar» y se apunta el teclado como reto
+    Then solo queda «Piano o teclado», con su búsqueda de clases en Maps, y «Aprender a tocar el piano» sigue en tus retos tras recargar

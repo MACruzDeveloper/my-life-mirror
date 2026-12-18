@@ -2070,7 +2070,8 @@
       "publicExam": "Oposición",
       "certificate": "Certificado",
       "license": "Carné",
-      "book": "Libro para aprender"
+      "book": "Libro para aprender",
+      "instrument": "Instrumento musical"
     },
     "estados": {
       "pending": "Pendiente",
@@ -2750,6 +2751,127 @@
         "descripcion": "Subes por una cascada helada con piolets y crampones, con un guía de montaña.",
         "necesitas": "Siempre con un guía de montaña titulado. Ellos llevan el material técnico; tú, mucha ropa de abrigo.",
         "buscar": "escalada en hielo con guía"
+      }
+    }
+  },
+  "instrumentos": {
+    "titulo": "Aprender a tocar",
+    "intro": "Nunca es tarde para empezar con un instrumento o con la voz. Lo de cada tarjeta es orientativo: lo que más cuenta es que te apetezca.",
+    "filtros": {
+      "etiqueta": "Filtrar instrumentos",
+      "facil": "Fácil para empezar",
+      "silencio": "En casa sin molestar"
+    },
+    "inicio": {
+      "easy": "Fácil para empezar",
+      "medium": "Unos meses para sonar bien",
+      "hard": "Pide paciencia al principio"
+    },
+    "presupuesto": {
+      "low": "Poco dinero para empezar",
+      "medium": "Algo de inversión",
+      "high": "Más caro para empezar"
+    },
+    "silencioso": "Con cascos, sin molestar",
+    "apuntar": "Apuntar como reto",
+    "apuntado": "En tus retos",
+    "buscarClases": "Clases cerca de ti",
+    "ninguno": "Ninguno cumple los dos filtros. Prueba a quitar uno.",
+    "verMas": "Ver todos ({{total}})",
+    "verMenos": "Ver menos",
+    "consejosTitulo": "Para empezar con buen pie",
+    "consejos": {
+      "escuelaMunicipal": {
+        "titulo": "Escuelas municipales de música",
+        "texto": "Muchos ayuntamientos tienen una, con clases para adultos y precios bajos. Pregunta en el tuyo."
+      },
+      "alquilar": {
+        "titulo": "Alquila o pide prestado",
+        "texto": "Antes de comprar, alquila o pide uno prestado unos meses. Así sabes si te engancha."
+      },
+      "pocoCadaDia": {
+        "titulo": "Un poco cada día",
+        "texto": "Quince minutos diarios sirven más que dos horas el domingo."
+      },
+      "tocarConGente": {
+        "titulo": "Tocar con más gente",
+        "texto": "Una banda, un coro o una jam de tu barrio motivan más que practicar sin nadie."
+      }
+    },
+    "buscarEscuela": "escuela de música",
+    "buscarEscuelaEnlace": "Buscar una escuela de música cerca",
+    "lista": {
+      "ukulele": {
+        "nombre": "Ukelele",
+        "texto": "Cuatro cuerdas y pocos acordes para tocar muchas canciones. Pequeño y fácil de llevar.",
+        "reto": "Aprender a tocar el ukelele",
+        "buscar": "clases de ukelele"
+      },
+      "keyboard": {
+        "nombre": "Piano o teclado",
+        "texto": "Un teclado digital con cascos sirve para empezar y ayuda a entender la música.",
+        "reto": "Aprender a tocar el piano",
+        "buscar": "clases de piano"
+      },
+      "voice": {
+        "nombre": "Canto",
+        "texto": "Tu instrumento ya lo tienes. Aprender a respirar y a afinar se nota también al hablar.",
+        "reto": "Aprender a cantar",
+        "buscar": "clases de canto"
+      },
+      "cajon": {
+        "nombre": "Cajón",
+        "texto": "Percusión que se toca sentado encima. Ritmo desde el primer día.",
+        "reto": "Aprender a tocar el cajón",
+        "buscar": "clases de cajón flamenco"
+      },
+      "harmonica": {
+        "nombre": "Armónica",
+        "texto": "Cabe en un bolsillo y suena a blues muy pronto.",
+        "reto": "Aprender a tocar la armónica",
+        "buscar": "clases de armónica"
+      },
+      "guitar": {
+        "nombre": "Guitarra",
+        "texto": "Con unos pocos acordes acompañas muchas canciones. Al principio duelen un poco los dedos.",
+        "reto": "Aprender a tocar la guitarra",
+        "buscar": "clases de guitarra"
+      },
+      "electricGuitar": {
+        "nombre": "Guitarra eléctrica",
+        "texto": "Con un amplificador pequeño y cascos, se practica a cualquier hora.",
+        "reto": "Aprender a tocar la guitarra eléctrica",
+        "buscar": "clases de guitarra eléctrica"
+      },
+      "bass": {
+        "nombre": "Bajo",
+        "texto": "El que sostiene el ritmo de la banda. Muy buscado en los grupos que empiezan.",
+        "reto": "Aprender a tocar el bajo",
+        "buscar": "clases de bajo"
+      },
+      "drums": {
+        "nombre": "Batería",
+        "texto": "Una batería electrónica con cascos permite practicar en un piso.",
+        "reto": "Aprender a tocar la batería",
+        "buscar": "clases de batería"
+      },
+      "saxophone": {
+        "nombre": "Saxofón",
+        "texto": "Del jazz a la banda del pueblo. Las primeras notas salen pronto.",
+        "reto": "Aprender a tocar el saxofón",
+        "buscar": "clases de saxofón"
+      },
+      "flute": {
+        "nombre": "Flauta travesera",
+        "texto": "Sacarle sonido cuesta al principio; luego avanza rápido.",
+        "reto": "Aprender a tocar la flauta travesera",
+        "buscar": "clases de flauta travesera"
+      },
+      "violin": {
+        "nombre": "Violín",
+        "texto": "Afinar a oído lleva su tiempo, pero cada avance se nota mucho.",
+        "reto": "Aprender a tocar el violín",
+        "buscar": "clases de violín"
       }
     }
   },

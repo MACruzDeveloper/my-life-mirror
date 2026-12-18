@@ -28,3 +28,23 @@ test("Retos de aprendizaje: uno escrito y otro de las ideas, se consigue uno y t
   await expect(goals.getByText("Sacarme el B2 de inglés")).toBeVisible();
   await expect(goals.getByRole("list").last()).toContainText("Conseguido el");
 });
+
+// RF-49 (Formación): "Aprender a tocar". Los filtros se suman; un instrumento se apunta como reto de tipo instrumento (migración 0048).
+test("Aprender a tocar: fácil y sin molestar deja el teclado, que se apunta como reto y sigue tras recargar", async ({ page }) => {
+  await new AccountPages(page).register(newUser());
+  await page.goto("/categorias/formacion");
+  const instruments = page.getByRole("region", { name: "Aprender a tocar" });
+  await instruments.getByRole("button", { name: "Fácil para empezar" }).click();
+  await instruments.getByRole("button", { name: "En casa sin molestar" }).click();
+  const cards = instruments.getByRole("list", { name: "Aprender a tocar" }).getByRole("listitem");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAccessibleName("Piano o teclado");
+  await expect(cards.first().getByRole("link", { name: /clases de piano/ })).toHaveAttribute("href", /query=clases%20de%20piano/);
+
+  await cards.first().getByRole("button", { name: "Apuntar como reto: Piano o teclado" }).click();
+  await expect(cards.first().getByText("En tus retos")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Tus retos de aprendizaje" }).getByText("Aprender a tocar el piano")).toBeVisible();
+  await expect(instruments.getByRole("listitem", { name: "Piano o teclado" }).getByText("En tus retos")).toBeVisible();
+});

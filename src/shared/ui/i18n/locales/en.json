@@ -2070,7 +2070,8 @@
       "publicExam": "Civil service exam",
       "certificate": "Certificate",
       "license": "Licence",
-      "book": "Book to learn from"
+      "book": "Book to learn from",
+      "instrument": "Musical instrument"
     },
     "estados": {
       "pending": "Not started",
@@ -2750,6 +2751,127 @@
         "descripcion": "You climb a frozen waterfall with ice axes and crampons, with a mountain guide.",
         "necesitas": "Always with a certified mountain guide. They bring the technical gear; you bring plenty of warm clothes.",
         "buscar": "guided ice climbing"
+      }
+    }
+  },
+  "instrumentos": {
+    "titulo": "Learn to play",
+    "intro": "It's never too late to start an instrument or to sing. Each card is just a guide: what matters most is that you feel like it.",
+    "filtros": {
+      "etiqueta": "Filter instruments",
+      "facil": "Easy to start",
+      "silencio": "Quiet at home"
+    },
+    "inicio": {
+      "easy": "Easy to start",
+      "medium": "A few months to sound good",
+      "hard": "Takes patience at first"
+    },
+    "presupuesto": {
+      "low": "Cheap to start",
+      "medium": "Some investment",
+      "high": "Pricier to start"
+    },
+    "silencioso": "With headphones, no noise",
+    "apuntar": "Add as a goal",
+    "apuntado": "In your goals",
+    "buscarClases": "Lessons near you",
+    "ninguno": "None matches both filters. Try removing one.",
+    "verMas": "See all ({{total}})",
+    "verMenos": "See less",
+    "consejosTitulo": "Getting off to a good start",
+    "consejos": {
+      "escuelaMunicipal": {
+        "titulo": "Community music schools",
+        "texto": "Many towns have one, with adult classes at low prices. Ask at your local council."
+      },
+      "alquilar": {
+        "titulo": "Rent or borrow first",
+        "texto": "Before buying, rent or borrow one for a few months. That way you'll know if it hooks you."
+      },
+      "pocoCadaDia": {
+        "titulo": "A little every day",
+        "texto": "Fifteen minutes a day helps more than two hours on Sunday."
+      },
+      "tocarConGente": {
+        "titulo": "Play with others",
+        "texto": "A band, a choir or a local jam keeps you going more than practising alone."
+      }
+    },
+    "buscarEscuela": "music school",
+    "buscarEscuelaEnlace": "Find a music school nearby",
+    "lista": {
+      "ukulele": {
+        "nombre": "Ukulele",
+        "texto": "Four strings and a few chords to play lots of songs. Small and easy to carry.",
+        "reto": "Learn to play the ukulele",
+        "buscar": "ukulele lessons"
+      },
+      "keyboard": {
+        "nombre": "Piano or keyboard",
+        "texto": "A digital keyboard with headphones is enough to start, and it helps you understand music.",
+        "reto": "Learn to play the piano",
+        "buscar": "piano lessons"
+      },
+      "voice": {
+        "nombre": "Singing",
+        "texto": "You already have the instrument. Learning to breathe and stay in tune helps when you speak, too.",
+        "reto": "Learn to sing",
+        "buscar": "singing lessons"
+      },
+      "cajon": {
+        "nombre": "Cajón",
+        "texto": "A box drum you sit on to play. Rhythm from day one.",
+        "reto": "Learn to play the cajón",
+        "buscar": "cajon lessons"
+      },
+      "harmonica": {
+        "nombre": "Harmonica",
+        "texto": "It fits in a pocket and sounds bluesy very soon.",
+        "reto": "Learn to play the harmonica",
+        "buscar": "harmonica lessons"
+      },
+      "guitar": {
+        "nombre": "Guitar",
+        "texto": "A few chords let you play along to many songs. Your fingers hurt a little at first.",
+        "reto": "Learn to play the guitar",
+        "buscar": "guitar lessons"
+      },
+      "electricGuitar": {
+        "nombre": "Electric guitar",
+        "texto": "With a small amp and headphones, you can practise at any time.",
+        "reto": "Learn to play the electric guitar",
+        "buscar": "electric guitar lessons"
+      },
+      "bass": {
+        "nombre": "Bass",
+        "texto": "It holds the band's rhythm together. New bands are always looking for one.",
+        "reto": "Learn to play the bass",
+        "buscar": "bass guitar lessons"
+      },
+      "drums": {
+        "nombre": "Drums",
+        "texto": "An electronic kit with headphones lets you practise in a flat.",
+        "reto": "Learn to play the drums",
+        "buscar": "drum lessons"
+      },
+      "saxophone": {
+        "nombre": "Saxophone",
+        "texto": "From jazz to the town band. The first notes come quickly.",
+        "reto": "Learn to play the saxophone",
+        "buscar": "saxophone lessons"
+      },
+      "flute": {
+        "nombre": "Flute",
+        "texto": "Getting a sound out is hard at first; then it moves fast.",
+        "reto": "Learn to play the flute",
+        "buscar": "flute lessons"
+      },
+      "violin": {
+        "nombre": "Violin",
+        "texto": "Playing in tune by ear takes time, but every step forward shows.",
+        "reto": "Learn to play the violin",
+        "buscar": "violin lessons"
       }
     }
   },

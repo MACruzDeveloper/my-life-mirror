@@ -5,6 +5,11 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Formación, aprender a tocar)
+
+- **Aprender a tocar:** 12 instrumentos y la voz, con lo que cuesta empezar, si se puede practicar en casa sin molestar y lo que hay que gastar. Filtros, «Apuntar como reto» (un tipo de reto nuevo: instrumento musical), clases cerca en Google Maps y consejos para empezar.
+- **Antes de desplegar:** ejecutar la migración `0048_formacion_instrumentos.sql`.
+
 ### Añadido (RF-49: Pareja, fase 2)
 
 - **Intimidad**, para todo el mundo: deseo, comunicación, consentimiento, salud sexual y dónde buscar sexología o un centro de salud sexual. Solo informa: no pregunta ni guarda nada.

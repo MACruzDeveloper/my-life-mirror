@@ -27,6 +27,7 @@ import { ExploreSection } from "./landing/ExploreSection";
 import { MoneySection } from "@modules/finances/ui/MoneySection";
 import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
 import { LearningGoalsSection } from "@modules/learning/ui/LearningGoalsSection";
+import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
 import { ActivitiesSection } from "@modules/adventure/ui/ActivitiesSection";
@@ -228,6 +229,8 @@ export function CategoryPage() {
     )}
     {key === "economia" && <CalculatorSection />}
     {key === "formacion" && <SuggestionsSection />}
+    {/* Tocar un instrumento: en Formación, no en el ocio de Vida social (decisión del 18 dic.). */}
+    {key === "formacion" && <InstrumentsSection />}
     {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
     <VideosSection categoryKey={key} kind="video" />

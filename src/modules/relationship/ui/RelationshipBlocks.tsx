@@ -24,12 +24,7 @@ import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { STAGE_PLANS_ANCHOR } from "./relationshipAnchors";
 import { mapsSearchUrl } from "@modules/adventure/domain/AdventureActivity";
 import { RELATIONSHIP_CONTENT } from "@modules/relationship/domain/relationshipContent";
-import {
-  RELATIONSHIP_STAGES,
-  type RelationshipStage,
-  type RelationshipStatus,
-  relationshipStage,
-} from "@modules/relationship/domain/RelationshipProfile";
+import { RELATIONSHIP_STAGES, type RelationshipStage, type RelationshipStatus, relationshipStage } from "@modules/relationship/domain/RelationshipProfile";
 
 /**
  * RF-49 (Pareja): los bloques propios de cada situación. Con pareja: planes
@@ -38,21 +33,13 @@ import {
  * una ruptura. "Prefiero no decirlo" enseña todos; sin responder, ninguno
  * (arriba se le pregunta). Intimidad, para todo el mundo. Solo informan: no guardan nada.
  */
-export function RelationshipBlocks({
-  status,
-  sinceYear,
-}: {
-  status?: RelationshipStatus;
-  sinceYear?: number;
-}) {
+export function RelationshipBlocks({ status, sinceYear }: { status?: RelationshipStatus; sinceYear?: number }) {
   const partnered = status !== undefined && status !== "single";
   const single = status !== undefined && status !== "partnered";
   return (
     <>
       {/* Con otra etapa en el slider, los planes vuelven a seguirlo. */}
-      {partnered && (
-        <StagePlans key={stageOf(sinceYear)} sinceYear={sinceYear} />
-      )}
+      {partnered && <StagePlans key={stageOf(sinceYear)} sinceYear={sinceYear} />}
       {partnered && <CareSection />}
       {partnered && <TherapySection />}
       {single && <MeetPeopleSection />}
@@ -87,15 +74,7 @@ function TipCards({ block, keys }: { block: string; keys: readonly string[] }) {
   );
 }
 
-function Card({
-  title,
-  children,
-  footer,
-}: {
-  title: string;
-  children: ReactNode;
-  footer?: ReactNode;
-}) {
+function Card({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   return (
     <Box
       component="li"
@@ -121,30 +100,11 @@ function Card({
   );
 }
 
-function Section({
-  icon,
-  block,
-  keys,
-  children,
-}: {
-  icon: ElementType;
-  block: string;
-  keys?: readonly string[];
-  children?: ReactNode;
-}) {
+function Section({ icon, block, keys, children }: { icon: ElementType; block: string; keys?: readonly string[]; children?: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <LandingSection
-      icon={icon}
-      title={t(`relacion.${block}Titulo`)}
-      intro={t(`relacion.${block}Intro`)}
-    >
-      {keys && (
-        <TipCards
-          block={block === "bien" ? "bienSinPareja" : block}
-          keys={keys}
-        />
-      )}
+    <LandingSection icon={icon} title={t(`relacion.${block}Titulo`)} intro={t(`relacion.${block}Intro`)}>
+      {keys && <TipCards block={block === "bien" ? "bienSinPareja" : block} keys={keys} />}
       {children}
     </LandingSection>
   );
@@ -173,9 +133,7 @@ function MapsLink({ query, label }: { query: string; label?: string }) {
 }
 
 function stageOf(sinceYear?: number): RelationshipStage | "none" {
-  return sinceYear !== undefined
-    ? relationshipStage(sinceYear, new Date().getFullYear())
-    : "none";
+  return sinceYear !== undefined ? relationshipStage(sinceYear, new Date().getFullYear()) : "none";
 }
 
 function StagePlans({ sinceYear }: { sinceYear?: number }) {
@@ -183,29 +141,11 @@ function StagePlans({ sinceYear }: { sinceYear?: number }) {
   const currentYear = new Date().getFullYear();
   // La de los años guardados; se pueden mirar las demás. Sin años, la primera.
   const [chosen, setChosen] = useState<RelationshipStage | null>(null);
-  const stage =
-    chosen ??
-    (sinceYear !== undefined
-      ? relationshipStage(sinceYear, currentYear)
-      : "beginning");
+  const stage = chosen ?? (sinceYear !== undefined ? relationshipStage(sinceYear, currentYear) : "beginning");
   return (
     <Box id={STAGE_PLANS_ANCHOR} sx={{ scrollMarginTop: 72 }}>
-      <LandingSection
-        icon={EventAvailableOutlinedIcon}
-        title={t("relacion.planesTitulo")}
-        intro={t("relacion.planesIntro")}
-      >
-        <ToggleButtonGroup
-          exclusive
-          size="small"
-          color="secondary"
-          value={stage}
-          aria-label={t("relacion.planesTitulo")}
-          onChange={(_, next: RelationshipStage | null) =>
-            next && setChosen(next)
-          }
-          sx={{ flexWrap: "wrap", mb: 2 }}
-        >
+      <LandingSection icon={EventAvailableOutlinedIcon} title={t("relacion.planesTitulo")} intro={t("relacion.planesIntro")}>
+        <ToggleButtonGroup exclusive size="small" color="secondary" value={stage} aria-label={t("relacion.planesTitulo")} onChange={(_, next: RelationshipStage | null) => next && setChosen(next)} sx={{ flexWrap: "wrap", mb: 2 }}>
           {RELATIONSHIP_STAGES.map((option) => (
             <ToggleButton
               key={option}
@@ -219,43 +159,26 @@ function StagePlans({ sinceYear }: { sinceYear?: number }) {
               }}
             >
               {t(`relacion.etapas.${option}`)}
-              <Typography
-                variant="caption"
-                component="span"
-                color="text.secondary"
-              >
+              <Typography variant="caption" component="span" color="text.secondary">
                 {t(`relacion.etapasDescripcion.${option}`)}
               </Typography>
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
-        <TipCards
-          block={`planes.${stage}`}
-          keys={RELATIONSHIP_CONTENT.stagePlans[stage]}
-        />
+        <TipCards block={`planes.${stage}`} keys={RELATIONSHIP_CONTENT.stagePlans[stage]} />
       </LandingSection>
     </Box>
   );
 }
 
 function CareSection() {
-  return (
-    <Section
-      icon={VolunteerActivismOutlinedIcon}
-      block="cuidar"
-      keys={RELATIONSHIP_CONTENT.care}
-    />
-  );
+  return <Section icon={VolunteerActivismOutlinedIcon} block="cuidar" keys={RELATIONSHIP_CONTENT.care} />;
 }
 
 function TherapySection() {
   const { t } = useTranslation();
   return (
-    <Section
-      icon={PsychologyOutlinedIcon}
-      block="terapia"
-      keys={RELATIONSHIP_CONTENT.therapy}
-    >
+    <Section icon={PsychologyOutlinedIcon} block="terapia" keys={RELATIONSHIP_CONTENT.therapy}>
       <Box sx={{ mt: 2 }}>
         <MapsLink query={t("relacion.terapiaBusqueda")} />
       </Box>
@@ -264,22 +187,10 @@ function TherapySection() {
         <AlertTitle>{t("relacion.violenciaTitulo")}</AlertTitle>
         {t("relacion.violenciaTexto")}
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1.5 }}>
-          <Button
-            href="tel:016"
-            variant="outlined"
-            color="inherit"
-            size="small"
-            startIcon={<PhoneIcon />}
-          >
+          <Button href="tel:016" variant="outlined" color="inherit" size="small" startIcon={<PhoneIcon />}>
             {t("relacion.violencia016")}
           </Button>
-          <Button
-            href="tel:112"
-            variant="outlined"
-            color="inherit"
-            size="small"
-            startIcon={<PhoneIcon />}
-          >
+          <Button href="tel:112" variant="outlined" color="inherit" size="small" startIcon={<PhoneIcon />}>
             {t("relacion.violencia112")}
           </Button>
         </Box>
@@ -293,11 +204,7 @@ function MeetPeopleSection() {
   return (
     <>
       <Section icon={PeopleAltOutlinedIcon} block="conocer">
-        <Typography
-          variant="subtitle1"
-          component="h3"
-          sx={{ fontWeight: 600, mb: 1 }}
-        >
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mb: 1 }}>
           {t("relacion.appsTitulo")}
         </Typography>
         <Box
@@ -346,20 +253,11 @@ function MeetPeopleSection() {
             );
           })}
         </Box>
-        <Typography
-          variant="caption"
-          color="text.secondary"
-          component="p"
-          sx={{ mt: 1 }}
-        >
+        <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1 }}>
           {t("relacion.appsAviso")}
         </Typography>
 
-        <Typography
-          variant="subtitle1"
-          component="h3"
-          sx={{ fontWeight: 600, mt: 3, mb: 1 }}
-        >
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mt: 3, mb: 1 }}>
           {t("relacion.otrasFormasTitulo")}
         </Typography>
         <Box
@@ -381,12 +279,7 @@ function MeetPeopleSection() {
                 way.mapsQuery ? (
                   <MapsLink query={t(`relacion.formas.${way.key}.buscar`)} />
                 ) : way.link ? (
-                  <Link
-                    component={RouterLink}
-                    to={way.link}
-                    variant="body2"
-                    sx={{ alignSelf: "flex-start" }}
-                  >
+                  <Link component={RouterLink} to={way.link} variant="body2" sx={{ alignSelf: "flex-start" }}>
                     {t("relacion.verAficiones")}
                   </Link>
                 ) : undefined
@@ -397,33 +290,19 @@ function MeetPeopleSection() {
           ))}
         </Box>
       </Section>
-      <Section
-        icon={ShieldOutlinedIcon}
-        block="seguridad"
-        keys={RELATIONSHIP_CONTENT.safety}
-      />
+      <Section icon={ShieldOutlinedIcon} block="seguridad" keys={RELATIONSHIP_CONTENT.safety} />
     </>
   );
 }
 
 function SingleWellSection() {
-  return (
-    <Section
-      icon={SelfImprovementOutlinedIcon}
-      block="bien"
-      keys={RELATIONSHIP_CONTENT.singleWell}
-    />
-  );
+  return <Section icon={SelfImprovementOutlinedIcon} block="bien" keys={RELATIONSHIP_CONTENT.singleWell} />;
 }
 
 function BreakupSection() {
   const { t } = useTranslation();
   return (
-    <Section
-      icon={HealingOutlinedIcon}
-      block="ruptura"
-      keys={RELATIONSHIP_CONTENT.breakup}
-    >
+    <Section icon={HealingOutlinedIcon} block="ruptura" keys={RELATIONSHIP_CONTENT.breakup}>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
         {t("relacion.rupturaAyuda")}
       </Typography>
@@ -435,20 +314,10 @@ function BreakupSection() {
 function IntimacySection() {
   const { t } = useTranslation();
   return (
-    <Section
-      icon={SpaOutlinedIcon}
-      block="intimidad"
-      keys={RELATIONSHIP_CONTENT.intimacy}
-    >
+    <Section icon={SpaOutlinedIcon} block="intimidad" keys={RELATIONSHIP_CONTENT.intimacy}>
       <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap", mt: 2 }}>
-        <MapsLink
-          query={t("relacion.intimidadBuscarSexologia")}
-          label={t("relacion.intimidadSexologiaEnlace")}
-        />
-        <MapsLink
-          query={t("relacion.intimidadBuscarSalud")}
-          label={t("relacion.intimidadSaludEnlace")}
-        />
+        <MapsLink query={t("relacion.intimidadBuscarSexologia")} label={t("relacion.intimidadSexologiaEnlace")} />
+        <MapsLink query={t("relacion.intimidadBuscarSalud")} label={t("relacion.intimidadSaludEnlace")} />
       </Box>
     </Section>
   );

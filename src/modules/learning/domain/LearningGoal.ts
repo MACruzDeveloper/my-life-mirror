@@ -2,8 +2,8 @@ import { isIsoDay } from "#shared/domain/isoDay.js";
 
 /**
  * RF-49 (Formación): un reto de aprendizaje: un idioma, un curso, una carrera,
- * una FP, una oposición, un certificado, un carné o un libro para aprender, con
- * una fecha límite si la persona quiere y su estado. Cuando se consigue queda
+ * una FP, una oposición, un certificado, un carné, un libro para aprender o un
+ * instrumento, con una fecha límite si la persona quiere y su estado. Cuando se consigue queda
  * como un logro, con su día. El título es texto libre y privado, como el de los
  * eventos (RF-48): no se envía a la IA, no se comparte y no se analiza (RES-09).
  * Un reto nunca cambia una puntuación (RN-04).
@@ -21,7 +21,7 @@ export interface LearningGoal {
   readonly createdAt: Date;
 }
 
-export const LEARNING_KINDS = ["language", "course", "degree", "vocational", "publicExam", "certificate", "license", "book"] as const;
+export const LEARNING_KINDS = ["language", "course", "degree", "vocational", "publicExam", "certificate", "license", "book", "instrument"] as const;
 export type LearningKind = (typeof LEARNING_KINDS)[number];
 
 export const LEARNING_STATUSES = ["pending", "inProgress", "achieved"] as const;
