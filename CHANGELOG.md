@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Cambiado (categorías, 18 dic.)
+
+- **Pareja pasa a ser sensible:** incluye la intimidad (tendrá su bloque en la página) y también a quien no tiene pareja. Pide consentimiento al activarla; quien la tenía activa la verá desactivada, con sus notas, hasta que la vuelva a activar.
+- **Sexo se retira** como categoría aparte, y **entra Trabajo**: tu trabajo u ocupación principal, cómo te sientes en lo que haces cada día.
+- La política de privacidad y los avisos de la IA lo reflejan.
+- **Antes de desplegar:** ejecutar la migración `0043_pareja_trabajo_sin_sexo.sql`. **Borra todo lo de cada usuario en Sexo** (notas, recomendaciones y experiencias): versión MAJOR.
+
 ### Añadido (RF-49: Aventura, la página completa)
 
 - Aventura tiene los bloques comunes, con sus 12 ideas, su frase, su canción y su vídeo, y tres vídeos y tres podcasts por idioma, además del mapa de viajes, los retos superados y un bloque nuevo:

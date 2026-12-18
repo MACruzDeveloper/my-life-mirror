@@ -12,14 +12,13 @@ import SelfImprovementOutlinedIcon from "@mui/icons-material/SelfImprovementOutl
 import TrendingUpOutlinedIcon from "@mui/icons-material/TrendingUpOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import VolunteerActivismOutlinedIcon from "@mui/icons-material/VolunteerActivismOutlined";
-import WhatshotOutlinedIcon from "@mui/icons-material/WhatshotOutlined";
+import WorkOutlineOutlinedIcon from "@mui/icons-material/WorkOutlineOutlined";
 
 /** El icono de cada categoría estándar, por su clave estable. Decorativo: el nombre siempre va escrito al lado. */
 const CATEGORY_ICONS: Record<string, SvgIconComponent> = {
   economia: AccountBalanceWalletOutlinedIcon,
   vidaSocial: GroupsOutlinedIcon,
   pareja: FavoriteBorderOutlinedIcon,
-  sexo: WhatshotOutlinedIcon,
   deporte: DirectionsRunOutlinedIcon,
   aventura: ExploreOutlinedIcon,
   espiritualidad: SelfImprovementOutlinedIcon,
@@ -29,6 +28,7 @@ const CATEGORY_ICONS: Record<string, SvgIconComponent> = {
   tecnologia: DevicesOutlinedIcon,
   formacion: SchoolOutlinedIcon,
   voluntariado: VolunteerActivismOutlinedIcon,
+  trabajo: WorkOutlineOutlinedIcon,
 };
 
 /** Una categoría creada desde administración (sin clave) o sin icono propio lleva uno genérico. */

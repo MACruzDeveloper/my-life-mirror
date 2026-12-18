@@ -51,7 +51,7 @@ Para recordarlo y que me motive, aunque no cambie cómo me va ahora
 
 ## Las páginas de las demás categorías (preparado el 2 nov. 2026, a petición del autor)
 
-Las doce categorías estándar tienen página. Las ocho que faltaban (Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación) usan la plantilla común: descripción, tu nota, tus experiencias y los vídeos que añada la administración. No hay secciones nuevas ni cambios en el servidor o en la base de datos.
+Las doce categorías estándar tienen página. Las ocho que faltaban (Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación; Sexo se retiró el 18 dic. y Trabajo ocupó su sitio) usan la plantilla común: descripción, tu nota, tus experiencias y los vídeos que añada la administración. No hay secciones nuevas ni cambios en el servidor o en la base de datos.
 
 - **"Próximamente"** queda solo para las categorías creadas desde el panel, que no tienen clave ni página.
 - **Imagen de cabecera en todas** (terminadas el 5 dic.): hechas por el autor con ChatGPT, cinco escenas realistas por categoría en franjas diagonales, con `deporte-1672.webp` adjunta como referencia de composición y luz. Antes de usarlas se tapan logotipos con PIL (una manzana en un portátil y en una tablet, entre otros) y se comprueba que la zona del título es oscura. Van en `src/assets/categories/<clave>-1672.webp` y `-828.webp`, y en `categoryHeroes.ts`, que exige una por página: una página nueva no compila sin su imagen. Tecnología lleva el aviso al pie de parecido con marcas (gafas de realidad virtual y dron), como Deporte. En Sexo, la primera versión, más sugerente, la rechazó ChatGPT; la publicada habla de romance y complicidad (manos, siluetas, dos copas), sin cuerpos.
@@ -64,11 +64,11 @@ Las doce categorías estándar tienen página. Las ocho que faltaban (Finanzas, 
    When se abre
    Then las doce categorías estándar son enlaces a su página y una creada desde el panel sigue como "Próximamente"
 
-2. Given una de las páginas nuevas, como Sexo
+2. Given una de las páginas nuevas, como Salud
    When se abre
    Then se ve con su título y su descripción sobre su imagen de cabecera, con la etiqueta "Imagen generada con IA"
 
-3. Given las páginas de Pareja, Sexo y Salud
+3. Given las páginas de Pareja y Salud
    When se abren
    Then no tienen el bloque "De la comunidad"; la de Finanzas, sí
 

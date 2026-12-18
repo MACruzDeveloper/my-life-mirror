@@ -205,7 +205,7 @@
     "queDatosTitulo": "What data we collect",
     "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
-    "datosSensiblesTexto": "Some categories (sex, spirituality, health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
+    "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
     "paraQueTexto": "Only to give you your own tracking dashboard and personalized suggestions inside the app. It is never shared with third parties or used for advertising.",
     "tusDerechosTitulo": "Your rights",
@@ -213,9 +213,9 @@
     "contactoTitulo": "Contact",
     "contactoTexto": "This is an academic project (master's thesis) — for any question about your data, contact the project's developer directly.",
     "iaTitulo": "AI-personalised ideas",
-    "iaTexto": "It's optional and off by default. If you turn it on in Privacy & data, when you open an idea for a non-sensitive category, the following is sent to Anthropic, acting as data processor: the category, your latest score and whether it's going up or down, the options you ticked in \"What helps you?\", the occupation and hobbies in your profile if you set them (always options from a list, never your own text) and the app's ideas for that category. For these ideas, your name, your email, your private experiences, sensitive categories and the Couple category are never sent. The resulting idea is saved in your account so it isn't requested again. You can turn it off at any time and personalised ideas are deleted.",
+    "iaTexto": "It's optional and off by default. If you turn it on in Privacy & data, when you open an idea for a non-sensitive category, the following is sent to Anthropic, acting as data processor: the category, your latest score and whether it's going up or down, the options you ticked in \"What helps you?\", the occupation and hobbies in your profile if you set them (always options from a list, never your own text) and the app's ideas for that category. For these ideas, your name, your email, your private experiences and sensitive categories are never sent. The resulting idea is saved in your account so it isn't requested again. You can turn it off at any time and personalised ideas are deleted.",
     "iaSugerenciasTitulo": "AI suggestions from your experiences",
-    "iaSugerenciasTexto": "This is also optional, separate from the above and off by default. If you turn it on in Privacy and data, each experience in your diary shows “Suggest options with AI”: pressing it sends to Anthropic, as data processor, only the experience you ask to analyse, together with that category's possible options, so it can suggest which ones to mark in “What helps you?” or “What makes it hard?”. You accept or dismiss each suggestion; the AI writes nothing about you and doesn't assess how you are. Before sending it we remove emails, phone numbers, links and long numbers; names can't be removed reliably, so we ask you not to write other people's names if you don't want them sent. Your name, your email, your scores and the experiences you don't ask to analyse are never sent, and sensitive categories and the Couple category are never sent. You can turn it off whenever you like; only the options you accept remain from the AI.",
+    "iaSugerenciasTexto": "This is also optional, separate from the above and off by default. If you turn it on in Privacy and data, each experience in your diary shows “Suggest options with AI”: pressing it sends to Anthropic, as data processor, only the experience you ask to analyse, together with that category's possible options, so it can suggest which ones to mark in “What helps you?” or “What makes it hard?”. You accept or dismiss each suggestion; the AI writes nothing about you and doesn't assess how you are. Before sending it we remove emails, phone numbers, links and long numbers; names can't be removed reliably, so we ask you not to write other people's names if you don't want them sent. Your name, your email, your scores and the experiences you don't ask to analyse are never sent, and sensitive categories are never sent. You can turn it off whenever you like; only the options you accept remain from the AI.",
     "compartidasTitulo": "Experiences shared with other people",
     "compartidasTexto": "If your latest score in a category is 8 or more, you can anonymously share an experience from your diary to help other people. Only the one you choose is shared, after you see how it will look. Other people using the app only read the text, among the ideas for that category and in your same language: never your name, your email, the date or your score. Before publishing it we check that it has no contact details, health or money advice, or insults. Experiences from sensitive categories or Relationship are never shared. Bear in mind that if you tell very personal details, someone who knows you might recognise you. You can stop sharing it whenever you like, in your diary or in Privacy and data; if someone reports it, it's hidden. It's deleted when you delete the experience or your account.",
     "iaLimiteTexto": "To prevent abuse, we count how many times a day you use these AI features (only the number, not what you ask or what is answered), and there is a daily maximum per person. If you go over it, you'll see the app's original ideas until the next day. That counter is deleted with your account.",
@@ -415,11 +415,6 @@
       "Can you talk about important things easily?",
       "Do you spend quality time together?"
     ],
-    "sexo": [
-      "Are you satisfied with your sex life?",
-      "Are you comfortable with your body and desires?",
-      "Is there open communication about it, if you have a partner?"
-    ],
     "deporte": [
       "Do you move regularly?",
       "How is your energy through the day?",
@@ -464,6 +459,11 @@
       "Do you give some of your time to help other people or causes?",
       "Would you like to join a charity project?",
       "How do you feel when you help others?"
+    ],
+    "trabajo": [
+      "Do you feel good at work, or in what you do each day?",
+      "Do you have time and energy left for yourself when the day is over?",
+      "Do you feel that what you do makes sense to you?"
     ]
   },
   "admin": {
@@ -643,13 +643,13 @@
     "iaTitulo": "AI-personalised ideas",
     "iaActivar": "AI-personalised ideas",
     "iaQueSeEnvia": "If you turn this on, when you open an idea for a category, an AI service (Anthropic) is asked to rewrite the app's idea you're looking at based on your score, whether it's going up or down, the options you ticked in \"What helps you?\" and, if you set them in your profile, your occupation and hobbies.",
-    "iaQueNunca": "For these ideas, your name, your email, your private experiences, sensitive categories and the Couple category are never sent.",
+    "iaQueNunca": "For these ideas, your name, your email, your private experiences and sensitive categories are never sent.",
     "iaRevocable": "It's off by default. You can turn it off at any time: personalised ideas are deleted and you see the usual ideas again.",
     "iaError": "The change could not be saved",
     "sugerenciasTitulo": "AI suggestions from your experiences",
     "sugerenciasQueSeEnvia": "If you turn it on, each experience in your diary shows “Suggest options with AI”. When you press it, only the experience you ask to analyse is sent to an AI service (Anthropic), together with that category's possible options, so it can suggest which ones to mark in “What helps you?” or “What makes it hard?”. You accept or dismiss each suggestion; the AI writes nothing about you.",
     "sugerenciasQueSeQuita": "Before sending it we remove emails, phone numbers, links and long numbers. Names can't be removed reliably: if you don't want them sent, don't write other people's names.",
-    "sugerenciasQueNunca": "Your name, your email, your scores and the experiences you don't ask to analyse are never sent, and sensitive categories and the Couple category are never sent.",
+    "sugerenciasQueNunca": "Your name, your email, your scores and the experiences you don't ask to analyse are never sent, and sensitive categories are never sent.",
     "sugerenciasRevocable": "It's off by default and you can turn it off whenever you like. Only the options you accept remain from the AI.",
     "compartidasTitulo": "Shared experiences",
     "compartidasTexto": "The experiences from your diary that you've shared anonymously to help other people. They only see the text: not your name, the date or your score.",
@@ -698,13 +698,6 @@
         "3": "Ask your partner how they really are and listen without hurrying or looking for solutions.",
         "4": "Try something new together this week, even something small: a recipe, a different walk, a game.",
         "5": "Keep some time for yourself too: looking after your own space often does the relationship good."
-      },
-      "sexo": {
-        "1": "Talking calmly about what you like or feel uncomfortable with often helps; pick a moment with no rush and no pressure.",
-        "2": "Take some time to look after yourself and find out what feels good, with no goals or expectations.",
-        "3": "Notice which moments of the day leave you calmer and with more energy; wellbeing often starts there.",
-        "4": "If you feel like it, read up from reliable sources on something you're curious about, at your own pace.",
-        "5": "Remember there's no right way to live it: what matters is feeling good and respected."
       },
       "deporte": {
         "1": "Go for a twenty-minute walk today: starting small beats not starting.",
@@ -773,6 +766,13 @@
         "3": "Ask someone around you if they know a project to help with, and join them for a day.",
         "4": "If you like animals, find out whether a nearby shelter needs help with walks or care.",
         "5": "Think of something you're good at that could help other people: sometimes that's the best way to give."
+      },
+      "trabajo": {
+        "1": "When your day ends, do something that marks the close: a short walk, changing clothes or muting notifications.",
+        "2": "Write down one thing that went well this week, however small.",
+        "3": "If something weighs on you at work, pick one part you could change or ask for, and start there.",
+        "4": "Take short breaks: stand up, look away from the screen or step out for some air for a few minutes.",
+        "5": "Talk to someone you trust about how you feel at work; putting it into words sometimes helps."
       }
     },
     "dialogoTitulo": "An idea for {{categoria}}",
@@ -880,13 +880,6 @@
       "espacioPropio": "Having my own space",
       "rutinasCompartidas": "Shared routines"
     },
-    "sexo": {
-      "comunicacion": "Communication",
-      "tiempoSinPrisa": "Unhurried time",
-      "bienestarCorporal": "Feeling good in my body",
-      "explorar": "Exploring",
-      "informarme": "Learning more"
-    },
     "deporte": {
       "caminar": "Walking",
       "gimnasio": "Gym",
@@ -958,6 +951,14 @@
       "animales": "Helping animals",
       "entorno": "Caring for the environment",
       "acompanarPersonas": "Keeping people company"
+    },
+    "trabajo": {
+      "desconectarAlSalir": "Switching off after work",
+      "buenAmbiente": "A good atmosphere with colleagues",
+      "pausas": "Taking breaks",
+      "aprenderAlgoNuevo": "Learning something new",
+      "horarioQueEncaja": "Hours that suit me",
+      "reconocimiento": "Feeling my work is valued"
     }
   },
   "situaciones": {

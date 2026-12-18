@@ -30,7 +30,6 @@ const LABELS = [
   { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "Nuevas experiencias y retos." } } },
   { catalogId: "k-dep", key: "deporte", translations: { es: { name: "Deporte", description: "Actividad física." } } },
   { catalogId: "k-esp", key: "espiritualidad", translations: { es: { name: "Espiritualidad", description: "Creencias y práctica espiritual." } } },
-  { catalogId: "k-sex", key: "sexo", translations: { es: { name: "Sexo", description: "Tu vida sexual." } } },
   { catalogId: "k-par", key: "pareja", aiExcluded: true, translations: { es: { name: "Pareja", description: "Tu relación de pareja." } } },
   { catalogId: "k-soc", key: "vidaSocial", translations: { es: { name: "Vida social", description: "Amistades." } } },
   { catalogId: "k-sal", key: "salud", translations: { es: { name: "Salud", description: "Cómo te encuentras." } } },
@@ -39,8 +38,7 @@ const CATEGORIES = [
   { id: "c-ave", catalogId: "k-ave", name: "Aventura", status: "active" },
   { id: "c-dep", catalogId: "k-dep", name: "Deporte", status: "inactive" },
   { id: "c-esp", catalogId: "k-esp", name: "Espiritualidad", status: "inactive", isSensitiveData: true },
-  { id: "c-sex", catalogId: "k-sex", name: "Sexo", status: "active", isSensitiveData: true },
-  { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active" },
+  { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active", isSensitiveData: true },
   { id: "c-soc", catalogId: "k-soc", name: "Vida social", status: "active", experienceTags: ["vidaSocial.quedarEnPersona"], difficultyTags: ["darElPrimerPaso"] },
   { id: "c-sal", catalogId: "k-sal", name: "Salud", status: "inactive", isSensitiveData: true },
 ];
@@ -340,13 +338,13 @@ describe("CategoryPage: Espiritualidad", () => {
 describe("CategoryPage: las demás categorías (RF-49)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("una de las páginas nuevas (Sexo) tiene su imagen de cabecera, dice que está generada con IA y, al ser sensible, no tiene 'De la comunidad'", async () => {
+  it("una de las páginas nuevas (Salud) tiene su imagen de cabecera, dice que está generada con IA y, al ser sensible, no tiene 'De la comunidad'", async () => {
     stubApi();
-    renderPage("sexo");
+    renderPage("salud");
 
     const hero = await screen.findByTestId("category-hero");
-    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Sexo");
-    expect(within(hero).getByText("Tu vida sexual.")).toBeInTheDocument();
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Salud");
+    expect(within(hero).getByText("Cómo te encuentras.")).toBeInTheDocument();
     expect(hero.querySelector("img")).toBeInTheDocument();
     expect(within(hero).getByText(/imagen generada con ia/i)).toBeInTheDocument();
     await screen.findByRole("region", { name: /tus experiencias/i });

@@ -59,11 +59,11 @@ async function setup() {
   const categoriesAna = (await listCategories(ana.id)).ok ? await categoryRepository.findByUserId(ana.id) : [];
   const categoriesLuis = (await listCategories(luis.id)).ok ? await categoryRepository.findByUserId(luis.id) : [];
   const financesAna = categoriesAna.find((c) => c.name === "Finanzas")!;
-  const sexAna = categoriesAna.find((c) => c.name === "Sexo")!;
+  const healthAna = categoriesAna.find((c) => c.name === "Salud")!;
   await categoryRepository.save({ ...financesAna, status: "active", experienceTags: ["economia.presupuesto"], difficultyTags: ["mirarMisCuentas"] });
-  await categoryRepository.save({ ...sexAna, status: "active" });
+  await categoryRepository.save({ ...healthAna, status: "active" });
   await categoryRepository.save({ ...categoriesLuis[0], status: "active" });
-  await recordAssessments({ userId: ana.id, entries: [{ categoryId: financesAna.id, score: 6, note: "mes justo" }, { categoryId: sexAna.id, score: 8 }] });
+  await recordAssessments({ userId: ana.id, entries: [{ categoryId: financesAna.id, score: 6, note: "mes justo" }, { categoryId: healthAna.id, score: 8 }] });
   await recordAssessments({ userId: luis.id, entries: [{ categoryId: categoriesLuis[0].id, score: 3 }] });
   await recommendationRepository.saveMany([
     { id: "r-ana", userId: ana.id, categoryId: financesAna.id, templateKey: "economia.1", threshold: 5, status: "pending", createdAt: clock.now() },
@@ -94,7 +94,7 @@ async function setup() {
   await ideaReactionRepository.save({ userId: luis.id, categoryId: categoriesLuis[0].id, templateKey: "general.1", reaction: "discarded", reactedAt: new Date("2026-10-12T10:00:00Z") });
   await experienceRepository.save({ id: "e-ana", userId: ana.id, categoryId: financesAna.id, text: "Este mes he ahorrado un poco", createdAt: new Date("2026-09-21T10:00:00.000Z") });
   await profileRepository.save({ ...(await profileRepository.findByUserId(ana.id))!, aiIdeasEnabled: true, aiIdeasEnabledAt: "2026-09-20T10:00:00.000Z", aiSuggestionsEnabled: true, aiSuggestionsEnabledAt: "2026-10-05T10:00:00.000Z" });
-  await createGrantConsent(consentRepository, clock)({ userId: ana.id, categoryId: sexAna.id, policyVersion: "2026-09" });
+  await createGrantConsent(consentRepository, clock)({ userId: ana.id, categoryId: healthAna.id, policyVersion: "2026-09" });
 
   return {
     ...ports,
@@ -122,11 +122,11 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     expect(data.assessments).toEqual(
       expect.arrayContaining([
         { category: "Finanzas", score: 6, note: "mes justo", recordedAt: "2026-09-20T10:00:00.000Z" },
-        { category: "Sexo", score: 8, recordedAt: "2026-09-20T10:00:00.000Z" },
+        { category: "Salud", score: 8, recordedAt: "2026-09-20T10:00:00.000Z" },
       ]),
     );
     expect(data.recommendations).toEqual([{ category: "Finanzas", templateKey: "economia.1", status: "pending", createdAt: "2026-09-20T10:00:00.000Z" }]);
-    expect(data.consents).toEqual([{ category: "Sexo", policyVersion: "2026-09", grantedAt: "2026-09-20T10:00:00.000Z" }]);
+    expect(data.consents).toEqual([{ category: "Salud", policyVersion: "2026-09", grantedAt: "2026-09-20T10:00:00.000Z" }]);
     // RF-40: la elección y las ideas personalizadas también son datos suyos.
     expect(data.aiIdeas).toEqual({ enabled: true, enabledAt: "2026-09-20T10:00:00.000Z" });
     expect(data.aiSuggestions).toEqual({ enabled: true, enabledAt: "2026-10-05T10:00:00.000Z" });
