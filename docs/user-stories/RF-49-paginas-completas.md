@@ -86,13 +86,17 @@ Clave `aventura`, no sensible. Ya tenía el mapa de viajes y los retos superados
 
 ## Pareja
 
-Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también para quien no tiene pareja). Fase 1 hecha el 18 dic.; la fase 2 trae el bloque de intimidad, los vídeos, los podcasts y la media.
+Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también para quien no tiene pareja). Las dos fases, hechas el 18 dic.
 
 - **Tu situación** (módulo `relationship`, tabla `relationship_profiles`, `/api/agenda/relationship`): sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos en un control deslizante (se guarda el año en que empezasteis: la cuenta avanza sola). **Se guarda en Pareja, no en Mi perfil** (decisión del autor): así solo se guarda con el consentimiento de la categoría; el servidor lo comprueba (`checkStorable`, compartido con los favoritos). Sin activarla, se puede elegir y ver el contenido, pero no se guarda. Nunca el género de la pareja ni la orientación. Privado, fuera de la IA, en la exportación y el borrado.
 - **Lo que se ve:** sin responder, la pregunta; con pareja, sus bloques; sin pareja, los suyos; «prefiero no decirlo», todos. Las ideas por momento llevan `audience` (`single` o `partnered`): 12 para cada situación.
 - **Con pareja:** planes por etapa (menos de 2 años, de 2 a 6, de 7 a 19, 20 o más; se pueden mirar las demás), cuidar la relación y terapia de pareja, con un aviso fijo para todo el mundo: **si hay violencia, la terapia de pareja no es el camino**; el 016 y el 112. No detecta ni pregunta nada (RES-09).
 - **Sin pareja:** conocer gente, con **apps de citas nombradas** (Tinder, Facebook Parejas, Bumble, Hinge, Meetic; decisión del autor: son conocidas por casi todo el mundo) y un aviso de que la app no tiene relación con ellas; citas rápidas y viajes para solteros con búsqueda en Maps; aficiones en grupo (enlace a Vida social). Una guía para quedar con seguridad (nunca enviar dinero), estar bien sin pareja y después de una ruptura.
 - «Qué te ayuda»: salen «Planes nuevos» y «Rutinas compartidas» (se solapaban con «Tiempo de calidad juntos») y entran tres que sirven sin pareja; la 0046 las quita de quien las tuviera marcadas.
+- **Intimidad, para todo el mundo** (fase 2): deseo y rutina, hablar de lo que te gusta, conocer tu cuerpo, consentimiento, salud sexual y sexología, con búsquedas en Maps de sexología y de un centro de salud sexual. Solo informa: no pregunta ni guarda nada.
+- **Inspiración** (migración 0047): 3 vídeos y 3 podcasts por idioma que mezclan pareja, sin pareja y ruptura, porque la tabla de vídeos no sabe la situación. Vídeo de un pícnic al atardecer (Mixkit, licencia gratuita) y canción «Romantic Inspiration» (FreePD, CC0).
+- Las 5 recomendaciones de `recomendaciones.plantillas.pareja` sirven con y sin pareja.
+- En «Tu situación», la etapa es un enlace que baja a sus planes; los planes siguen al control deslizante.
 - Contenido como datos: `relationship/domain/catalog/content.json`; textos en `relacion.*`.
 
 ## Criterios de aceptación
@@ -153,4 +157,4 @@ Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también pa
     Then se ven los bloques de sin pareja (con Tinder enlazado a su web) y no los de con pareja, y el servidor no guarda nada (409)
 19. Given Pareja activada con su consentimiento, «Con pareja» y diez años juntos
     When se recarga
-    Then sigue elegido, con «10 años · Renovar», los planes de esa etapa y el aviso de violencia con el 016
+    Then sigue elegido, con «10 años», un enlace a los planes de «Renovar», esa etapa elegida en ellos, el aviso de violencia con el 016 y el bloque de intimidad, que se ve también sin pareja

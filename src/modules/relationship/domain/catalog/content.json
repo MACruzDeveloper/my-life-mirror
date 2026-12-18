@@ -22,5 +22,6 @@
   ],
   "safety": ["sitioPublico", "avisarAAlguien", "nuncaDinero", "videollamadaAntes", "tuRitmo"],
   "singleWell": ["noEsUnaEspera", "tuGente", "tusPlanes"],
-  "breakup": ["darteTiempo", "apoyarteEnTuGente", "cuidarLoBasico", "noVolverPorSoledad"]
+  "breakup": ["darteTiempo", "apoyarteEnTuGente", "cuidarLoBasico", "noVolverPorSoledad"],
+  "intimacy": ["deseoYRutina", "hablarDeLoQueTeGusta", "conocerTuCuerpo", "consentimiento", "saludSexual", "sexologia"]
 }

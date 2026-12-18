@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Pareja, fase 2)
+
+- **Intimidad**, para todo el mundo: deseo, comunicación, consentimiento, salud sexual y dónde buscar sexología o un centro de salud sexual. Solo informa: no pregunta ni guarda nada.
+- Vídeo de un pícnic al atardecer, canción y 3 vídeos y 3 podcasts por idioma (con pareja, sin pareja y después de una ruptura).
+- Las recomendaciones de Pareja sirven también sin pareja.
+- En «Tu situación», la etapa lleva a sus planes.
+- **Antes de desplegar:** ejecutar la migración `0047_pareja_videos.sql`.
+
 ### Añadido (RF-49: Pareja, fase 1)
 
 - **Tu situación:** sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos. Solo se guarda con Pareja activa (con su consentimiento); privado, en la exportación y el borrado de datos; nunca el género de la pareja ni la orientación. La política de privacidad lo explica.

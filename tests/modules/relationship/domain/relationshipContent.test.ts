@@ -8,13 +8,14 @@ type Texts = Record<string, Record<string, { titulo: string; texto: string; busc
 
 describe("El contenido de Pareja (RF-49)", () => {
   it("cada bloque tiene sus textos en los dos idiomas; las formas de conocer gente con mapa, su búsqueda; las apps, su web con https", () => {
-    const { care, stagePlans, therapy, meetPeople, datingApps, safety, singleWell, breakup } = RELATIONSHIP_CONTENT;
+    const { care, stagePlans, therapy, meetPeople, datingApps, safety, singleWell, breakup, intimacy } = RELATIONSHIP_CONTENT;
     const blocks: [string, readonly string[]][] = [
       ["cuidar", care],
       ["terapia", therapy],
       ["seguridad", safety],
       ["bienSinPareja", singleWell],
       ["ruptura", breakup],
+      ["intimidad", intimacy],
       ["formas", meetPeople.map((way) => way.key)],
       ["apps", datingApps.map((app) => app.key)],
       ...RELATIONSHIP_STAGES.map((stage): [string, readonly string[]] => [`planes.${stage}`, stagePlans[stage]]),

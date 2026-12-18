@@ -13,6 +13,9 @@ import sportSong from "../../../assets/audio/deporte-house-aquabeat.m4a";
 import adventurePoster from "../../../assets/categories/aventura-rafting.webp";
 import adventureVideo from "../../../assets/categories/aventura-rafting.mp4";
 import adventureSong from "../../../assets/audio/aventura-expedition.m4a";
+import partnerPoster from "../../../assets/categories/pareja-picnic.webp";
+import partnerVideo from "../../../assets/categories/pareja-picnic.mp4";
+import partnerSong from "../../../assets/audio/pareja-romantic-inspiration.m4a";
 import type { CategoryPageKey } from "./categoryPages";
 
 /** El bloque de vídeo o imagen a todo lo ancho de una página. */
@@ -29,7 +32,7 @@ export type CategoryMedia =
  *
  * Procedencia: "Group of friends talking sitting in a garden" (Mixkit 42722, Mixkit Stock
  * Video Free License), recortado y comprimido; el de Deporte, una clase de estiramientos en grupo de Pexels
- * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos. Solo vídeos con esa licencia: los
+ * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio. Solo vídeos con esa licencia: los
  * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad, Finanzas y Formación las generó
  * el autor con ChatGPT (en la de Finanzas se tapó un reflejo con forma de logotipo en el portátil).
  */
@@ -37,6 +40,7 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   vidaSocial: { kind: "video", url: socialVideo, poster: socialPoster },
   deporte: { kind: "video", url: sportVideo, poster: sportPoster },
   aventura: { kind: "video", url: adventureVideo, poster: adventurePoster },
+  pareja: { kind: "video", url: partnerVideo, poster: partnerPoster },
   espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },
@@ -45,10 +49,10 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
 };
 
 /**
- * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte) y "Expedition" (Aventura), de FreePD
+ * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura) y "Romantic Inspiration" (Pareja), de FreePD
  * (dominio público, CC0), de la copia de archive.org/details/freepd.
  */
-export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong };
+export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong };
 
 /** La de "Medita ahora": lenta, no la de la página. "Kalimba Relaxation Music" (Kevin MacLeod), también de FreePD (CC0). */
 export const MEDITATION_MUSIC = meditationMusic;

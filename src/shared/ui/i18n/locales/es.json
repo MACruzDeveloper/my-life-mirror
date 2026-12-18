@@ -693,11 +693,11 @@
         "5": "Si te apetece, busca una actividad en grupo pequeña y tranquila relacionada con algo que te guste."
       },
       "pareja": {
-        "1": "Reserva un rato sin pantallas esta semana para estar juntos, aunque sean veinte minutos.",
-        "2": "Cuéntale a tu pareja algo que hayas agradecido de ella últimamente; los detalles pequeños suman.",
-        "3": "Pregúntale a tu pareja cómo está de verdad y escucha sin prisa, sin buscar soluciones.",
-        "4": "Probad algo nuevo juntos esta semana, aunque sea pequeño: una receta, un paseo distinto, un juego.",
-        "5": "Reserva también un rato para ti: cuidar tu espacio propio suele hacer bien a la relación."
+        "1": "Reserva esta semana un rato sin pantallas para alguien que te importa: tu pareja, si la tienes, o una amistad.",
+        "2": "Dile a alguien cercano algo que le agradezcas; si tienes pareja, empieza por ella. Los detalles pequeños suman.",
+        "3": "Piensa qué te hace sentir a gusto en una relación y qué no: tenerlo claro ayuda, con pareja o sin ella.",
+        "4": "Prueba algo nuevo esta semana, en pareja o con tus amistades: una receta, un paseo distinto o un plan que no conozcas.",
+        "5": "Reserva también un rato solo para ti: estar a gusto contigo hace bien, tengas pareja o no."
       },
       "deporte": {
         "1": "Sal a caminar veinte minutos hoy: empezar en pequeño es mejor que no empezar.",
@@ -2919,6 +2919,7 @@
       "anosValor_one": "{{count}} año",
       "anosValor_other": "{{count}} años",
       "menosDeUno": "Menos de un año",
+      "verPlanes": "Ver los planes para «{{etapa}}»",
       "desde": "Desde {{year}}",
       "sinGuardar": "Activa Pareja para que tu situación se guarde. Mientras, la página te enseña su contenido igualmente.",
       "guardada": "Guardado.",
@@ -3173,6 +3174,38 @@
       "noVolverPorSoledad": {
         "titulo": "Mira hacia delante",
         "texto": "Antes de volver a escribir o mirar sus redes, pregúntate si te hará bien. Silenciar o archivar ayuda."
+      }
+    },
+    "intimidadTitulo": "Intimidad",
+    "intimidadIntro": "Con pareja o sin ella, la sexualidad también es bienestar. Esto solo informa: no guardamos nada de lo que hagas aquí.",
+    "intimidadBuscarSexologia": "sexología",
+    "intimidadBuscarSalud": "centro de salud sexual",
+    "intimidadSexologiaEnlace": "Buscar sexología cerca de ti",
+    "intimidadSaludEnlace": "Buscar un centro de salud sexual",
+    "intimidad": {
+      "deseoYRutina": {
+        "titulo": "El deseo y la rutina",
+        "texto": "Es normal que el deseo cambie con el tiempo, el cansancio o el estrés. La novedad, el tiempo sin prisas y la complicidad fuera de la cama suelen despertarlo."
+      },
+      "hablarDeLoQueTeGusta": {
+        "titulo": "Hablar de lo que te gusta",
+        "texto": "Decir qué te gusta, qué no y qué te apetecería probar une más que adivinar. Mejor en un momento tranquilo que en el mismo momento."
+      },
+      "conocerTuCuerpo": {
+        "titulo": "Conocer tu cuerpo",
+        "texto": "Saber qué te da placer, también a solas, ayuda a disfrutar y a poder contarlo. No hay una forma correcta de sentir."
+      },
+      "consentimiento": {
+        "titulo": "Siempre con consentimiento",
+        "texto": "Las dos personas quieren, lo dicen y pueden cambiar de idea en cualquier momento. Sin presión, ni en pareja ni fuera de ella."
+      },
+      "saludSexual": {
+        "titulo": "Salud sexual",
+        "texto": "El preservativo protege de las infecciones de transmisión sexual. Hacerse pruebas de vez en cuando es normal; en muchos sitios son gratuitas y confidenciales."
+      },
+      "sexologia": {
+        "titulo": "Cuándo consultar",
+        "texto": "Si algo te preocupa o te hace sufrir (dolor, falta de deseo durante mucho tiempo, dificultades que se repiten), un profesional de la sexología o tu centro de salud pueden ayudarte."
       }
     }
   }

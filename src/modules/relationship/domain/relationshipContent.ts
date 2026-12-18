@@ -30,4 +30,6 @@ export const RELATIONSHIP_CONTENT = content as {
   readonly safety: readonly string[];
   readonly singleWell: readonly string[];
   readonly breakup: readonly string[];
+  /** Para todo el mundo, con pareja o sin ella; solo informa. */
+  readonly intimacy: readonly string[];
 };

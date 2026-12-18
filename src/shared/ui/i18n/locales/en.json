@@ -693,11 +693,11 @@
         "5": "If you feel like it, look for a small, relaxed group activity around something you enjoy."
       },
       "pareja": {
-        "1": "Set aside a screen-free moment this week to be together, even if it's only twenty minutes.",
-        "2": "Tell your partner something you've appreciated about them lately; small details add up.",
-        "3": "Ask your partner how they really are and listen without hurrying or looking for solutions.",
-        "4": "Try something new together this week, even something small: a recipe, a different walk, a game.",
-        "5": "Keep some time for yourself too: looking after your own space often does the relationship good."
+        "1": "Set aside some screen-free time this week for someone who matters to you: your partner if you have one, or a friend.",
+        "2": "Tell someone close something you're grateful for; if you have a partner, start with them. Small details add up.",
+        "3": "Think about what makes you feel good in a relationship and what doesn't: being clear helps, with a partner or without one.",
+        "4": "Try something new this week, as a couple or with friends: a recipe, a different walk or a plan you don't know.",
+        "5": "Keep some time just for yourself too: feeling good with yourself does you good, whether you have a partner or not."
       },
       "deporte": {
         "1": "Go for a twenty-minute walk today: starting small beats not starting.",
@@ -2919,6 +2919,7 @@
       "anosValor_one": "{{count}} year",
       "anosValor_other": "{{count}} years",
       "menosDeUno": "Less than a year",
+      "verPlanes": "See plans for “{{etapa}}”",
       "desde": "Since {{year}}",
       "sinGuardar": "Activate Relationship to save your situation. Meanwhile, the page still shows you its content.",
       "guardada": "Saved.",
@@ -3173,6 +3174,38 @@
       "noVolverPorSoledad": {
         "titulo": "Look ahead",
         "texto": "Before messaging them or checking their profiles, ask yourself if it will do you good. Muting or archiving helps."
+      }
+    },
+    "intimidadTitulo": "Intimacy",
+    "intimidadIntro": "With a partner or without one, sexuality is part of wellbeing too. This only informs: we don't store anything you do here.",
+    "intimidadBuscarSexologia": "sex therapist",
+    "intimidadBuscarSalud": "sexual health clinic",
+    "intimidadSexologiaEnlace": "Search for a sex therapist near you",
+    "intimidadSaludEnlace": "Search for a sexual health clinic",
+    "intimidad": {
+      "deseoYRutina": {
+        "titulo": "Desire and routine",
+        "texto": "It's normal for desire to change with time, tiredness or stress. Novelty, unhurried time and closeness outside the bedroom often rekindle it."
+      },
+      "hablarDeLoQueTeGusta": {
+        "titulo": "Talking about what you like",
+        "texto": "Saying what you like, what you don't and what you'd like to try brings you closer than guessing. Better at a calm moment than in the moment itself."
+      },
+      "conocerTuCuerpo": {
+        "titulo": "Knowing your body",
+        "texto": "Knowing what gives you pleasure, on your own too, helps you enjoy it and be able to say so. There's no right way to feel."
+      },
+      "consentimiento": {
+        "titulo": "Always with consent",
+        "texto": "Both people want to, say so, and can change their mind at any moment. No pressure, in a relationship or outside one."
+      },
+      "saludSexual": {
+        "titulo": "Sexual health",
+        "texto": "Condoms protect against sexually transmitted infections. Getting tested now and then is normal; in many places tests are free and confidential."
+      },
+      "sexologia": {
+        "titulo": "When to see someone",
+        "texto": "If something worries you or causes you distress (pain, lack of desire for a long time, recurring difficulties), a sex therapist or your health centre can help."
       }
     }
   }

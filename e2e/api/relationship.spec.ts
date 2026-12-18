@@ -4,7 +4,7 @@ import { InterviewPage } from "./pages/InterviewPage";
 import { newUser } from "./pages/users";
 
 // RF-49 (Pareja): "Tu situación" decide qué bloques se ven; solo se guarda con Pareja activa (sensible, con consentimiento; migración 0046).
-test("Pareja: sin activarla no se guarda nada; activada, «Con pareja» y diez años juntos siguen tras recargar, con los planes de su etapa", async ({ page }) => {
+test("Pareja: sin activarla no se guarda nada; activada, «Con pareja» y diez años juntos siguen tras recargar, con los planes de su etapa e intimidad para todos", async ({ page }) => {
   await new AccountPages(page).register(newUser());
   expect((await page.request.post("/api/agenda/relationship", { data: { status: "single" } })).status()).toBe(409);
 
@@ -15,6 +15,7 @@ test("Pareja: sin activarla no se guarda nada; activada, «Con pareja» y diez a
   await expect(situation.getByRole("status")).toContainText("Activa Pareja");
   await expect(page.getByRole("region", { name: "Conocer gente" }).getByRole("link", { name: /Abrir la web de Tinder/ })).toHaveAttribute("href", "https://tinder.com");
   await expect(page.getByRole("region", { name: "Terapia de pareja" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Intimidad" })).toBeVisible();
 
   const interview = new InterviewPage(page);
   await interview.open();
@@ -34,8 +35,10 @@ test("Pareja: sin activarla no se guarda nada; activada, «Con pareja» y diez a
 
   await page.reload();
   await expect(situation.getByRole("button", { name: "Con pareja" })).toHaveAttribute("aria-pressed", "true");
-  await expect(situation).toContainText("10 años · Renovar");
+  await expect(situation).toContainText("10 años");
+  await situation.getByRole("button", { name: /Ver los planes para «Renovar»/ }).click();
   await expect(page.getByRole("region", { name: "Planes para vuestra etapa" }).getByRole("button", { name: /Renovar/ })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "Terapia de pareja" }).getByRole("link", { name: "Llamar al 016" })).toHaveAttribute("href", "tel:016");
   await expect(page.getByRole("region", { name: "Conocer gente" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Intimidad" })).toBeVisible();
 });
