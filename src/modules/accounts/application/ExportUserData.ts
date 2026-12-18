@@ -11,6 +11,7 @@ import type { LearningGoalRepository } from "#modules/learning/domain/LearningGo
 import type { SportProfileRepository } from "#modules/sport/domain/SportProfile.js";
 import type { AdventureWishRepository } from "#modules/adventure/domain/AdventureWish.js";
 import type { HobbyMarkRepository } from "#modules/hobbies/domain/HobbyMark.js";
+import type { RelationshipProfileRepository } from "#modules/relationship/domain/RelationshipProfile.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -48,6 +49,8 @@ export interface UserDataExport {
   adventureWishes: string[];
   /** RF-49 (Vida social): las aficiones marcadas ("likes" o "wantsToTry"), en el orden en que se marcaron. */
   hobbyMarks: { hobbyKey: string; mark: string }[];
+  /** RF-49 (Pareja): su situación y, con pareja, el año en que empezaron; `null` si no respondió. */
+  relationship: { status: string; sinceYear?: number } | null;
   learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
   finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
   /** RF-44: el diario de experiencias, de la más antigua a la más reciente. */
@@ -72,6 +75,7 @@ interface Dependencies {
   sportProfileRepository: SportProfileRepository;
   adventureWishRepository: AdventureWishRepository;
   hobbyMarkRepository: HobbyMarkRepository;
+  relationshipProfileRepository: RelationshipProfileRepository;
   clock: Clock;
 }
 
@@ -83,9 +87,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -103,6 +107,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       sportProfileRepository.findByUserId(user.id),
       adventureWishRepository.findByUserId(user.id),
       hobbyMarkRepository.findByUserId(user.id),
+      relationshipProfileRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -157,6 +162,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       sportProfile: sportProfile ? { current: sportProfile.current, daysPerWeek: sportProfile.daysPerWeek, company: sportProfile.company, intensity: sportProfile.intensity } : null,
       adventureWishes: [...adventureWishes].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map((wish) => wish.activityKey),
       hobbyMarks: [...hobbyMarks].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map(({ hobbyKey, mark }) => ({ hobbyKey, mark })),
+      relationship: relationship ? { status: relationship.status, ...(relationship.sinceYear !== undefined ? { sinceYear: relationship.sinceYear } : {}) } : null,
       learningGoals: [...learningGoals]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         .map(({ kind, title, status, dueOn, achievedOn }) => ({ kind, title, status, ...(dueOn !== undefined ? { dueOn } : {}), ...(achievedOn !== undefined ? { achievedOn } : {}) })),

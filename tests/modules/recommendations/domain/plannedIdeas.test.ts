@@ -20,6 +20,17 @@ describe("ideas para hoy, el fin de semana o las vacaciones (RF-49)", () => {
     }
   });
 
+  it("en Pareja, cada situación tiene sus ideas en cada momento, sin las de la otra; sin decirla, salen todas", () => {
+    for (const audience of ["single", "partnered"] as const) {
+      for (const moment of IDEA_MOMENTS) {
+        const keys = plannedIdeasFor("pareja", moment, DIFFICULT_SITUATIONS, audience);
+        expect(keys, `${audience}, ${moment}`).not.toEqual([]);
+        for (const key of plannedIdeasFor("pareja", moment, [], audience)) expect(catalog.find((idea) => idea.key === key)).toMatchObject({ audience });
+      }
+    }
+    expect(plannedIdeasFor("pareja", "today", [])).toEqual([...plannedIdeasFor("pareja", "today", [], "partnered"), ...plannedIdeasFor("pareja", "today", [], "single")]);
+  });
+
   it("cada una tiene título (cabe en el calendario) y texto en los dos idiomas, situaciones que existen y ninguna palabra de consejo profesional", () => {
     const terms = safetyTerms as unknown as Record<"es" | "en", Record<string, string[]>>;
     const patterns = [...Object.values(terms.es).flat(), ...Object.values(terms.en).flat()].map(termToPattern);

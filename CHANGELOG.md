@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Pareja, fase 1)
+
+- **Tu situación:** sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos. Solo se guarda con Pareja activa (con su consentimiento); privado, en la exportación y el borrado de datos; nunca el género de la pareja ni la orientación. La política de privacidad lo explica.
+- Según la situación, la página enseña sus bloques y sus ideas: con pareja, planes para vuestra etapa, cuidar la relación y terapia de pareja (con el aviso de que, si hay violencia, no es el camino, y el 016); sin pareja, conocer gente (apps de citas, citas rápidas, viajes, aficiones) con una guía de seguridad, estar bien sin pareja y después de una ruptura.
+- «Qué te ayuda» de Pareja: tres opciones nuevas que sirven también sin pareja, en lugar de dos que se solapaban.
+- **Antes de desplegar:** ejecutar la migración `0046_pareja_situacion.sql`.
+
 ### Añadido (RF-49: el ocio en Vida social)
 
 - **Tus aficiones:** 24 aficiones, de leer y los juegos de mesa al coro o el karaoke, con filtros. Cada una se marca con «Me gusta» o «Quiero probar» (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y busca un grupo cerca en Google Maps.

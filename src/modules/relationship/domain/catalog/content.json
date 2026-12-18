@@ -1,0 +1,26 @@
+{
+  "care": ["hablarLasCosas", "discutirBien", "pequenosGestos", "tiempoParaDos", "espacioPropio", "pedirLoQueNecesitas"],
+  "stagePlans": {
+    "beginning": ["primerasVeces", "conocerSuMundo", "preguntasProfundas", "ritmoPropio"],
+    "building": ["proyectoComun", "rutinaConCita", "repartoJusto", "amistadesDeLosDos"],
+    "renewing": ["algoNuevoJuntos", "volverAlPrincipio", "escapadaSinMotivo", "hablarDeFuturo"],
+    "rediscovering": ["nuevaEtapa", "aficionCompartida", "viajePendiente", "celebrarLoVivido"]
+  },
+  "therapy": ["cuandoAyuda", "comoBuscar", "noEsFracaso"],
+  "meetPeople": [
+    { "key": "speedDating", "mapsQuery": true },
+    { "key": "viajesSolteros", "mapsQuery": true },
+    { "key": "aficionesEnGrupo", "link": "/categorias/vidaSocial" },
+    { "key": "amistadesDeAmistades" }
+  ],
+  "datingApps": [
+    { "key": "tinder", "url": "https://tinder.com" },
+    { "key": "facebookDating", "url": "https://www.facebook.com/dating" },
+    { "key": "bumble", "url": "https://bumble.com" },
+    { "key": "hinge", "url": "https://hinge.co" },
+    { "key": "meetic", "url": "https://www.meetic.es" }
+  ],
+  "safety": ["sitioPublico", "avisarAAlguien", "nuncaDinero", "videollamadaAntes", "tuRitmo"],
+  "singleWell": ["noEsUnaEspera", "tuGente", "tusPlanes"],
+  "breakup": ["darteTiempo", "apoyarteEnTuGente", "cuidarLoBasico", "noVolverPorSoledad"]
+}

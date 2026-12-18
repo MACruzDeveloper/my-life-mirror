@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -877,9 +877,10 @@
       "tiempoJuntos": "Quality time together",
       "hablarLasCosas": "Talking things through",
       "pequenosDetalles": "Small gestures",
-      "planesNuevos": "Trying new things together",
       "espacioPropio": "Having my own space",
-      "rutinasCompartidas": "Shared routines"
+      "buenasAmistades": "Having good friends",
+      "conocerGente": "Meeting new people",
+      "aGustoConmigo": "Feeling good on my own"
     },
     "deporte": {
       "caminar": "Walking",
@@ -1477,6 +1478,110 @@
             "texto": "A museum, a neighbourhood or a viewpoint in your city that you don't know yet."
           }
         }
+      },
+      "pareja": {
+        "today": {
+          "1": {
+            "titulo": "Ask about their day, for real",
+            "texto": "Ask your partner how their day went and listen for ten minutes without looking at your phone."
+          },
+          "2": {
+            "titulo": "A small gesture",
+            "texto": "Leave them a note, make their favourite coffee or send them a song that reminds you of each other."
+          },
+          "3": {
+            "titulo": "Tell them something you appreciate",
+            "texto": "Tell them one specific thing you liked about who they are or something they did this week."
+          },
+          "4": {
+            "titulo": "Dinner without screens",
+            "texto": "Have dinner together with no TV or phones, even if it's something simple."
+          },
+          "5": {
+            "titulo": "Some time just for you",
+            "texto": "Do something today just because you enjoy it: a walk, a book or your music."
+          },
+          "6": {
+            "titulo": "Message someone you like",
+            "texto": "Send a message to that person you'd like to talk to more, just to chat."
+          },
+          "7": {
+            "titulo": "Think about what you want",
+            "texto": "Write down three things that matter to you in a relationship and three you wouldn't accept."
+          },
+          "8": {
+            "titulo": "Refresh your dating profile",
+            "texto": "If you use a dating app, change a photo or write something that really represents you."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Picnic in a park",
+            "texto": "Pack something simple to eat and find a park or a viewpoint. No plan: just be together."
+          },
+          "2": {
+            "titulo": "Something new for both of you",
+            "texto": "Try something neither of you has done: a walk, a workshop or a recipe from another country."
+          },
+          "3": {
+            "titulo": "Go back to your place",
+            "texto": "Go back to where you had your first date, or somewhere that brings back good memories."
+          },
+          "4": {
+            "titulo": "A slow morning",
+            "texto": "A long breakfast, music and no errands: a morning just for the two of you."
+          },
+          "5": {
+            "titulo": "A plan with friends",
+            "texto": "Suggest a plan to your friends: dinner, a concert or a walk. Meeting new people often starts like this."
+          },
+          "6": {
+            "titulo": "A group activity",
+            "texto": "Try something where meeting people is easy: a book club, a workshop or a games night."
+          },
+          "7": {
+            "titulo": "A speed dating event",
+            "texto": "Look for a speed dating event nearby: it's short, has clear rules and no strings attached."
+          },
+          "8": {
+            "titulo": "A morning to look after yourself",
+            "texto": "A slow breakfast, some gentle movement and nothing to do: a morning for you."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Two-day getaway",
+            "texto": "A short trip somewhere nearby you don't know, with few plans and time to talk."
+          },
+          "2": {
+            "titulo": "Plan a dream together",
+            "texto": "Spend an afternoon imagining a trip or project that excites you both, and write down the first step."
+          },
+          "3": {
+            "titulo": "Look at your old photos",
+            "texto": "Get out the photos from your early years and remember how you met."
+          },
+          "4": {
+            "titulo": "Learn something together",
+            "texto": "Sign up together for something short: dancing, cooking or a language. Learning together brings you closer."
+          },
+          "5": {
+            "titulo": "A singles trip",
+            "texto": "Look at organised trips for single people: you travel in a group and it's easy to make friends."
+          },
+          "6": {
+            "titulo": "Travel your own way",
+            "texto": "Take that trip you fancy, even on your own: somewhere nearby and a simple plan."
+          },
+          "7": {
+            "titulo": "Visit people you love",
+            "texto": "Use a few days off to see friends or family who live far away."
+          },
+          "8": {
+            "titulo": "Start something for yourself",
+            "texto": "Use these days to start something that excites you: a course, a hobby or a project."
+          }
+        }
       }
     }
   },
@@ -1557,6 +1662,10 @@
       "aventura": {
         "place": "E.g.: The reservoir viewpoint",
         "plan": "E.g.: Go rafting in summer"
+      },
+      "pareja": {
+        "place": "E.g.: The park where we walk",
+        "plan": "E.g.: Screen-free dinner on Fridays"
       }
     }
   },
@@ -1743,7 +1852,8 @@
       "economia": "Money isn't everything, but deciding where it goes gives you freedom.",
       "formacion": "You don't need to know everything: just learn something every day.",
       "deporte": "You don't have to be fast or strong: you just have to start.",
-      "aventura": "You don't have to go far: just do something for the first time."
+      "aventura": "You don't have to go far: just do something for the first time.",
+      "pareja": "Love is looked after in small things too: some time, a question, a gesture."
     }
   },
   "cancion": {
@@ -2792,6 +2902,277 @@
         "nombre": "Karaoke",
         "descripcion": "Singing without fear of looking silly, with a group of friends.",
         "buscar": "karaoke"
+      }
+    }
+  },
+  "relacion": {
+    "situacion": {
+      "titulo": "Your situation",
+      "intro": "Choose yours and the page shows you what may help you most. You can change it any time.",
+      "pregunta": "What's your situation?",
+      "opciones": {
+        "single": "Single",
+        "partnered": "In a relationship",
+        "undisclosed": "I'd rather not say"
+      },
+      "anos": "Years together",
+      "anosValor_one": "{{count}} year",
+      "anosValor_other": "{{count}} years",
+      "menosDeUno": "Less than a year",
+      "desde": "Since {{year}}",
+      "sinGuardar": "Activate Relationship to save your situation. Meanwhile, the page still shows you its content.",
+      "guardada": "Saved.",
+      "error": "Couldn't save. Please try again.",
+      "privacidad": "Only you see it: it's not sent to the AI or shared. We never ask your partner's gender or your orientation."
+    },
+    "etapas": {
+      "beginning": "Getting to know each other",
+      "building": "Building",
+      "renewing": "Renewing",
+      "rediscovering": "Rediscovering"
+    },
+    "etapasDescripcion": {
+      "beginning": "Under 2 years",
+      "building": "2 to 6 years",
+      "renewing": "7 to 19 years",
+      "rediscovering": "20 years or more"
+    },
+    "planesTitulo": "Plans for your stage",
+    "planesIntro": "One year together isn't the same as forty. Choose a stage to see other plans.",
+    "cuidarTitulo": "Looking after your relationship",
+    "cuidarIntro": "What helps most, from what we know about couples that work: small things, repeated.",
+    "terapiaTitulo": "Couples therapy",
+    "terapiaIntro": "Asking for help in time isn't giving up: it's looking after what you have.",
+    "terapiaBuscar": "Search for couples therapy near you",
+    "terapiaBusqueda": "couples therapy",
+    "violenciaTitulo": "If there is violence, couples therapy is not the way",
+    "violenciaTexto": "If you are afraid of your partner, or they control, humiliate or hurt you, that isn't fixed in couples therapy. In Spain, call 016: it's free, open around the clock and doesn't show on your bill. In an emergency, call 112.",
+    "violencia016": "Call 016",
+    "violencia112": "Call 112",
+    "conocerTitulo": "Meeting people",
+    "conocerIntro": "If you'd like to meet someone, there are many ways. None is compulsory, and the best one is whichever feels right for you.",
+    "appsTitulo": "Dating apps",
+    "appsAviso": "MyLifeMirror has no connection with these apps. Before using them, check what data they ask for and how they use it.",
+    "appsAbrir": "Open the {{app}} website (opens in a new tab)",
+    "otrasFormasTitulo": "Other ways",
+    "buscarCerca": "Search near you",
+    "buscarEtiqueta": "Search “{{busqueda}}” near you on Google Maps (opens in a new tab)",
+    "verAficiones": "See your hobbies",
+    "seguridadTitulo": "Meeting up safely",
+    "seguridadIntro": "Romance scams are very common. A few simple rules avoid almost all problems.",
+    "bienTitulo": "Being well without a partner",
+    "bienIntro": "Not everyone is looking for a partner, and not having one isn't a problem to solve.",
+    "rupturaTitulo": "After a break-up",
+    "rupturaIntro": "If you've just been through one, it's normal for it to be hard. This usually helps.",
+    "rupturaAyuda": "If weeks go by and it's still very hard, talking to a psychologist can help.",
+    "cuidar": {
+      "hablarLasCosas": {
+        "titulo": "Talk things through early",
+        "texto": "What isn't said builds up. Bring it up soon, calmly, talking about how you feel, not about what the other person is like."
+      },
+      "discutirBien": {
+        "titulo": "Argue well",
+        "texto": "Arguing is normal. It helps to start gently, leave the past out of it and take a break if things get heated."
+      },
+      "pequenosGestos": {
+        "titulo": "Small gestures",
+        "texto": "A message, a hug or thanking them for something specific count for more than a big gesture now and then."
+      },
+      "tiempoParaDos": {
+        "titulo": "Time for just the two of you",
+        "texto": "Some time each week with no kids, no screens and no talk of chores: even just a walk."
+      },
+      "espacioPropio": {
+        "titulo": "Your own space",
+        "texto": "Having your own friends and hobbies doesn't pull you apart: it gives you new things to share."
+      },
+      "pedirLoQueNecesitas": {
+        "titulo": "Ask for what you need",
+        "texto": "Nobody can guess. Asking clearly (“I'd like it if…”) works better than waiting for them to notice."
+      }
+    },
+    "planes": {
+      "beginning": {
+        "primerasVeces": {
+          "titulo": "First times",
+          "texto": "Do something together that neither of you has done before: it makes memories that are only yours."
+        },
+        "conocerSuMundo": {
+          "titulo": "Get to know their world",
+          "texto": "Ask them to take you to their favourite place or to introduce you to their people."
+        },
+        "preguntasProfundas": {
+          "titulo": "Questions that matter",
+          "texto": "A dinner with real questions: what you dream of, what scares you, a childhood memory you keep."
+        },
+        "ritmoPropio": {
+          "titulo": "At your own pace",
+          "texto": "There's no rush and no timetable to follow: every couple finds their own."
+        }
+      },
+      "building": {
+        "proyectoComun": {
+          "titulo": "A shared project",
+          "texto": "A trip, a vegetable patch, a home or saving for something: a goal together brings you closer."
+        },
+        "rutinaConCita": {
+          "titulo": "A regular date",
+          "texto": "Don't let routine take over: one evening a month just for the two of you."
+        },
+        "repartoJusto": {
+          "titulo": "Sharing the housework",
+          "texto": "Go over together who does what. Feeling it's fair avoids a lot of arguments."
+        },
+        "amistadesDeLosDos": {
+          "titulo": "Both of your friends",
+          "texto": "See each other's friends and the ones you have in common."
+        }
+      },
+      "renewing": {
+        "algoNuevoJuntos": {
+          "titulo": "Something new together",
+          "texto": "Sign up for something unfamiliar: dancing, a hike, a course. Shared novelty rekindles things."
+        },
+        "volverAlPrincipio": {
+          "titulo": "Back to the beginning",
+          "texto": "Recreate your first date, or tell each other what made you fall in love."
+        },
+        "escapadaSinMotivo": {
+          "titulo": "A getaway for no reason",
+          "texto": "No anniversary, no excuse: a weekend away just because."
+        },
+        "hablarDeFuturo": {
+          "titulo": "Talk about the future",
+          "texto": "Where do you see yourselves in ten years? Dreaming it together puts you back on the same path."
+        }
+      },
+      "rediscovering": {
+        "nuevaEtapa": {
+          "titulo": "A new stage",
+          "texto": "When things change (children leaving, retirement), there's time to discover each other again."
+        },
+        "aficionCompartida": {
+          "titulo": "A hobby for both",
+          "texto": "Something to do together every week: walking, singing in a choir, tending a garden."
+        },
+        "viajePendiente": {
+          "titulo": "That trip you've been putting off",
+          "texto": "The one you always left for later: now may be the time."
+        },
+        "celebrarLoVivido": {
+          "titulo": "Celebrate what you've lived",
+          "texto": "An album, a dinner with those who've known you from the start or a letter: celebrate what you've built."
+        }
+      }
+    },
+    "terapia": {
+      "cuandoAyuda": {
+        "titulo": "When it helps",
+        "texto": "When you always argue about the same thing, when you no longer talk, after a crisis or before a big decision."
+      },
+      "comoBuscar": {
+        "titulo": "How to find it",
+        "texto": "Look for psychologists trained in couples therapy. The first session is to see if you both feel comfortable."
+      },
+      "noEsFracaso": {
+        "titulo": "It isn't failure",
+        "texto": "Many couples go to understand each other better, not because everything is wrong. The sooner, the easier."
+      }
+    },
+    "formas": {
+      "speedDating": {
+        "titulo": "Speed dating",
+        "texto": "Several short conversations in one evening: clear rules and no strings attached.",
+        "buscar": "speed dating"
+      },
+      "viajesSolteros": {
+        "titulo": "Singles trips",
+        "texto": "Organised group trips for single people: it's easy to make friends and, who knows, maybe more.",
+        "buscar": "singles holidays"
+      },
+      "aficionesEnGrupo": {
+        "titulo": "Group hobbies",
+        "texto": "A book club, a choir or a games night: sharing something you enjoy is the most natural way to meet people."
+      },
+      "amistadesDeAmistades": {
+        "titulo": "Friends of friends",
+        "texto": "Many couples meet this way. Say yes to that birthday or dinner where you don't know everyone."
+      }
+    },
+    "apps": {
+      "tinder": {
+        "titulo": "Tinder",
+        "texto": "The best known: swipe through profiles and chat if you match."
+      },
+      "facebookDating": {
+        "titulo": "Facebook Dating",
+        "texto": "Inside Facebook, with a separate profile your contacts don't see."
+      },
+      "bumble": {
+        "titulo": "Bumble",
+        "texto": "In matches between a man and a woman, she writes first."
+      },
+      "hinge": {
+        "titulo": "Hinge",
+        "texto": "Designed for long-term relationships, with profiles built on questions."
+      },
+      "meetic": {
+        "titulo": "Meetic",
+        "texto": "One of the veterans in Europe, with a slightly older audience."
+      }
+    },
+    "seguridad": {
+      "sitioPublico": {
+        "titulo": "First dates in a public place",
+        "texto": "A café or a busy bar, and your own way to get home."
+      },
+      "avisarAAlguien": {
+        "titulo": "Tell someone",
+        "texto": "Let a person you trust know who you're meeting, where, and when you'll be back."
+      },
+      "nuncaDinero": {
+        "titulo": "Never send money",
+        "texto": "Not to anyone you haven't met in person, however good the story. It's the clearest sign of a scam."
+      },
+      "videollamadaAntes": {
+        "titulo": "A video call first",
+        "texto": "Check the person is who they say they are before meeting up."
+      },
+      "tuRitmo": {
+        "titulo": "At your own pace",
+        "texto": "You can leave whenever you want and say no at any moment, without explaining yourself."
+      }
+    },
+    "bienSinPareja": {
+      "noEsUnaEspera": {
+        "titulo": "It's not a waiting room",
+        "texto": "Your life doesn't start when someone arrives: it's already going."
+      },
+      "tuGente": {
+        "titulo": "Your people",
+        "texto": "Friends, family and community: the bonds that hold us up most aren't always romantic."
+      },
+      "tusPlanes": {
+        "titulo": "Your plans",
+        "texto": "Travelling, learning, moving or starting something: deciding on your own is freedom too."
+      }
+    },
+    "ruptura": {
+      "darteTiempo": {
+        "titulo": "Give yourself time",
+        "texto": "Grieving a relationship is real. There's no deadline, and it's fine not to be fine for a while."
+      },
+      "apoyarteEnTuGente": {
+        "titulo": "Lean on your people",
+        "texto": "Tell those who love you and accept plans, even if you don't feel like it."
+      },
+      "cuidarLoBasico": {
+        "titulo": "Look after the basics",
+        "texto": "Sleep, eat and move a little every day: it seems small and helps a lot."
+      },
+      "noVolverPorSoledad": {
+        "titulo": "Look ahead",
+        "texto": "Before messaging them or checking their profiles, ask yourself if it will do you good. Muting or archiving helps."
       }
     }
   }

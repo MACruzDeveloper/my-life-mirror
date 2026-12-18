@@ -17,6 +17,11 @@ import { hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
 import { ActivateFirst } from "@modules/agenda/ui/favorites/ActivateFirst";
 import { HobbiesSection } from "@modules/hobbies/ui/HobbiesSection";
+import { SituationSection } from "@modules/relationship/ui/SituationSection";
+import { RelationshipBlocks } from "@modules/relationship/ui/RelationshipBlocks";
+import { useRelationshipChoice } from "@modules/relationship/ui/relationshipQueries";
+import type { RelationshipStatus } from "@modules/relationship/domain/RelationshipProfile";
+import type { IdeaAudience } from "@modules/recommendations/domain/plannedIdeas";
 import { CalmMoments } from "@modules/agenda/ui/favorites/CalmMoments";
 import { ExploreSection } from "./landing/ExploreSection";
 import { MoneySection } from "@modules/finances/ui/MoneySection";
@@ -82,6 +87,11 @@ const EXPERIENCES_SHOWN = 2;
  * marcas (los hitos); en Vida social, los contactos; en Espiritualidad, meditar, los
  * momentos de calma y "Para explorar"; en Finanzas, Tu dinero, la calculadora y las inversiones. Nada de esta página cambia una puntuación.
  */
+/** Las ideas de Pareja según la situación: sin decirla (o sin responder), todas. */
+function audienceOf(status: RelationshipStatus | undefined): IdeaAudience | undefined {
+  return status === "single" || status === "partnered" ? status : undefined;
+}
+
 export function CategoryPage() {
   const { t, i18n } = useTranslation();
   const { key } = useParams();
@@ -89,6 +99,8 @@ export function CategoryPage() {
   const labels = useCategoryLabelsQuery();
   const categories = useCategories();
   const { categoryLabel } = useCategoryLabel();
+  // Pareja: la situación decide qué ideas y qué bloques se ven.
+  const relationship = useRelationshipChoice(key === "pareja");
 
   if (labels.isPending) {
     return (
@@ -178,6 +190,8 @@ export function CategoryPage() {
     {key === "aventura" && <ActivitiesSection />}
     {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
     {key === "economia" && <MoneySection />}
+    {/* En Pareja, lo primero, tu situación: decide qué se ve debajo. */}
+    {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, canSave)} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -192,11 +206,12 @@ export function CategoryPage() {
     {COMPLETE_PAGES.includes(key) && (
       <>
         <EvolutionSection catalogId={entry.catalogId} categoryName={label.name} />
-        <PlansSection categoryKey={key} category={ownCategory} categoryName={label.name} />
+        <PlansSection categoryKey={key} category={ownCategory} categoryName={label.name} audience={key === "pareja" ? audienceOf(relationship.choice?.status) : undefined} />
       </>
     )}
     {/* Con `key`: si cambia el archivo, el vídeo empieza de nuevo. */}
     {media && <MediaBanner key={media.url} media={media} text={phrase} />}
+    {key === "pareja" && <RelationshipBlocks status={relationship.choice?.status} sinceYear={relationship.choice?.sinceYear} />}
     {key === "vidaSocial" && (
       <LandingSection icon={PeopleOutlinedIcon} title={t("contactos.titulo")} intro={t("contactos.intro")}>
         <ContactsSection categoryId={ownCategoryId} />

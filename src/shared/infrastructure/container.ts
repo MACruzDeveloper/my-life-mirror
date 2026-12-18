@@ -73,6 +73,10 @@ import type { HobbyMarkRepository } from "#modules/hobbies/domain/HobbyMark.js";
 import { createListHobbyMarks, createRemoveHobbyMark, createSetHobbyMark } from "#modules/hobbies/application/HobbyMarks.js";
 import { InMemoryHobbyMarkRepository } from "#modules/hobbies/infrastructure/InMemoryHobbyMarkRepository.js";
 import { SupabaseHobbyMarkRepository } from "#modules/hobbies/infrastructure/SupabaseHobbyMarkRepository.js";
+import type { RelationshipProfileRepository } from "#modules/relationship/domain/RelationshipProfile.js";
+import { createGetRelationshipProfile, createSaveRelationshipProfile } from "#modules/relationship/application/RelationshipProfile.js";
+import { InMemoryRelationshipProfileRepository } from "#modules/relationship/infrastructure/InMemoryRelationshipProfileRepository.js";
+import { SupabaseRelationshipProfileRepository } from "#modules/relationship/infrastructure/SupabaseRelationshipProfileRepository.js";
 import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
@@ -251,6 +255,12 @@ function createHobbyMarkRepository(environment: Environment): HobbyMarkRepositor
   if (environment === "test") return new InMemoryHobbyMarkRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseHobbyMarkRepository(url, serviceRoleKey);
+}
+
+function createRelationshipProfileRepository(environment: Environment): RelationshipProfileRepository {
+  if (environment === "test") return new InMemoryRelationshipProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseRelationshipProfileRepository(url, serviceRoleKey);
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
@@ -489,6 +499,8 @@ export interface AppContext {
   listHobbyMarks: ReturnType<typeof createListHobbyMarks>;
   setHobbyMark: ReturnType<typeof createSetHobbyMark>;
   removeHobbyMark: ReturnType<typeof createRemoveHobbyMark>;
+  getRelationshipProfile: ReturnType<typeof createGetRelationshipProfile>;
+  saveRelationshipProfile: ReturnType<typeof createSaveRelationshipProfile>;
   addFavorite: ReturnType<typeof createAddFavorite>;
   listFavorites: ReturnType<typeof createListFavorites>;
   setLastMet: ReturnType<typeof createSetLastMet>;
@@ -531,6 +543,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const sportProfileRepository = createSportProfileRepository(environment);
   const adventureWishRepository = createAdventureWishRepository(environment);
   const hobbyMarkRepository = createHobbyMarkRepository(environment);
+  const relationshipProfileRepository = createRelationshipProfileRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -570,15 +583,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       sportProfileRepository,
       adventureWishRepository,
       hobbyMarkRepository,
+      relationshipProfileRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -656,6 +670,8 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listHobbyMarks: createListHobbyMarks(hobbyMarkRepository),
     setHobbyMark: createSetHobbyMark({ hobbyMarkRepository, clock }),
     removeHobbyMark: createRemoveHobbyMark(hobbyMarkRepository),
+    getRelationshipProfile: createGetRelationshipProfile(relationshipProfileRepository),
+    saveRelationshipProfile: createSaveRelationshipProfile({ relationshipProfileRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listFavorites: createListFavorites(favoriteRepository),
     setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),

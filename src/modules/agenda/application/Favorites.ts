@@ -5,6 +5,7 @@ import { ConsentRequiredError, NotFoundError, ValidationError } from "#shared/do
 import { isoDayFrom } from "#shared/domain/isoDay.js";
 import type { CategoryCatalogRepository } from "#modules/categories/domain/CategoryCatalogRepository.js";
 import type { CategoryRepository } from "#modules/categories/domain/CategoryRepository.js";
+import { checkStorable } from "#modules/categories/application/checkStorable.js";
 import { FAVORITE_KINDS, type Favorite, type FavoriteRepository, MAX_FAVORITES_PER_USER, MAX_FAVORITE_NAME_LENGTH, belongsTo, frequenciesOf, isValidMeetingDay } from "../domain/Favorite.js";
 
 interface Dependencies {
@@ -31,19 +32,6 @@ export type FavoriteView = Omit<Favorite, "userId" | "createdAt"> & {
 
 function toView({ id, kind, categoryKey, name, everyDays, lastMetOn, createdAt }: Favorite): FavoriteView {
   return { id, kind, categoryKey, name, ...(everyDays ? { everyDays } : {}), ...(lastMetOn ? { lastMetOn } : {}), addedOn: isoDayFrom(createdAt) };
-}
-
-/**
- * Si se puede guardar algo en esa categoría: siempre en las normales; en una
- * sensible (RGPD art. 9), solo con ella activa, porque activarla es lo que pide
- * el consentimiento (RF-04).
- */
-async function checkStorable({ categoryRepository, catalog }: Pick<Dependencies, "categoryRepository" | "catalog">, userId: string, categoryKey: string): Promise<Result<true, NotFoundError | ConsentRequiredError>> {
-  const entry = (await catalog.findAll()).find((category) => category.key === categoryKey);
-  if (!entry) return err(new NotFoundError("Category not found"));
-  if (!entry.isSensitiveData) return ok(true);
-  const own = (await categoryRepository.findByUserId(userId)).find((category) => category.catalogId === entry.id);
-  return own?.status === "active" ? ok(true) : err(new ConsentRequiredError("The category must be active to store anything in it"));
 }
 
 /** Caso de uso — RF-49: guardar un favorito en la página de una categoría. */

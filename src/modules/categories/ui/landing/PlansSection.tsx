@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { UpcomingList } from "@modules/agenda/ui/UpcomingList";
 import { agendaItems } from "@modules/agenda/ui/calendarMonth";
 import { useEventActions, useEvents } from "@modules/agenda/ui/queries";
-import { IDEA_MOMENTS, type IdeaMoment, plannedIdeasFor } from "@modules/recommendations/domain/plannedIdeas";
+import { IDEA_MOMENTS, type IdeaAudience, type IdeaMoment, plannedIdeasFor } from "@modules/recommendations/domain/plannedIdeas";
 import { useIdeaReactions } from "@modules/recommendations/ui/ideaReactions";
 import { dayFromToday, formatDay } from "@modules/recommendations/ui/planDates";
 import type { CategoryDto } from "../queries";
@@ -31,13 +31,13 @@ function suggestedDay(moment: IdeaMoment): string {
  * RF-49: una idea para hoy, el fin de semana o las vacaciones y, al lado, los
  * próximos planes de la categoría: apuntar la idea en el calendario la lleva ahí.
  */
-export function PlansSection({ categoryKey, category, categoryName }: { categoryKey: CategoryPageKey; category?: CategoryDto; categoryName: string }) {
+export function PlansSection({ categoryKey, category, categoryName, audience }: { categoryKey: CategoryPageKey; category?: CategoryDto; categoryName: string; audience?: IdeaAudience }) {
   const { t } = useTranslation();
   return (
     <LandingSection icon={LightbulbOutlinedIcon} title={t("ideasMomento.titulo")}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "3fr 2fr" }, gap: 2 }}>
         <Panel>
-          <PlannedIdea categoryKey={categoryKey} category={category} />
+          <PlannedIdea categoryKey={categoryKey} category={category} audience={audience} />
         </Panel>
         <NextPlans categoryId={category?.id} categoryName={categoryName} />
       </Box>
@@ -53,7 +53,7 @@ function Panel({ children, ...props }: { children: ReactNode; "aria-labelledby"?
   );
 }
 
-function PlannedIdea({ categoryKey, category }: { categoryKey: CategoryPageKey; category?: CategoryDto }) {
+function PlannedIdea({ categoryKey, category, audience }: { categoryKey: CategoryPageKey; category?: CategoryDto; audience?: IdeaAudience }) {
   const { t, i18n } = useTranslation();
   const { addEvent } = useEventActions();
   // Antes de tener la categoría y los eventos no se apunta: iría sin categoría, o la lista que está llegando taparía el nuevo.
@@ -66,7 +66,7 @@ function PlannedIdea({ categoryKey, category }: { categoryKey: CategoryPageKey; 
   const eventCategories = category && !(category.isSensitiveData && category.status === "inactive") ? [category.id] : [];
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ addedFor?: string; failed?: boolean }>({});
-  const ideas = plannedIdeasFor(categoryKey, moment, category?.difficultyTags ?? []);
+  const ideas = plannedIdeasFor(categoryKey, moment, category?.difficultyTags ?? [], audience);
   const idea = ideas[position % ideas.length];
 
   function chooseMoment(next: IdeaMoment | null) {

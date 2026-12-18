@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -877,9 +877,10 @@
       "tiempoJuntos": "Tiempo de calidad juntos",
       "hablarLasCosas": "Hablar las cosas",
       "pequenosDetalles": "Pequeños detalles",
-      "planesNuevos": "Planes nuevos",
       "espacioPropio": "Tener mi espacio",
-      "rutinasCompartidas": "Rutinas compartidas"
+      "buenasAmistades": "Tener buenas amistades",
+      "conocerGente": "Conocer gente nueva",
+      "aGustoConmigo": "Estar a gusto conmigo"
     },
     "deporte": {
       "caminar": "Caminar",
@@ -1477,6 +1478,110 @@
             "texto": "Un museo, un barrio o un mirador de tu ciudad que todavía no conozcas."
           }
         }
+      },
+      "pareja": {
+        "today": {
+          "1": {
+            "titulo": "Preguntar por su día, de verdad",
+            "texto": "Pregúntale a tu pareja cómo le ha ido el día y escucha diez minutos sin mirar el móvil."
+          },
+          "2": {
+            "titulo": "Un detalle pequeño",
+            "texto": "Déjale una nota, prepárale su café favorito o mándale una canción que os recuerde a los dos."
+          },
+          "3": {
+            "titulo": "Decirle algo que agradeces",
+            "texto": "Dile una cosa concreta que te ha gustado de cómo es o de algo que ha hecho esta semana."
+          },
+          "4": {
+            "titulo": "Cenar sin pantallas",
+            "texto": "Cenad juntos sin televisión ni móviles, aunque sea algo sencillo."
+          },
+          "5": {
+            "titulo": "Un rato solo para ti",
+            "texto": "Haz hoy algo que te guste solo por el gusto de hacerlo: un paseo, un libro o tu música."
+          },
+          "6": {
+            "titulo": "Escribir a alguien que te cae bien",
+            "texto": "Manda un mensaje a esa persona con la que te apetece hablar más, solo para charlar."
+          },
+          "7": {
+            "titulo": "Pensar qué buscas",
+            "texto": "Apunta tres cosas que te importan en una relación y tres que no aceptarías."
+          },
+          "8": {
+            "titulo": "Revisar tu perfil de citas",
+            "texto": "Si usas una app de citas, cambia una foto o escribe algo que de verdad te represente."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Pícnic en un parque",
+            "texto": "Preparad algo sencillo para comer y buscad un parque o un mirador. Sin plan: solo estar juntos."
+          },
+          "2": {
+            "titulo": "Algo nuevo para los dos",
+            "texto": "Probad algo que ninguno haya hecho: una ruta, un taller o una receta de otro país."
+          },
+          "3": {
+            "titulo": "Volver a vuestro sitio",
+            "texto": "Volved al sitio de vuestra primera cita, o a uno que os traiga buenos recuerdos."
+          },
+          "4": {
+            "titulo": "Una mañana sin prisas",
+            "texto": "Desayuno largo, música y ningún recado pendiente: una mañana solo para vosotros."
+          },
+          "5": {
+            "titulo": "Un plan con amistades",
+            "texto": "Propón un plan a tus amistades: una cena, un concierto o un paseo. Conocer gente nueva suele empezar así."
+          },
+          "6": {
+            "titulo": "Una actividad en grupo",
+            "texto": "Prueba algo donde se conoce gente sin esfuerzo: un club de lectura, un taller o una noche de juegos."
+          },
+          "7": {
+            "titulo": "Un evento de citas rápidas",
+            "texto": "Busca un speed dating cerca: es corto, tiene normas claras y no compromete a nada."
+          },
+          "8": {
+            "titulo": "Una mañana para cuidarte",
+            "texto": "Desayuno sin prisas, algo de movimiento suave y nada pendiente: una mañana para ti."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Escapada de dos días",
+            "texto": "Una escapada corta a un sitio cercano que no conozcáis, con pocos planes y tiempo para hablar."
+          },
+          "2": {
+            "titulo": "Planear juntos un sueño",
+            "texto": "Dedicad una tarde a imaginar un viaje o un proyecto que os ilusione y apuntad el primer paso."
+          },
+          "3": {
+            "titulo": "Ver vuestras fotos antiguas",
+            "texto": "Sacad las fotos de vuestros primeros años y recordad cómo os conocisteis."
+          },
+          "4": {
+            "titulo": "Aprender algo juntos",
+            "texto": "Apuntaos los dos a algo corto: baile, cocina o un idioma. Aprender juntos une."
+          },
+          "5": {
+            "titulo": "Un viaje para solteros",
+            "texto": "Mira viajes organizados para personas sin pareja: se viaja en grupo y es fácil hacer amistades."
+          },
+          "6": {
+            "titulo": "Viajar a tu aire",
+            "texto": "Haz ese viaje que te apetece, aunque sea en solitario: un sitio cercano y un plan sencillo."
+          },
+          "7": {
+            "titulo": "Visitar a gente que quieres",
+            "texto": "Aprovecha unos días para ver a amistades o familia que viven lejos."
+          },
+          "8": {
+            "titulo": "Empezar algo para ti",
+            "texto": "Usa estos días para empezar algo que te ilusione: un curso, una afición o un proyecto."
+          }
+        }
       }
     }
   },
@@ -1557,6 +1662,10 @@
       "aventura": {
         "place": "Ej.: El mirador del embalse",
         "plan": "Ej.: Hacer rafting en verano"
+      },
+      "pareja": {
+        "place": "Ej.: El parque donde paseamos",
+        "plan": "Ej.: Cena sin pantallas los viernes"
       }
     }
   },
@@ -1743,7 +1852,8 @@
       "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad.",
       "formacion": "No hace falta saberlo todo: basta con aprender algo cada día.",
       "deporte": "No tienes que ser rápido ni fuerte: solo empezar.",
-      "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez."
+      "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez.",
+      "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto."
     }
   },
   "cancion": {
@@ -2792,6 +2902,277 @@
         "nombre": "Karaoke",
         "descripcion": "Cantar sin miedo al ridículo con un grupo de amigos.",
         "buscar": "karaoke"
+      }
+    }
+  },
+  "relacion": {
+    "situacion": {
+      "titulo": "Tu situación",
+      "intro": "Elige la tuya y la página te enseña lo que más te puede servir. Puedes cambiarla cuando quieras.",
+      "pregunta": "¿Cuál es tu situación?",
+      "opciones": {
+        "single": "Sin pareja",
+        "partnered": "Con pareja",
+        "undisclosed": "Prefiero no decirlo"
+      },
+      "anos": "Años juntos",
+      "anosValor_one": "{{count}} año",
+      "anosValor_other": "{{count}} años",
+      "menosDeUno": "Menos de un año",
+      "desde": "Desde {{year}}",
+      "sinGuardar": "Activa Pareja para que tu situación se guarde. Mientras, la página te enseña su contenido igualmente.",
+      "guardada": "Guardado.",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo la ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos el género de tu pareja ni tu orientación."
+    },
+    "etapas": {
+      "beginning": "Conoceros",
+      "building": "Construir",
+      "renewing": "Renovar",
+      "rediscovering": "Redescubriros"
+    },
+    "etapasDescripcion": {
+      "beginning": "Menos de 2 años",
+      "building": "De 2 a 6 años",
+      "renewing": "De 7 a 19 años",
+      "rediscovering": "20 años o más"
+    },
+    "planesTitulo": "Planes para vuestra etapa",
+    "planesIntro": "No es lo mismo llevar un año juntos que cuarenta. Elige la etapa para ver otros planes.",
+    "cuidarTitulo": "Cuidar la relación",
+    "cuidarIntro": "Lo que más ayuda, según lo que se sabe de las parejas que funcionan: cosas pequeñas y repetidas.",
+    "terapiaTitulo": "Terapia de pareja",
+    "terapiaIntro": "Pedir ayuda a tiempo no es rendirse: es cuidar lo que tenéis.",
+    "terapiaBuscar": "Buscar terapia de pareja cerca de ti",
+    "terapiaBusqueda": "terapia de pareja",
+    "violenciaTitulo": "Si hay violencia, la terapia de pareja no es el camino",
+    "violenciaTexto": "Si tienes miedo de tu pareja, te controla, te humilla o te hace daño, eso no se arregla en terapia de pareja. En España, llama al 016: es gratuito, atiende a cualquier hora y no deja rastro en la factura. En una emergencia, el 112.",
+    "violencia016": "Llamar al 016",
+    "violencia112": "Llamar al 112",
+    "conocerTitulo": "Conocer gente",
+    "conocerIntro": "Si te apetece conocer a alguien, hay muchas formas. Ninguna es obligatoria, y la mejor es la que te haga sentir a gusto.",
+    "appsTitulo": "Apps de citas",
+    "appsAviso": "MyLifeMirror no tiene ninguna relación con estas apps. Antes de usarlas, mira qué datos piden y cómo los usan.",
+    "appsAbrir": "Abrir la web de {{app}} (se abre en una pestaña nueva)",
+    "otrasFormasTitulo": "Otras formas",
+    "buscarCerca": "Buscar cerca de ti",
+    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
+    "verAficiones": "Ver tus aficiones",
+    "seguridadTitulo": "Para quedar con seguridad",
+    "seguridadIntro": "Las estafas románticas son muy frecuentes. Unas reglas sencillas evitan casi todos los problemas.",
+    "bienTitulo": "Estar bien sin pareja",
+    "bienIntro": "No todo el mundo busca pareja, y no tenerla no es un problema que haya que resolver.",
+    "rupturaTitulo": "Después de una ruptura",
+    "rupturaIntro": "Si acabas de pasar por una, es normal que cueste. Esto suele ayudar.",
+    "rupturaAyuda": "Si pasan las semanas y sigue costando mucho, hablarlo con un profesional de la psicología puede ayudarte.",
+    "cuidar": {
+      "hablarLasCosas": {
+        "titulo": "Hablar las cosas a tiempo",
+        "texto": "Lo que no se dice se acumula. Contadlo pronto, con calma y hablando de cómo te sientes, no de cómo es la otra persona."
+      },
+      "discutirBien": {
+        "titulo": "Discutir bien",
+        "texto": "Discutir es normal. Ayuda empezar con suavidad, no sacar el pasado y hacer una pausa si os acaloráis."
+      },
+      "pequenosGestos": {
+        "titulo": "Los gestos pequeños",
+        "texto": "Un mensaje, un abrazo o dar las gracias por algo concreto pesan más que un gran detalle de vez en cuando."
+      },
+      "tiempoParaDos": {
+        "titulo": "Tiempo solo para los dos",
+        "texto": "Un rato a la semana sin hijos, sin pantallas y sin hablar de tareas: aunque sea un paseo."
+      },
+      "espacioPropio": {
+        "titulo": "Tu propio espacio",
+        "texto": "Tener tus amistades y tus aficiones no os separa: os da cosas nuevas que contaros."
+      },
+      "pedirLoQueNecesitas": {
+        "titulo": "Pedir lo que necesitas",
+        "texto": "Nadie adivina. Pedirlo con claridad («me gustaría que…») funciona mejor que esperar a que se note."
+      }
+    },
+    "planes": {
+      "beginning": {
+        "primerasVeces": {
+          "titulo": "Primeras veces",
+          "texto": "Haced juntos algo que ninguno haya hecho antes: crea recuerdos que serán solo vuestros."
+        },
+        "conocerSuMundo": {
+          "titulo": "Conocer su mundo",
+          "texto": "Pídele que te lleve a su sitio favorito o que te presente a su gente."
+        },
+        "preguntasProfundas": {
+          "titulo": "Preguntas que importan",
+          "texto": "Una cena con preguntas de verdad: qué sueñas, qué te da miedo, qué recuerdo guardas de tu infancia."
+        },
+        "ritmoPropio": {
+          "titulo": "A vuestro ritmo",
+          "texto": "No hay prisa ni un calendario que cumplir: cada pareja encuentra el suyo."
+        }
+      },
+      "building": {
+        "proyectoComun": {
+          "titulo": "Un proyecto común",
+          "texto": "Un viaje, un huerto, una casa o un ahorro para algo: tener una meta juntos une."
+        },
+        "rutinaConCita": {
+          "titulo": "Una cita fija",
+          "texto": "Que la rutina no lo ocupe todo: una noche al mes reservada solo para vosotros."
+        },
+        "repartoJusto": {
+          "titulo": "Repartir lo de casa",
+          "texto": "Revisad juntos quién hace qué. Sentir que el reparto es justo evita muchas discusiones."
+        },
+        "amistadesDeLosDos": {
+          "titulo": "Amistades de los dos",
+          "texto": "Quedad con amistades de cada uno y con las que tenéis en común."
+        }
+      },
+      "renewing": {
+        "algoNuevoJuntos": {
+          "titulo": "Algo nuevo juntos",
+          "texto": "Apuntaos a algo que no conozcáis: baile, una ruta, un curso. La novedad compartida reaviva."
+        },
+        "volverAlPrincipio": {
+          "titulo": "Volver al principio",
+          "texto": "Repetid vuestra primera cita, o contaos qué os enamoró el uno del otro."
+        },
+        "escapadaSinMotivo": {
+          "titulo": "Una escapada sin motivo",
+          "texto": "Sin aniversario ni excusa: un fin de semana fuera solo porque sí."
+        },
+        "hablarDeFuturo": {
+          "titulo": "Hablar del futuro",
+          "texto": "¿Dónde os veis dentro de diez años? Soñarlo juntos vuelve a poneros en el mismo camino."
+        }
+      },
+      "rediscovering": {
+        "nuevaEtapa": {
+          "titulo": "Una etapa nueva",
+          "texto": "Cuando cambian las cosas (hijos que se van, la jubilación), hay tiempo para descubriros de nuevo."
+        },
+        "aficionCompartida": {
+          "titulo": "Una afición para los dos",
+          "texto": "Algo que hacer juntos cada semana: caminar, cantar en un coro, cuidar un huerto."
+        },
+        "viajePendiente": {
+          "titulo": "Ese viaje pendiente",
+          "texto": "El que siempre dejabais para más adelante: ahora puede ser el momento."
+        },
+        "celebrarLoVivido": {
+          "titulo": "Celebrar lo vivido",
+          "texto": "Un álbum, una cena con quienes os conocen desde el principio o una carta: celebrad lo que habéis construido."
+        }
+      }
+    },
+    "terapia": {
+      "cuandoAyuda": {
+        "titulo": "Cuándo ayuda",
+        "texto": "Cuando discutís siempre por lo mismo, cuando ya no habláis, tras una crisis o antes de una decisión grande."
+      },
+      "comoBuscar": {
+        "titulo": "Cómo buscarla",
+        "texto": "Busca profesionales de la psicología con formación en terapia de pareja. La primera sesión sirve para ver si os sentís a gusto."
+      },
+      "noEsFracaso": {
+        "titulo": "No es un fracaso",
+        "texto": "Muchas parejas van para entenderse mejor, no porque todo vaya mal. Cuanto antes, más fácil."
+      }
+    },
+    "formas": {
+      "speedDating": {
+        "titulo": "Citas rápidas (speed dating)",
+        "texto": "Varias conversaciones cortas en una noche: con normas claras y sin compromiso.",
+        "buscar": "speed dating"
+      },
+      "viajesSolteros": {
+        "titulo": "Viajes para solteros",
+        "texto": "Viajes organizados en grupo para personas sin pareja: es fácil hacer amistades y, quién sabe, algo más.",
+        "buscar": "viajes para solteros"
+      },
+      "aficionesEnGrupo": {
+        "titulo": "Aficiones en grupo",
+        "texto": "Un club de lectura, un coro o una noche de juegos: compartir algo que te gusta es la forma más natural de conocer gente."
+      },
+      "amistadesDeAmistades": {
+        "titulo": "Amistades de tus amistades",
+        "texto": "Muchas parejas se conocen así. Di que sí a ese cumpleaños o a esa cena donde no conoces a todo el mundo."
+      }
+    },
+    "apps": {
+      "tinder": {
+        "titulo": "Tinder",
+        "texto": "La más conocida: deslizar perfiles y hablar si hay coincidencia."
+      },
+      "facebookDating": {
+        "titulo": "Facebook Parejas",
+        "texto": "Dentro de Facebook, con un perfil aparte que tus contactos no ven."
+      },
+      "bumble": {
+        "titulo": "Bumble",
+        "texto": "En las parejas de hombre y mujer, es ella quien escribe primero."
+      },
+      "hinge": {
+        "titulo": "Hinge",
+        "texto": "Pensada para relaciones largas, con perfiles basados en preguntas."
+      },
+      "meetic": {
+        "titulo": "Meetic",
+        "texto": "Una de las veteranas en España, con un público algo mayor."
+      }
+    },
+    "seguridad": {
+      "sitioPublico": {
+        "titulo": "Las primeras citas, en un sitio público",
+        "texto": "Un café o un bar con gente, y con tu propio medio para volver."
+      },
+      "avisarAAlguien": {
+        "titulo": "Avisa a alguien",
+        "texto": "Dile a una persona de confianza con quién has quedado, dónde y a qué hora vuelves."
+      },
+      "nuncaDinero": {
+        "titulo": "Nunca envíes dinero",
+        "texto": "Ni a quien no conoces en persona, por muy buena que sea la historia. Es la señal más clara de una estafa."
+      },
+      "videollamadaAntes": {
+        "titulo": "Una videollamada antes",
+        "texto": "Comprueba que la persona es quien dice ser antes de quedar."
+      },
+      "tuRitmo": {
+        "titulo": "A tu ritmo",
+        "texto": "Puedes irte cuando quieras y decir que no en cualquier momento, sin dar explicaciones."
+      }
+    },
+    "bienSinPareja": {
+      "noEsUnaEspera": {
+        "titulo": "No es una sala de espera",
+        "texto": "Tu vida no empieza cuando llegue alguien: ya está en marcha."
+      },
+      "tuGente": {
+        "titulo": "Tu gente",
+        "texto": "Amistades, familia y comunidad: los vínculos que más sostienen no siempre son de pareja."
+      },
+      "tusPlanes": {
+        "titulo": "Tus planes",
+        "texto": "Viajar, aprender, mudarte o empezar algo: decidir solo también es libertad."
+      }
+    },
+    "ruptura": {
+      "darteTiempo": {
+        "titulo": "Date tiempo",
+        "texto": "El duelo por una relación es real. No hay un plazo, y está bien no estar bien un tiempo."
+      },
+      "apoyarteEnTuGente": {
+        "titulo": "Apóyate en tu gente",
+        "texto": "Cuéntaselo a quien te quiere y acepta planes, aunque no te apetezca mucho."
+      },
+      "cuidarLoBasico": {
+        "titulo": "Cuida lo básico",
+        "texto": "Dormir, comer y moverte un poco cada día: parece poco y ayuda mucho."
+      },
+      "noVolverPorSoledad": {
+        "titulo": "Mira hacia delante",
+        "texto": "Antes de volver a escribir o mirar sus redes, pregúntate si te hará bien. Silenciar o archivar ayuda."
       }
     }
   }

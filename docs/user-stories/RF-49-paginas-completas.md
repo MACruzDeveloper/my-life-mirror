@@ -84,6 +84,17 @@ Clave `aventura`, no sensible. Ya tenía el mapa de viajes y los retos superados
 - **Quiero probarlo** (tabla `adventure_wishes`, `/api/agenda/adventure` porque no caben más funciones): solo la clave de la actividad. Destaca la tarjeta y tiene su filtro. Privado, fuera de la IA, en la exportación y el borrado. **Lo he hecho** la apunta en «Retos superados» con el mes actual.
 - Canción con misterio y ritmo: "Expedition" (FreePD, CC0). Frase: «No hace falta ir lejos: basta con hacer algo por primera vez.» Vídeo: un grupo haciendo rafting en un río (Pexels), en bucle y sin sonido.
 
+## Pareja
+
+Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también para quien no tiene pareja). Fase 1 hecha el 18 dic.; la fase 2 trae el bloque de intimidad, los vídeos, los podcasts y la media.
+
+- **Tu situación** (módulo `relationship`, tabla `relationship_profiles`, `/api/agenda/relationship`): sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos en un control deslizante (se guarda el año en que empezasteis: la cuenta avanza sola). **Se guarda en Pareja, no en Mi perfil** (decisión del autor): así solo se guarda con el consentimiento de la categoría; el servidor lo comprueba (`checkStorable`, compartido con los favoritos). Sin activarla, se puede elegir y ver el contenido, pero no se guarda. Nunca el género de la pareja ni la orientación. Privado, fuera de la IA, en la exportación y el borrado.
+- **Lo que se ve:** sin responder, la pregunta; con pareja, sus bloques; sin pareja, los suyos; «prefiero no decirlo», todos. Las ideas por momento llevan `audience` (`single` o `partnered`): 12 para cada situación.
+- **Con pareja:** planes por etapa (menos de 2 años, de 2 a 6, de 7 a 19, 20 o más; se pueden mirar las demás), cuidar la relación y terapia de pareja, con un aviso fijo para todo el mundo: **si hay violencia, la terapia de pareja no es el camino**; el 016 y el 112. No detecta ni pregunta nada (RES-09).
+- **Sin pareja:** conocer gente, con **apps de citas nombradas** (Tinder, Facebook Parejas, Bumble, Hinge, Meetic; decisión del autor: son conocidas por casi todo el mundo) y un aviso de que la app no tiene relación con ellas; citas rápidas y viajes para solteros con búsqueda en Maps; aficiones en grupo (enlace a Vida social). Una guía para quedar con seguridad (nunca enviar dinero), estar bien sin pareja y después de una ruptura.
+- «Qué te ayuda»: salen «Planes nuevos» y «Rutinas compartidas» (se solapaban con «Tiempo de calidad juntos») y entran tres que sirven sin pareja; la 0046 las quita de quien las tuviera marcadas.
+- Contenido como datos: `relationship/domain/catalog/content.json`; textos en `relacion.*`.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -137,3 +148,9 @@ Clave `aventura`, no sensible. Ya tenía el mapa de viajes y los retos superados
 17. Given «Leer» marcada con «Me gusta» y cambiada después a «Quiero probar»
     When se recarga y se pulsa el filtro «Quiero probar»
     Then sale solo «Leer», con «Quiero probar» marcado; y su enlace busca «club de lectura» en Google Maps
+18. Given Pareja sin activar
+    When se elige «Sin pareja»
+    Then se ven los bloques de sin pareja (con Tinder enlazado a su web) y no los de con pareja, y el servidor no guarda nada (409)
+19. Given Pareja activada con su consentimiento, «Con pareja» y diez años juntos
+    When se recarga
+    Then sigue elegido, con «10 años · Renovar», los planes de esa etapa y el aviso de violencia con el 016
