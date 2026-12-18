@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -870,7 +870,8 @@
       "actividadesEnGrupo": "Actividades en grupo",
       "voluntariado": "Voluntariado",
       "conocerGente": "Conocer gente nueva",
-      "planesTranquilos": "Planes tranquilos"
+      "planesTranquilos": "Planes tranquilos",
+      "unaAficion": "Tener una afición"
     },
     "pareja": {
       "tiempoJuntos": "Tiempo de calidad juntos",
@@ -1152,8 +1153,8 @@
             "texto": "Llama a alguien mientras paseas o cocinas: diez minutos de charla, sin ningún motivo."
           },
           "3": {
-            "titulo": "Charlar con alguien del barrio",
-            "texto": "Párate un momento a charlar con alguien de tu día a día: del portal, de la panadería o del trabajo."
+            "titulo": "Media hora para lo que te gusta",
+            "texto": "Dedica media hora a algo que te guste solo porque sí: leer, dibujar, cocinar o hacer un puzle."
           },
           "4": {
             "titulo": "Compartir algo que me haya hecho reír",
@@ -1174,8 +1175,8 @@
             "texto": "Pasa un rato tranquilo con alguien de confianza, en casa o por videollamada: una película, un juego o cocinar lo mismo."
           },
           "4": {
-            "titulo": "Actividad en el barrio",
-            "texto": "Mira qué hay estos días cerca de casa: un mercado, un taller, un concierto pequeño o un grupo de voluntariado."
+            "titulo": "Probar una afición en grupo",
+            "texto": "Elige una afición que te apetezca y busca un grupo cerca: un club de lectura, una noche de juegos de mesa o un coro. A muchos se puede ir un día sin compromiso."
           }
         },
         "holidays": {
@@ -1184,8 +1185,8 @@
             "texto": "Aprovecha unos días libres para visitar a alguien que vive lejos, aunque sea una sola noche."
           },
           "2": {
-            "titulo": "Escapada con amistades",
-            "texto": "Organiza una escapada sencilla con amistades: un sitio cercano, pocos planes y tiempo para hablar."
+            "titulo": "Empezar esa afición que siempre dejas",
+            "texto": "Usa unos días libres para empezar esa afición que siempre dejas para luego: un taller de fin de semana, unas clases o ese libro que te espera."
           },
           "3": {
             "titulo": "Reencuentro con gente de otra época",
@@ -2639,6 +2640,158 @@
         "descripcion": "Subes por una cascada helada con piolets y crampones, con un guía de montaña.",
         "necesitas": "Siempre con un guía de montaña titulado. Ellos llevan el material técnico; tú, mucha ropa de abrigo.",
         "buscar": "escalada en hielo con guía"
+      }
+    }
+  },
+  "aficiones": {
+    "titulo": "Tus aficiones",
+    "intro": "El ocio también es vida social: lo que te gusta hacer en tu tiempo libre y lo que te gustaría probar. Muchas aficiones son, además, una forma de conocer gente.",
+    "filtros": {
+      "etiqueta": "Filtrar aficiones",
+      "todas": "Todas",
+      "meGusta": "Me gustan",
+      "quieroProbar": "Quiero probar",
+      "home": "En casa",
+      "out": "Fuera de casa",
+      "conGente": "Con gente"
+    },
+    "meGusta": "Me gusta",
+    "quieroProbar": "Quiero probar",
+    "buscar": "Buscar cerca de ti",
+    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
+    "verMas": "Ver todas ({{total}})",
+    "verMenos": "Ver menos",
+    "ninguna": "Todavía no has marcado ninguna con este filtro.",
+    "lugar": {
+      "home": "En casa",
+      "out": "Fuera"
+    },
+    "compania": {
+      "alone": "A solas",
+      "group": "En grupo",
+      "both": "A solas o en grupo"
+    },
+    "error": "No se ha podido guardar. Inténtalo de nuevo.",
+    "lista": {
+      "reading": {
+        "nombre": "Leer",
+        "descripcion": "Una novela, un ensayo o un cómic: leer por gusto, a tu ritmo. Y si te apetece compartirlo, un club de lectura.",
+        "buscar": "club de lectura"
+      },
+      "boardGames": {
+        "nombre": "Juegos de mesa",
+        "descripcion": "Desde los clásicos hasta los modernos de estrategia: una excusa perfecta para juntarse.",
+        "buscar": "bar de juegos de mesa"
+      },
+      "rolePlaying": {
+        "nombre": "Juegos de rol",
+        "descripcion": "Inventar una historia entre todos, alrededor de una mesa y con unos dados.",
+        "buscar": "club de rol"
+      },
+      "chess": {
+        "nombre": "Ajedrez",
+        "descripcion": "Una partida tranquila en casa, en un parque o en un club, contra alguien o aprendiendo jugadas.",
+        "buscar": "club de ajedrez"
+      },
+      "videoGames": {
+        "nombre": "Videojuegos",
+        "descripcion": "Jugar con amigos, en el sofá o en línea, o a tu aire con una buena historia.",
+        "buscar": "local de videojuegos"
+      },
+      "puzzles": {
+        "nombre": "Puzles y pasatiempos",
+        "descripcion": "Puzles, crucigramas o sudokus: un rato de calma con la cabeza ocupada.",
+        "buscar": "tienda de puzles"
+      },
+      "cooking": {
+        "nombre": "Cocinar",
+        "descripcion": "Probar recetas nuevas, para ti o para invitar a alguien a casa. También hay talleres.",
+        "buscar": "taller de cocina"
+      },
+      "crafts": {
+        "nombre": "Manualidades",
+        "descripcion": "Punto, ganchillo, costura, maquetas o reciclar objetos: hacer algo con las manos.",
+        "buscar": "taller de manualidades"
+      },
+      "painting": {
+        "nombre": "Dibujo y pintura",
+        "descripcion": "Un cuaderno, unos lápices o acuarelas: no hace falta saber, basta con empezar.",
+        "buscar": "taller de pintura"
+      },
+      "writing": {
+        "nombre": "Escribir",
+        "descripcion": "Un diario, relatos o poesía: poner en palabras lo que piensas o imaginas.",
+        "buscar": "taller de escritura"
+      },
+      "collecting": {
+        "nombre": "Coleccionismo",
+        "descripcion": "Sellos, monedas, vinilos, cromos… y la gente que comparte la misma afición.",
+        "buscar": "tienda de coleccionismo"
+      },
+      "photography": {
+        "nombre": "Fotografía",
+        "descripcion": "Mirar la ciudad o la naturaleza con otros ojos, con una cámara o con el móvil.",
+        "buscar": "grupo de fotografía"
+      },
+      "cinema": {
+        "nombre": "Cine",
+        "descripcion": "Una película en pantalla grande, sola o en compañía, y comentarla después.",
+        "buscar": "cine"
+      },
+      "theatre": {
+        "nombre": "Teatro",
+        "descripcion": "Ver una obra, un monólogo o un musical: el directo tiene algo que no tiene la pantalla.",
+        "buscar": "teatro"
+      },
+      "concerts": {
+        "nombre": "Conciertos",
+        "descripcion": "Música en directo, desde un gran festival hasta un bar pequeño con un grupo local.",
+        "buscar": "conciertos"
+      },
+      "museums": {
+        "nombre": "Museos y exposiciones",
+        "descripcion": "Arte, ciencia o historia: muchos tienen días de entrada gratis.",
+        "buscar": "museo"
+      },
+      "culturalWalks": {
+        "nombre": "Rutas y visitas guiadas",
+        "descripcion": "Conocer tu propia ciudad o un pueblo cercano con alguien que te cuente su historia.",
+        "buscar": "visita guiada"
+      },
+      "fleaMarkets": {
+        "nombre": "Mercadillos",
+        "descripcion": "Pasear entre puestos de segunda mano, artesanía o antigüedades sin prisa.",
+        "buscar": "mercadillo"
+      },
+      "gardening": {
+        "nombre": "Huerto y plantas",
+        "descripcion": "Cuidar plantas en casa o un trozo de huerto urbano, y ver cómo crece lo que siembras.",
+        "buscar": "huerto urbano"
+      },
+      "birdwatching": {
+        "nombre": "Observar aves",
+        "descripcion": "Unos prismáticos y un poco de paciencia en un parque, un río o una laguna.",
+        "buscar": "observación de aves"
+      },
+      "choir": {
+        "nombre": "Cantar en un coro",
+        "descripcion": "Cantar con otras personas, aunque nunca lo hayas hecho: muchos coros aceptan a cualquiera.",
+        "buscar": "coro"
+      },
+      "amateurTheatre": {
+        "nombre": "Teatro aficionado",
+        "descripcion": "Actuar en un grupo de teatro: ensayar, equivocarse y estrenar juntos.",
+        "buscar": "grupo de teatro aficionado"
+      },
+      "quizNights": {
+        "nombre": "Noches de preguntas",
+        "descripcion": "Concursos de preguntas en bares, por equipos: se ríe más de lo que se acierta.",
+        "buscar": "quiz bar"
+      },
+      "karaoke": {
+        "nombre": "Karaoke",
+        "descripcion": "Cantar sin miedo al ridículo con un grupo de amigos.",
+        "buscar": "karaoke"
       }
     }
   }

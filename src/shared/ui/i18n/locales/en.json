@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -870,7 +870,8 @@
       "actividadesEnGrupo": "Group activities",
       "voluntariado": "Volunteering",
       "conocerGente": "Meeting new people",
-      "planesTranquilos": "Quiet plans"
+      "planesTranquilos": "Quiet plans",
+      "unaAficion": "Having a hobby"
     },
     "pareja": {
       "tiempoJuntos": "Quality time together",
@@ -1152,8 +1153,8 @@
             "texto": "Call someone while you walk or cook: ten minutes of chat, for no reason at all."
           },
           "3": {
-            "titulo": "Chat with someone in the neighbourhood",
-            "texto": "Stop for a moment to chat with someone from your day: next door, at the bakery or at work."
+            "titulo": "Half an hour for what you enjoy",
+            "texto": "Spend half an hour on something you enjoy just because: reading, drawing, cooking or doing a puzzle."
           },
           "4": {
             "titulo": "Share something that made me laugh",
@@ -1174,8 +1175,8 @@
             "texto": "Spend some quiet time with someone you trust, at home or on a video call: a film, a game or cooking the same thing."
           },
           "4": {
-            "titulo": "Neighbourhood activity",
-            "texto": "See what's on near home these days: a market, a workshop, a small concert or a volunteer group."
+            "titulo": "Try a hobby in a group",
+            "texto": "Pick a hobby you fancy and look for a group nearby: a book club, a board game night or a choir. Many let you come along once with no commitment."
           }
         },
         "holidays": {
@@ -1184,8 +1185,8 @@
             "texto": "Use a few days off to visit someone who lives far away, even for just one night."
           },
           "2": {
-            "titulo": "Getaway with friends",
-            "texto": "Put together a simple getaway with friends: somewhere close, few plans and time to talk."
+            "titulo": "Start that hobby you keep putting off",
+            "texto": "Use a few days off to start the hobby you always leave for later: a weekend workshop, some classes or that book waiting for you."
           },
           "3": {
             "titulo": "Reunion with people from another time",
@@ -2639,6 +2640,158 @@
         "descripcion": "You climb a frozen waterfall with ice axes and crampons, with a mountain guide.",
         "necesitas": "Always with a certified mountain guide. They bring the technical gear; you bring plenty of warm clothes.",
         "buscar": "guided ice climbing"
+      }
+    }
+  },
+  "aficiones": {
+    "titulo": "Your hobbies",
+    "intro": "Free time is social life too: what you enjoy doing in your spare time and what you'd like to try. Many hobbies are also a way to meet people.",
+    "filtros": {
+      "etiqueta": "Filter hobbies",
+      "todas": "All",
+      "meGusta": "I like",
+      "quieroProbar": "Want to try",
+      "home": "At home",
+      "out": "Out and about",
+      "conGente": "With people"
+    },
+    "meGusta": "I like it",
+    "quieroProbar": "Want to try",
+    "buscar": "Search near you",
+    "buscarEtiqueta": "Search “{{busqueda}}” near you on Google Maps (opens in a new tab)",
+    "verMas": "See all ({{total}})",
+    "verMenos": "See less",
+    "ninguna": "You haven't marked any with this filter yet.",
+    "lugar": {
+      "home": "At home",
+      "out": "Out"
+    },
+    "compania": {
+      "alone": "Alone",
+      "group": "In a group",
+      "both": "Alone or in a group"
+    },
+    "error": "Couldn't save. Please try again.",
+    "lista": {
+      "reading": {
+        "nombre": "Reading",
+        "descripcion": "A novel, an essay or a comic: reading for pleasure, at your own pace. And if you feel like sharing it, a book club.",
+        "buscar": "book club"
+      },
+      "boardGames": {
+        "nombre": "Board games",
+        "descripcion": "From the classics to modern strategy games: a perfect excuse to get together.",
+        "buscar": "board game cafe"
+      },
+      "rolePlaying": {
+        "nombre": "Role-playing games",
+        "descripcion": "Making up a story together, around a table with some dice.",
+        "buscar": "role-playing game club"
+      },
+      "chess": {
+        "nombre": "Chess",
+        "descripcion": "A calm game at home, in a park or at a club, against someone or learning moves.",
+        "buscar": "chess club"
+      },
+      "videoGames": {
+        "nombre": "Video games",
+        "descripcion": "Playing with friends, on the sofa or online, or on your own with a good story.",
+        "buscar": "gaming lounge"
+      },
+      "puzzles": {
+        "nombre": "Puzzles",
+        "descripcion": "Jigsaws, crosswords or sudokus: a calm moment with your mind busy.",
+        "buscar": "puzzle shop"
+      },
+      "cooking": {
+        "nombre": "Cooking",
+        "descripcion": "Trying new recipes, for yourself or to have someone over. There are workshops too.",
+        "buscar": "cooking class"
+      },
+      "crafts": {
+        "nombre": "Crafts",
+        "descripcion": "Knitting, crochet, sewing, models or upcycling: making something with your hands.",
+        "buscar": "craft workshop"
+      },
+      "painting": {
+        "nombre": "Drawing and painting",
+        "descripcion": "A sketchbook, some pencils or watercolours: you don't need to know how, just start.",
+        "buscar": "painting class"
+      },
+      "writing": {
+        "nombre": "Writing",
+        "descripcion": "A journal, short stories or poetry: putting into words what you think or imagine.",
+        "buscar": "writing workshop"
+      },
+      "collecting": {
+        "nombre": "Collecting",
+        "descripcion": "Stamps, coins, vinyl records, trading cards… and the people who share the hobby.",
+        "buscar": "collectibles shop"
+      },
+      "photography": {
+        "nombre": "Photography",
+        "descripcion": "Seeing the city or nature with new eyes, with a camera or your phone.",
+        "buscar": "photography club"
+      },
+      "cinema": {
+        "nombre": "Cinema",
+        "descripcion": "A film on the big screen, alone or with company, and talking about it afterwards.",
+        "buscar": "cinema"
+      },
+      "theatre": {
+        "nombre": "Theatre",
+        "descripcion": "Seeing a play, a stand-up show or a musical: live has something a screen doesn't.",
+        "buscar": "theatre"
+      },
+      "concerts": {
+        "nombre": "Concerts",
+        "descripcion": "Live music, from a big festival to a small bar with a local band.",
+        "buscar": "live music"
+      },
+      "museums": {
+        "nombre": "Museums and exhibitions",
+        "descripcion": "Art, science or history: many have free entry days.",
+        "buscar": "museum"
+      },
+      "culturalWalks": {
+        "nombre": "Walking tours",
+        "descripcion": "Getting to know your own city or a nearby town with someone telling you its story.",
+        "buscar": "walking tour"
+      },
+      "fleaMarkets": {
+        "nombre": "Flea markets",
+        "descripcion": "Strolling among second-hand, craft or antique stalls with no rush.",
+        "buscar": "flea market"
+      },
+      "gardening": {
+        "nombre": "Gardening",
+        "descripcion": "Looking after plants at home or a community garden plot, and watching what you sow grow.",
+        "buscar": "community garden"
+      },
+      "birdwatching": {
+        "nombre": "Birdwatching",
+        "descripcion": "Binoculars and a little patience in a park, by a river or a lagoon.",
+        "buscar": "birdwatching"
+      },
+      "choir": {
+        "nombre": "Singing in a choir",
+        "descripcion": "Singing with other people, even if you've never done it: many choirs welcome anyone.",
+        "buscar": "choir"
+      },
+      "amateurTheatre": {
+        "nombre": "Amateur theatre",
+        "descripcion": "Acting in a theatre group: rehearsing, making mistakes and opening night together.",
+        "buscar": "amateur theatre group"
+      },
+      "quizNights": {
+        "nombre": "Quiz nights",
+        "descripcion": "Pub quizzes in teams: there's more laughing than right answers.",
+        "buscar": "pub quiz"
+      },
+      "karaoke": {
+        "nombre": "Karaoke",
+        "descripcion": "Singing without fear of looking silly, with a group of friends.",
+        "buscar": "karaoke"
       }
     }
   }

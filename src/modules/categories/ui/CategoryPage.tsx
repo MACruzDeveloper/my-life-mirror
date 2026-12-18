@@ -16,6 +16,7 @@ import { useCategoryLabel } from "./categoryLabels";
 import { hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
 import { ActivateFirst } from "@modules/agenda/ui/favorites/ActivateFirst";
+import { HobbiesSection } from "@modules/hobbies/ui/HobbiesSection";
 import { CalmMoments } from "@modules/agenda/ui/favorites/CalmMoments";
 import { ExploreSection } from "./landing/ExploreSection";
 import { MoneySection } from "@modules/finances/ui/MoneySection";
@@ -201,6 +202,8 @@ export function CategoryPage() {
         <ContactsSection categoryId={ownCategoryId} />
       </LandingSection>
     )}
+    {/* El ocio, dentro de Vida social (decisión del 18 dic.): las aficiones, después de la gente. */}
+    {key === "vidaSocial" && <HobbiesSection />}
     {key === "espiritualidad" && (
       <>
         <LandingSection icon={SpaOutlinedIcon} title={t("momentosCalma.titulo")} intro={t("momentosCalma.intro")}>

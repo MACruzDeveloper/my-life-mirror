@@ -30,6 +30,10 @@ Una página está "completa" cuando está en `completePages.ts`, y necesita sus 
 - **Contactos:** nombre o apodo (sin apellidos ni teléfonos), cada cuánto apetece verse y "Hemos quedado", que se puede deshacer. "Poner fecha" crea "Quedar con…" en el calendario.
 - **Recordatorio en la campana** (`meetingReminders.ts`): una semana antes de cumplirse el tiempo elegido (dos días si es cada semana), solo si no hay un plan con su nombre. Se calcula al abrir la app: no hay correos ni avisos del móvil.
 - Canción: "Happy Whistling Ukulele"; vídeo de amigos en un jardín (Mixkit).
+- **Tus aficiones** (18 dic.: el ocio entra en Vida social; módulo `hobbies`): 24 aficiones (`hobbies/domain/catalog/hobbies.json`) de casa y de fuera, de leer y los juegos de mesa al coro o el karaoke, sin las de Deporte ni Aventura; tocar un instrumento irá en Formación. Leer por gusto va aquí; los libros para aprender, en Formación. Tarjetas con icono (sin imágenes por ahora), filtros (me gustan, quiero probar, en casa, fuera, con gente) y «Buscar cerca de ti» en Google Maps (un club de lectura, un coro…), que es lo que une el ocio con conocer gente.
+- **Me gusta / Quiero probar** (tabla `hobby_marks`, `/api/agenda/hobbies`): una marca por afición, solo la clave. Las peticiones salen en orden, para que dos clics seguidos no se pisen. Privado, fuera de la IA, en la exportación y el borrado.
+- La descripción pasa a ser «Amistades, tiempo con otras personas y tus aficiones»; tres ideas (una por momento) y una opción de «Qué te ayuda» («Tener una afición») son de ocio.
+- Inspiración (0045): entran Juan Sobrino sobre leer (Aprendemos Juntos), Catherine Price sobre divertirse (TED) y el podcast de Hannah Anda sobre los hobbies; salen Karla Wheelock (ya en Aventura), «drama at work» (ahora es de Trabajo) y Margarita Tarragona.
 
 ## Espiritualidad
 
@@ -130,3 +134,6 @@ Clave `aventura`, no sensible. Ya tenía el mapa de viajes y los retos superados
 16. Given una clave que no está en el catálogo (por ejemplo, «hunting»)
     When se intenta guardar
     Then el servidor la rechaza
+17. Given «Leer» marcada con «Me gusta» y cambiada después a «Quiero probar»
+    When se recarga y se pulsa el filtro «Quiero probar»
+    Then sale solo «Leer», con «Quiero probar» marcado; y su enlace busca «club de lectura» en Google Maps

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "reading",
+    "place": "home",
+    "company": "alone"
+  },
+  {
+    "key": "boardGames",
+    "place": "home",
+    "company": "group"
+  },
+  {
+    "key": "rolePlaying",
+    "place": "home",
+    "company": "group"
+  },
+  {
+    "key": "chess",
+    "place": "home",
+    "company": "both"
+  },
+  {
+    "key": "videoGames",
+    "place": "home",
+    "company": "both"
+  },
+  {
+    "key": "puzzles",
+    "place": "home",
+    "company": "alone"
+  },
+  {
+    "key": "cooking",
+    "place": "home",
+    "company": "both"
+  },
+  {
+    "key": "crafts",
+    "place": "home",
+    "company": "both"
+  },
+  {
+    "key": "painting",
+    "place": "home",
+    "company": "both"
+  },
+  {
+    "key": "writing",
+    "place": "home",
+    "company": "alone"
+  },
+  {
+    "key": "collecting",
+    "place": "home",
+    "company": "alone"
+  },
+  {
+    "key": "photography",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "cinema",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "theatre",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "concerts",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "museums",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "culturalWalks",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "fleaMarkets",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "gardening",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "birdwatching",
+    "place": "out",
+    "company": "both"
+  },
+  {
+    "key": "choir",
+    "place": "out",
+    "company": "group"
+  },
+  {
+    "key": "amateurTheatre",
+    "place": "out",
+    "company": "group"
+  },
+  {
+    "key": "quizNights",
+    "place": "out",
+    "company": "group"
+  },
+  {
+    "key": "karaoke",
+    "place": "out",
+    "company": "group"
+  }
+]

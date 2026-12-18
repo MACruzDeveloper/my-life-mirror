@@ -393,10 +393,10 @@ describe("CategoryPage: Vida social, la página completa (RF-49)", () => {
     expect(within(help).getByText("Dar el primer paso con otras personas")).toBeInTheDocument();
 
     const ideas = screen.getByRole("region", { name: /una idea para/i });
-    // Hoy, con "dar el primer paso" marcado, solo queda una idea: no hay otra que enseñar.
-    expect(within(ideas).queryByRole("button", { name: /otra idea/i })).not.toBeInTheDocument();
-    fireEvent.click(within(ideas).getByRole("button", { name: /el fin de semana/i }));
+    // Hoy, con "dar el primer paso" marcado, quedan dos ideas; el fin de semana, solo una: no hay otra que enseñar.
     expect(within(ideas).getByRole("button", { name: /otra idea/i })).toBeInTheDocument();
+    fireEvent.click(within(ideas).getByRole("button", { name: /el fin de semana/i }));
+    expect(within(ideas).queryByRole("button", { name: /otra idea/i })).not.toBeInTheDocument();
     const add = within(ideas).getByRole("button", { name: /apuntar en mi calendario/i });
     await waitFor(() => expect(add).toBeEnabled());
     fireEvent.click(add);

@@ -20,6 +20,7 @@ import { InMemoryFinanceRepository } from "@modules/finances/infrastructure/InMe
 import { InMemoryLearningGoalRepository } from "@modules/learning/infrastructure/InMemoryLearningGoalRepository";
 import { InMemorySportProfileRepository } from "@modules/sport/infrastructure/InMemorySportProfileRepository";
 import { InMemoryAdventureWishRepository } from "@modules/adventure/infrastructure/InMemoryAdventureWishRepository";
+import { InMemoryHobbyMarkRepository } from "@modules/hobbies/infrastructure/InMemoryHobbyMarkRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryRecommendationRepository } from "@modules/recommendations/infrastructure/InMemoryRecommendationRepository";
@@ -46,7 +47,8 @@ async function setup() {
   const learningGoalRepository = new InMemoryLearningGoalRepository();
   const sportProfileRepository = new InMemorySportProfileRepository();
   const adventureWishRepository = new InMemoryAdventureWishRepository();
-  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository };
+  const hobbyMarkRepository = new InMemoryHobbyMarkRepository();
+  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository };
 
   const ana = await authProvider.register("ana@ejemplo.com", "Bici-Azul-Lluvia-47");
   const luis = await authProvider.register("luis@ejemplo.com", "abcdefgh");
@@ -86,6 +88,9 @@ async function setup() {
   await adventureWishRepository.add({ userId: ana.id, activityKey: "rafting", createdAt: new Date("2026-12-17T10:00:00Z") });
   await adventureWishRepository.add({ userId: ana.id, activityKey: "hotAirBalloon", createdAt: new Date("2026-12-17T11:00:00Z") });
   await adventureWishRepository.add({ userId: luis.id, activityKey: "skydiving", createdAt: new Date("2026-12-17T10:00:00Z") });
+  await hobbyMarkRepository.save({ userId: ana.id, hobbyKey: "choir", mark: "wantsToTry", createdAt: new Date("2026-12-18T11:00:00Z") });
+  await hobbyMarkRepository.save({ userId: ana.id, hobbyKey: "reading", mark: "likes", createdAt: new Date("2026-12-18T10:00:00Z") });
+  await hobbyMarkRepository.save({ userId: luis.id, hobbyKey: "choir", mark: "wantsToTry", createdAt: new Date("2026-12-18T10:00:00Z") });
   await learningGoalRepository.save({ id: "lg-luis", userId: luis.id, kind: "book", title: "Sapiens", status: "pending", createdAt: new Date("2026-12-16T10:00:00Z") });
   await financeRepository.save({ id: "fi-luis", userId: luis.id, kind: "income", name: "Salario", amountCents: 200_000, period: "monthly", createdAt: new Date("2026-12-15T10:00:00Z") });
   await favoriteRepository.save({ id: "f-luis", userId: luis.id, kind: "plan", categoryKey: "vidaSocial", name: "Cine", createdAt: new Date("2026-10-16T10:00:00Z") });
@@ -141,6 +146,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     // RF-49 (Finanzas): sus filas de Tu dinero, con los campos de su tipo.
     expect(data.sportProfile).toEqual({ current: "none", daysPerWeek: 2, company: "any", intensity: "gentle" });
     expect(data.adventureWishes).toEqual(["rafting", "hotAirBalloon"]);
+    expect(data.hobbyMarks).toEqual([{ hobbyKey: "reading", mark: "likes" }, { hobbyKey: "choir", mark: "wantsToTry" }]);
     expect(data.learningGoals).toEqual([
       { kind: "language", title: "Advanced de inglés", status: "inProgress", dueOn: "2027-03-15" },
       { kind: "license", title: "Carné de moto", status: "achieved", achievedOn: "2026-12-10" },
@@ -209,7 +215,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
 
 describe("DeleteAccount (RF-05, derecho al olvido)", () => {
   it("con la contraseña correcta borra evaluaciones, categorías, consentimientos, perfil y la cuenta de acceso", async () => {
-    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, luis } = await setup();
+    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, luis } = await setup();
 
     const result = await deleteAccount({ userId: ana.id, email: ana.email, password: "Bici-Azul-Lluvia-47" });
 
@@ -236,6 +242,8 @@ describe("DeleteAccount (RF-05, derecho al olvido)", () => {
     expect(await sportProfileRepository.findByUserId(luis.id)).not.toBeNull();
     expect(await adventureWishRepository.findByUserId(ana.id)).toEqual([]);
     expect(await adventureWishRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await hobbyMarkRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await hobbyMarkRepository.findByUserId(luis.id)).toHaveLength(1);
     expect(await experienceRepository.findByUserId(ana.id)).toEqual([]);
     expect(await assessmentRepository.findByUserId(ana.id)).toEqual([]);
     expect(await categoryRepository.findByUserId(ana.id)).toEqual([]);

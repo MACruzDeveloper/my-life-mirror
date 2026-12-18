@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: el ocio en Vida social)
+
+- **Tus aficiones:** 24 aficiones, de leer y los juegos de mesa al coro o el karaoke, con filtros. Cada una se marca con «Me gusta» o «Quiero probar» (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y busca un grupo cerca en Google Maps.
+- La descripción de Vida social incluye las aficiones, y tres ideas y una opción de «Qué te ayuda» son de ocio.
+- Inspiración: dos vídeos y un podcast de ocio en lugar de dos que ya encajaban en otras páginas (Aventura y Trabajo) y otro podcast.
+- **Antes de desplegar:** ejecutar las migraciones `0044_vida_social_aficiones.sql` y `0045_vida_social_videos_ocio.sql`.
+
 ### Cambiado (categorías, 18 dic.)
 
 - **Pareja pasa a ser sensible:** incluye la intimidad (tendrá su bloque en la página) y también a quien no tiene pareja. Pide consentimiento al activarla; quien la tenía activa la verá desactivada, con sus notas, hasta que la vuelva a activar.

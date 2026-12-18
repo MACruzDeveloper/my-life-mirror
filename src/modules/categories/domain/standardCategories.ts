@@ -36,8 +36,8 @@ export const STANDARD_CATEGORIES: readonly StandardCategoryTemplate[] = [
     key: "vidaSocial",
     isSensitiveData: false,
     translations: {
-      es: { name: "Vida social", description: "Amistades y tiempo con otras personas." },
-      en: { name: "Social life", description: "Friendships and time with other people." },
+      es: { name: "Vida social", description: "Amistades, tiempo con otras personas y tus aficiones." },
+      en: { name: "Social life", description: "Friendships, time with other people and your hobbies." },
     },
   },
   {
