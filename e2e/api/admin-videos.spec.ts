@@ -9,30 +9,38 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   // Toca datos globales (los vídeos de Deporte): una sola vez, no a la vez en móvil y en escritorio.
   test.skip(testInfo.project.name === "mobile", "datos globales: se prueba una vez");
   const youtubeId = randomUUID().replaceAll("-", "").slice(0, 11);
+  // Un título propio: Deporte ya tiene sus vídeos (0041), y así no se confunde con ninguno.
+  const title = `Lo que el ejercicio hace por tu cerebro ${youtubeId}`;
   await new AccountPages(page).login(await createAdmin());
   await page.waitForURL(/\/(inicio|perfil)/);
-  await page.goto("/admin");
-  await page.getByRole("tab", { name: "Vídeos" }).click();
 
+  // La lista se pagina: se filtra por la categoría y se ven todas sus filas, como haría una persona.
+  async function openSportVideos() {
+    await page.goto("/admin");
+    await page.getByRole("tab", { name: "Vídeos" }).click();
+    await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
+    await page.getByRole("option", { name: "Deporte" }).click();
+    await page.getByRole("combobox", { name: /Por página/ }).click();
+    await page.getByRole("option", { name: "25" }).click();
+  }
+
+  await openSportVideos();
   const form = page.getByRole("form", { name: "Añadir un vídeo" });
   await form.getByRole("combobox", { name: /Categoría/ }).click();
   await page.getByRole("option", { name: "Deporte" }).click();
   await form.getByRole("combobox", { name: /Idioma/ }).click();
   await page.getByRole("option", { name: "Español" }).click();
   await form.getByLabel(/Enlace de YouTube/).fill(`https://www.youtube.com/watch?v=${youtubeId}`);
-  await form.getByLabel(/Título/).fill("Lo que el ejercicio hace por tu cerebro");
+  await form.getByLabel(/Título/).fill(title);
   await form.getByRole("button", { name: "Añadir", exact: true }).click();
-  // La lista se pagina: se filtra por la categoría, como haría una persona.
-  await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
-  await page.getByRole("option", { name: "Deporte" }).click();
-  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).toContainText("Lo que el ejercicio hace por tu cerebro");
+  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).toContainText(title);
 
   // Editar: cambiarle el idioma (un error al añadirlo) y volver a dejarlo como estaba.
-  const row = page.getByRole("row").filter({ hasText: "Lo que el ejercicio hace por tu cerebro" });
+  const row = page.getByRole("row").filter({ hasText: title });
   await row.getByRole("button", { name: /Editar/ }).click();
   const editForm = page.getByRole("form", { name: "Editar el vídeo" });
   await expect(editForm).toBeInViewport();
-  await expect(editForm.getByLabel(/Título/)).toHaveValue("Lo que el ejercicio hace por tu cerebro");
+  await expect(editForm.getByLabel(/Título/)).toHaveValue(title);
   await editForm.getByRole("combobox", { name: /Idioma/ }).click();
   await page.getByRole("option", { name: "Inglés" }).click();
   await editForm.getByRole("button", { name: "Guardar cambios" }).click();
@@ -43,23 +51,18 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   await editForm.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(row).toContainText("Español");
 
+  // En la página, con los demás en español. (Si no hubiera ninguno en español, saldrían los de otro idioma: lo prueba InspirationVideos.test.ts.)
   await page.goto("/categorias/deporte");
   const videos = page.getByRole("region", { name: "Para inspirarte" });
-  // En español hay uno: solo ese, sin los de ejemplo en inglés.
-  await expect(videos.getByRole("listitem")).toHaveCount(1);
-  await expect(videos).toContainText("Lo que el ejercicio hace por tu cerebro");
+  await expect(videos).toContainText(title);
 
-  await page.goto("/admin");
-  await page.getByRole("tab", { name: "Vídeos" }).click();
-  await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
-  await page.getByRole("option", { name: "Deporte" }).click();
-  await page.getByRole("button", { name: "Borrar «Lo que el ejercicio hace por tu cerebro»" }).click();
-  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).not.toContainText("Lo que el ejercicio hace por tu cerebro");
+  await openSportVideos();
+  await page.getByRole("button", { name: `Borrar «${title}»` }).click();
+  await expect(page.getByRole("table", { name: "Vídeos y podcasts" })).not.toContainText(title);
 
-  // Sin vídeos en español, vuelven los de ejemplo en inglés.
   await page.goto("/categorias/deporte");
-  await expect(videos).toContainText("The brain-changing benefits of exercise");
-  await expect(videos).not.toContainText("Lo que el ejercicio hace por tu cerebro");
+  await expect(videos.getByRole("listitem").first()).toBeVisible();
+  await expect(videos).not.toContainText(title);
 });
 
 test("una cuenta sin rol de administración no puede añadir vídeos (403)", async ({ page }) => {
