@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1143,6 +1143,62 @@
     "apuntar": "Add to my calendar",
     "apuntada": "Added for {{fecha}}.",
     "ideas": {
+      "familia": {
+        "today": {
+          "1": {
+            "titulo": "A call for no reason",
+            "texto": "Call someone in your family just to ask how they are. Five minutes is enough."
+          },
+          "2": {
+            "titulo": "A screen-free dinner",
+            "texto": "Phones in another room and one question for everyone: what was the best part of today?"
+          },
+          "3": {
+            "titulo": "A game before bed",
+            "texto": "Ten minutes of a game or a story the kids choose."
+          },
+          "4": {
+            "titulo": "An old photo",
+            "texto": "Send your dad, your mum or your siblings an old photo and ask what they remember."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "A family lunch",
+            "texto": "Suggest a lunch where everyone brings a dish."
+          },
+          "2": {
+            "titulo": "Board game afternoon",
+            "texto": "A game that works for all ages and something tasty to snack on."
+          },
+          "3": {
+            "titulo": "A trip to the park or countryside",
+            "texto": "Sandwiches, a ball and no rush to get back."
+          },
+          "4": {
+            "titulo": "Visit your parents or grandparents",
+            "texto": "An afternoon with them, without watching the clock. Ask them about when they were young."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A tradition of your own",
+            "texto": "Bring back a family tradition or invent a new one for these days."
+          },
+          "2": {
+            "titulo": "A getaway together",
+            "texto": "A couple of days away, with one plan chosen by each person."
+          },
+          "3": {
+            "titulo": "The kids pick the plan",
+            "texto": "A whole day where they decide what you do (within reason)."
+          },
+          "4": {
+            "titulo": "A day with siblings or cousins",
+            "texto": "Just you, like when you were little."
+          }
+        }
+      },
       "vidaSocial": {
         "today": {
           "1": {
@@ -1639,6 +1695,7 @@
       "plan": "Plan"
     },
     "ejemplos": {
+      "familia": {"place": "E.g.: Grandma's village house", "plan": "E.g.: Sunday lunch"},
       "vidaSocial": {
         "place": "E.g. The café on the square",
         "plan": "E.g. Thursday dinner"
@@ -1847,6 +1904,7 @@
     "pausar": "Pause the video",
     "reproducir": "Play the video",
     "frases": {
+      "familia": "Family is whoever is there when it counts, whatever shape it takes.",
       "vidaSocial": "Good times start with “how are you?”.",
       "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
       "economia": "Money isn't everything, but deciding where it goes gives you freedom.",
@@ -2487,6 +2545,7 @@
     }
   },
   "aventura": {
+    "deAventura": "From Adventure",
     "titulo": "Experiences to try",
     "intro": "From a hot-air balloon ride to a skydive. Open each one to see what you need, and save the ones you fancy for when you feel ready.",
     "filtros": {
@@ -2754,6 +2813,228 @@
       }
     }
   },
+  "familia": {
+    "situacion": {
+      "titulo": "Your family",
+      "intro": "Two questions so the plans fit you. Both are optional and you can change them whenever you like.",
+      "hijosPregunta": "Do you have children?",
+      "hijos": {
+        "yes": "Yes",
+        "no": "No",
+        "undisclosed": "I'd rather not say"
+      },
+      "edadesPregunta": "How old are they? You can pick several",
+      "edades": {
+        "baby": "0 to 3",
+        "child": "4 to 12",
+        "teen": "Teenagers",
+        "adult": "Adults"
+      },
+      "mascotasPregunta": "Are there pets at home too?",
+      "mascotas": {
+        "dog": "Dog",
+        "cat": "Cat",
+        "other": "Other"
+      },
+      "error": "It couldn't be saved. Please try again.",
+      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask for names, birth dates or what your family looks like."
+    },
+    "formasTitulo": "Families come in many shapes",
+    "formasIntro": "There's no right way to be a family. Some ideas depending on what yours is like.",
+    "formas": {
+      "reconstituida": {
+        "titulo": "Blended families",
+        "texto": "Children from different partners, stepchildren, step-siblings. Bonds take time: don't force affection or names, and find time alone with each child."
+      },
+      "crianzaCompartida": {
+        "titulo": "Co-parenting",
+        "texto": "After a separation, a shared calendar and agreed basic rules bring calm. Never speak badly of the other parent in front of the children."
+      },
+      "monoparental": {
+        "titulo": "Single-parent families",
+        "texto": "Running a home on your own is tiring. Asking your network for help and keeping some time for yourself is also caring for your family."
+      },
+      "lejos": {
+        "titulo": "Family far away",
+        "texto": "Another city or another country. A weekly call, everyday photos and planning the next visit shorten the distance."
+      },
+      "elegida": {
+        "titulo": "The family you choose",
+        "texto": "Friends who are family, neighbours who look out for you. They count too, a lot."
+      },
+      "cuidarMayores": {
+        "titulo": "Caring for older relatives",
+        "texto": "Looking after parents or grandparents who need help is a lot of work. Sharing it with the family and finding out about local support looks after you too."
+      }
+    },
+    "parejaEnlace": "If you have a partner, the Partner page has ideas for caring for the relationship.",
+    "ayudaTitulo": "When it's hard to get along",
+    "ayudaTexto": "For conflicts that drag on, family mediation (often public or free) and family therapy help you talk with someone neutral.",
+    "buscarMediacion": "family mediation",
+    "buscarTerapia": "family therapy",
+    "mediacionEnlace": "Find family mediation nearby",
+    "terapiaEnlace": "Find family therapy nearby",
+    "violenciaTitulo": "If there is violence at home",
+    "violenciaTexto": "You don't have to put up with it. There are free phone lines that leave no trace on the bill.",
+    "violencia016": "Call 016",
+    "violencia112": "Call 112",
+    "violenciaAnar": "Call ANAR (children): 900 20 20 10",
+    "momentosTitulo": "The family moments of the year",
+    "momentosIntro": "The dates when families spend most time together. The ones you celebrate, your way.",
+    "momentos": {
+      "vacaciones": {
+        "titulo": "Long holidays",
+        "texto": "Fewer plans, well chosen. Take turns so everyone picks one."
+      },
+      "puentes": {
+        "titulo": "Long weekends",
+        "texto": "A trip nearby or a visit to family who live far away."
+      },
+      "grandesFiestas": {
+        "titulo": "The big celebrations",
+        "texto": "Christmas, Easter, Eid, Hanukkah, Lunar New Year, Diwali... Whichever you celebrate. A small tradition of your own is worth more than a perfect meal."
+      },
+      "fiestasDelPueblo": {
+        "titulo": "Local festivals",
+        "texto": "A good time to bring several generations together, and the family who live far away."
+      },
+      "cumpleanos": {
+        "titulo": "Birthdays and anniversaries",
+        "texto": "Calling on the actual day shows. Pets have their day too."
+      }
+    },
+    "cuestanTitulo": "When the holidays are hard",
+    "cuestanTexto": "Grief, a conflict, family far away or spending them alone. It's fine to do them your way, shorter or with other people. And if they weigh on you, talking to someone you trust helps.",
+    "planes": {
+      "titulo": "Family plans",
+      "intro": "For all ages. Some come from Social life or Adventure: whatever you mark here shows there too.",
+      "filtros": {
+        "etiqueta": "Filter plans",
+        "todos": "All",
+        "conPeques": "With kids",
+        "entreAdultos": "Adults only",
+        "enCasa": "At home",
+        "fuera": "Out",
+        "aDistancia": "At a distance"
+      },
+      "audiencia": {
+        "all": "For all ages",
+        "kids": "With kids",
+        "adults": "Adults only"
+      },
+      "lugar": {
+        "home": "At home",
+        "out": "Out"
+      },
+      "ninguno": "No plans with this filter.",
+      "verMas": "See all ({{total}})",
+      "verMenos": "See less",
+      "buscar": "Search near you",
+      "lista": {
+        "barbecue": {
+          "nombre": "Barbecue or paella",
+          "texto": "In the countryside, on a terrace or at a picnic area. Everyone takes care of something.",
+          "buscar": "barbecue area"
+        },
+        "ruralHouse": {
+          "nombre": "A hotel or a holiday cottage",
+          "texto": "A weekend all under one roof, with no cooking or clearing up.",
+          "buscar": "holiday cottage"
+        },
+        "familyTrip": {
+          "nombre": "A trip together",
+          "texto": "Choose the destination together; if there are many of you, somewhere with things for every age.",
+          "buscar": "family holiday destinations"
+        },
+        "grandparentsVisit": {
+          "nombre": "An afternoon with the grandparents",
+          "texto": "Ask them what life was like at your age. Record it, if they're happy to."
+        },
+        "picnic": {
+          "nombre": "A picnic",
+          "texto": "A blanket, something to eat and a park or a river. Simple and with no timetable.",
+          "buscar": "picnic area"
+        },
+        "familyAlbum": {
+          "nombre": "Look at old photos",
+          "texto": "Get out the albums or the photos on your phone and tell the story behind each one."
+        },
+        "familyTree": {
+          "nombre": "Make the family tree",
+          "texto": "Ask the older relatives for names, places and stories before they're lost."
+        },
+        "videoCall": {
+          "nombre": "Family video call",
+          "texto": "A set time each week with whoever lives far away, even if it's short."
+        },
+        "sameSeries": {
+          "nombre": "Watch the same series apart",
+          "texto": "Each at home, the same episode, then talk about it."
+        },
+        "playground": {
+          "nombre": "Park or playground",
+          "texto": "Swings, bikes or a ball. The kids burn off energy and the grown-ups chat.",
+          "buscar": "playground"
+        },
+        "themePark": {
+          "nombre": "Theme or amusement park",
+          "texto": "A special day: go early and choose together the rides you can't miss.",
+          "buscar": "amusement park"
+        },
+        "zooAquarium": {
+          "nombre": "Zoo, aquarium or farm",
+          "texto": "To see animals up close and learn how they live.",
+          "buscar": "children's farm"
+        },
+        "dinnerOut": {
+          "nombre": "Lunch or dinner out",
+          "texto": "No cooking or washing up: just the conversation.",
+          "buscar": "restaurant for groups"
+        },
+        "spa": {
+          "nombre": "A spa day",
+          "texto": "A calm plan with your mum, your dad or your siblings.",
+          "buscar": "spa"
+        },
+        "siblingsDay": {
+          "nombre": "A day with siblings or cousins",
+          "texto": "Just you, like when you were little."
+        }
+      }
+    },
+    "mascotasTitulo": "Pets are family too",
+    "mascotasIntro": "For those who live with one and for those thinking of adopting.",
+    "mascotasBloque": {
+      "planes": {
+        "titulo": "Plans with them",
+        "texto": "Routes, beaches and places to stay that allow pets. Check each place's rules before you go."
+      },
+      "adoptar": {
+        "titulo": "Adopting",
+        "texto": "Shelters have animals of all ages waiting for a home. If you can't adopt now, you can help as a volunteer or a foster home."
+      },
+      "vacaciones": {
+        "titulo": "If you go away",
+        "texto": "Find someone to look after them in good time: a person you trust, a pet sitter or a boarding kennel."
+      },
+      "basico": {
+        "titulo": "The basics",
+        "texto": "Vet check-ups, the microchip and what the law asks where you live, which varies from place to place."
+      },
+      "despedida": {
+        "titulo": "When they're gone",
+        "texto": "Losing a pet is losing a member of the family. Give yourself time; you don't need to explain it to anyone who doesn't understand."
+      }
+    },
+    "buscarMascotas": "dog-friendly beach",
+    "buscarProtectora": "animal shelter",
+    "buscarCuidador": "boarding kennel",
+    "mascotasPlanesEnlace": "Find pet-friendly places",
+    "protectoraEnlace": "Find a shelter nearby",
+    "cuidadorEnlace": "Find boarding or a pet sitter",
+    "voluntariadoEnlace": "Help as a volunteer",
+    "buscarEtiqueta": "Search for “{{busqueda}}” near you on Google Maps (opens in a new tab)"
+  },
   "instrumentos": {
     "titulo": "Learn to play",
     "intro": "It's never too late to start an instrument or to sing. Each card is just a guide: what matters most is that you feel like it.",
@@ -2876,6 +3157,7 @@
     }
   },
   "aficiones": {
+    "deVidaSocial": "From Social life",
     "titulo": "Your hobbies",
     "intro": "Free time is social life too: what you enjoy doing in your spare time and what you'd like to try. Many hobbies are also a way to meet people.",
     "filtros": {

@@ -14,7 +14,9 @@ import InterestsOutlinedIcon from "@mui/icons-material/InterestsOutlined";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
-import { mapsSearchUrl } from "@modules/adventure/domain/AdventureActivity";
+import { ADVENTURE_ACTIVITIES, mapsSearchUrl } from "@modules/adventure/domain/AdventureActivity";
+import { AdventureWishCard } from "@modules/adventure/ui/AdventureWishCard";
+import { useAdventureWishes } from "@modules/adventure/ui/adventureQueries";
 import { HOBBIES, type Hobby } from "@modules/hobbies/domain/Hobby";
 import type { HobbyMarkKind } from "@modules/hobbies/domain/HobbyMark";
 import { hobbyIcon } from "./hobbyIcons";
@@ -25,6 +27,14 @@ type Filter = (typeof FILTERS)[number];
 
 /** Las que se ven antes de "Ver todas": tres filas en escritorio; en móvil, menos, para no alargar la página. */
 const FIRST_SHOWN = { mobile: 4, desktop: 9 };
+
+/** Las de Aventura que también son ocio en grupo (`alsoIn`, p. ej. la sala de escape): fuera, con gente y su "Quiero probarlo". */
+const SHARED_ADVENTURE = ADVENTURE_ACTIVITIES.filter((activity) => activity.alsoIn?.includes("vidaSocial"));
+
+function matchesAdventure(filter: Filter, wished: boolean): boolean {
+  if (filter === "quieroProbar") return wished;
+  return filter === "todas" || filter === "out" || filter === "conGente";
+}
 
 function matches(hobby: Hobby, filter: Filter, mark: HobbyMarkKind | undefined): boolean {
   if (filter === "todas") return true;
@@ -50,7 +60,11 @@ export function HobbiesSection() {
   const theme = useTheme();
   const firstShown = useMediaQuery(theme.breakpoints.up("sm")) ? FIRST_SHOWN.desktop : FIRST_SHOWN.mobile;
   const markOf = (key: string) => marks.find((saved: HobbyMarkView) => saved.hobbyKey === key)?.mark;
-  const filtered = HOBBIES.filter((hobby) => matches(hobby, filter, markOf(hobby.key)));
+  const wishes = useAdventureWishes().data ?? [];
+  const filtered = [
+    ...HOBBIES.filter((hobby) => matches(hobby, filter, markOf(hobby.key))).map((hobby) => ({ kind: "hobby" as const, hobby })),
+    ...SHARED_ADVENTURE.filter((activity) => matchesAdventure(filter, wishes.includes(activity.key))).map((activity) => ({ kind: "adventure" as const, activity })),
+  ];
   const shown = showAll ? filtered : filtered.slice(0, firstShown);
 
   async function toggle(hobbyKey: string, mark: HobbyMarkKind) {
@@ -84,7 +98,9 @@ export function HobbiesSection() {
         </Typography>
       ) : (
         <Box component="ul" aria-label={t("aficiones.titulo")} sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
-          {shown.map((hobby) => {
+          {shown.map((item) => {
+            if (item.kind === "adventure") return <AdventureWishCard key={item.activity.key} activity={item.activity} />;
+            const { hobby } = item;
             const Icon = hobbyIcon(hobby.key);
             return <HobbyCard key={hobby.key} hobby={hobby} icon={<Icon color="secondary" aria-hidden />} mark={markOf(hobby.key)} onToggle={(mark) => void toggle(hobby.key, mark)} />;
           })}
@@ -99,7 +115,8 @@ export function HobbiesSection() {
   );
 }
 
-function HobbyCard({ hobby, icon, mark, onToggle }: { hobby: Hobby; icon: ReactNode; mark: HobbyMarkKind | undefined; onToggle: (mark: HobbyMarkKind) => void }) {
+/** `origin`: desde otra página (`alsoIn`), de dónde viene; las marcas son las mismas, guardadas en Vida social. */
+export function HobbyCard({ hobby, icon, mark, onToggle, origin }: { hobby: Hobby; icon: ReactNode; mark: HobbyMarkKind | undefined; onToggle: (mark: HobbyMarkKind) => void; origin?: ReactNode }) {
   const { t } = useTranslation();
   const name = t(`aficiones.lista.${hobby.key}.nombre`);
   const search = t(`aficiones.lista.${hobby.key}.buscar`);
@@ -117,6 +134,7 @@ function HobbyCard({ hobby, icon, mark, onToggle }: { hobby: Hobby; icon: ReactN
           </Typography>
           <Typography variant="caption" color="text.secondary">
             {t(`aficiones.lugar.${hobby.place}`)} · {t(`aficiones.compania.${hobby.company}`)}
+            {origin && <> · {origin}</>}
           </Typography>
         </Box>
       </Box>

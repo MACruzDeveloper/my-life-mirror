@@ -137,14 +137,16 @@
     "element": "land",
     "thrill": "calm",
     "minAge": 6,
-    "price": 1
+    "price": 1,
+    "alsoIn": ["familia"]
   },
   {
     "key": "stargazing",
     "element": "land",
     "thrill": "calm",
     "minAge": 6,
-    "price": 1
+    "price": 1,
+    "alsoIn": ["familia"]
   },
   {
     "key": "horseRiding",
@@ -165,7 +167,8 @@
     "element": "land",
     "thrill": "calm",
     "minAge": 8,
-    "price": 1
+    "price": 1,
+    "alsoIn": ["vidaSocial", "familia"]
   },
   {
     "key": "multiDayTrek",

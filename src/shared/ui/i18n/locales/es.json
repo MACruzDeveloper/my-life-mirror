@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1143,6 +1143,62 @@
     "apuntar": "Apuntar en mi calendario",
     "apuntada": "Apuntada para el {{fecha}}.",
     "ideas": {
+      "familia": {
+        "today": {
+          "1": {
+            "titulo": "Una llamada sin motivo",
+            "texto": "Llama a alguien de tu familia solo para preguntarle cómo está. Cinco minutos bastan."
+          },
+          "2": {
+            "titulo": "Una cena sin pantallas",
+            "texto": "Los móviles en otra habitación y una pregunta para todos: ¿qué ha sido lo mejor de hoy?"
+          },
+          "3": {
+            "titulo": "Un juego antes de dormir",
+            "texto": "Diez minutos de un juego o un cuento que elijan los peques."
+          },
+          "4": {
+            "titulo": "Una foto antigua",
+            "texto": "Manda a tu padre, tu madre o tus hermanos una foto antigua y pregúntales qué recuerdan."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Comida en familia",
+            "texto": "Propón una comida en la que cada uno traiga un plato."
+          },
+          "2": {
+            "titulo": "Tarde de juegos de mesa",
+            "texto": "Un juego que sirva para todas las edades y algo rico para picar."
+          },
+          "3": {
+            "titulo": "Excursión al parque o al campo",
+            "texto": "Bocadillos, una pelota y sin prisa por volver."
+          },
+          "4": {
+            "titulo": "Visita a tus padres o abuelos",
+            "texto": "Una tarde con ellos, sin mirar el reloj. Pregúntales por su juventud."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Una tradición vuestra",
+            "texto": "Recuperad una tradición de la familia o inventad una nueva para estas fechas."
+          },
+          "2": {
+            "titulo": "Una escapada juntos",
+            "texto": "Un par de días fuera, con un plan elegido por cada uno."
+          },
+          "3": {
+            "titulo": "Los peques eligen el plan",
+            "texto": "Un día entero en el que ellos deciden qué se hace (dentro de un orden)."
+          },
+          "4": {
+            "titulo": "Un día de hermanos o primos",
+            "texto": "Quedad solo vosotros, como cuando erais pequeños."
+          }
+        }
+      },
       "vidaSocial": {
         "today": {
           "1": {
@@ -1639,6 +1695,7 @@
       "plan": "Plan"
     },
     "ejemplos": {
+      "familia": {"place": "Ej.: La casa del pueblo", "plan": "Ej.: Comida de los domingos"},
       "vidaSocial": {
         "place": "Ej.: El café de la plaza",
         "plan": "Ej.: Cena de los jueves"
@@ -1847,6 +1904,7 @@
     "pausar": "Pausar el vídeo",
     "reproducir": "Reproducir el vídeo",
     "frases": {
+      "familia": "Familia es quien está cuando hace falta, tenga la forma que tenga.",
       "vidaSocial": "Los buenos ratos empiezan con un «¿qué tal estás?».",
       "espiritualidad": "Solo tú puedes liberar toda tu energía y descubrir de lo que eres capaz.",
       "economia": "El dinero no lo es todo, pero decidir a dónde va te da libertad.",
@@ -2487,6 +2545,7 @@
     }
   },
   "aventura": {
+    "deAventura": "De Aventura",
     "titulo": "Experiencias para probar",
     "intro": "De un paseo en globo a un salto en paracaídas. Abre cada una para ver qué necesitas y guarda las que te apetezcan para cuando te animes.",
     "filtros": {
@@ -2754,6 +2813,228 @@
       }
     }
   },
+  "familia": {
+    "situacion": {
+      "titulo": "Tu familia",
+      "intro": "Dos preguntas para que los planes encajen contigo. Las dos son opcionales y puedes cambiarlas cuando quieras.",
+      "hijosPregunta": "¿Tienes hijos o hijas?",
+      "hijos": {
+        "yes": "Sí",
+        "no": "No",
+        "undisclosed": "Prefiero no decirlo"
+      },
+      "edadesPregunta": "¿De qué edades? Puedes marcar varias",
+      "edades": {
+        "baby": "De 0 a 3 años",
+        "child": "De 4 a 12",
+        "teen": "Adolescentes",
+        "adult": "Mayores de edad"
+      },
+      "mascotasPregunta": "¿En casa también hay mascotas?",
+      "mascotas": {
+        "dog": "Perro",
+        "cat": "Gato",
+        "other": "Otra"
+      },
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos nombres, fechas de nacimiento ni cómo es tu familia."
+    },
+    "formasTitulo": "Familias de muchas formas",
+    "formasIntro": "No hay una forma buena de ser familia. Algunas ideas según cómo sea la tuya.",
+    "formas": {
+      "reconstituida": {
+        "titulo": "Familias reconstituidas",
+        "texto": "Hijos de distintas parejas, hijastros, hermanastros. Los vínculos necesitan tiempo: no fuerces el cariño ni los nombres, y busca ratos a solas con cada hijo."
+      },
+      "crianzaCompartida": {
+        "titulo": "Crianza compartida",
+        "texto": "Tras una separación, un calendario común y las normas básicas acordadas dan calma. Nunca hablar mal del otro progenitor delante de los hijos."
+      },
+      "monoparental": {
+        "titulo": "Familias monoparentales",
+        "texto": "Sostener la casa sin otra persona cansa. Pedir ayuda a tu red y guardar un rato para ti también es cuidar de tu familia."
+      },
+      "lejos": {
+        "titulo": "La familia lejos",
+        "texto": "Otra ciudad u otro país. Una llamada fija a la semana, fotos del día a día y planear la próxima visita acortan la distancia."
+      },
+      "elegida": {
+        "titulo": "La familia que eliges",
+        "texto": "Amistades que son familia, vecinos que cuidan de ti. También cuentan, y mucho."
+      },
+      "cuidarMayores": {
+        "titulo": "Cuidar de tus mayores",
+        "texto": "Acompañar a padres o abuelos que necesitan ayuda es mucho trabajo. Repartirlo con la familia e informarte de las ayudas de tu zona te cuida a ti también."
+      }
+    },
+    "parejaEnlace": "Si tienes pareja, la página de Pareja tiene ideas para cuidar la relación.",
+    "ayudaTitulo": "Cuando cuesta entenderse",
+    "ayudaTexto": "Para conflictos que se enquistan, la mediación familiar (muchas veces pública o gratuita) y la terapia familiar ayudan a hablar con alguien neutral.",
+    "buscarMediacion": "mediación familiar",
+    "buscarTerapia": "terapia familiar",
+    "mediacionEnlace": "Buscar mediación familiar cerca",
+    "terapiaEnlace": "Buscar terapia familiar cerca",
+    "violenciaTitulo": "Si en casa hay violencia",
+    "violenciaTexto": "No tienes que aguantarlo. Hay teléfonos gratuitos que no dejan rastro en la factura.",
+    "violencia016": "Llamar al 016",
+    "violencia112": "Llamar al 112",
+    "violenciaAnar": "Llamar a ANAR (menores): 900 20 20 10",
+    "momentosTitulo": "Los momentos del año en familia",
+    "momentosIntro": "Las fechas en las que más tiempo se pasa juntos. Las que celebréis vosotros, a vuestra manera.",
+    "momentos": {
+      "vacaciones": {
+        "titulo": "Las vacaciones largas",
+        "texto": "Mejor pocos planes y bien elegidos. Turnaos para que cada uno proponga uno."
+      },
+      "puentes": {
+        "titulo": "Puentes y fines de semana largos",
+        "texto": "Una escapada cerca o una visita a la familia que vive lejos."
+      },
+      "grandesFiestas": {
+        "titulo": "Las grandes fiestas",
+        "texto": "Navidad, Semana Santa, el Eid, Janucá, el Año Nuevo chino, Diwali... Las que celebréis vosotros. Una tradición pequeña y vuestra vale más que una comida perfecta."
+      },
+      "fiestasDelPueblo": {
+        "titulo": "Las fiestas del pueblo o del barrio",
+        "texto": "Un buen momento para juntar a varias generaciones y a la familia que vive lejos."
+      },
+      "cumpleanos": {
+        "titulo": "Cumpleaños y aniversarios",
+        "texto": "Llamar el día exacto se nota. Las mascotas también tienen su día."
+      }
+    },
+    "cuestanTitulo": "Cuando las fiestas cuestan",
+    "cuestanTexto": "Un duelo, un conflicto, la familia lejos o pasarlas sin compañía. Está bien hacerlas a tu manera, más cortas o con otra gente. Y si te pesan mucho, hablarlo con alguien de confianza ayuda.",
+    "planes": {
+      "titulo": "Planes en familia",
+      "intro": "Para todas las edades. Algunos vienen de Vida social o de Aventura: lo que marques aquí se ve también allí.",
+      "filtros": {
+        "etiqueta": "Filtrar planes",
+        "todos": "Todos",
+        "conPeques": "Con peques",
+        "entreAdultos": "Entre adultos",
+        "enCasa": "En casa",
+        "fuera": "Fuera",
+        "aDistancia": "A distancia"
+      },
+      "audiencia": {
+        "all": "Para todas las edades",
+        "kids": "Con peques",
+        "adults": "Entre adultos"
+      },
+      "lugar": {
+        "home": "En casa",
+        "out": "Fuera"
+      },
+      "ninguno": "Ningún plan con este filtro.",
+      "verMas": "Ver todos ({{total}})",
+      "verMenos": "Ver menos",
+      "buscar": "Buscar cerca de ti",
+      "lista": {
+        "barbecue": {
+          "nombre": "Barbacoa o paella",
+          "texto": "En el campo, en una terraza o en un merendero. Cada uno se encarga de algo.",
+          "buscar": "zona de barbacoas"
+        },
+        "ruralHouse": {
+          "nombre": "Un hotel o una casa rural",
+          "texto": "Un fin de semana todos bajo el mismo techo, sin cocinar ni recoger.",
+          "buscar": "casa rural"
+        },
+        "familyTrip": {
+          "nombre": "Un viaje juntos",
+          "texto": "Decidid el destino entre todos; si sois muchos, mejor un sitio con cosas para cada edad.",
+          "buscar": "destinos para viajar en familia"
+        },
+        "grandparentsVisit": {
+          "nombre": "Una tarde con los abuelos",
+          "texto": "Que os cuenten cómo era su vida a vuestra edad. Grabadlo, si les apetece."
+        },
+        "picnic": {
+          "nombre": "Un pícnic",
+          "texto": "Una manta, algo de comer y un parque o un río. Sencillo y sin horarios.",
+          "buscar": "área recreativa"
+        },
+        "familyAlbum": {
+          "nombre": "Ver fotos antiguas",
+          "texto": "Sacad los álbumes o las fotos del móvil y contad las historias de cada una."
+        },
+        "familyTree": {
+          "nombre": "Hacer el árbol familiar",
+          "texto": "Preguntad a los mayores nombres, lugares y anécdotas antes de que se pierdan."
+        },
+        "videoCall": {
+          "nombre": "Videollamada en familia",
+          "texto": "Una hora fija a la semana con quien vive lejos, aunque sea un rato corto."
+        },
+        "sameSeries": {
+          "nombre": "Ver la misma serie a distancia",
+          "texto": "Cada uno en su casa, el mismo capítulo, y luego lo comentáis."
+        },
+        "playground": {
+          "nombre": "Parque o merendero",
+          "texto": "Columpios, bici o pelota. Los peques gastan energía y los mayores charlan.",
+          "buscar": "parque infantil"
+        },
+        "themePark": {
+          "nombre": "Parque temático o de atracciones",
+          "texto": "Un día especial: id temprano y elegid entre todos qué atracciones no os podéis perder.",
+          "buscar": "parque de atracciones"
+        },
+        "zooAquarium": {
+          "nombre": "Zoo, acuario o granja escuela",
+          "texto": "Para conocer animales de cerca y aprender cómo viven.",
+          "buscar": "granja escuela"
+        },
+        "dinnerOut": {
+          "nombre": "Comida o cena fuera",
+          "texto": "Sin cocinar ni fregar: solo la conversación.",
+          "buscar": "restaurante para grupos"
+        },
+        "spa": {
+          "nombre": "Un balneario o un spa",
+          "texto": "Un plan tranquilo con tu madre, tu padre o tus hermanos.",
+          "buscar": "balneario"
+        },
+        "siblingsDay": {
+          "nombre": "Un día de hermanos o primos",
+          "texto": "Solo vosotros, como cuando erais pequeños."
+        }
+      }
+    },
+    "mascotasTitulo": "Las mascotas, también familia",
+    "mascotasIntro": "Para quien vive con una y para quien piensa en adoptar.",
+    "mascotasBloque": {
+      "planes": {
+        "titulo": "Planes con ella",
+        "texto": "Rutas, playas y alojamientos que admiten mascotas. Mira las normas de cada sitio antes de ir."
+      },
+      "adoptar": {
+        "titulo": "Adoptar",
+        "texto": "Las protectoras tienen animales de todas las edades esperando casa. Si ahora no puedes adoptar, puedes ayudar como voluntario o casa de acogida."
+      },
+      "vacaciones": {
+        "titulo": "Si os vais de viaje",
+        "texto": "Busca con tiempo quién la cuida: una persona de confianza, un cuidador o una residencia."
+      },
+      "basico": {
+        "titulo": "Lo básico",
+        "texto": "Revisiones en el veterinario, el microchip y lo que pide la ley en tu zona, que cambia de un sitio a otro."
+      },
+      "despedida": {
+        "titulo": "Cuando se va",
+        "texto": "Perder a una mascota es perder a alguien de la familia. Date tiempo, y no hace falta explicárselo a quien no lo entienda."
+      }
+    },
+    "buscarMascotas": "playa para perros",
+    "buscarProtectora": "protectora de animales",
+    "buscarCuidador": "residencia canina",
+    "mascotasPlanesEnlace": "Buscar sitios que admiten mascotas",
+    "protectoraEnlace": "Buscar una protectora cerca",
+    "cuidadorEnlace": "Buscar una residencia o un cuidador",
+    "voluntariadoEnlace": "Ayudar como voluntario",
+    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)"
+  },
   "instrumentos": {
     "titulo": "Aprender a tocar",
     "intro": "Nunca es tarde para empezar con un instrumento o con la voz. Lo de cada tarjeta es orientativo: lo que más cuenta es que te apetezca.",
@@ -2876,6 +3157,7 @@
     }
   },
   "aficiones": {
+    "deVidaSocial": "De Vida social",
     "titulo": "Tus aficiones",
     "intro": "El ocio también es vida social: lo que te gusta hacer en tu tiempo libre y lo que te gustaría probar. Muchas aficiones son, además, una forma de conocer gente.",
     "filtros": {

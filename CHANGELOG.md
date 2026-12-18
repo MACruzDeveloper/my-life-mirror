@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Familia, fase 1)
+
+- **Tu familia:** si tienes hijos (y sus edades por tramos) y si hay mascotas en casa, para ordenar los planes y las ideas. Privado, en la exportación y el borrado de datos; nunca nombres ni fechas de nacimiento. La política de privacidad lo explica.
+- **Planes en familia**, con filtros (con peques, entre adultos, en casa, fuera, a distancia), y **planes compartidos entre categorías**: la sala de escape de Aventura sale también en Vida social y en Familia, con la misma marca.
+- Familias de muchas formas (con mediación, terapia familiar y el teléfono de ANAR), los momentos del año en familia y un bloque de mascotas.
+- **Antes de desplegar:** ejecutar la migración `0049_familia.sql`.
+
 ### Añadido (RF-49: Formación, aprender a tocar)
 
 - **Aprender a tocar:** 12 instrumentos y la voz, con lo que cuesta empezar, si se puede practicar en casa sin molestar y lo que hay que gastar. Filtros, «Apuntar como reto» (un tipo de reto nuevo: instrumento musical), clases cerca en Google Maps y consejos para empezar.

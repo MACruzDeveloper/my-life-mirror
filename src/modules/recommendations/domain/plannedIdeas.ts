@@ -4,8 +4,8 @@ import ideas from "./catalog/plannedIdeas.json" with { type: "json" };
 export const IDEA_MOMENTS = ["today", "weekend", "holidays"] as const;
 export type IdeaMoment = (typeof IDEA_MOMENTS)[number];
 
-/** Para quién es la idea, en las páginas que la distinguen (Pareja: sin pareja o con pareja). */
-export type IdeaAudience = "single" | "partnered";
+/** Para quién es la idea, en las páginas que la distinguen (Pareja: sin pareja o con pareja; Familia: con hijos o sin hijos). */
+export type IdeaAudience = "single" | "partnered" | "withKids" | "adults";
 
 interface PlannedIdea {
   key: string;

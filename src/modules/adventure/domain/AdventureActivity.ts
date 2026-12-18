@@ -20,6 +20,8 @@ export interface AdventureActivity {
   /** La edad mínima que suelen pedir las empresas; cada una pone la suya. */
   readonly minAge: number;
   readonly price: 1 | 2 | 3;
+  /** Otras páginas donde también se ve (RF-49, 18 dic.): la misma tarjeta y la misma marca, que se guarda aquí. */
+  readonly alsoIn?: readonly string[];
 }
 
 export const ADVENTURE_ACTIVITIES = catalog as readonly AdventureActivity[];

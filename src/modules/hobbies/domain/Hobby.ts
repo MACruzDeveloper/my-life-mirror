@@ -18,6 +18,8 @@ export interface Hobby {
   readonly key: string;
   readonly place: HobbyPlace;
   readonly company: HobbyCompany;
+  /** Otras páginas donde también se ve (RF-49, 18 dic.): la misma tarjeta y las mismas marcas, que se guardan aquí. */
+  readonly alsoIn?: readonly string[];
 }
 
 export const HOBBIES = catalog as readonly Hobby[];

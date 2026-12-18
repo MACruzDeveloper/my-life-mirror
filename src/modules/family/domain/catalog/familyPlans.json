@@ -1,0 +1,17 @@
+[
+  {"key": "barbecue", "audience": "all", "place": "out", "search": true},
+  {"key": "ruralHouse", "audience": "all", "place": "out", "search": true},
+  {"key": "familyTrip", "audience": "all", "place": "out", "search": true},
+  {"key": "grandparentsVisit", "audience": "all", "place": "out"},
+  {"key": "picnic", "audience": "all", "place": "out", "search": true},
+  {"key": "familyAlbum", "audience": "all", "place": "home"},
+  {"key": "familyTree", "audience": "all", "place": "home"},
+  {"key": "videoCall", "audience": "all", "place": "home", "distance": true},
+  {"key": "sameSeries", "audience": "all", "place": "home", "distance": true},
+  {"key": "playground", "audience": "kids", "place": "out", "search": true},
+  {"key": "themePark", "audience": "kids", "place": "out", "search": true},
+  {"key": "zooAquarium", "audience": "kids", "place": "out", "search": true},
+  {"key": "dinnerOut", "audience": "adults", "place": "out", "search": true},
+  {"key": "spa", "audience": "adults", "place": "out", "search": true},
+  {"key": "siblingsDay", "audience": "adults", "place": "out"}
+]

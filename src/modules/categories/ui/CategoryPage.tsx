@@ -27,6 +27,11 @@ import { ExploreSection } from "./landing/ExploreSection";
 import { MoneySection } from "@modules/finances/ui/MoneySection";
 import { CalculatorSection } from "@modules/finances/ui/CalculatorSection";
 import { LearningGoalsSection } from "@modules/learning/ui/LearningGoalsSection";
+import { useFamilyChoice } from "@modules/family/ui/familyQueries";
+import { FamilySection } from "@modules/family/ui/FamilySection";
+import { FamilyPetsSection, FamilySeasonsSection, FamilyShapesSection } from "@modules/family/ui/FamilyBlocks";
+import { FamilyPlansSection } from "@modules/family/ui/FamilyPlansSection";
+import type { ChildrenAnswer } from "@modules/family/domain/FamilyProfile";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -93,6 +98,11 @@ function audienceOf(status: RelationshipStatus | undefined): IdeaAudience | unde
   return status === "single" || status === "partnered" ? status : undefined;
 }
 
+/** Las ideas de Familia según los hijos: sin decirlo (o sin responder), todas. */
+function familyAudienceOf(children: ChildrenAnswer | undefined): IdeaAudience | undefined {
+  return children === "yes" ? "withKids" : children === "no" ? "adults" : undefined;
+}
+
 export function CategoryPage() {
   const { t, i18n } = useTranslation();
   const { key } = useParams();
@@ -102,6 +112,7 @@ export function CategoryPage() {
   const { categoryLabel } = useCategoryLabel();
   // Pareja: la situación decide qué ideas y qué bloques se ven.
   const relationship = useRelationshipChoice(key === "pareja");
+  const family = useFamilyChoice(key === "familia");
 
   if (labels.isPending) {
     return (
@@ -193,6 +204,8 @@ export function CategoryPage() {
     {key === "economia" && <MoneySection />}
     {/* En Pareja, lo primero, tu situación: decide qué se ve debajo. */}
     {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, canSave)} />}
+    {/* En Familia, igual: hijos y mascotas ordenan los planes de debajo. */}
+    {key === "familia" && <FamilySection choice={family.choice} onChoose={family.choose} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -207,12 +220,22 @@ export function CategoryPage() {
     {COMPLETE_PAGES.includes(key) && (
       <>
         <EvolutionSection catalogId={entry.catalogId} categoryName={label.name} />
-        <PlansSection categoryKey={key} category={ownCategory} categoryName={label.name} audience={key === "pareja" ? audienceOf(relationship.choice?.status) : undefined} />
+        <PlansSection categoryKey={key} category={ownCategory} categoryName={label.name} audience={key === "pareja" ? audienceOf(relationship.choice?.status) : key === "familia" ? familyAudienceOf(family.choice?.children) : undefined} />
       </>
     )}
     {/* Con `key`: si cambia el archivo, el vídeo empieza de nuevo. */}
     {media && <MediaBanner key={media.url} media={media} text={phrase} />}
     {key === "pareja" && <RelationshipBlocks status={relationship.choice?.status} sinceYear={relationship.choice?.sinceYear} />}
+    {key === "familia" && (
+      <>
+        <FamilyPlansSection childrenAnswer={family.choice?.children} />
+        {/* Con mascotas en casa, su bloque sube; sin ellas, al final (sirve también para quien piensa en adoptar). */}
+        {(family.choice?.pets.length ?? 0) > 0 && <FamilyPetsSection />}
+        <FamilyShapesSection />
+        <FamilySeasonsSection />
+        {(family.choice?.pets.length ?? 0) === 0 && <FamilyPetsSection />}
+      </>
+    )}
     {key === "vidaSocial" && (
       <LandingSection icon={PeopleOutlinedIcon} title={t("contactos.titulo")} intro={t("contactos.intro")}>
         <ContactsSection categoryId={ownCategoryId} />

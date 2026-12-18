@@ -94,5 +94,17 @@
   {"key": "pareja.holidays.5", "category": "pareja", "moment": "holidays", "clashesWith": ["actividadesEnGrupo", "cambiosDeRutina", "salirDeCasa"], "audience": "single"},
   {"key": "pareja.holidays.6", "category": "pareja", "moment": "holidays", "clashesWith": ["salirDeCasa", "cambiosDeRutina"], "audience": "single"},
   {"key": "pareja.holidays.7", "category": "pareja", "moment": "holidays", "clashesWith": ["salirDeCasa"], "audience": "single"},
-  {"key": "pareja.holidays.8", "category": "pareja", "moment": "holidays", "clashesWith": [], "audience": "single"}
+  {"key": "pareja.holidays.8", "category": "pareja", "moment": "holidays", "clashesWith": [], "audience": "single"},
+  {"key": "familia.today.1", "category": "familia", "moment": "today", "clashesWith": []},
+  {"key": "familia.today.2", "category": "familia", "moment": "today", "clashesWith": []},
+  {"key": "familia.today.3", "category": "familia", "moment": "today", "clashesWith": [], "audience": "withKids"},
+  {"key": "familia.today.4", "category": "familia", "moment": "today", "clashesWith": ["contactoConFamilia"], "audience": "adults"},
+  {"key": "familia.weekend.1", "category": "familia", "moment": "weekend", "clashesWith": ["darElPrimerPaso", "contactoConFamilia"]},
+  {"key": "familia.weekend.2", "category": "familia", "moment": "weekend", "clashesWith": []},
+  {"key": "familia.weekend.3", "category": "familia", "moment": "weekend", "clashesWith": [], "audience": "withKids"},
+  {"key": "familia.weekend.4", "category": "familia", "moment": "weekend", "clashesWith": ["contactoConFamilia"], "audience": "adults"},
+  {"key": "familia.holidays.1", "category": "familia", "moment": "holidays", "clashesWith": []},
+  {"key": "familia.holidays.2", "category": "familia", "moment": "holidays", "clashesWith": []},
+  {"key": "familia.holidays.3", "category": "familia", "moment": "holidays", "clashesWith": [], "audience": "withKids"},
+  {"key": "familia.holidays.4", "category": "familia", "moment": "holidays", "clashesWith": ["contactoConFamilia"], "audience": "adults"}
 ]

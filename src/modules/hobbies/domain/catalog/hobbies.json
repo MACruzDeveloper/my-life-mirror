@@ -7,7 +7,8 @@
   {
     "key": "boardGames",
     "place": "home",
-    "company": "group"
+    "company": "group",
+    "alsoIn": ["familia"]
   },
   {
     "key": "rolePlaying",
@@ -27,17 +28,20 @@
   {
     "key": "puzzles",
     "place": "home",
-    "company": "alone"
+    "company": "alone",
+    "alsoIn": ["familia"]
   },
   {
     "key": "cooking",
     "place": "home",
-    "company": "both"
+    "company": "both",
+    "alsoIn": ["familia"]
   },
   {
     "key": "crafts",
     "place": "home",
-    "company": "both"
+    "company": "both",
+    "alsoIn": ["familia"]
   },
   {
     "key": "painting",
@@ -62,7 +66,8 @@
   {
     "key": "cinema",
     "place": "out",
-    "company": "both"
+    "company": "both",
+    "alsoIn": ["familia"]
   },
   {
     "key": "theatre",
@@ -77,7 +82,8 @@
   {
     "key": "museums",
     "place": "out",
-    "company": "both"
+    "company": "both",
+    "alsoIn": ["familia"]
   },
   {
     "key": "culturalWalks",
