@@ -35,3 +35,28 @@ test("Familia: hijos de 4 a 12 y perro siguen tras recargar; la sala de escape m
   await hobbies.getByRole("button", { name: "Quiero probar", exact: true }).first().click();
   await expect(hobbies.getByRole("listitem", { name: "Sala de escape" }).getByRole("button", { name: "Quiero probarlo" })).toHaveAttribute("aria-pressed", "true");
 });
+
+// RF-49 (Familia): "Fechas importantes" (migración 0050). Un cumpleaños de hoy sale en la lista y en la campana.
+test("Fechas importantes: un cumpleaños de hoy se ve en la lista y en la campana, sigue tras recargar y se borra", async ({ page }) => {
+  await new AccountPages(page).register(newUser());
+  await page.goto("/categorias/familia");
+  const dates = page.getByRole("region", { name: "Fechas importantes" });
+  const today = new Date();
+  const form = dates.getByRole("form", { name: "Nueva fecha" });
+  await form.getByLabel("Qué es o de quién").fill("Abuela");
+  await form.getByRole("combobox", { name: "Día" }).click();
+  await page.getByRole("option", { name: String(today.getDate()), exact: true }).click();
+  await form.getByRole("combobox", { name: "Mes" }).click();
+  await page.getByRole("option", { name: today.toLocaleDateString("es", { month: "long" }), exact: true }).click();
+  await form.getByRole("button", { name: "Añadir" }).click();
+  await expect(dates.getByRole("listitem")).toContainText("Hoy");
+
+  await page.reload();
+  await expect(dates.getByRole("listitem")).toContainText("Abuela");
+  await page.getByRole("button", { name: /Avisos/ }).click();
+  await expect(page.getByRole("dialog")).toContainText("Cumpleaños: «Abuela», hoy.");
+  await page.keyboard.press("Escape");
+
+  await dates.getByRole("button", { name: "Borrar «Abuela»" }).click();
+  await expect(dates).toContainText("Todavía no has apuntado ninguna.");
+});

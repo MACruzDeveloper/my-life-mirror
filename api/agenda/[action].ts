@@ -8,12 +8,13 @@ import adventure from "#shared/infrastructure/http/handlers/agenda/adventure.js"
 import hobbies from "#shared/infrastructure/http/handlers/agenda/hobbies.js";
 import relationship from "#shared/infrastructure/http/handlers/agenda/relationship.js";
 import family from "#shared/infrastructure/http/handlers/agenda/family.js";
+import dates from "#shared/infrastructure/http/handlers/agenda/dates.js";
 import milestones from "#shared/infrastructure/http/handlers/agenda/milestones.js";
 import trips from "#shared/infrastructure/http/handlers/agenda/trips.js";
 
 /**
- * Función serverless de `/api/agenda/events` (RF-48), `/api/agenda/trips`, `/api/agenda/milestones` `/api/agenda/favorites` (RF-49, los viajes, los hitos y los favoritos: son recuerdos de la persona, como sus eventos) y `/api/agenda/finances`, `/api/agenda/learning` `/api/agenda/sport` `/api/agenda/adventure`, `/api/agenda/hobbies`, `/api/agenda/relationship` (RF-49, Tu dinero de Finanzas, los retos de Formación, el punto de partida de Deporte, el "Quiero probarlo" de Aventura, las aficiones de Vida social, la situación de Pareja y `/api/agenda/family`, hijos y mascotas de Familia: no son agenda, pero no caben más funciones). Es la duodécima: el plan
+ * Función serverless de `/api/agenda/events` (RF-48), `/api/agenda/trips`, `/api/agenda/milestones` `/api/agenda/favorites` (RF-49, los viajes, los hitos y los favoritos: son recuerdos de la persona, como sus eventos) y `/api/agenda/finances`, `/api/agenda/learning` `/api/agenda/sport` `/api/agenda/adventure`, `/api/agenda/hobbies`, `/api/agenda/relationship` (RF-49, Tu dinero de Finanzas, los retos de Formación, el punto de partida de Deporte, el "Quiero probarlo" de Aventura, las aficiones de Vida social, la situación de Pareja `/api/agenda/family`, hijos y mascotas de Familia, y `/api/agenda/dates`, sus fechas importantes: no son agenda, pero no caben más funciones). Es la duodécima: el plan
  * Hobby no admite más, así que cualquier acción nueva de la agenda va aquí, y
  * una capacidad nueva tendría que compartir función con otra (ver createRouter).
  */
-export default createRouter("/api/agenda/", { events, trips, milestones, favorites, finances, learning, sport, adventure, hobbies, relationship, family });
+export default createRouter("/api/agenda/", { events, trips, milestones, favorites, finances, learning, sport, adventure, hobbies, relationship, family, dates });

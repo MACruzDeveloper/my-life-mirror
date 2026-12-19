@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1935,6 +1935,9 @@
     "botonNuevos_one": "Notifications: {{count}} new",
     "botonNuevos_other": "Notifications: {{count}} new",
     "ninguno": "You have no notifications.",
+    "fechaHoy": "{{tipo}}: “{{titulo}}”, today.",
+    "fechaManana": "{{tipo}}: “{{titulo}}”, tomorrow.",
+    "fechaDias": "{{tipo}}: “{{titulo}}”, in {{count}} days.",
     "evento": "How did \"{{titulo}}\" go? If you like, review your score in {{categorias}}.",
     "idea": "You planned to try an idea for {{categoria}} on {{fecha}}.",
     "revisar_one": "{{categoria}} hasn't been reviewed for {{count}} week. Is it still the same?",
@@ -2814,6 +2817,32 @@
     }
   },
   "familia": {
+    "fechas": {
+      "titulo": "Important dates",
+      "intro": "Birthdays, anniversaries, days to remember someone. We remind you in the bell a week before and on the day.",
+      "tipos": {
+        "birthday": "Birthday",
+        "anniversary": "Anniversary",
+        "remembrance": "A day to remember",
+        "pet": "Pet",
+        "other": "Other date"
+      },
+      "nueva": "New date",
+      "nombre": "What it is or whose",
+      "ejemplo": "E.g.: Grandma, or Marta and Luis's wedding",
+      "tipo": "Type",
+      "dia": "Day",
+      "mes": "Month",
+      "anadir": "Add",
+      "borrar": "Delete “{{titulo}}”",
+      "hoy": "Today",
+      "manana": "Tomorrow",
+      "faltan_one": "{{count}} day to go",
+      "faltan_other": "{{count}} days to go",
+      "ninguna": "You haven't added any yet.",
+      "error": "It couldn't be saved. Please try again.",
+      "privacidad": "Only the day and month, never the year. Only you can see what you write: keep it minimal, it may be about someone else."
+    },
     "situacion": {
       "titulo": "Your family",
       "intro": "Two questions so the plans fit you. Both are optional and you can change them whenever you like.",

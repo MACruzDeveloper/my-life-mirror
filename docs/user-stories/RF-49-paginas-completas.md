@@ -102,7 +102,7 @@ Clave `pareja`, **sensible** desde el 18 dic. (incluye la intimidad, también pa
 
 ## Familia
 
-Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, hermanos, primos; familias reconstituidas, monoparentales, a distancia o elegidas) y cambia con la cultura y la religión: la página no pregunta cómo es la de cada uno. Fase 1 hecha el 18 dic.; la fase 2 trae las fechas importantes (con aviso en la campana), la imagen, la canción, los vídeos y las recomendaciones.
+Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, hermanos, primos; familias reconstituidas, monoparentales, a distancia o elegidas) y cambia con la cultura y la religión: la página no pregunta cómo es la de cada uno. Fases 1 y 2 hechas el 18 dic.; falta la imagen, que hace el autor.
 
 - **Tu familia** (módulo `family`, tabla `family_profiles`, `/api/agenda/family`): si hay hijos o hijas (sí, no o prefiero no decirlo), sus edades por tramos (de 0 a 3, de 4 a 12, adolescentes, mayores de edad) y si hay mascotas (perro, gato, otra). **Solo lo que cambia los planes** (decisión del autor): nunca nombres, fechas de nacimiento ni la forma de la familia. Privado, fuera de la IA, en la exportación y el borrado. Con hijos, las ideas por momento son las de `audience: "withKids"`; sin hijos, las de `"adults"`.
 - **Planes en familia:** los propios (`family/domain/catalog/familyPlans.json`) y los de otros catálogos que también encajan. Filtros: con peques, entre adultos, en casa, fuera, a distancia. Con hijos, primero lo de peques; sin hijos, primero lo de adultos; nunca se esconde ninguno. Solo los que tienen un sitio que buscar llevan su búsqueda en Maps.
@@ -110,6 +110,10 @@ Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, her
 - **Familias de muchas formas:** reconstituidas, crianza compartida (con enlace a Pareja), monoparentales, a distancia, la familia elegida y cuidar de los mayores. Mediación y terapia familiar con búsqueda en Maps, y un aviso fijo de violencia para todo el mundo: el 016, el 112 y ANAR (900 20 20 10). No detecta ni pregunta nada (RES-09).
 - **Los momentos del año:** por tipo y no por religión (vacaciones, puentes, las grandes fiestas «que celebréis», las del pueblo o el barrio, cumpleaños), y «cuando las fiestas cuestan» (un duelo, un conflicto, la familia lejos o pasarlas sin compañía).
 - **Las mascotas, también familia:** para todo el mundo (también para quien piensa en adoptar); con mascotas en casa, el bloque sube. Planes con ella, adoptar (con enlace a Voluntariado), quién la cuida en vacaciones, lo básico (sin citar leyes concretas, que cambian por zona) y la despedida.
+- **Fechas importantes** (fase 2; tabla `important_dates`, `/api/agenda/dates`): cumpleaños, aniversarios, un día para recordar a alguien, el de una mascota. Solo día y mes, nunca el año, y un título privado que puede ser de otra persona: lo mínimo. La lista va de la más próxima a la más lejana. **La campana avisa** desde una semana antes hasta el mismo día, cada año (decisión del autor: como las redes sociales); un 29 de febrero, el 28 en los años no bisiestos.
+- **Canción:** «Morning Snowflake» todo el año y «We Wish You a Merry Christmas» del 1 de diciembre al 6 de enero (FreePD, CC0; decisión del autor). No navideña todo el año: Familia no da más peso a una fiesta que a otra, y a quien lo pasa mal en esas fechas le pesa.
+- **Imagen (pendiente):** una mesa vista desde arriba con manos de distintas edades, sin caras, para que cualquiera se vea en ella; con hijos, con alguna mano pequeña; sin hijos pero con mascotas, con un perro; si no, solo adultos.
+- Inspiración (migración 0051): 3 vídeos y 3 podcasts por idioma sobre hijos, padres y mayores, hermanos y la familia en general. Las recomendaciones de Familia ya servían para cualquier familia.
 - Contenido como datos: `family/domain/catalog/content.json`; textos en `familia.*`.
 
 ## Criterios de aceptación
@@ -180,3 +184,6 @@ Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, her
 22. Given la sala de escape marcada con «Quiero probarlo» desde los planes de Familia
     When se abre Vida social y se filtran las aficiones por «Quiero probar»
     Then la sala de escape sale marcada: es la misma marca, guardada en Aventura
+23. Given un cumpleaños apuntado para hoy en «Fechas importantes»
+    When se recarga y se abre la campana
+    Then la fecha sigue en la lista con «Hoy» y la campana dice «Cumpleaños: «Abuela», hoy.»

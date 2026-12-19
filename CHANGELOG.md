@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Familia, fase 2)
+
+- **Fechas importantes:** cumpleaños, aniversarios, días para recordar a alguien o el de una mascota (solo día y mes). La campana avisa una semana antes y el mismo día, cada año. Privadas, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- Canción para todo el año y otra navideña del 1 de diciembre al 6 de enero.
+- 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar las migraciones `0050_familia_fechas.sql` y `0051_familia_videos.sql`.
+
 ### Añadido (RF-49: Familia, fase 1)
 
 - **Tu familia:** si tienes hijos (y sus edades por tramos) y si hay mascotas en casa, para ordenar los planes y las ideas. Privado, en la exportación y el borrado de datos; nunca nombres ni fechas de nacimiento. La política de privacidad lo explica.

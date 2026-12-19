@@ -54,9 +54,31 @@ describe("avisos de la campana (dentro de la app)", () => {
   });
 
   it("recuerda quedar con un contacto cuando se acerca el tiempo elegido y no hay nada apuntado", () => {
-    const base = { now: NOW, categoryNames: NAMES, dismissedFollowUps: [], reactions: [], latestScores: [], favorites: [{ id: "f1", kind: "person" as const, categoryKey: "vidaSocial", name: "Marta", everyDays: 30 as const, lastMetOn: "2026-09-20", addedOn: "2026-09-01" }] };
+    const base = {
+      now: NOW,
+      categoryNames: NAMES,
+      dismissedFollowUps: [],
+      reactions: [],
+      latestScores: [],
+      favorites: [{ id: "f1", kind: "person" as const, categoryKey: "vidaSocial", name: "Marta", everyDays: 30 as const, lastMetOn: "2026-09-20", addedOn: "2026-09-01" }],
+    };
 
     expect(buildNotifications({ ...base, events: [] })).toEqual([{ kind: "meet", id: "meet:f1:2026-10-20", name: "Marta", everyDays: 30, link: "/categorias/vidaSocial#contactos" }]);
     expect(buildNotifications({ ...base, events: [{ id: "e1", title: "Cine con Marta", day: "2026-10-18" }] })).toEqual([]);
+  });
+
+  it("avisa de las fechas importantes desde una semana antes hasta el mismo día, una vez cada año", () => {
+    // NOW es el 14 de octubre de 2026.
+    const base = { now: NOW, categoryNames: NAMES, dismissedFollowUps: [], reactions: [], latestScores: [], events: [] };
+    const importantDates = [
+      { id: "d1", title: "Abuela", kind: "birthday" as const, month: 10, day: 14 },
+      { id: "d2", title: "Toby", kind: "pet" as const, month: 10, day: 21 },
+      { id: "d3", title: "Boda de Marta y Luis", kind: "anniversary" as const, month: 10, day: 22 },
+      { id: "d4", title: "Papá", kind: "remembrance" as const, month: 10, day: 13 },
+    ];
+    expect(buildNotifications({ ...base, importantDates })).toEqual([
+      { kind: "date", id: "date:d1:2026-10-14", title: "Abuela", dateKind: "birthday", daysUntil: 0, link: "/categorias/familia#fechas" },
+      { kind: "date", id: "date:d2:2026-10-21", title: "Toby", dateKind: "pet", daysUntil: 7, link: "/categorias/familia#fechas" },
+    ]);
   });
 });

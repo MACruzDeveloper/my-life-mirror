@@ -31,6 +31,7 @@ import { useFamilyChoice } from "@modules/family/ui/familyQueries";
 import { FamilySection } from "@modules/family/ui/FamilySection";
 import { FamilyPetsSection, FamilySeasonsSection, FamilyShapesSection } from "@modules/family/ui/FamilyBlocks";
 import { FamilyPlansSection } from "@modules/family/ui/FamilyPlansSection";
+import { ImportantDatesSection } from "@modules/family/ui/ImportantDatesSection";
 import type { ChildrenAnswer } from "@modules/family/domain/FamilyProfile";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
@@ -42,7 +43,7 @@ import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import { ContactsSection } from "@modules/agenda/ui/favorites/ContactsSection";
 import { PlacesAndPlans } from "@modules/agenda/ui/favorites/PlacesAndPlans";
 import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
-import { CATEGORY_MEDIA, CATEGORY_SONGS, type CategoryMedia } from "./categoryMedia";
+import { CATEGORY_MEDIA, type CategoryMedia, categorySong } from "./categoryMedia";
 import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
@@ -138,7 +139,7 @@ export function CategoryPage() {
   const hero = CATEGORY_HEROES[key];
   // Lo que cambió administración (ADM-05) o, si no cambió nada o no se pudo saber, lo de la app. Mientras llega, nada: no se ve uno y luego otro.
   const media: CategoryMedia | undefined = landing.isPending ? undefined : (landing.data?.media ?? CATEGORY_MEDIA[key]);
-  const song = landing.isPending ? undefined : (landing.data?.songUrl ?? CATEGORY_SONGS[key]);
+  const song = landing.isPending ? undefined : (landing.data?.songUrl ?? categorySong(key, new Date()));
   const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
   const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
@@ -206,6 +207,7 @@ export function CategoryPage() {
     {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, canSave)} />}
     {/* En Familia, igual: hijos y mascotas ordenan los planes de debajo. */}
     {key === "familia" && <FamilySection choice={family.choice} onChoose={family.choose} />}
+    {key === "familia" && <ImportantDatesSection />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}

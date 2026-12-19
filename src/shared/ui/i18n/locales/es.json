@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1935,6 +1935,9 @@
     "botonNuevos_one": "Avisos: {{count}} nuevo",
     "botonNuevos_other": "Avisos: {{count}} nuevos",
     "ninguno": "No tienes avisos.",
+    "fechaHoy": "{{tipo}}: «{{titulo}}», hoy.",
+    "fechaManana": "{{tipo}}: «{{titulo}}», mañana.",
+    "fechaDias": "{{tipo}}: «{{titulo}}», dentro de {{count}} días.",
     "evento": "¿Cómo fue «{{titulo}}»? Si quieres, revisa tu nota en {{categorias}}.",
     "idea": "Tenías pensado probar una idea de {{categoria}} para el {{fecha}}.",
     "revisar_one": "{{categoria}} lleva {{count}} semana sin revisarse. ¿Sigue igual?",
@@ -2814,6 +2817,32 @@
     }
   },
   "familia": {
+    "fechas": {
+      "titulo": "Fechas importantes",
+      "intro": "Cumpleaños, aniversarios, días para recordar a alguien. Te avisamos en la campana una semana antes y el mismo día.",
+      "tipos": {
+        "birthday": "Cumpleaños",
+        "anniversary": "Aniversario",
+        "remembrance": "Un día para recordar",
+        "pet": "Mascota",
+        "other": "Otra fecha"
+      },
+      "nueva": "Nueva fecha",
+      "nombre": "Qué es o de quién",
+      "ejemplo": "Ej.: Abuela, o Boda de Marta y Luis",
+      "tipo": "Tipo",
+      "dia": "Día",
+      "mes": "Mes",
+      "anadir": "Añadir",
+      "borrar": "Borrar «{{titulo}}»",
+      "hoy": "Hoy",
+      "manana": "Mañana",
+      "faltan_one": "Falta {{count}} día",
+      "faltan_other": "Faltan {{count}} días",
+      "ninguna": "Todavía no has apuntado ninguna.",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo el día y el mes, nunca el año. Lo que escribas solo lo ves tú: pon lo mínimo, que puede ser de otra persona."
+    },
     "situacion": {
       "titulo": "Tu familia",
       "intro": "Dos preguntas para que los planes encajen contigo. Las dos son opcionales y puedes cambiarlas cuando quieras.",

@@ -16,7 +16,10 @@ import adventureSong from "../../../assets/audio/aventura-expedition.m4a";
 import partnerPoster from "../../../assets/categories/pareja-picnic.webp";
 import partnerVideo from "../../../assets/categories/pareja-picnic.mp4";
 import partnerSong from "../../../assets/audio/pareja-romantic-inspiration.m4a";
+import familySong from "../../../assets/audio/familia-morning-snowflake.m4a";
+import familyChristmasSong from "../../../assets/audio/familia-merry-christmas.m4a";
 import type { CategoryPageKey } from "./categoryPages";
+import { type MonthDay, isInSeason } from "./songSeason";
 
 /** El bloque de vídeo o imagen a todo lo ancho de una página. */
 export type CategoryMedia =
@@ -49,10 +52,23 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
 };
 
 /**
- * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura) y "Romantic Inspiration" (Pareja), de FreePD
+ * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) y "Morning Snowflake" (Familia), de FreePD
  * (dominio público, CC0), de la copia de archive.org/details/freepd.
  */
-export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong };
+export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong, familia: familySong };
+
+/**
+ * Canciones de temporada, que sustituyen a la de todo el año en esas fechas
+ * (decisión del autor, 18 dic.): en Familia, "We Wish You a Merry Christmas"
+ * (FreePD, CC0) del 1 de diciembre al 6 de enero; el resto del año, una cálida
+ * que no es de ninguna fiesta.
+ */
+const SEASONAL_SONGS: { key: CategoryPageKey; from: MonthDay; to: MonthDay; url: string }[] = [{ key: "familia", from: { month: 12, day: 1 }, to: { month: 1, day: 6 }, url: familyChristmasSong }];
+
+/** La canción de una página hoy: la de temporada, si toca; si no, la de todo el año. */
+export function categorySong(key: CategoryPageKey, now: Date): string | undefined {
+  return SEASONAL_SONGS.find((song) => song.key === key && isInSeason(now, song))?.url ?? CATEGORY_SONGS[key];
+}
 
 /** La de "Medita ahora": lenta, no la de la página. "Kalimba Relaxation Music" (Kevin MacLeod), también de FreePD (CC0). */
 export const MEDITATION_MUSIC = meditationMusic;
