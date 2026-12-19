@@ -33,6 +33,10 @@ import { FamilyPetsSection, FamilySeasonsSection, FamilyShapesSection } from "@m
 import { FamilyPlansSection } from "@modules/family/ui/FamilyPlansSection";
 import { ImportantDatesSection } from "@modules/family/ui/ImportantDatesSection";
 import type { ChildrenAnswer } from "@modules/family/domain/FamilyProfile";
+import { useVolunteerChoice } from "@modules/volunteering/ui/volunteeringQueries";
+import { VolunteerSection } from "@modules/volunteering/ui/VolunteerSection";
+import { HelpIdeasSection } from "@modules/volunteering/ui/HelpIdeasSection";
+import { BeforeYouHelpSection, ChoosingCharitySection, DonateSection, WhereToLookSection } from "@modules/volunteering/ui/VolunteeringBlocks";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -114,6 +118,7 @@ export function CategoryPage() {
   // Pareja: la situación decide qué ideas y qué bloques se ven.
   const relationship = useRelationshipChoice(key === "pareja");
   const family = useFamilyChoice(key === "familia");
+  const volunteering = useVolunteerChoice(key === "voluntariado");
 
   if (labels.isPending) {
     return (
@@ -208,6 +213,8 @@ export function CategoryPage() {
     {/* En Familia, igual: hijos y mascotas ordenan los planes de debajo. */}
     {key === "familia" && <FamilySection choice={family.choice} onChoose={family.choose} />}
     {key === "familia" && <ImportantDatesSection />}
+    {/* En Voluntariado, igual: las causas y la forma de ayudar ordenan lo de debajo. */}
+    {key === "voluntariado" && <VolunteerSection choice={volunteering.choice} onChoose={volunteering.choose} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -236,6 +243,18 @@ export function CategoryPage() {
         <FamilyShapesSection />
         <FamilySeasonsSection />
         {(family.choice?.pets.length ?? 0) === 0 && <FamilyPetsSection />}
+      </>
+    )}
+    {key === "voluntariado" && (
+      <>
+        {/* Quien prefiere ayudar con dinero ve primero cómo elegir una ONG y cómo donar. */}
+        {volunteering.choice?.way === "money" && <ChoosingCharitySection />}
+        {volunteering.choice?.way === "money" && <DonateSection />}
+        <HelpIdeasSection causes={volunteering.choice?.causes ?? []} />
+        <WhereToLookSection />
+        <BeforeYouHelpSection />
+        {volunteering.choice?.way !== "money" && <ChoosingCharitySection />}
+        {volunteering.choice?.way !== "money" && <DonateSection />}
       </>
     )}
     {key === "vidaSocial" && (

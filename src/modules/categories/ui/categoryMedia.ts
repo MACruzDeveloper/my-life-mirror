@@ -18,6 +18,9 @@ import partnerVideo from "../../../assets/categories/pareja-picnic.mp4";
 import partnerSong from "../../../assets/audio/pareja-romantic-inspiration.m4a";
 import familySong from "../../../assets/audio/familia-morning-snowflake.m4a";
 import familyChristmasSong from "../../../assets/audio/familia-merry-christmas.m4a";
+import volunteeringPoster from "../../../assets/categories/voluntariado-river.webp";
+import volunteeringVideo from "../../../assets/categories/voluntariado-river.mp4";
+import volunteeringSong from "../../../assets/audio/voluntariado-rain.m4a";
 import type { CategoryPageKey } from "./categoryPages";
 import { type MonthDay, isInSeason } from "./songSeason";
 
@@ -35,7 +38,7 @@ export type CategoryMedia =
  *
  * Procedencia: "Group of friends talking sitting in a garden" (Mixkit 42722, Mixkit Stock
  * Video Free License), recortado y comprimido; el de Deporte, una clase de estiramientos en grupo de Pexels
- * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio. Solo vídeos con esa licencia: los
+ * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio; el de Voluntariado, un grupo limpiando la orilla de un río (Mixkit 33076, la misma licencia), recortado a 14 s y a 720p. Solo vídeos con esa licencia: los
  * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad, Finanzas y Formación las generó
  * el autor con ChatGPT (en la de Finanzas se tapó un reflejo con forma de logotipo en el portátil).
  */
@@ -44,6 +47,7 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   deporte: { kind: "video", url: sportVideo, poster: sportPoster },
   aventura: { kind: "video", url: adventureVideo, poster: adventurePoster },
   pareja: { kind: "video", url: partnerVideo, poster: partnerPoster },
+  voluntariado: { kind: "video", url: volunteeringVideo, poster: volunteeringPoster },
   espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },
@@ -52,10 +56,10 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
 };
 
 /**
- * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) y "Morning Snowflake" (Familia), de FreePD
+ * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) "Morning Snowflake" (Familia) y "Rain" (Voluntariado), de FreePD
  * (dominio público, CC0), de la copia de archive.org/details/freepd.
  */
-export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong, familia: familySong };
+export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong, familia: familySong, voluntariado: volunteeringSong };
 
 /**
  * Canciones de temporada, que sustituyen a la de todo el año en esas fechas

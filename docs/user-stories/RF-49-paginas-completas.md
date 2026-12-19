@@ -116,6 +116,20 @@ Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, her
 - Inspiración (migración 0051): 3 vídeos y 3 podcasts por idioma sobre hijos, padres y mayores, hermanos y la familia en general. Las recomendaciones de Familia ya servían para cualquier familia.
 - Contenido como datos: `family/domain/catalog/content.json`; textos en `familia.*`.
 
+## Voluntariado
+
+Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer cada persona, no en normas ni en política (decisión del autor, 19 dic.). Fase 1 hecha el 19 dic.; la fase 2 será «Tu huella» (hábitos sostenibles, la casa y el coche) y una ficha revisada a mano de lo que puede afectar, sin noticias en directo.
+
+- **Cómo quieres ayudar** (módulo `volunteering`, tabla `volunteer_profiles`, `/api/agenda/volunteering`): las causas que te mueven (mayores, infancia, animales, naturaleza, personas sin hogar, salud, personas migrantes y refugiadas, educación) y si prefieres ayudar con tiempo, con dinero o con las dos cosas. **Nunca el nombre de una ONG:** pertenecer a una puede revelar creencias o ideas políticas. Privado, fuera de la IA, en la exportación y el borrado. Con dinero, «Cómo elegir una ONG» y «Donar» suben antes que las ideas.
+- **Ideas para ayudar** (`volunteering/domain/catalog/helpIdeas.json`): 18 cosas que se pueden hacer de verdad, con su búsqueda en Maps. Primero las de las causas marcadas; nunca se esconde ninguna. Filtros: una vez, con regularidad, con peques, desde casa y, del 15 de noviembre al 6 de enero, «Estas fiestas», con el aviso de que en Navidad los comedores sociales suelen estar completos (el caso que motivó el bloque: buscar algo solidario para Nochebuena y no encontrar nada).
+- **Dónde encontrar voluntariados:** Hacesfalta.org, el Cuerpo Europeo de Solidaridad, Idealist (que absorbió VolunteerMatch) y Worldpackers, explicado tal cual es: intercambio de trabajo por alojamiento, con cuota anual. Do-it se descartó: su dominio lleva hoy a una web de apuestas.
+- **Antes de ayudar:** el altruismo (por los demás, no para que te vean; decisión del autor), pedir permiso antes de una foto y el «volunturismo» en orfanatos.
+- **Cómo elegir una ONG:** sin recomendar ninguna; qué mirar y dónde comprobarlo (Fundación Lealtad, Charity Navigator, GiveWell). Solo nombra, como ejemplos, organizaciones muy transversales; ninguna polarizada.
+- **Donar:** puntual, socio, apadrinar (hoy, casi siempre a la comunidad), cosas y lo que se desgrava en España (80 % de los primeros 250 €, 40 % del resto, 45 % con dos años donando a la misma; comprobado el 19 dic. de 2026).
+- Frase: «Se ayuda por los demás, no para que te vean.» Vídeo: voluntarios limpiando la orilla de un río (Mixkit 33076), en bucle y sin sonido. Canción: «Rain» (FreePD, CC0).
+- Inspiración (migración 0053): 3 vídeos y 3 podcasts por idioma sobre altruismo, empezar a ayudar y las personas sin hogar. Ninguno patrocinado (se descartó uno con patrocinador).
+- Contenido como datos: `volunteering/domain/catalog/content.json`; textos en `voluntariado.*`.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -187,3 +201,6 @@ Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, her
 23. Given un cumpleaños apuntado para hoy en «Fechas importantes»
     When se recarga y se abre la campana
     Then la fecha sigue en la lista con «Hoy» y la campana dice «Cumpleaños: «Abuela», hoy.»
+24. Given la página de Voluntariado
+    When se marcan «Animales» y «Con dinero» y se recarga
+    Then siguen marcados, la primera idea es «Pasear perros de una protectora» y «Cómo elegir una ONG» va antes que las ideas

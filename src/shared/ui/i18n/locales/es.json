@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1638,6 +1638,62 @@
             "texto": "Usa estos días para empezar algo que te ilusione: un curso, una afición o un proyecto."
           }
         }
+      },
+      "voluntariado": {
+        "today": {
+          "1": {
+            "titulo": "Una bolsa para el ropero",
+            "texto": "Busca en tu armario ropa de abrigo en buen estado que ya no uses y déjala lista para llevar."
+          },
+          "2": {
+            "titulo": "Mira qué hay cerca",
+            "texto": "Diez minutos en un buscador de voluntariado: apunta una propuesta que te encaje."
+          },
+          "3": {
+            "titulo": "Una carta para una residencia",
+            "texto": "Escribe unas líneas para alguien mayor que pasa las fiestas sin visitas."
+          },
+          "4": {
+            "titulo": "Una llamada a quien está solo",
+            "texto": "Una persona mayor de tu familia o de tu barrio: una llamada corta también acompaña."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Donar sangre",
+            "texto": "Un rato el sábado por la mañana. Mira antes los requisitos y el punto más cercano."
+          },
+          "2": {
+            "titulo": "Paseo con perros de una protectora",
+            "texto": "Pregunta si tienen charla para voluntarios este fin de semana."
+          },
+          "3": {
+            "titulo": "Una limpieza al aire libre",
+            "texto": "Busca una jornada de limpieza de playa, río o monte y ve con alguien."
+          },
+          "4": {
+            "titulo": "Al banco de alimentos",
+            "texto": "Llena una bolsa con legumbres, aceite y conservas y llévala a un punto de recogida."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Un campo de voluntariado",
+            "texto": "Una o dos semanas en un proyecto de naturaleza o patrimonio, con alojamiento y gente nueva."
+          },
+          "2": {
+            "titulo": "Viajar ayudando",
+            "texto": "Unas horas de ayuda al día a cambio de alojamiento, en un proyecto que te guste. Lee bien cada propuesta."
+          },
+          "3": {
+            "titulo": "Plantar árboles",
+            "texto": "Busca una plantación abierta cerca de donde pases las vacaciones."
+          },
+          "4": {
+            "titulo": "Algo fijo para la vuelta",
+            "texto": "Aprovecha estos días para elegir una causa y apuntarte a algo con regularidad cuando vuelvas."
+          }
+        }
       }
     }
   },
@@ -1723,6 +1779,10 @@
       "pareja": {
         "place": "Ej.: El parque donde paseamos",
         "plan": "Ej.: Cena sin pantallas los viernes"
+      },
+      "voluntariado": {
+        "place": "Ej.: La protectora del barrio",
+        "plan": "Ej.: Paseo de perros los sábados"
       }
     }
   },
@@ -1911,7 +1971,8 @@
       "formacion": "No hace falta saberlo todo: basta con aprender algo cada día.",
       "deporte": "No tienes que ser rápido ni fuerte: solo empezar.",
       "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez.",
-      "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto."
+      "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto.",
+      "voluntariado": "Se ayuda por los demás, no para que te vean."
     }
   },
   "cancion": {
@@ -3639,6 +3700,247 @@
       "sexologia": {
         "titulo": "Cuándo consultar",
         "texto": "Si algo te preocupa o te hace sufrir (dolor, falta de deseo durante mucho tiempo, dificultades que se repiten), un profesional de la sexología o tu centro de salud pueden ayudarte."
+      }
+    }
+  },
+  "voluntariado": {
+    "situacion": {
+      "titulo": "Cómo quieres ayudar",
+      "intro": "Dos preguntas para que las ideas de debajo empiecen por lo que te importa. Son opcionales y puedes cambiarlas cuando quieras.",
+      "causasPregunta": "¿Qué causas te mueven? Puedes marcar varias",
+      "causas": {
+        "elderly": "Personas mayores",
+        "children": "Infancia",
+        "animals": "Animales",
+        "nature": "Naturaleza",
+        "homeless": "Personas sin hogar",
+        "health": "Salud y hospitales",
+        "refugees": "Personas migrantes y refugiadas",
+        "education": "Educación"
+      },
+      "formaPregunta": "¿Cómo prefieres ayudar?",
+      "formas": {
+        "time": "Con mi tiempo",
+        "money": "Con dinero",
+        "both": "Con las dos cosas"
+      },
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos a qué organizaciones perteneces ni a cuáles donas."
+    },
+    "antesTitulo": "Antes de ayudar",
+    "antesIntro": "Tres cosas que conviene tener presentes.",
+    "antes": {
+      "altruismo": {
+        "titulo": "Por los demás, no para que te vean",
+        "texto": "El voluntariado se hace por conciencia propia, no para presumir ni para ser el centro de atención. Lo que haces vale lo mismo aunque no lo sepa nadie."
+      },
+      "dignidad": {
+        "titulo": "Pide permiso antes de una foto",
+        "texto": "Las personas a las que ayudas no son un decorado. Si quieres una foto, pregúntales antes; y si no hace falta, mejor sin ella."
+      },
+      "volunturismo": {
+        "titulo": "Cuidado con el «volunturismo»",
+        "texto": "Unos días en un orfanato de otro país pueden hacer daño a los niños, que se encariñan y vuelven a perder a alguien: UNICEF lo desaconseja. Si te atrae ayudar fuera, busca proyectos que pidan tu oficio o tu tiempo durante meses."
+      }
+    },
+    "ideas": {
+      "titulo": "Ideas para ayudar",
+      "intro": "Cosas que se pueden hacer de verdad, cerca de casa. Primero, las de las causas que te mueven.",
+      "navidadAviso": "En Navidad, los comedores sociales y las cenas solidarias suelen tener los voluntarios completos desde semanas antes. Estas fiestas, mejor algo de lo que lleva «Estas fiestas»; y en enero, cuando casi nadie se ofrece, apúntate a algo con regularidad.",
+      "filtros": {
+        "etiqueta": "Filtrar las ideas",
+        "todas": "Todas",
+        "navidad": "Estas fiestas",
+        "unaVez": "Una vez",
+        "regular": "Con regularidad",
+        "conPeques": "Con peques",
+        "desdeCasa": "Desde casa"
+      },
+      "compromiso": {
+        "once": "Una vez",
+        "regular": "Con regularidad"
+      },
+      "lugar": {
+        "home": "Desde casa",
+        "out": "Fuera de casa"
+      },
+      "conPeques": "Con peques",
+      "buscar": "Buscar cerca de ti",
+      "verMas": "Ver las {{total}}",
+      "verMenos": "Ver menos",
+      "ninguna": "Ninguna idea con este filtro.",
+      "lista": {
+        "bloodDonation": {
+          "nombre": "Donar sangre",
+          "texto": "En Navidad y en verano bajan las reservas. Basta con ir a un punto de donación con tu documento de identidad; antes, mira los requisitos en la web de tu centro de transfusión.",
+          "buscar": "donar sangre"
+        },
+        "foodBank": {
+          "nombre": "Comida para el banco de alimentos",
+          "texto": "Legumbres, aceite, conservas o leche, que no caduquen pronto. Muchos supermercados tienen un punto de recogida, y el banco de alimentos de tu provincia busca voluntarios para sus campañas.",
+          "buscar": "banco de alimentos"
+        },
+        "shelterWalks": {
+          "nombre": "Pasear perros de una protectora",
+          "texto": "Muchas protectoras aceptan voluntarios de fin de semana después de una charla breve. Para los perros, ese paseo es el mejor momento de la semana.",
+          "buscar": "protectora de animales"
+        },
+        "lettersToElderly": {
+          "nombre": "Cartas para una residencia",
+          "texto": "Escribe (o dibuja, si vas con peques) una carta para personas mayores que pasan las fiestas sin visitas. Llama antes a una residencia cercana y pregunta si la pueden repartir."
+        },
+        "toyDrive": {
+          "nombre": "Una recogida de juguetes",
+          "texto": "Juguetes nuevos o en buen estado, con todas sus piezas. Busca la campaña de tu ayuntamiento o de una ONG cerca de ti.",
+          "buscar": "recogida de juguetes"
+        },
+        "warmClothes": {
+          "nombre": "Ropa de abrigo",
+          "texto": "Abrigos, mantas, calcetines y ropa interior nueva es lo que más falta en invierno. Llévalos a un ropero solidario o a un centro de acogida.",
+          "buscar": "ropero solidario"
+        },
+        "lonelyNeighbour": {
+          "nombre": "Alguien que pasa las fiestas solo",
+          "texto": "Un vecino mayor, alguien del trabajo que está lejos de su familia: invitarle a un café o llevarle un plato de lo que cocines también es ayudar."
+        },
+        "januarySignUp": {
+          "nombre": "Apuntarte ya para enero",
+          "texto": "Después de las fiestas casi nadie se ofrece, y es cuando más falta hace. Escribe ahora a una organización y empieza en enero con su charla de acogida."
+        },
+        "soupKitchen": {
+          "nombre": "Un comedor social",
+          "texto": "Servir comidas, fregar, ordenar el almacén. Suelen pedir un turno fijo a la semana, y en Navidad suelen tener los voluntarios completos.",
+          "buscar": "comedor social"
+        },
+        "elderlyCompanion": {
+          "nombre": "Acompañar a una persona mayor",
+          "texto": "Programas que juntan a una persona voluntaria con alguien mayor que vive solo: una visita o un paseo a la semana. Antes hay una formación.",
+          "buscar": "voluntariado acompañamiento personas mayores"
+        },
+        "hospitalVolunteer": {
+          "nombre": "Voluntariado en un hospital",
+          "texto": "Leer, jugar con niños ingresados o hacer compañía a quien no tiene visitas. Lo organizan asociaciones, con formación previa.",
+          "buscar": "voluntariado hospital"
+        },
+        "tutoring": {
+          "nombre": "Refuerzo escolar",
+          "texto": "Una o dos tardes a la semana, ayudando con los deberes a niños y niñas que no tienen a nadie en casa que pueda hacerlo.",
+          "buscar": "voluntariado refuerzo escolar"
+        },
+        "languageClasses": {
+          "nombre": "Clases de idioma para recién llegados",
+          "texto": "Hablar el idioma es de lo que más ayuda a encontrar trabajo y a sentirse en casa. No hace falta ser profesor: suelen dar materiales.",
+          "buscar": "voluntariado clases de español para personas migrantes"
+        },
+        "natureCleanup": {
+          "nombre": "Limpiar una playa, un río o un monte",
+          "texto": "Hay jornadas de limpieza casi cada mes: guantes, bolsas y unas horas al aire libre. Se puede ir con peques.",
+          "buscar": "voluntariado limpieza de playas y ríos"
+        },
+        "treePlanting": {
+          "nombre": "Plantar árboles",
+          "texto": "El otoño y el invierno son la época de plantar. Ayuntamientos y asociaciones organizan plantaciones abiertas, muchas con actividades para peques.",
+          "buscar": "plantación de árboles voluntariado"
+        },
+        "fosterPet": {
+          "nombre": "Casa de acogida para un animal",
+          "texto": "Cuidar en casa a un perro o un gato hasta que lo adopten. La protectora suele pagar el veterinario y la comida.",
+          "buscar": "casa de acogida protectora de animales"
+        },
+        "onlineVolunteering": {
+          "nombre": "Voluntariado en línea",
+          "texto": "Traducir, revisar textos, dar clases o mentorías por videollamada. Para quien tiene poco tiempo o no puede desplazarse."
+        },
+        "skillsVolunteering": {
+          "nombre": "Tu oficio, al servicio de una causa",
+          "texto": "Contabilidad, diseño, informática, derecho, sanidad… Muchas organizaciones pequeñas necesitan justo lo que tú sabes hacer."
+        }
+      }
+    },
+    "donde": {
+      "titulo": "Dónde encontrar voluntariados",
+      "intro": "Buscadores con miles de propuestas, por ciudad, causa y tiempo.",
+      "abrir": "Abrir {{nombre}}",
+      "lista": {
+        "hacesfalta": {
+          "nombre": "Hacesfalta.org",
+          "texto": "El buscador de voluntariado más grande de España, con propuestas presenciales y en línea."
+        },
+        "cuerpoEuropeo": {
+          "nombre": "Cuerpo Europeo de Solidaridad",
+          "texto": "De la Unión Europea, para gente de 18 a 30 años: proyectos en otros países, con el viaje y el alojamiento cubiertos."
+        },
+        "idealist": {
+          "nombre": "Idealist",
+          "texto": "Voluntariados en todo el mundo, sobre todo en Estados Unidos y en inglés (ahí está ahora VolunteerMatch)."
+        },
+        "worldpackers": {
+          "nombre": "Worldpackers",
+          "texto": "Intercambio: unas horas de ayuda al día en un hostal, una granja o un proyecto social, a cambio de alojamiento. Una forma estupenda de viajar, pero tiene una cuota anual y no todo es voluntariado social: lee bien cada propuesta."
+        }
+      }
+    },
+    "ong": {
+      "titulo": "Cómo elegir una ONG",
+      "intro": "No te recomendamos ninguna: te contamos qué mirar para que elijas la que encaje contigo. Hay grandes y conocidas, como Cruz Roja, los Bancos de Alimentos o Cáritas, y miles de pequeñas con un proyecto concreto.",
+      "lista": {
+        "transparencia": {
+          "titulo": "Que cuente lo que hace",
+          "texto": "Proyectos concretos, con lugares, cifras y resultados; no solo fotos y frases."
+        },
+        "cuentas": {
+          "titulo": "Que publique sus cuentas",
+          "texto": "Cuánto ingresa, de dónde, y cuánto llega a los proyectos frente a lo que se va en gestión y publicidad."
+        },
+        "causaConcreta": {
+          "titulo": "Una causa que entiendas",
+          "texto": "Es más fácil seguir donando o yendo cuando sabes a quién ayudas y cómo."
+        },
+        "pequenas": {
+          "titulo": "Las pequeñas también cuentan",
+          "texto": "Una ONG pequeña, como una de dentistas que atiende a niños en aldeas lejanas, llega a veces donde no llegan las grandes. Pide que te cuenten el proyecto."
+        }
+      },
+      "comprobar": "Dónde comprobarlo",
+      "verificadores": {
+        "lealtad": {
+          "nombre": "Fundación Lealtad",
+          "texto": "Analiza la transparencia de ONG españolas."
+        },
+        "charityNavigator": {
+          "nombre": "Charity Navigator",
+          "texto": "Valora organizaciones de Estados Unidos."
+        },
+        "givewell": {
+          "nombre": "GiveWell",
+          "texto": "Estudia qué organizaciones consiguen más con cada euro."
+        }
+      }
+    },
+    "donar": {
+      "titulo": "Donar",
+      "intro": "Si prefieres ayudar con dinero o con cosas, estas son las formas más habituales.",
+      "lista": {
+        "puntual": {
+          "titulo": "Una donación puntual",
+          "texto": "Para una emergencia o una campaña concreta, sin compromiso."
+        },
+        "socio": {
+          "titulo": "Hacerte socio",
+          "texto": "Una cuota pequeña cada mes ayuda más que una grande de vez en cuando: les deja planificar. Te puedes dar de baja cuando quieras."
+        },
+        "apadrinar": {
+          "titulo": "Apadrinar",
+          "texto": "Hoy casi todas las organizaciones apadrinan a la comunidad entera (escuela, agua, salud) y no a un solo niño, aunque te escriban sobre uno. Pregunta cómo funciona antes."
+        },
+        "especie": {
+          "titulo": "Donar cosas",
+          "texto": "Ropa, muebles, libros o un ordenador que ya no usas. Pregunta antes qué necesitan: no todo sirve."
+        },
+        "desgravar": {
+          "titulo": "En España, se desgrava",
+          "texto": "De lo que dones a entidades acogidas a la ley de mecenazgo, los primeros 250 € al año se desgravan un 80 % en la renta; el resto, un 40 % (un 45 % si llevas dos años donando a la misma). Guarda el certificado de la donación."
+        }
       }
     }
   }

@@ -106,5 +106,17 @@
   {"key": "familia.holidays.1", "category": "familia", "moment": "holidays", "clashesWith": []},
   {"key": "familia.holidays.2", "category": "familia", "moment": "holidays", "clashesWith": []},
   {"key": "familia.holidays.3", "category": "familia", "moment": "holidays", "clashesWith": [], "audience": "withKids"},
-  {"key": "familia.holidays.4", "category": "familia", "moment": "holidays", "clashesWith": ["contactoConFamilia"], "audience": "adults"}
+  {"key": "familia.holidays.4", "category": "familia", "moment": "holidays", "clashesWith": ["contactoConFamilia"], "audience": "adults"},
+  {"key": "voluntariado.today.1", "category": "voluntariado", "moment": "today", "clashesWith": []},
+  {"key": "voluntariado.today.2", "category": "voluntariado", "moment": "today", "clashesWith": []},
+  {"key": "voluntariado.today.3", "category": "voluntariado", "moment": "today", "clashesWith": []},
+  {"key": "voluntariado.today.4", "category": "voluntariado", "moment": "today", "clashesWith": ["llamarPorTelefono"]},
+  {"key": "voluntariado.weekend.1", "category": "voluntariado", "moment": "weekend", "clashesWith": []},
+  {"key": "voluntariado.weekend.2", "category": "voluntariado", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "voluntariado.weekend.3", "category": "voluntariado", "moment": "weekend", "clashesWith": ["actividadesEnGrupo", "salirDeCasa"]},
+  {"key": "voluntariado.weekend.4", "category": "voluntariado", "moment": "weekend", "clashesWith": []},
+  {"key": "voluntariado.holidays.1", "category": "voluntariado", "moment": "holidays", "clashesWith": ["actividadesEnGrupo", "cambiosDeRutina"]},
+  {"key": "voluntariado.holidays.2", "category": "voluntariado", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
+  {"key": "voluntariado.holidays.3", "category": "voluntariado", "moment": "holidays", "clashesWith": []},
+  {"key": "voluntariado.holidays.4", "category": "voluntariado", "moment": "holidays", "clashesWith": []}
 ]

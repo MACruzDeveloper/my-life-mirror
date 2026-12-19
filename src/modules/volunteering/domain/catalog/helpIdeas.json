@@ -1,0 +1,20 @@
+[
+  {"key": "bloodDonation", "causes": ["health"], "commitment": "once", "place": "out", "christmas": true, "search": true},
+  {"key": "foodBank", "causes": ["homeless"], "commitment": "once", "place": "out", "christmas": true, "withKids": true, "search": true},
+  {"key": "shelterWalks", "causes": ["animals"], "commitment": "regular", "place": "out", "christmas": true, "search": true},
+  {"key": "lettersToElderly", "causes": ["elderly"], "commitment": "once", "place": "home", "christmas": true, "withKids": true},
+  {"key": "toyDrive", "causes": ["children"], "commitment": "once", "place": "out", "christmas": true, "withKids": true, "search": true},
+  {"key": "warmClothes", "causes": ["homeless", "refugees"], "commitment": "once", "place": "out", "christmas": true, "withKids": true, "search": true},
+  {"key": "lonelyNeighbour", "causes": ["elderly"], "commitment": "once", "place": "out", "christmas": true, "withKids": true},
+  {"key": "januarySignUp", "causes": [], "commitment": "regular", "place": "out", "christmas": true},
+  {"key": "soupKitchen", "causes": ["homeless"], "commitment": "regular", "place": "out", "search": true},
+  {"key": "elderlyCompanion", "causes": ["elderly"], "commitment": "regular", "place": "out", "search": true},
+  {"key": "hospitalVolunteer", "causes": ["health", "children"], "commitment": "regular", "place": "out", "search": true},
+  {"key": "tutoring", "causes": ["education", "children"], "commitment": "regular", "place": "out", "search": true},
+  {"key": "languageClasses", "causes": ["refugees", "education"], "commitment": "regular", "place": "out", "search": true},
+  {"key": "natureCleanup", "causes": ["nature"], "commitment": "once", "place": "out", "withKids": true, "search": true},
+  {"key": "treePlanting", "causes": ["nature"], "commitment": "once", "place": "out", "christmas": true, "withKids": true, "search": true},
+  {"key": "fosterPet", "causes": ["animals"], "commitment": "regular", "place": "home", "search": true},
+  {"key": "onlineVolunteering", "causes": ["education", "refugees"], "commitment": "regular", "place": "home"},
+  {"key": "skillsVolunteering", "causes": ["education", "health"], "commitment": "regular", "place": "home"}
+]

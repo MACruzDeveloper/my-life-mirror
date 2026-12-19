@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Voluntariado, fase 1)
+
+- **Cómo quieres ayudar:** las causas que te mueven y si prefieres ayudar con tiempo o con dinero, para ordenar la página. Privado, en la exportación y el borrado de datos; nunca a qué organizaciones perteneces. La política de privacidad lo explica.
+- **Ideas para ayudar** (18, con búsqueda en Maps y filtros; en Navidad, «Estas fiestas»), dónde encontrar voluntariados (con Worldpackers), antes de ayudar, cómo elegir una ONG y cómo donar.
+- Vídeo de una limpieza en un río, canción «Rain» y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar las migraciones `0052_voluntariado.sql` y `0053_voluntariado_videos.sql`.
+
 ### Añadido (RF-49: Familia, fase 2)
 
 - **Fechas importantes:** cumpleaños, aniversarios, días para recordar a alguien o el de una mascota (solo día y mes). La campana avisa una semana antes y el mismo día, cada año. Privadas, en la exportación y el borrado de datos; la política de privacidad lo explica.

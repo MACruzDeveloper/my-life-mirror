@@ -85,6 +85,10 @@ import type { ImportantDateRepository } from "#modules/family/domain/ImportantDa
 import { createAddImportantDate, createDeleteImportantDate, createListImportantDates } from "#modules/family/application/ImportantDates.js";
 import { InMemoryImportantDateRepository } from "#modules/family/infrastructure/InMemoryImportantDateRepository.js";
 import { SupabaseImportantDateRepository } from "#modules/family/infrastructure/SupabaseImportantDateRepository.js";
+import type { VolunteerProfileRepository } from "#modules/volunteering/domain/VolunteerProfile.js";
+import { createGetVolunteerProfile, createSaveVolunteerProfile } from "#modules/volunteering/application/VolunteerProfile.js";
+import { InMemoryVolunteerProfileRepository } from "#modules/volunteering/infrastructure/InMemoryVolunteerProfileRepository.js";
+import { SupabaseVolunteerProfileRepository } from "#modules/volunteering/infrastructure/SupabaseVolunteerProfileRepository.js";
 import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
@@ -281,6 +285,12 @@ function createImportantDateRepository(environment: Environment): ImportantDateR
   if (environment === "test") return new InMemoryImportantDateRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseImportantDateRepository(url, serviceRoleKey);
+}
+
+function createVolunteerProfileRepository(environment: Environment): VolunteerProfileRepository {
+  if (environment === "test") return new InMemoryVolunteerProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseVolunteerProfileRepository(url, serviceRoleKey);
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
@@ -526,6 +536,8 @@ export interface AppContext {
   listImportantDates: ReturnType<typeof createListImportantDates>;
   addImportantDate: ReturnType<typeof createAddImportantDate>;
   deleteImportantDate: ReturnType<typeof createDeleteImportantDate>;
+  getVolunteerProfile: ReturnType<typeof createGetVolunteerProfile>;
+  saveVolunteerProfile: ReturnType<typeof createSaveVolunteerProfile>;
   addFavorite: ReturnType<typeof createAddFavorite>;
   listFavorites: ReturnType<typeof createListFavorites>;
   setLastMet: ReturnType<typeof createSetLastMet>;
@@ -571,6 +583,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const relationshipProfileRepository = createRelationshipProfileRepository(environment);
   const familyProfileRepository = createFamilyProfileRepository(environment);
   const importantDateRepository = createImportantDateRepository(environment);
+  const volunteerProfileRepository = createVolunteerProfileRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -613,15 +626,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       relationshipProfileRepository,
       familyProfileRepository,
       importantDateRepository,
+      volunteerProfileRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -706,6 +720,8 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listImportantDates: createListImportantDates(importantDateRepository),
     addImportantDate: createAddImportantDate({ importantDateRepository, clock }),
     deleteImportantDate: createDeleteImportantDate(importantDateRepository),
+    getVolunteerProfile: createGetVolunteerProfile(volunteerProfileRepository),
+    saveVolunteerProfile: createSaveVolunteerProfile({ volunteerProfileRepository, clock }),
     addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listFavorites: createListFavorites(favoriteRepository),
     setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),

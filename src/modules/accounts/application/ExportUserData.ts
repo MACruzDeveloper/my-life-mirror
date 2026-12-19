@@ -14,6 +14,7 @@ import type { HobbyMarkRepository } from "#modules/hobbies/domain/HobbyMark.js";
 import type { RelationshipProfileRepository } from "#modules/relationship/domain/RelationshipProfile.js";
 import type { FamilyProfileRepository } from "#modules/family/domain/FamilyProfile.js";
 import type { ImportantDateRepository } from "#modules/family/domain/ImportantDate.js";
+import type { VolunteerProfileRepository } from "#modules/volunteering/domain/VolunteerProfile.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -55,6 +56,7 @@ export interface UserDataExport {
   relationship: { status: string; sinceYear?: number } | null;
   family: { children?: string; childAges: string[]; pets: string[] } | null;
   importantDates: { title: string; kind: string; month: number; day: number }[];
+  volunteering: { causes: string[]; way?: string } | null;
   learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
   finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
   /** RF-44: el diario de experiencias, de la más antigua a la más reciente. */
@@ -82,6 +84,7 @@ interface Dependencies {
   relationshipProfileRepository: RelationshipProfileRepository;
   familyProfileRepository: FamilyProfileRepository;
   importantDateRepository: ImportantDateRepository;
+  volunteerProfileRepository: VolunteerProfileRepository;
   clock: Clock;
 }
 
@@ -93,9 +96,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -116,6 +119,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       relationshipProfileRepository.findByUserId(user.id),
       familyProfileRepository.findByUserId(user.id),
       importantDateRepository.findByUserId(user.id),
+      volunteerProfileRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -172,6 +176,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       hobbyMarks: [...hobbyMarks].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map(({ hobbyKey, mark }) => ({ hobbyKey, mark })),
       relationship: relationship ? { status: relationship.status, ...(relationship.sinceYear !== undefined ? { sinceYear: relationship.sinceYear } : {}) } : null,
       importantDates: importantDates.map(({ title, kind, month, day }) => ({ title, kind, month, day })),
+      volunteering: volunteering ? { causes: [...volunteering.causes], ...(volunteering.way ? { way: volunteering.way } : {}) } : null,
       family: family ? { ...(family.children ? { children: family.children } : {}), childAges: [...family.childAges], pets: [...family.pets] } : null,
       learningGoals: [...learningGoals]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())

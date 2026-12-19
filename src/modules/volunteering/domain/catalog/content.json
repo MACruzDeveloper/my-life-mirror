@@ -1,0 +1,16 @@
+{
+  "beforeYouHelp": ["altruismo", "dignidad", "volunturismo"],
+  "platforms": [
+    {"key": "hacesfalta", "url": "https://www.hacesfalta.org/"},
+    {"key": "cuerpoEuropeo", "url": "https://youth.europa.eu/solidarity"},
+    {"key": "idealist", "url": "https://www.idealist.org/"},
+    {"key": "worldpackers", "url": "https://www.worldpackers.com/"}
+  ],
+  "choosing": ["transparencia", "cuentas", "causaConcreta", "pequenas"],
+  "checkers": [
+    {"key": "lealtad", "url": "https://www.fundacionlealtad.org/"},
+    {"key": "charityNavigator", "url": "https://www.charitynavigator.org/"},
+    {"key": "givewell", "url": "https://www.givewell.org/"}
+  ],
+  "donations": ["puntual", "socio", "apadrinar", "especie", "desgravar"]
+}

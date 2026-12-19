@@ -12,6 +12,7 @@ import { InMemoryHobbyMarkRepository } from "@modules/hobbies/infrastructure/InM
 import { InMemoryRelationshipProfileRepository } from "@modules/relationship/infrastructure/InMemoryRelationshipProfileRepository";
 import { InMemoryFamilyProfileRepository } from "@modules/family/infrastructure/InMemoryFamilyProfileRepository";
 import { InMemoryImportantDateRepository } from "@modules/family/infrastructure/InMemoryImportantDateRepository";
+import { InMemoryVolunteerProfileRepository } from "@modules/volunteering/infrastructure/InMemoryVolunteerProfileRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryExperienceRepository } from "@modules/assessments/infrastructure/InMemoryExperienceRepository";
@@ -67,6 +68,7 @@ async function setup() {
     relationshipProfileRepository: new InMemoryRelationshipProfileRepository(),
     familyProfileRepository: new InMemoryFamilyProfileRepository(),
     importantDateRepository: new InMemoryImportantDateRepository(),
+    volunteerProfileRepository: new InMemoryVolunteerProfileRepository(),
     experienceRepository: new InMemoryExperienceRepository(),
     auditRepository,
     registerUser: createRegisterUser(authProvider, updateProfile),

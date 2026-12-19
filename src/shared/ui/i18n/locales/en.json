@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1638,6 +1638,62 @@
             "texto": "Use these days to start something that excites you: a course, a hobby or a project."
           }
         }
+      },
+      "voluntariado": {
+        "today": {
+          "1": {
+            "titulo": "A bag for the clothes bank",
+            "texto": "Look in your wardrobe for warm clothes in good condition you no longer wear and get them ready to take."
+          },
+          "2": {
+            "titulo": "See what's nearby",
+            "texto": "Ten minutes on a volunteering search site: note down an opportunity that suits you."
+          },
+          "3": {
+            "titulo": "A letter for a care home",
+            "texto": "Write a few lines for an older person spending the holidays without visitors."
+          },
+          "4": {
+            "titulo": "A call to someone alone",
+            "texto": "An older person in your family or neighbourhood: a short call keeps them company too."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Give blood",
+            "texto": "A little while on Saturday morning. Check the requirements and the nearest point first."
+          },
+          "2": {
+            "titulo": "Walk shelter dogs",
+            "texto": "Ask whether they have a volunteer introduction this weekend."
+          },
+          "3": {
+            "titulo": "An outdoor clean-up",
+            "texto": "Find a beach, river or hillside clean-up day and go with someone."
+          },
+          "4": {
+            "titulo": "To the food bank",
+            "texto": "Fill a bag with pulses, oil and tins and take it to a collection point."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A volunteer work camp",
+            "texto": "One or two weeks on a nature or heritage project, with accommodation and new people."
+          },
+          "2": {
+            "titulo": "Travel and help",
+            "texto": "A few hours of help a day in return for accommodation, on a project you like. Read each offer carefully."
+          },
+          "3": {
+            "titulo": "Plant trees",
+            "texto": "Look for an open tree planting near where you spend your holidays."
+          },
+          "4": {
+            "titulo": "Something regular for when you're back",
+            "texto": "Use these days to choose a cause and sign up for something regular when you return."
+          }
+        }
       }
     }
   },
@@ -1723,6 +1779,10 @@
       "pareja": {
         "place": "E.g.: The park where we walk",
         "plan": "E.g.: Screen-free dinner on Fridays"
+      },
+      "voluntariado": {
+        "place": "E.g.: The local animal shelter",
+        "plan": "E.g.: Saturday dog walks"
       }
     }
   },
@@ -1911,7 +1971,8 @@
       "formacion": "You don't need to know everything: just learn something every day.",
       "deporte": "You don't have to be fast or strong: you just have to start.",
       "aventura": "You don't have to go far: just do something for the first time.",
-      "pareja": "Love is looked after in small things too: some time, a question, a gesture."
+      "pareja": "Love is looked after in small things too: some time, a question, a gesture.",
+      "voluntariado": "You help for others, not to be seen."
     }
   },
   "cancion": {
@@ -3639,6 +3700,247 @@
       "sexologia": {
         "titulo": "When to see someone",
         "texto": "If something worries you or causes you distress (pain, lack of desire for a long time, recurring difficulties), a sex therapist or your health centre can help."
+      }
+    }
+  },
+  "voluntariado": {
+    "situacion": {
+      "titulo": "How you'd like to help",
+      "intro": "Two questions so the ideas below start with what matters to you. Both are optional and you can change them whenever you like.",
+      "causasPregunta": "Which causes move you? You can pick several",
+      "causas": {
+        "elderly": "Older people",
+        "children": "Children",
+        "animals": "Animals",
+        "nature": "Nature",
+        "homeless": "People experiencing homelessness",
+        "health": "Health and hospitals",
+        "refugees": "Migrants and refugees",
+        "education": "Education"
+      },
+      "formaPregunta": "How do you prefer to help?",
+      "formas": {
+        "time": "With my time",
+        "money": "With money",
+        "both": "Both"
+      },
+      "error": "It couldn't be saved. Please try again.",
+      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask which organisations you belong or donate to."
+    },
+    "antesTitulo": "Before you help",
+    "antesIntro": "Three things worth keeping in mind.",
+    "antes": {
+      "altruismo": {
+        "titulo": "For others, not to be seen",
+        "texto": "Volunteering comes from your own conscience, not from wanting to show off or be the centre of attention. What you do is worth just as much if nobody ever knows."
+      },
+      "dignidad": {
+        "titulo": "Ask before taking a photo",
+        "texto": "The people you help aren't a backdrop. If you want a photo, ask them first; and if it isn't needed, better without."
+      },
+      "volunturismo": {
+        "titulo": "Beware of “voluntourism”",
+        "texto": "A few days in an orphanage abroad can hurt the children, who grow attached and then lose someone again: UNICEF advises against it. If helping abroad appeals to you, look for projects that need your skills or your time for months."
+      }
+    },
+    "ideas": {
+      "titulo": "Ideas to help",
+      "intro": "Things you can really do, close to home. The ones for the causes that move you come first.",
+      "navidadAviso": "At Christmas, soup kitchens and charity dinners usually have all the volunteers they need weeks in advance. These holidays, better pick something marked “These holidays”; and in January, when hardly anyone offers, sign up for something regular.",
+      "filtros": {
+        "etiqueta": "Filter the ideas",
+        "todas": "All",
+        "navidad": "These holidays",
+        "unaVez": "Once",
+        "regular": "Regularly",
+        "conPeques": "With kids",
+        "desdeCasa": "From home"
+      },
+      "compromiso": {
+        "once": "Once",
+        "regular": "Regularly"
+      },
+      "lugar": {
+        "home": "From home",
+        "out": "Out and about"
+      },
+      "conPeques": "With kids",
+      "buscar": "Search near you",
+      "verMas": "See all {{total}}",
+      "verMenos": "See fewer",
+      "ninguna": "No ideas with this filter.",
+      "lista": {
+        "bloodDonation": {
+          "nombre": "Give blood",
+          "texto": "Reserves drop at Christmas and in summer. Just go to a donation point with your ID; check the requirements on your blood service's website first.",
+          "buscar": "blood donation"
+        },
+        "foodBank": {
+          "nombre": "Food for the food bank",
+          "texto": "Pulses, oil, tins or milk that won't expire soon. Many supermarkets have a collection point, and your local food bank looks for volunteers for its drives.",
+          "buscar": "food bank"
+        },
+        "shelterWalks": {
+          "nombre": "Walk dogs from a shelter",
+          "texto": "Many shelters take weekend volunteers after a short introduction. For the dogs, that walk is the best moment of the week.",
+          "buscar": "animal shelter"
+        },
+        "lettersToElderly": {
+          "nombre": "Letters for a care home",
+          "texto": "Write (or draw, if you're with kids) a letter for older people spending the holidays without visitors. Call a nearby care home first and ask if they can hand them out."
+        },
+        "toyDrive": {
+          "nombre": "A toy drive",
+          "texto": "New toys or toys in good condition, with all their pieces. Look for your council's campaign or a charity near you.",
+          "buscar": "toy drive"
+        },
+        "warmClothes": {
+          "nombre": "Warm clothes",
+          "texto": "Coats, blankets, socks and new underwear are what's most needed in winter. Take them to a charity clothes bank or a shelter.",
+          "buscar": "clothes bank charity"
+        },
+        "lonelyNeighbour": {
+          "nombre": "Someone spending the holidays alone",
+          "texto": "An older neighbour, a colleague far from their family: inviting them for a coffee or bringing them a plate of what you cook is helping too."
+        },
+        "januarySignUp": {
+          "nombre": "Sign up now for January",
+          "texto": "After the holidays hardly anyone offers, and that's when help is needed most. Write to an organisation now and start in January with their welcome session."
+        },
+        "soupKitchen": {
+          "nombre": "A soup kitchen",
+          "texto": "Serving meals, washing up, sorting the store room. They usually ask for a fixed weekly shift, and at Christmas they're usually full.",
+          "buscar": "soup kitchen"
+        },
+        "elderlyCompanion": {
+          "nombre": "Keep an older person company",
+          "texto": "Programmes that pair a volunteer with an older person who lives alone: a visit or a walk once a week. There's training first.",
+          "buscar": "befriending volunteer older people"
+        },
+        "hospitalVolunteer": {
+          "nombre": "Volunteer at a hospital",
+          "texto": "Reading, playing with children in hospital or keeping company with people who have no visitors. Run by associations, with training first.",
+          "buscar": "hospital volunteering"
+        },
+        "tutoring": {
+          "nombre": "Homework help",
+          "texto": "One or two afternoons a week, helping with homework children who have nobody at home who can.",
+          "buscar": "volunteer tutoring"
+        },
+        "languageClasses": {
+          "nombre": "Language classes for newcomers",
+          "texto": "Speaking the language is one of the things that helps most to find work and feel at home. You don't need to be a teacher: materials are usually provided.",
+          "buscar": "volunteer language classes for refugees"
+        },
+        "natureCleanup": {
+          "nombre": "Clean up a beach, a river or a hillside",
+          "texto": "There are clean-up days almost every month: gloves, bags and a few hours outdoors. Kids can come too.",
+          "buscar": "beach and river clean-up volunteering"
+        },
+        "treePlanting": {
+          "nombre": "Plant trees",
+          "texto": "Autumn and winter are planting season. Councils and associations organise open plantings, many with activities for kids.",
+          "buscar": "tree planting volunteering"
+        },
+        "fosterPet": {
+          "nombre": "Foster an animal",
+          "texto": "Look after a dog or a cat at home until it's adopted. The shelter usually pays for the vet and the food.",
+          "buscar": "animal shelter foster"
+        },
+        "onlineVolunteering": {
+          "nombre": "Online volunteering",
+          "texto": "Translating, proofreading, teaching or mentoring by video call. For people with little time or who can't travel."
+        },
+        "skillsVolunteering": {
+          "nombre": "Your skills, for a cause",
+          "texto": "Accounting, design, IT, law, healthcare… Many small organisations need exactly what you know how to do."
+        }
+      }
+    },
+    "donde": {
+      "titulo": "Where to find volunteering",
+      "intro": "Search sites with thousands of opportunities, by city, cause and time.",
+      "abrir": "Open {{nombre}}",
+      "lista": {
+        "hacesfalta": {
+          "nombre": "Hacesfalta.org",
+          "texto": "Spain's largest volunteering search site, with in-person and online opportunities."
+        },
+        "cuerpoEuropeo": {
+          "nombre": "European Solidarity Corps",
+          "texto": "From the European Union, for people aged 18 to 30: projects in other countries, with travel and accommodation covered."
+        },
+        "idealist": {
+          "nombre": "Idealist",
+          "texto": "Volunteering worldwide, mostly in the United States and in English (VolunteerMatch is now part of it)."
+        },
+        "worldpackers": {
+          "nombre": "Worldpackers",
+          "texto": "Exchange: a few hours of help a day at a hostel, a farm or a social project, in return for accommodation. A great way to travel, but it has a yearly fee and not everything is social volunteering: read each offer carefully."
+        }
+      }
+    },
+    "ong": {
+      "titulo": "How to choose a charity",
+      "intro": "We don't recommend any: we tell you what to look for so you choose the one that fits you. There are big, well-known ones, such as the Red Cross, food banks or Caritas, and thousands of small ones with a specific project.",
+      "lista": {
+        "transparencia": {
+          "titulo": "It tells you what it does",
+          "texto": "Specific projects, with places, figures and results; not just photos and slogans."
+        },
+        "cuentas": {
+          "titulo": "It publishes its accounts",
+          "texto": "How much it raises, from where, and how much reaches the projects compared with management and advertising."
+        },
+        "causaConcreta": {
+          "titulo": "A cause you understand",
+          "texto": "It's easier to keep giving or going when you know who you're helping and how."
+        },
+        "pequenas": {
+          "titulo": "Small ones count too",
+          "texto": "A small charity, like one of dentists treating children in remote villages, sometimes reaches where the big ones don't. Ask them to tell you about the project."
+        }
+      },
+      "comprobar": "Where to check",
+      "verificadores": {
+        "lealtad": {
+          "nombre": "Fundación Lealtad",
+          "texto": "Reviews the transparency of Spanish charities."
+        },
+        "charityNavigator": {
+          "nombre": "Charity Navigator",
+          "texto": "Rates organisations in the United States."
+        },
+        "givewell": {
+          "nombre": "GiveWell",
+          "texto": "Researches which organisations do the most with each euro or dollar."
+        }
+      }
+    },
+    "donar": {
+      "titulo": "Giving",
+      "intro": "If you'd rather help with money or things, these are the most common ways.",
+      "lista": {
+        "puntual": {
+          "titulo": "A one-off donation",
+          "texto": "For an emergency or a specific campaign, with no commitment."
+        },
+        "socio": {
+          "titulo": "Become a member",
+          "texto": "A small monthly amount helps more than a big one now and then: it lets them plan. You can cancel whenever you like."
+        },
+        "apadrinar": {
+          "titulo": "Sponsorship",
+          "texto": "Nowadays almost every organisation sponsors the whole community (school, water, health) rather than a single child, even if they write to you about one. Ask how it works first."
+        },
+        "especie": {
+          "titulo": "Give things",
+          "texto": "Clothes, furniture, books or a computer you no longer use. Ask what they need first: not everything is useful."
+        },
+        "desgravar": {
+          "titulo": "In Spain, it's tax-deductible",
+          "texto": "Of what you give to entities covered by the patronage law, the first €250 a year are 80% deductible in your income tax; the rest, 40% (45% if you've given to the same one for two years). Keep the donation certificate."
+        }
       }
     }
   }
