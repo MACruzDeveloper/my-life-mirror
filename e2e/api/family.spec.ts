@@ -12,6 +12,7 @@ test("Familia: hijos de 4 a 12 y perro siguen tras recargar; la sala de escape m
   let saved = isSaved('"children":"yes"');
   await family.getByRole("button", { name: "Sí" }).click();
   expect((await saved).ok()).toBe(true);
+  await expect(family.getByRole("status")).toContainText("Los planes con peques van primero");
   saved = isSaved('"child"');
   await family.getByRole("button", { name: "De 4 a 12" }).click();
   expect((await saved).ok()).toBe(true);

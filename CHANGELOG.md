@@ -5,6 +5,18 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Cambiado (RF-49: las preguntas de las páginas responden)
+
+- Al responder «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» (Voluntariado) o «Tu punto de partida» (Deporte), la página dice qué ha cambiado y lleva al bloque, que se resalta un momento. Las ideas y planes que suben por la respuesta llevan «Para ti».
+
+### Añadido (RF-49: Voluntariado, fase 2)
+
+- **Tu huella:** 18 hábitos sostenibles en cinco áreas, cada uno «Ya lo hago» o «Quiero empezar», sin puntuación.
+- **Tu casa y tu coche:** la letra del certificado energético y la etiqueta ambiental, cada una con su consejo y enlaces oficiales (IDAE, DGT).
+- **Lo que te puede afectar:** la directiva europea de edificios, las zonas de bajas emisiones y la devolución de envases, revisado a mano en diciembre de 2026.
+- Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0054_voluntariado_huella.sql`.
+
 ### Añadido (RF-49: Voluntariado, fase 1)
 
 - **Cómo quieres ayudar:** las causas que te mueven y si prefieres ayudar con tiempo o con dinero, para ordenar la página. Privado, en la exportación y el borrado de datos; nunca a qué organizaciones perteneces. La política de privacidad lo explica.

@@ -16,9 +16,9 @@ const DEFAULTS: SportAnswers = { current: "none", daysPerWeek: 2, company: "any"
 /**
  * "Tu punto de partida": cuatro preguntas cerradas. Sin respuestas, el formulario
  * se ve abierto; con ellas, un resumen y "Cambiar". Son preferencias, nunca
- * preguntas de salud.
+ * preguntas de salud. `onSaved`, al guardar: la sección dice qué ha cambiado.
  */
-export function StartingPoint({ saved }: { saved: SportAnswers | null }) {
+export function StartingPoint({ saved, onSaved }: { saved: SportAnswers | null; onSaved: () => void }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(saved === null);
   if (saved && !editing) {
@@ -39,10 +39,10 @@ export function StartingPoint({ saved }: { saved: SportAnswers | null }) {
       </Box>
     );
   }
-  return <StartingPointForm initial={saved ?? DEFAULTS} canCancel={saved !== null} onDone={() => setEditing(false)} />;
+  return <StartingPointForm initial={saved ?? DEFAULTS} canCancel={saved !== null} onDone={() => setEditing(false)} onSaved={onSaved} />;
 }
 
-function StartingPointForm({ initial, canCancel, onDone }: { initial: SportAnswers; canCancel: boolean; onDone: () => void }) {
+function StartingPointForm({ initial, canCancel, onDone, onSaved }: { initial: SportAnswers; canCancel: boolean; onDone: () => void; onSaved: () => void }) {
   const { t } = useTranslation();
   const save = useSaveSportProfile();
   const [answers, setAnswers] = useState<SportAnswers>(initial);
@@ -61,7 +61,10 @@ function StartingPointForm({ initial, canCancel, onDone }: { initial: SportAnswe
     const ok = await save(answers);
     setSending(false);
     setFailed(!ok);
-    if (ok) onDone();
+    if (ok) {
+      onSaved();
+      onDone();
+    }
   }
 
   return (

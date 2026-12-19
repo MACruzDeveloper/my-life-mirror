@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { InfoCard, InfoCardList } from "@modules/categories/ui/landing/InfoCards";
 import { type ExternalLink as ExternalSite, VOLUNTEERING_CONTENT } from "@modules/volunteering/domain/volunteeringContent";
+import { CHOOSING_CHARITY_ANCHOR } from "./volunteeringAnchors";
 
 /** Un sitio de fuera, en otra pestaña. */
 function ExternalLink({ site, label }: { site: ExternalSite; label: string }) {
@@ -60,7 +61,7 @@ export function WhereToLookSection() {
 export function ChoosingCharitySection() {
   const { t } = useTranslation();
   return (
-    <LandingSection icon={FactCheckOutlinedIcon} title={t("voluntariado.ong.titulo")} intro={t("voluntariado.ong.intro")}>
+    <LandingSection id={CHOOSING_CHARITY_ANCHOR} icon={FactCheckOutlinedIcon} title={t("voluntariado.ong.titulo")} intro={t("voluntariado.ong.intro")}>
       <InfoCardList>
         {VOLUNTEERING_CONTENT.choosing.map((key) => (
           <InfoCard key={key} title={t(`voluntariado.ong.lista.${key}.titulo`)}>

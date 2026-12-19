@@ -1,0 +1,20 @@
+[
+  {"key": "separateWaste", "area": "waste"},
+  {"key": "lessPlastic", "area": "waste"},
+  {"key": "repairFirst", "area": "waste"},
+  {"key": "secondHand", "area": "waste"},
+  {"key": "walkOrBike", "area": "transport"},
+  {"key": "publicTransport", "area": "transport"},
+  {"key": "shareCar", "area": "transport"},
+  {"key": "fewerFlights", "area": "transport"},
+  {"key": "heatingTemperature", "area": "energy"},
+  {"key": "ledAndStandby", "area": "energy"},
+  {"key": "solarPanels", "area": "energy"},
+  {"key": "renewableTariff", "area": "energy"},
+  {"key": "localSeasonal", "area": "food"},
+  {"key": "noFoodWaste", "area": "food"},
+  {"key": "moreVegetables", "area": "food"},
+  {"key": "shortShowers", "area": "water"},
+  {"key": "fullLoads", "area": "water"},
+  {"key": "tapWater", "area": "water"}
+]

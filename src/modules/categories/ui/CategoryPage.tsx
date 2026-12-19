@@ -37,6 +37,8 @@ import { useVolunteerChoice } from "@modules/volunteering/ui/volunteeringQueries
 import { VolunteerSection } from "@modules/volunteering/ui/VolunteerSection";
 import { HelpIdeasSection } from "@modules/volunteering/ui/HelpIdeasSection";
 import { BeforeYouHelpSection, ChoosingCharitySection, DonateSection, WhereToLookSection } from "@modules/volunteering/ui/VolunteeringBlocks";
+import { useFootprint } from "@modules/volunteering/ui/footprintQueries";
+import { AffectsYouSection, FootprintSection, HomeAndCarSection } from "@modules/volunteering/ui/FootprintSections";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -119,6 +121,7 @@ export function CategoryPage() {
   const relationship = useRelationshipChoice(key === "pareja");
   const family = useFamilyChoice(key === "familia");
   const volunteering = useVolunteerChoice(key === "voluntariado");
+  const footprint = useFootprint(key === "voluntariado");
 
   if (labels.isPending) {
     return (
@@ -255,6 +258,10 @@ export function CategoryPage() {
         <BeforeYouHelpSection />
         {volunteering.choice?.way !== "money" && <ChoosingCharitySection />}
         {volunteering.choice?.way !== "money" && <DonateSection />}
+        {/* Fase 2: la sostenibilidad, centrada en lo que hace cada persona (decisión del autor, 19 dic.). */}
+        <FootprintSection footprint={footprint.footprint} onSave={footprint.save} />
+        <HomeAndCarSection footprint={footprint.footprint} onSave={footprint.save} />
+        <AffectsYouSection />
       </>
     )}
     {key === "vidaSocial" && (

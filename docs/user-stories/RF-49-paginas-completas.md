@@ -19,6 +19,7 @@ Una página está "completa" cuando está en `completePages.ts`, y necesita sus 
 - **Vídeos y podcasts:** tres de cada por idioma, curados por el autor (migraciones con su lista).
 - **Lo que te ayuda y lo que te cuesta**, con **tus sitios y planes favoritos** de esa categoría.
 - **De la comunidad**, salvo en las sensibles y en Pareja.
+- **Las preguntas de una página responden** (decisión del autor, 19 dic.): al guardar «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» o «Tu punto de partida» (Deporte), una línea bajo la pregunta dice qué ha cambiado más abajo y un enlace lleva allí; el bloque se resalta un momento con el color de acento (sin animación con «reducir movimiento»). Lo que sube por la respuesta lleva «Para ti», y la introducción del bloque dice qué va primero. Componentes comunes: `ChoiceFeedback`, `ForYouTag` y `revealSection` en `categories/ui/landing/`. Una pregunta nueva en una página usa lo mismo.
 - **Administración → Páginas (ADM-05):** en cualquier página se puede cambiar el vídeo por otro o por una imagen, la frase en cada idioma y la canción. Los archivos van a Supabase Storage, en el depósito público `landing`.
 
 **Favoritos** (tabla `favorites`, migraciones 0036 y 0038): cada uno es de una página (`category_key`). Los sitios y planes van en todas; las personas, solo en Vida social; las prácticas, solo en Espiritualidad. Guardan lo mínimo, son privados, nunca van a la IA y están en la exportación y en el borrado. **En una categoría sensible solo se guarda con ella activa**, que es lo que pide el consentimiento: lo comprueba el servidor (409) y la página invita a activarla. Borrar se puede siempre.
@@ -118,7 +119,7 @@ Clave `familia`, no sensible. Familia es muy amplia (padres, abuelos, hijos, her
 
 ## Voluntariado
 
-Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer cada persona, no en normas ni en política (decisión del autor, 19 dic.). Fase 1 hecha el 19 dic.; la fase 2 será «Tu huella» (hábitos sostenibles, la casa y el coche) y una ficha revisada a mano de lo que puede afectar, sin noticias en directo.
+Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer cada persona, no en normas ni en política (decisión del autor, 19 dic.). Fases 1 y 2 hechas el 19 dic.
 
 - **Cómo quieres ayudar** (módulo `volunteering`, tabla `volunteer_profiles`, `/api/agenda/volunteering`): las causas que te mueven (mayores, infancia, animales, naturaleza, personas sin hogar, salud, personas migrantes y refugiadas, educación) y si prefieres ayudar con tiempo, con dinero o con las dos cosas. **Nunca el nombre de una ONG:** pertenecer a una puede revelar creencias o ideas políticas. Privado, fuera de la IA, en la exportación y el borrado. Con dinero, «Cómo elegir una ONG» y «Donar» suben antes que las ideas.
 - **Ideas para ayudar** (`volunteering/domain/catalog/helpIdeas.json`): 18 cosas que se pueden hacer de verdad, con su búsqueda en Maps. Primero las de las causas marcadas; nunca se esconde ninguna. Filtros: una vez, con regularidad, con peques, desde casa y, del 15 de noviembre al 6 de enero, «Estas fiestas», con el aviso de que en Navidad los comedores sociales suelen estar completos (el caso que motivó el bloque: buscar algo solidario para Nochebuena y no encontrar nada).
@@ -126,6 +127,9 @@ Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer c
 - **Antes de ayudar:** el altruismo (por los demás, no para que te vean; decisión del autor), pedir permiso antes de una foto y el «volunturismo» en orfanatos.
 - **Cómo elegir una ONG:** sin recomendar ninguna; qué mirar y dónde comprobarlo (Fundación Lealtad, Charity Navigator, GiveWell). Solo nombra, como ejemplos, organizaciones muy transversales; ninguna polarizada.
 - **Donar:** puntual, socio, apadrinar (hoy, casi siempre a la comunidad), cosas y lo que se desgrava en España (80 % de los primeros 250 €, 40 % del resto, 45 % con dos años donando a la misma; comprobado el 19 dic. de 2026).
+- **Tu huella** (fase 2; tabla `footprints`, `/api/agenda/footprint`): 18 hábitos (`volunteering/domain/catalog/habits.json`) en cinco áreas (residuos, transporte, energía en casa, comida, agua), cada uno «Ya lo hago» o «Quiero empezar». **Sin puntuación ni comparaciones** (decisión del autor): solo cuántos de cada. Privado, fuera de la IA, en la exportación y el borrado.
+- **Tu casa y tu coche** (fase 2): la letra del certificado energético (A–G o «No lo sé») con un consejo según la letra y las ayudas del IDAE; la etiqueta de la DGT (0, ECO, C, B, sin etiqueta, «No lo sé», «No tengo coche») con lo que significa, la consulta de la DGT y una búsqueda de la zona de bajas emisiones de cada ciudad. Nunca la matrícula ni la dirección; las reglas de cada ciudad no se guardan (cambian cada año).
+- **Lo que te puede afectar** (fase 2): la directiva europea de edificios (no obliga a cada vivienda a una letra ni a reformarse en 2030; obliga a cada país a bajar el consumo medio de sus viviendas), las zonas de bajas emisiones y la devolución de envases. **Revisado a mano** (dic. 2026), con su fuente oficial: sin noticias en directo, que traerían titulares y política sin revisar (decisión del autor).
 - Frase: «Se ayuda por los demás, no para que te vean.» Vídeo: voluntarios limpiando la orilla de un río (Mixkit 33076), en bucle y sin sonido. Canción: «Rain» (FreePD, CC0).
 - Inspiración (migración 0053): 3 vídeos y 3 podcasts por idioma sobre altruismo, empezar a ayudar y las personas sin hogar. Ninguno patrocinado (se descartó uno con patrocinador).
 - Contenido como datos: `volunteering/domain/catalog/content.json`; textos en `voluntariado.*`.
@@ -204,3 +208,9 @@ Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer c
 24. Given la página de Voluntariado
     When se marcan «Animales» y «Con dinero» y se recarga
     Then siguen marcados, la primera idea es «Pasear perros de una protectora» y «Cómo elegir una ONG» va antes que las ideas
+25. Given la página de Voluntariado
+    When se marca «Ya lo hago» en «Usar el transporte público», la letra G y la etiqueta B, y se recarga
+    Then siguen marcadas, pone «Ya haces 1» y salen los consejos de la casa y del coche
+26. Given la página de Voluntariado
+    When se marca la causa «Animales»
+    Then bajo la pregunta pone «Guardado. Las ideas para ayudar empiezan ahora por Animales.», «Ver las ideas» lleva al bloque y sus tarjetas de animales llevan «Para ti»

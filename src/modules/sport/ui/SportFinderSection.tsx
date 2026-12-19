@@ -8,6 +8,7 @@ import SportsGymnasticsIcon from "@mui/icons-material/SportsGymnastics";
 import { useTranslation } from "react-i18next";
 import { useProfile } from "@modules/accounts/ui/queries";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
+import { type ChoiceEffect, ChoiceFeedback } from "@modules/categories/ui/landing/ChoiceFeedback";
 import { type Sport, ageOn, rankSports } from "@modules/sport/domain/sportRanking";
 import { SportIcon } from "./sportIcons";
 import { useSportProfile } from "./sportQueries";
@@ -20,6 +21,9 @@ type Filter = (typeof FILTERS)[number];
 const FIRST_SHOWN = 6;
 /** Los primeros, cuando hay respuestas y ningún filtro, llevan "Encaja con lo que buscas". */
 const BEST_FITS = 3;
+
+/** La lista de deportes, a la que lleva la respuesta al punto de partida. */
+const SPORTS_ANCHOR = "deporte-lista";
 
 function matches(sport: Sport, filter: Filter): boolean {
   if (filter === "todos") return true;
@@ -40,6 +44,8 @@ export function SportFinderSection() {
   const birthDate = useProfile().data?.birthDate;
   const [filter, setFilter] = useState<Filter>("todos");
   const [showAll, setShowAll] = useState(false);
+  // Al guardar el punto de partida, decir que los deportes se han ordenado y llevar a ellos.
+  const [effect, setEffect] = useState<ChoiceEffect | null>(null);
   const answers = sportProfile.data ?? undefined;
   const ranked = rankSports({ profile: answers, age: ageOn(birthDate, new Date()) }).filter((sport) => matches(sport, filter));
   const shown = showAll ? ranked : ranked.slice(0, FIRST_SHOWN);
@@ -48,7 +54,8 @@ export function SportFinderSection() {
   return (
     <LandingSection icon={SportsGymnasticsIcon} title={t("deporte.titulo")} intro={t("deporte.intro")}>
       <Box sx={{ border: 1, borderColor: "divider", bgcolor: "background.paper", p: 2.5, mb: 2 }}>
-        {sportProfile.isPending ? <Skeleton variant="rectangular" height={48} /> : <StartingPoint key={String(sportProfile.data === null)} saved={sportProfile.data ?? null} />}
+        {sportProfile.isPending ? <Skeleton variant="rectangular" height={48} /> : <StartingPoint key={String(sportProfile.data === null)} saved={sportProfile.data ?? null} onSaved={() => setEffect({ message: t("deporte.partida.respuesta"), target: SPORTS_ANCHOR, linkLabel: t("deporte.partida.verDeportes") })} />}
+        {effect && <ChoiceFeedback failed={false} errorText="" effect={effect} />}
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         {t("deporte.aviso")}
@@ -75,7 +82,7 @@ export function SportFinderSection() {
           {t("deporte.ninguno")}
         </Typography>
       ) : (
-        <Box component="ul" aria-label={t("deporte.titulo")} sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
+        <Box component="ul" id={SPORTS_ANCHOR} aria-label={t("deporte.titulo")} sx={{ scrollMarginTop: 160, listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
           {shown.map((sport, index) => (
             <SportCard key={sport.key} sport={sport} bestFit={highlight && index < BEST_FITS} />
           ))}

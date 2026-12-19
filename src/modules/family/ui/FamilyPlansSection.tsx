@@ -11,6 +11,7 @@ import { Link as RouterLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { MapsLink } from "@modules/categories/ui/landing/InfoCards";
+import { ForYouTag } from "@modules/categories/ui/landing/ChoiceFeedback";
 import { ADVENTURE_ACTIVITIES } from "@modules/adventure/domain/AdventureActivity";
 import { AdventureWishCard } from "@modules/adventure/ui/AdventureWishCard";
 import { HOBBIES } from "@modules/hobbies/domain/Hobby";
@@ -21,6 +22,7 @@ import { useHobbyMarks, useSetHobbyMark } from "@modules/hobbies/ui/hobbyQueries
 import type { ChildrenAnswer } from "@modules/family/domain/FamilyProfile";
 import { type FamilyPlanCard, familyPlansFor } from "@modules/family/domain/familyPlans";
 import { familyPlanIcon } from "./familyPlanIcons";
+import { FAMILY_PLANS_ANCHOR } from "./familyAnchors";
 
 const FILTERS = ["todos", "conPeques", "entreAdultos", "enCasa", "fuera", "aDistancia"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -54,6 +56,9 @@ export function FamilyPlansSection({ childrenAnswer }: { childrenAnswer: Childre
   const filtered = familyPlansFor(childrenAnswer).filter((plan) => matches(plan, filter));
   const shown = showAll ? filtered : filtered.slice(0, firstShown);
   const markOf = (key: string) => marks.find((saved) => saved.hobbyKey === key)?.mark;
+  // Lo que sube por la respuesta lleva "Para ti", y la introducción dice qué va primero.
+  const forYou: FamilyPlanCard["audience"] | undefined = childrenAnswer === "yes" ? "kids" : childrenAnswer === "no" ? "adults" : undefined;
+  const intro = forYou ? `${t("familia.planes.intro")} ${t(forYou === "kids" ? "familia.planes.ordenConPeques" : "familia.planes.ordenAdultos")}` : t("familia.planes.intro");
 
   function card(plan: FamilyPlanCard) {
     if (plan.source === "adventure") {
@@ -81,11 +86,11 @@ export function FamilyPlansSection({ childrenAnswer }: { childrenAnswer: Childre
       );
     }
     const Icon = familyPlanIcon(plan.key);
-    return <OwnPlanCard key={plan.key} plan={plan} icon={<Icon color="secondary" aria-hidden />} />;
+    return <OwnPlanCard key={plan.key} plan={plan} icon={<Icon color="secondary" aria-hidden />} forYou={forYou !== undefined && plan.audience === forYou} />;
   }
 
   return (
-    <LandingSection icon={EventNoteOutlinedIcon} title={t("familia.planes.titulo")} intro={t("familia.planes.intro")}>
+    <LandingSection id={FAMILY_PLANS_ANCHOR} icon={EventNoteOutlinedIcon} title={t("familia.planes.titulo")} intro={intro}>
       <Box role="group" aria-label={t("familia.planes.filtros.etiqueta")} sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
         {FILTERS.map((option) => (
           <Chip key={option} label={t(`familia.planes.filtros.${option}`)} color={filter === option ? "secondary" : "default"} variant={filter === option ? "filled" : "outlined"} aria-pressed={filter === option} onClick={() => setFilter(option)} />
@@ -109,11 +114,11 @@ export function FamilyPlansSection({ childrenAnswer }: { childrenAnswer: Childre
   );
 }
 
-function OwnPlanCard({ plan, icon }: { plan: FamilyPlanCard; icon: ReactNode }) {
+function OwnPlanCard({ plan, icon, forYou }: { plan: FamilyPlanCard; icon: ReactNode; forYou: boolean }) {
   const { t } = useTranslation();
   const name = t(`familia.planes.lista.${plan.key}.nombre`);
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: forYou ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
         {icon}
         <Box>
@@ -123,6 +128,11 @@ function OwnPlanCard({ plan, icon }: { plan: FamilyPlanCard; icon: ReactNode }) 
           <Typography variant="caption" color="text.secondary">
             {t(`familia.planes.audiencia.${plan.audience}`)} · {t(`familia.planes.lugar.${plan.place}`)}
           </Typography>
+          {forYou && (
+            <Box>
+              <ForYouTag />
+            </Box>
+          )}
         </Box>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ flexGrow: 1 }}>

@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1085,7 +1085,9 @@
     "verTodasExperiencias": "See all ({{count}})",
     "verMenos": "See less",
     "avisoMarcasTitulo": "Disclaimer",
-    "avisoMarcas": "The header image is AI-generated and used for illustrative purposes only in a non-profit academic project. Any colours or designs that may resemble real brands imply no affiliation with or endorsement by them."
+    "avisoMarcas": "The header image is AI-generated and used for illustrative purposes only in a non-profit academic project. Any colours or designs that may resemble real brands imply no affiliation with or endorsement by them.",
+    "guardado": "Saved.",
+    "paraTi": "For you"
   },
   "hitos": {
     "titulo": {
@@ -2436,7 +2438,9 @@
       "cancelar": "Cancel",
       "resumen": "{{actual}} · {{dias}} days a week · {{compania}} · {{intensidad}}",
       "error": "It couldn't be saved. Please try again.",
-      "privado": "Only you can see this and it's only used to order the list: it isn't sent to the AI or shared."
+      "privado": "Only you can see this and it's only used to order the list: it isn't sent to the AI or shared.",
+      "respuesta": "The sports that fit best come first, marked “Fits what you're looking for”.",
+      "verDeportes": "See the sports"
     },
     "aviso": "If you have pain, an injury or haven't moved much in a long time, check with a health professional first.",
     "filtros": {
@@ -2927,7 +2931,16 @@
         "other": "Other"
       },
       "error": "It couldn't be saved. Please try again.",
-      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask for names, birth dates or what your family looks like."
+      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask for names, birth dates or what your family looks like.",
+      "respuesta": {
+        "yes": "Plans with kids come first, and the ideas for each moment are things to do with them.",
+        "no": "Plans for adults come first, and the ideas for each moment are for adults.",
+        "undisclosed": "You'll see all the plans and all the ideas, in no particular order.",
+        "mascotasSube": "The pets section moves up, right after the plans.",
+        "mascotasBaja": "The pets section goes back to the end of the page.",
+        "verPlanes": "See the plans",
+        "verMascotas": "See the pets section"
+      }
     },
     "formasTitulo": "Families come in many shapes",
     "formasIntro": "There's no right way to be a family. Some ideas depending on what yours is like.",
@@ -3090,7 +3103,9 @@
           "nombre": "A day with siblings or cousins",
           "texto": "Just you, like when you were little."
         }
-      }
+      },
+      "ordenConPeques": "Those with kids come first.",
+      "ordenAdultos": "Those for adults come first."
     },
     "mascotasTitulo": "Pets are family too",
     "mascotasIntro": "For those who live with one and for those thinking of adopting.",
@@ -3418,7 +3433,15 @@
       "sinGuardar": "Activate Relationship to save your situation. Meanwhile, the page still shows you its content.",
       "guardada": "Saved.",
       "error": "Couldn't save. Please try again.",
-      "privacidad": "Only you see it: it's not sent to the AI or shared. We never ask your partner's gender or your orientation."
+      "privacidad": "Only you see it: it's not sent to the AI or shared. We never ask your partner's gender or your orientation.",
+      "respuesta": {
+        "single": "Further down there are sections for where you are now: meeting people, feeling good on your own and after a break-up.",
+        "partnered": "Further down there are plans for your stage and ways to look after the relationship.",
+        "undisclosed": "Further down there are the sections for both situations.",
+        "etapa": "The plans are now those for the “{{etapa}}” stage.",
+        "verBloques": "See the sections",
+        "verPlanes": "See the plans"
+      }
     },
     "etapas": {
       "beginning": "Getting to know each other",
@@ -3725,7 +3748,15 @@
         "both": "Both"
       },
       "error": "It couldn't be saved. Please try again.",
-      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask which organisations you belong or donate to."
+      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask which organisations you belong or donate to.",
+      "respuesta": {
+        "causas": "The ideas to help now start with {{causas}}.",
+        "sinCausas": "With no causes picked, the ideas are in their usual order.",
+        "dinero": "“How to choose a charity” and “Giving” now come before the ideas.",
+        "tiempo": "The ideas to help come first; “How to choose a charity” and “Giving” come after.",
+        "verIdeas": "See the ideas",
+        "verOng": "See how to choose a charity"
+      }
     },
     "antesTitulo": "Before you help",
     "antesIntro": "Three things worth keeping in mind.",
@@ -3855,7 +3886,8 @@
           "nombre": "Your skills, for a cause",
           "texto": "Accounting, design, IT, law, healthcare… Many small organisations need exactly what you know how to do."
         }
-      }
+      },
+      "introCausas": "Things you can really do, close to home. Those for {{causas}} come first."
     },
     "donde": {
       "titulo": "Where to find volunteering",
@@ -3940,6 +3972,97 @@
         "desgravar": {
           "titulo": "In Spain, it's tax-deductible",
           "texto": "Of what you give to entities covered by the patronage law, the first €250 a year are 80% deductible in your income tax; the rest, 40% (45% if you've given to the same one for two years). Keep the donation certificate."
+        }
+      }
+    },
+    "huella": {
+      "titulo": "Your footprint",
+      "intro": "What you already do for the planet and what you'd like to start. No scores or comparisons: you decide what makes sense in your life.",
+      "areas": {
+        "waste": "Waste",
+        "transport": "Transport",
+        "energy": "Energy at home",
+        "food": "Food",
+        "water": "Water"
+      },
+      "yaLoHago": "I already do it",
+      "quiero": "I want to start",
+      "resumen": "You already do {{hechos}} · You want to start {{quiero}}",
+      "error": "It couldn't be saved. Please try again.",
+      "privacidad": "Only you can see this: it isn't sent to the AI or shared. We never ask for your number plate or address.",
+      "habitos": {
+        "separateWaste": "Sort waste for recycling",
+        "lessPlastic": "Use less single-use plastic",
+        "repairFirst": "Repair before throwing away",
+        "secondHand": "Buy and sell second-hand",
+        "walkOrBike": "Walk or cycle when possible",
+        "publicTransport": "Use public transport",
+        "shareCar": "Share car journeys",
+        "fewerFlights": "Train instead of plane when possible",
+        "heatingTemperature": "Don't overdo the heating or air conditioning",
+        "ledAndStandby": "LED bulbs and nothing on standby",
+        "solarPanels": "Solar panels at home or in your building",
+        "renewableTariff": "A renewable electricity tariff",
+        "localSeasonal": "Buy local and seasonal",
+        "noFoodWaste": "Don't waste food",
+        "moreVegetables": "More vegetables and pulses",
+        "shortShowers": "Short showers",
+        "fullLoads": "Full washing machine and dishwasher loads",
+        "tapWater": "Tap water instead of bottled"
+      }
+    },
+    "casaCoche": {
+      "titulo": "Your home and your car",
+      "intro": "Two things worth knowing: your home's energy rating and your car's label. What they mean and what you can do.",
+      "casaPregunta": "What rating does your home's energy certificate have?",
+      "noLoSe": "I don't know",
+      "casaConsejos": {
+        "buena": "Your home already uses little energy. Keep it that way: service the boiler or heat pump every year and ventilate well.",
+        "media": "There's room to improve without big works: double glazing, draught strips, a programmable thermostat and, if you own it, solar panels.",
+        "baja": "This is where every improvement shows most and where there's most funding: insulating walls and roof, replacing windows or switching from a boiler to a heat pump. Ask a technician for an assessment before deciding.",
+        "unknown": "If your home has been sold or rented since 2013 (in Spain), it has a certificate: ask whoever sold or rented it to you, or look it up in your region's register. Otherwise, a technician can do one in a visit."
+      },
+      "ayudas": "Funding to improve your home (IDAE, Spain)",
+      "cochePregunta": "What environmental label does your car have?",
+      "etiquetas": {
+        "zero": "0 (blue)",
+        "eco": "ECO",
+        "c": "C (green)",
+        "b": "B (yellow)",
+        "none": "No label",
+        "unknown": "I don't know",
+        "noCar": "I don't have a car"
+      },
+      "cocheConsejos": {
+        "zero": "You can enter every low-emission zone. Check whether your city gives you parking benefits.",
+        "eco": "You can enter every low-emission zone. Check whether your city gives you parking benefits.",
+        "c": "For now it can enter almost every low-emission zone; some cities already have dates to restrict it later on.",
+        "b": "More and more cities keep it out of their low-emission zone (Palma, from January 2027). Check your city's dates before changing car: sometimes public transport or car sharing makes more sense.",
+        "none": "It can't enter most low-emission zones. There's funding to scrap it and switch to an electric car or public transport.",
+        "unknown": "The label depends on the fuel and the year of registration. Look it up with the number plate on the DGT website.",
+        "noCar": "Without a car, the way you get around is already one of the least polluting."
+      },
+      "dgt": "Look up the label (DGT)",
+      "zbe": "Find your city's low-emission zone",
+      "buscarZbe": "low emission zone",
+      "otrosPaises": "Outside Spain the labels are different: Crit'Air in France or Umweltplakette in Germany."
+    },
+    "teAfecta": {
+      "titulo": "What may affect you",
+      "intro": "Three changes that reach your home, explained without headlines. Reviewed in December 2026: dates change, so always check the official source.",
+      "fuente": "Official source",
+      "lista": {
+        "casa": {
+          "titulo": "Your home and the EU directive",
+          "texto": "The energy performance of buildings directive (2024) doesn't require each home to have a minimum rating or to be renovated by 2030: it requires each country to lower the average energy use of its homes (16% by 2030), and each country decides how. Since 2025, installing gas or oil boilers is no longer subsidised."
+        },
+        "coche": {
+          "titulo": "Low-emission zones",
+          "texto": "In Spain, towns with more than 50,000 inhabitants must have a low-emission zone, and each sets its own rules and dates. Most commonly: cars without a label can no longer enter, and B-label cars are starting to be left out."
+        },
+        "envases": {
+          "titulo": "Returning bottles and cans",
+          "texto": "In Germany, the Nordic countries, the Netherlands, Ireland or Austria you pay a deposit on bottles and cans and get it back when you return them to the shop. In Spain the law provides for it (at least 10 cents), but its launch has been delayed."
         }
       }
     }

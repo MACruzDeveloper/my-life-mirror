@@ -21,7 +21,7 @@ import VolunteerActivismOutlinedIcon from "@mui/icons-material/VolunteerActivism
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
-import { STAGE_PLANS_ANCHOR } from "./relationshipAnchors";
+import { SINGLE_BLOCKS_ANCHOR, STAGE_PLANS_ANCHOR } from "./relationshipAnchors";
 import { mapsSearchUrl } from "@modules/adventure/domain/AdventureActivity";
 import { RELATIONSHIP_CONTENT } from "@modules/relationship/domain/relationshipContent";
 import { RELATIONSHIP_STAGES, type RelationshipStage, type RelationshipStatus, relationshipStage } from "@modules/relationship/domain/RelationshipProfile";
@@ -42,7 +42,11 @@ export function RelationshipBlocks({ status, sinceYear }: { status?: Relationshi
       {partnered && <StagePlans key={stageOf(sinceYear)} sinceYear={sinceYear} />}
       {partnered && <CareSection />}
       {partnered && <TherapySection />}
-      {single && <MeetPeopleSection />}
+      {single && (
+        <Box id={SINGLE_BLOCKS_ANCHOR} sx={{ scrollMarginTop: 72 }}>
+          <MeetPeopleSection />
+        </Box>
+      )}
       {single && <SingleWellSection />}
       {single && <BreakupSection />}
       <IntimacySection />

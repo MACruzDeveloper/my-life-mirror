@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1085,7 +1085,9 @@
     "verTodasExperiencias": "Ver todas ({{count}})",
     "verMenos": "Ver menos",
     "avisoMarcasTitulo": "Disclaimer",
-    "avisoMarcas": "La imagen de cabecera está generada con IA y se usa solo con fines ilustrativos en un proyecto académico, sin ánimo de lucro. Los colores o diseños que puedan recordar a marcas reales no implican ninguna relación con ellas ni su respaldo."
+    "avisoMarcas": "La imagen de cabecera está generada con IA y se usa solo con fines ilustrativos en un proyecto académico, sin ánimo de lucro. Los colores o diseños que puedan recordar a marcas reales no implican ninguna relación con ellas ni su respaldo.",
+    "guardado": "Guardado.",
+    "paraTi": "Para ti"
   },
   "hitos": {
     "titulo": {
@@ -2436,7 +2438,9 @@
       "cancelar": "Cancelar",
       "resumen": "{{actual}} · {{dias}} días a la semana · {{compania}} · {{intensidad}}",
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
-      "privado": "Solo lo ves tú y solo sirve para ordenar la lista: no se envía a la IA ni se comparte."
+      "privado": "Solo lo ves tú y solo sirve para ordenar la lista: no se envía a la IA ni se comparte.",
+      "respuesta": "Los deportes que mejor encajan van primero, marcados con «Encaja con lo que buscas».",
+      "verDeportes": "Ver los deportes"
     },
     "aviso": "Si tienes dolor, una lesión o hace mucho que no te mueves, consúltalo antes con un profesional sanitario.",
     "filtros": {
@@ -2927,7 +2931,16 @@
         "other": "Otra"
       },
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
-      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos nombres, fechas de nacimiento ni cómo es tu familia."
+      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos nombres, fechas de nacimiento ni cómo es tu familia.",
+      "respuesta": {
+        "yes": "Los planes con peques van primero, y las ideas del momento son para hacer con ellos.",
+        "no": "Los planes entre adultos van primero, y las ideas del momento son para adultos.",
+        "undisclosed": "Verás todos los planes y todas las ideas, sin ordenar.",
+        "mascotasSube": "El bloque de mascotas sube, justo después de los planes.",
+        "mascotasBaja": "El bloque de mascotas vuelve al final de la página.",
+        "verPlanes": "Ver los planes",
+        "verMascotas": "Ver el bloque de mascotas"
+      }
     },
     "formasTitulo": "Familias de muchas formas",
     "formasIntro": "No hay una forma buena de ser familia. Algunas ideas según cómo sea la tuya.",
@@ -3090,7 +3103,9 @@
           "nombre": "Un día de hermanos o primos",
           "texto": "Solo vosotros, como cuando erais pequeños."
         }
-      }
+      },
+      "ordenConPeques": "Primero, los que son con peques.",
+      "ordenAdultos": "Primero, los que son entre adultos."
     },
     "mascotasTitulo": "Las mascotas, también familia",
     "mascotasIntro": "Para quien vive con una y para quien piensa en adoptar.",
@@ -3418,7 +3433,15 @@
       "sinGuardar": "Activa Pareja para que tu situación se guarde. Mientras, la página te enseña su contenido igualmente.",
       "guardada": "Guardado.",
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
-      "privacidad": "Solo la ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos el género de tu pareja ni tu orientación."
+      "privacidad": "Solo la ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos el género de tu pareja ni tu orientación.",
+      "respuesta": {
+        "single": "Más abajo tienes bloques para tu momento: conocer gente, estar bien contigo y después de una ruptura.",
+        "partnered": "Más abajo tienes los planes para vuestra etapa y cómo cuidar la relación.",
+        "undisclosed": "Más abajo tienes los bloques de las dos situaciones.",
+        "etapa": "Los planes son ahora los de la etapa «{{etapa}}».",
+        "verBloques": "Ver los bloques",
+        "verPlanes": "Ver los planes"
+      }
     },
     "etapas": {
       "beginning": "Conoceros",
@@ -3725,7 +3748,15 @@
         "both": "Con las dos cosas"
       },
       "error": "No se ha podido guardar. Inténtalo de nuevo.",
-      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos a qué organizaciones perteneces ni a cuáles donas."
+      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te preguntamos a qué organizaciones perteneces ni a cuáles donas.",
+      "respuesta": {
+        "causas": "Las ideas para ayudar empiezan ahora por {{causas}}.",
+        "sinCausas": "Sin causas marcadas, las ideas salen en su orden de siempre.",
+        "dinero": "«Cómo elegir una ONG» y «Donar» suben antes que las ideas.",
+        "tiempo": "Las ideas para ayudar van primero; «Cómo elegir una ONG» y «Donar», después.",
+        "verIdeas": "Ver las ideas",
+        "verOng": "Ver cómo elegir una ONG"
+      }
     },
     "antesTitulo": "Antes de ayudar",
     "antesIntro": "Tres cosas que conviene tener presentes.",
@@ -3855,7 +3886,8 @@
           "nombre": "Tu oficio, al servicio de una causa",
           "texto": "Contabilidad, diseño, informática, derecho, sanidad… Muchas organizaciones pequeñas necesitan justo lo que tú sabes hacer."
         }
-      }
+      },
+      "introCausas": "Cosas que se pueden hacer de verdad, cerca de casa. Primero, las de {{causas}}."
     },
     "donde": {
       "titulo": "Dónde encontrar voluntariados",
@@ -3940,6 +3972,97 @@
         "desgravar": {
           "titulo": "En España, se desgrava",
           "texto": "De lo que dones a entidades acogidas a la ley de mecenazgo, los primeros 250 € al año se desgravan un 80 % en la renta; el resto, un 40 % (un 45 % si llevas dos años donando a la misma). Guarda el certificado de la donación."
+        }
+      }
+    },
+    "huella": {
+      "titulo": "Tu huella",
+      "intro": "Lo que ya haces por el planeta y lo que te gustaría empezar. Sin notas ni comparaciones: tú decides qué tiene sentido en tu vida.",
+      "areas": {
+        "waste": "Residuos",
+        "transport": "Transporte",
+        "energy": "Energía en casa",
+        "food": "Comida",
+        "water": "Agua"
+      },
+      "yaLoHago": "Ya lo hago",
+      "quiero": "Quiero empezar",
+      "resumen": "Ya haces {{hechos}} · Quieres empezar {{quiero}}",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo lo ves tú: no se envía a la IA ni se comparte. Nunca te pedimos la matrícula ni la dirección.",
+      "habitos": {
+        "separateWaste": "Separar la basura para reciclar",
+        "lessPlastic": "Usar menos plástico de un solo uso",
+        "repairFirst": "Reparar antes de tirar",
+        "secondHand": "Comprar y vender de segunda mano",
+        "walkOrBike": "Ir a pie o en bici cuando se puede",
+        "publicTransport": "Usar el transporte público",
+        "shareCar": "Compartir coche",
+        "fewerFlights": "El tren en vez del avión cuando se puede",
+        "heatingTemperature": "No pasarse con la calefacción ni con el aire",
+        "ledAndStandby": "Bombillas LED y nada en espera",
+        "solarPanels": "Placas solares en casa o en la comunidad",
+        "renewableTariff": "Una tarifa de luz de origen renovable",
+        "localSeasonal": "Comprar de temporada y de cerca",
+        "noFoodWaste": "No tirar comida",
+        "moreVegetables": "Más verdura y legumbres",
+        "shortShowers": "Duchas cortas",
+        "fullLoads": "Lavadora y lavavajillas llenos",
+        "tapWater": "Agua del grifo en vez de embotellada"
+      }
+    },
+    "casaCoche": {
+      "titulo": "Tu casa y tu coche",
+      "intro": "Dos datos que conviene conocer: la letra de tu casa y la etiqueta de tu coche. Qué significan y qué puedes hacer.",
+      "casaPregunta": "¿Qué letra tiene el certificado energético de tu casa?",
+      "noLoSe": "No lo sé",
+      "casaConsejos": {
+        "buena": "Tu casa ya gasta poco. Mantenla así: revisa cada año la caldera o la aerotermia y ventila bien.",
+        "media": "Hay margen sin obras grandes: ventanas de doble cristal, burletes, un termostato programable y, si la casa es tuya, placas solares.",
+        "baja": "Es donde más se nota cada mejora y donde hay más ayudas: aislar la fachada y el tejado, cambiar las ventanas o pasar de la caldera a la aerotermia. Pide un estudio a un técnico antes de decidir.",
+        "unknown": "Si tu casa se ha vendido o alquilado desde 2013, tiene certificado: pídelo a quien te la vendió o alquiló, o búscalo en el registro de tu comunidad autónoma. Si no, lo hace un técnico en una visita."
+      },
+      "ayudas": "Ayudas para mejorar tu casa (IDAE)",
+      "cochePregunta": "¿Qué etiqueta ambiental tiene tu coche?",
+      "etiquetas": {
+        "zero": "0 (azul)",
+        "eco": "ECO",
+        "c": "C (verde)",
+        "b": "B (amarilla)",
+        "none": "Sin etiqueta",
+        "unknown": "No lo sé",
+        "noCar": "No tengo coche"
+      },
+      "cocheConsejos": {
+        "zero": "Puedes entrar en todas las zonas de bajas emisiones. Mira si tu ciudad te da ventajas para aparcar.",
+        "eco": "Puedes entrar en todas las zonas de bajas emisiones. Mira si tu ciudad te da ventajas para aparcar.",
+        "c": "Por ahora entra en casi todas las zonas de bajas emisiones; algunas ciudades ya tienen fechas para limitarla más adelante.",
+        "b": "Cada vez más ciudades la dejan fuera de su zona de bajas emisiones (Palma, desde enero de 2027). Mira las fechas de tu ciudad antes de cambiar de coche: a veces compensa más el transporte público o un coche compartido.",
+        "none": "No puede entrar en la mayoría de zonas de bajas emisiones. Hay ayudas para achatarrarlo y pasarte a uno eléctrico o al transporte público.",
+        "unknown": "La etiqueta depende del combustible y del año de matriculación. Consúltala con la matrícula en la web de la DGT.",
+        "noCar": "Sin coche, tu forma de moverte ya es de las que menos contaminan."
+      },
+      "dgt": "Consultar la etiqueta (DGT)",
+      "zbe": "Buscar la zona de bajas emisiones de tu ciudad",
+      "buscarZbe": "zona de bajas emisiones",
+      "otrosPaises": "Fuera de España las etiquetas son otras: Crit'Air en Francia o Umweltplakette en Alemania."
+    },
+    "teAfecta": {
+      "titulo": "Lo que te puede afectar",
+      "intro": "Tres cambios que llegan a casa, explicados sin titulares. Revisado en diciembre de 2026: las fechas cambian, así que comprueba siempre la fuente oficial.",
+      "fuente": "Fuente oficial",
+      "lista": {
+        "casa": {
+          "titulo": "Tu casa y la directiva europea",
+          "texto": "La directiva de eficiencia de los edificios (2024) no obliga a cada vivienda a tener una letra mínima ni a reformarse en 2030: obliga a cada país a bajar el consumo medio de sus viviendas (un 16 % para 2030), y cada país decide cómo. Desde 2025 ya no se subvenciona instalar calderas de gas o gasóleo."
+        },
+        "coche": {
+          "titulo": "Zonas de bajas emisiones",
+          "texto": "En España, los municipios de más de 50.000 habitantes deben tener una zona de bajas emisiones, y cada uno pone sus reglas y sus fechas. Lo más habitual: los coches sin etiqueta ya no entran, y los de etiqueta B empiezan a quedarse fuera."
+        },
+        "envases": {
+          "titulo": "Devolver envases",
+          "texto": "En Alemania, los países nórdicos, los Países Bajos, Irlanda o Austria pagas un depósito por botellas y latas y lo recuperas al devolverlas en la tienda. En España la ley lo prevé (al menos 10 céntimos), pero su puesta en marcha se ha retrasado."
         }
       }
     }

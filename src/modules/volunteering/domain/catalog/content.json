@@ -12,5 +12,14 @@
     {"key": "charityNavigator", "url": "https://www.charitynavigator.org/"},
     {"key": "givewell", "url": "https://www.givewell.org/"}
   ],
-  "donations": ["puntual", "socio", "apadrinar", "especie", "desgravar"]
+  "donations": ["puntual", "socio", "apadrinar", "especie", "desgravar"],
+  "footprintLinks": [
+    {"key": "idae", "url": "https://www.idae.es/ayudas-y-financiacion"},
+    {"key": "dgt", "url": "https://sede.dgt.gob.es/es/vehiculos/distintivo-ambiental/"}
+  ],
+  "affects": [
+    {"key": "casa", "url": "https://www.miteco.gob.es/es/energia/eficiencia/epbd2024.html"},
+    {"key": "coche", "url": "https://sede.dgt.gob.es/es/vehiculos/distintivo-ambiental/"},
+    {"key": "envases"}
+  ]
 }

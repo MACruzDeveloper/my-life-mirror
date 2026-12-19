@@ -7,8 +7,10 @@ import Typography from "@mui/material/Typography";
 import FamilyRestroomOutlinedIcon from "@mui/icons-material/FamilyRestroomOutlined";
 import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
+import { type ChoiceEffect, ChoiceFeedback } from "@modules/categories/ui/landing/ChoiceFeedback";
 import { CHILD_AGES, CHILDREN_ANSWERS, type ChildrenAnswer, FAMILY_PETS } from "@modules/family/domain/FamilyProfile";
 import type { FamilyChoice } from "./familyQueries";
+import { FAMILY_PETS_ANCHOR, FAMILY_PLANS_ANCHOR } from "./familyAnchors";
 
 /** Marcar o desmarcar un valor de una lista, sin repetirlo. */
 function toggled<T>(list: readonly T[], value: T): T[] {
@@ -18,16 +20,28 @@ function toggled<T>(list: readonly T[], value: T): T[] {
 /**
  * RF-49 (Familia): "Tu familia". Si hay hijos (y de qué edades, por tramos) y
  * si hay mascotas: solo ordena los planes y los bloques. Nada sobre cómo es la
- * familia: eso lo cubren las tarjetas de "Familias de muchas formas".
+ * familia: eso lo cubren las tarjetas de "Familias de muchas formas". Al
+ * guardar, dice qué ha cambiado más abajo y lleva allí.
  */
 export function FamilySection({ choice, onChoose }: { choice: FamilyChoice | null; onChoose: (next: FamilyChoice) => Promise<boolean> }) {
   const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
+  const [effect, setEffect] = useState<ChoiceEffect | null>(null);
   const current: FamilyChoice = choice ?? { childAges: [], pets: [] };
 
-  async function save(next: FamilyChoice) {
+  /** Lo que cambia abajo: los hijos ordenan los planes y las ideas; con mascotas, su bloque sube. Las edades no cambian nada más. */
+  function effectOf(next: FamilyChoice, changed: "children" | "ages" | "pets"): ChoiceEffect {
+    const toPlans = { target: FAMILY_PLANS_ANCHOR, linkLabel: t("familia.situacion.respuesta.verPlanes") };
+    if (changed === "pets") return { message: t(next.pets.length > 0 ? "familia.situacion.respuesta.mascotasSube" : "familia.situacion.respuesta.mascotasBaja"), target: FAMILY_PETS_ANCHOR, linkLabel: t("familia.situacion.respuesta.verMascotas") };
+    if (changed === "children" && next.children) return { message: t(`familia.situacion.respuesta.${next.children}`), ...toPlans };
+    return { message: "", ...toPlans };
+  }
+
+  async function save(next: FamilyChoice, changed: "children" | "ages" | "pets") {
     setFailed(false);
-    setFailed(!(await onChoose(next)));
+    const saved = await onChoose(next);
+    setFailed(!saved);
+    setEffect(saved ? effectOf(next, changed) : null);
   }
 
   return (
@@ -42,7 +56,7 @@ export function FamilySection({ choice, onChoose }: { choice: FamilyChoice | nul
         value={current.children ?? null}
         aria-labelledby="familia-hijos"
         // Pulsar la que ya está elegida no la quita; las edades solo quedan con "Sí".
-        onChange={(_, children: ChildrenAnswer | null) => children && void save({ ...current, children, childAges: children === "yes" ? current.childAges : [] })}
+        onChange={(_, children: ChildrenAnswer | null) => children && void save({ ...current, children, childAges: children === "yes" ? current.childAges : [] }, "children")}
         sx={{ flexWrap: "wrap" }}
       >
         {CHILDREN_ANSWERS.map((answer) => (
@@ -67,7 +81,7 @@ export function FamilySection({ choice, onChoose }: { choice: FamilyChoice | nul
                   color={selected ? "secondary" : "default"}
                   variant={selected ? "filled" : "outlined"}
                   aria-pressed={selected}
-                  onClick={() => void save({ ...current, childAges: CHILD_AGES.filter((band) => toggled(current.childAges, age).includes(band)) })}
+                  onClick={() => void save({ ...current, childAges: CHILD_AGES.filter((band) => toggled(current.childAges, age).includes(band)) }, "ages")}
                 />
               );
             })}
@@ -88,15 +102,13 @@ export function FamilySection({ choice, onChoose }: { choice: FamilyChoice | nul
               color={selected ? "secondary" : "default"}
               variant={selected ? "filled" : "outlined"}
               aria-pressed={selected}
-              onClick={() => void save({ ...current, pets: FAMILY_PETS.filter((option) => toggled(current.pets, pet).includes(option)) })}
+              onClick={() => void save({ ...current, pets: FAMILY_PETS.filter((option) => toggled(current.pets, pet).includes(option)) }, "pets")}
             />
           );
         })}
       </Box>
 
-      <Typography role="status" variant="body2" color="error" sx={{ mt: 1, minHeight: "1.5em" }}>
-        {failed ? t("familia.situacion.error") : ""}
-      </Typography>
+      <ChoiceFeedback failed={failed} errorText={t("familia.situacion.error")} effect={effect} />
       <Typography variant="caption" color="text.secondary" component="p">
         {t("familia.situacion.privacidad")}
       </Typography>

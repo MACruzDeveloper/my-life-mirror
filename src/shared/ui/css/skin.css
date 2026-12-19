@@ -113,3 +113,25 @@
   .mlm-activity__image,
   .mlm-activity__overlay { transition: none; }
 }
+
+/* RF-49: al llegar a un bloque desde la respuesta a una pregunta ("Ver las ideas"),
+   un borde del color de acento que se apaga (revealSection.ts). `--mlm-accent` lo
+   pone revealSection desde el tema. Sin animación con "reducir movimiento". */
+.mlm-reveal {
+  border-radius: 8px;
+  animation: mlm-reveal 1.6s ease-out;
+}
+@keyframes mlm-reveal {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px var(--mlm-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlm-reveal {
+    animation: none;
+  }
+}

@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { InfoCard, InfoCardList, MapsLink } from "@modules/categories/ui/landing/InfoCards";
 import { FAMILY_CONTENT } from "@modules/family/domain/familyContent";
+import { FAMILY_PETS_ANCHOR } from "./familyAnchors";
 
 /**
  * RF-49 (Familia): "Familias de muchas formas". Para todo el mundo, sin
@@ -108,7 +109,7 @@ export function FamilyPetsSection() {
     vacaciones: <MapsLink query={t("familia.buscarCuidador")} label={t("familia.cuidadorEnlace")} />,
   };
   return (
-    <LandingSection icon={PetsOutlinedIcon} title={t("familia.mascotasTitulo")} intro={t("familia.mascotasIntro")}>
+    <LandingSection id={FAMILY_PETS_ANCHOR} icon={PetsOutlinedIcon} title={t("familia.mascotasTitulo")} intro={t("familia.mascotasIntro")}>
       <InfoCardList>
         {FAMILY_CONTENT.pets.map((key) => (
           <InfoCard key={key} title={t(`familia.mascotasBloque.${key}.titulo`)} footer={footers[key]}>
