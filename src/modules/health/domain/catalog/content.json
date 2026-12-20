@@ -1,0 +1,19 @@
+{
+  "professionals": ["doctor", "nutritionist", "physio", "psychologist", "pharmacy", "addictions"],
+  "links": [
+    { "key": "sanidad", "url": "https://estilosdevidasaludable.sanidad.gob.es/" },
+    { "key": "aa", "url": "https://www.aa.org/es/find-aa" },
+    { "key": "fad", "url": "https://fad.es/", "phone": "900161515" },
+    { "key": "rgiaj", "url": "https://www.ordenacionjuego.es/participantes-juego/juego-seguro/rgiaj" },
+    { "key": "whoDiet", "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet" },
+    { "key": "whoActivity", "url": "https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" }
+  ],
+  "basics": [{ "key": "eat", "links": ["whoDiet"] }, { "key": "move", "links": ["whoActivity"] }, { "key": "rest" }, { "key": "noSmokeDrink", "links": ["sanidad"] }],
+  "sleepTips": ["sameHour", "morningLight", "coffee", "screens", "room", "cantSleep"],
+  "ritualTemplate": [
+    { "time": "22:00", "step": "readPhoneOff" },
+    { "time": "22:30", "step": "shower" },
+    { "time": "23:00", "step": "meditate" },
+    { "time": "23:30", "step": "bed" }
+  ]
+}

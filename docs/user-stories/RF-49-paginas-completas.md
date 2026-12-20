@@ -150,6 +150,16 @@ Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app 
 - Frase: «La tecnología, a tu servicio; no al revés.» Vídeo: unos niños probando una mano robótica de cartón (Mixkit 23120), en bucle y sin sonido.
 - Inspiración (migración 0055): 3 vídeos y 3 podcasts por idioma sobre usar la IA sin dejar de pensar, su futuro y el móvil, y uno simpático en los dos idiomas: robots bailando («Do You Love Me?», sin diálogo; del canal de la empresa que los fabrica, elegido por el autor). Ninguno patrocinado.
 
+## Salud
+
+Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide tenerla activa, con consentimiento. Sin consejos médicos ni dietas: buenos hábitos con fuentes oficiales y a quién acudir (decisión del autor, 20 dic.). Fase 1 hecha el 20 dic.
+
+- **Tus hábitos** (módulo `health`, `health/domain/catalog/habits.json`): «Lo que ya haces bien» (9) y «Lo que te gustaría cambiar» (10: tabaco, alcohol, otras drogas, juego, pantallas, picar, azúcar, cafeína, sedentarismo, dormir poco), de una lista: sin texto libre ni puntuación. Para cada cosa que se quiere cambiar, «Cómo empezar»: un primer paso, quién ayuda y, si hay, el enlace oficial (Alcohólicos Anónimos, Fad con su teléfono, RGIAJ, Ministerio de Sanidad). La app no deduce nada de lo marcado (RES-09). Sin activar Salud se puede marcar y ver cómo empezar, pero no se guarda (como en Pareja).
+- **Tu ritual para dormir:** hasta 8 pasos con su hora, ordenados como una noche (de 22:00 a 00:15, no al revés), un ejemplo para empezar (el del autor: 22:00 leer y apagar el móvil, 22:30 ducha, 23:00 meditar, 23:30 a la cama), consejos de sueño y «si el insomnio dura semanas, consulta». Se guarda al pulsar Guardar.
+- **Lo básico:** comer, moverse, descansar y sin tabaco ni alcohol, con la OMS y el Ministerio de Sanidad. Sin dietas; respeta cultura y creencias.
+- **Quién te puede ayudar,** siempre a la vista e igual para todo el mundo: médico de cabecera, dietista-nutricionista, fisioterapeuta, psicología sanitaria, farmacia y servicios de adicciones, con búsqueda en Maps, y el enlace a las líneas de ayuda de `/ayuda`.
+- Datos (migración 0056): `health_habits` y `sleep_rituals`, privados (RLS sin políticas), nunca a la IA; en la exportación y el borrado de datos.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -239,3 +249,9 @@ Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app 
 29. Given la página de Tecnología
     When se baja hasta «Tu móvil y tu ordenador»
     Then «Que esté seguro» enlaza al 017 de INCIBE
+30. Given Salud sin activar
+    When se marca «Fumar o vapear»
+    Then sale cómo empezar, con «Médico de cabecera, Farmacia», pero no se guarda (el servidor responde 409) y la página pide activarla
+31. Given Salud activa
+    When se marcan «Caminar a diario» y «Beber alcohol», se usa el ejemplo de ritual, se guarda y se recarga
+    Then siguen marcados, «Cómo empezar» enlaza a Alcohólicos Anónimos y el ritual empieza a las 22:00

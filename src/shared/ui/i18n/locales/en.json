@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) and the steps and times of “Your bedtime ritual”; never diagnoses, medication or illnesses. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -4462,6 +4462,156 @@
       "consultaClub": "robotics club",
       "buscarMaker": "Maker spaces nearby",
       "consultaMaker": "makerspace"
+    }
+  },
+  "salud": {
+    "llamar": "Call {{telefono}}",
+    "enlaces": {
+      "sanidad": "Healthy lifestyles (Spanish Ministry of Health)",
+      "aa": "Alcoholics Anonymous: find a group",
+      "fad": "Fad: drug information and guidance (Spain)",
+      "rgiaj": "Gambling self-exclusion register (RGIAJ, Spain)",
+      "whoDiet": "WHO: healthy diet",
+      "whoActivity": "WHO: physical activity"
+    },
+    "habitos": {
+      "titulo": "Your habits",
+      "intro": "Mark what you already do well and what you'd like to change. No scores, no judgement: it's only used to show you how to start and who can help.",
+      "yaHaces": "What you already do well",
+      "quieresCambiar": "What you'd like to change",
+      "animo_one": "You already do {{count}} good thing for your health. Keep it up.",
+      "animo_other": "You already do {{count}} good things for your health. Keep it up.",
+      "efectoCambiar": "Below, how to start with “{{habito}}”.",
+      "verComoEmpezar": "See how to start",
+      "comoEmpezar": "How to start",
+      "teAyuda": "Who can help:",
+      "error": "It couldn't be saved. Please try again.",
+      "privacidad": "Only you can see this: it isn't sent to the AI, it isn't shared and it's deleted with your account.",
+      "lista": {
+        "walk": "Walking every day",
+        "moveDaily": "Moving at least 30 minutes a day",
+        "water": "Drinking water through the day",
+        "fruitVeg": "Eating fruit and vegetables every day",
+        "cookHome": "Cooking at home",
+        "sleepSameHour": "Sleeping at regular times",
+        "meditate": "Meditating or breathing calmly",
+        "nature": "Getting out into nature",
+        "checkups": "Going to my medical check-ups",
+        "tobacco": "Smoking or vaping",
+        "alcohol": "Drinking alcohol",
+        "otherDrugs": "Using other drugs",
+        "gambling": "Betting or gambling",
+        "nightScreens": "Screens before bed",
+        "snacking": "Snacking between meals",
+        "sugar": "Lots of sugar or soft drinks",
+        "caffeine": "Lots of coffee or energy drinks",
+        "sitting": "Spending many hours without moving",
+        "littleSleep": "Sleeping too little"
+      },
+      "empezar": {
+        "tobacco": "Pick a day to stop and tell someone you trust. Your health centre can help for free, and your pharmacy can advise on what makes it easier.",
+        "alcohol": "For one week, note how much you drink, without judging yourself: seeing the number helps. Look for alcohol-free plans and, if cutting down is hard, talk to your GP.",
+        "otherDrugs": "You don't have to do it alone: public addiction services are free and confidential. Your health centre can tell you where they are.",
+        "gambling": "You can ask to be barred: Spain's self-exclusion register blocks online gambling and venues. And set spending limits in your bank and apps.",
+        "nightScreens": "Charge your phone outside the bedroom and set an alarm to switch off screens an hour before bed.",
+        "snacking": "Keep fruit or nuts at hand and eat at regular times: hunger then hits less suddenly.",
+        "sugar": "Swap soft drinks for water, sparkling or with lemon, and read labels: sugar hides under many names.",
+        "caffeine": "Switch to decaf from midday and drink water when you feel the slump.",
+        "sitting": "Get up for a few minutes every hour: a gentle alarm, a call on your feet or taking the stairs all count.",
+        "littleSleep": "Choose a bedtime and keep it at weekends too. Further down you can create your bedtime ritual."
+      }
+    },
+    "quien": {
+      "titulo": "Who can help you",
+      "intro": "The app doesn't give medical advice. For whatever worries you, these are the people to turn to.",
+      "buscarCerca": "Search near you",
+      "urgente": "If you're going through a very hard time, you can talk to someone right now, free and at any hour.",
+      "lista": {
+        "doctor": {
+          "nombre": "GP (family doctor)",
+          "texto": "Your first door: they listen, check you and refer you to whoever you need. In Spain, at your health centre, free of charge.",
+          "buscar": "health centre"
+        },
+        "nutritionist": {
+          "nombre": "Dietitian",
+          "texto": "To eat better without miracle diets. Check they're qualified: it's a regulated health profession.",
+          "buscar": "dietitian"
+        },
+        "physio": {
+          "nombre": "Physiotherapist",
+          "texto": "For back pain, injuries or getting back to moving safely.",
+          "buscar": "physiotherapist"
+        },
+        "psychologist": {
+          "nombre": "Clinical psychology",
+          "texto": "For stress, anxiety, insomnia or a habit that's hard to change. Your GP can also refer you.",
+          "buscar": "psychologist"
+        },
+        "pharmacy": {
+          "nombre": "Pharmacy",
+          "texto": "For quick questions about medicines and to start quitting smoking. No appointment needed.",
+          "buscar": "pharmacy"
+        },
+        "addictions": {
+          "nombre": "Addiction services",
+          "texto": "Free, confidential help with alcohol, drugs or gambling, in your public health network.",
+          "buscar": "addiction services"
+        }
+      }
+    },
+    "ritual": {
+      "titulo": "Your bedtime ritual",
+      "intro": "Repeating a few steps at the same time every night tells your body it's time to rest. Create your own or start with the example.",
+      "vacio": "You don't have any steps yet. Add the first one or use the example.",
+      "pasos": "Steps of your ritual",
+      "hora": "Time of step {{numero}}",
+      "que": "What you do in step {{numero}}",
+      "quePlaceholder": "For example, read for a while",
+      "quitar": "Remove step {{numero}}",
+      "anadir": "Add a step",
+      "usarEjemplo": "Use the example",
+      "guardar": "Save",
+      "guardado": "Ritual saved.",
+      "error": "It couldn't be saved. Check the times and try again.",
+      "ejemplo": {
+        "readPhoneOff": "Read and switch off my phone",
+        "shower": "Shower",
+        "meditate": "Meditate",
+        "bed": "Bed"
+      },
+      "consejosTitulo": "To sleep better",
+      "consejos": {
+        "sameHour": "Go to bed and get up at similar times, weekends included.",
+        "morningLight": "Get natural light in the morning: it helps set your body clock.",
+        "coffee": "Avoid coffee and caffeinated drinks in the afternoon.",
+        "screens": "Switch off screens a while before bed.",
+        "room": "A dark, quiet, cool bedroom.",
+        "cantSleep": "If you can't fall asleep after a while, get up, do something calm in low light and go back when you feel sleepy."
+      },
+      "siDura": "If insomnia lasts for weeks or affects your day, talk to your GP."
+    },
+    "basico": {
+      "titulo": "The basics",
+      "intro": "Four pillars, with what official sources say. Adapt them to your body, your culture and your beliefs.",
+      "aviso": "General information from official sources: it doesn't replace a consultation. No diets, no miracle products.",
+      "lista": {
+        "eat": {
+          "titulo": "Eating",
+          "texto": "More fruit, vegetables, pulses and whole grains; less salt, sugar and ultra-processed food. There's no single healthy way to eat: your home's and your culture's way counts."
+        },
+        "move": {
+          "titulo": "Moving",
+          "texto": "The WHO recommends adults get at least 150 minutes of moderate activity a week. Brisk walking counts, and everything you add up adds up."
+        },
+        "rest": {
+          "titulo": "Resting",
+          "texto": "Getting enough sleep at regular times is one of the things you notice most day to day. Your bedtime ritual is above."
+        },
+        "noSmokeDrink": {
+          "titulo": "No tobacco or alcohol",
+          "texto": "There's no risk-free amount of tobacco, and with alcohol, the less the better. If you want to stop, you don't have to do it alone."
+        }
+      }
     }
   }
 }

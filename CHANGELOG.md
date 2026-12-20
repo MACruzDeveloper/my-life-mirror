@@ -5,6 +5,18 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Salud, fase 1)
+
+- **Tus hábitos:** lo que ya haces bien y lo que te gustaría cambiar, de una lista y sin puntuación; para cada cosa que cambiar, cómo empezar, quién ayuda y enlaces oficiales.
+- **Tu ritual para dormir:** pasos con su hora, con un ejemplo, consejos de sueño y cuándo consultar.
+- **Lo básico** (OMS y Ministerio de Sanidad) y **Quién te puede ayudar**, con las líneas de ayuda.
+- Solo se guarda con Salud activa (sensible, con consentimiento); privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0056_salud.sql`.
+
+### Cambiado (diseño de los botones de opciones)
+
+- Los botones que eligen una respuesta (chips y grupos de botones) tienen fondo suave en vez de transparente y, marcados, van rellenos de acento. Las reglas de diseño, en `docs/design.md`.
+
 ### Añadido (RF-49: Tecnología, fase 2)
 
 - **Tu móvil y tu ordenador:** que te sirva, que esté seguro (con el 017 de INCIBE) y que esté en orden.

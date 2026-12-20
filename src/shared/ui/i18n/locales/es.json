@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) y los pasos y las horas de «Tu ritual para dormir»; nunca diagnósticos, medicación ni enfermedades. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -4462,6 +4462,156 @@
       "consultaClub": "club de robótica",
       "buscarMaker": "Espacios maker cerca",
       "consultaMaker": "makerspace"
+    }
+  },
+  "salud": {
+    "llamar": "Llamar al {{telefono}}",
+    "enlaces": {
+      "sanidad": "Estilos de vida saludable (Ministerio de Sanidad)",
+      "aa": "Alcohólicos Anónimos: buscar un grupo",
+      "fad": "Fad: información y orientación sobre drogas",
+      "rgiaj": "Registro de autoprohibición del juego (RGIAJ)",
+      "whoDiet": "OMS: alimentación sana",
+      "whoActivity": "OMS: actividad física"
+    },
+    "habitos": {
+      "titulo": "Tus hábitos",
+      "intro": "Marca lo que ya haces bien y lo que te gustaría cambiar. Sin puntuaciones ni juicios: solo sirve para enseñarte cómo empezar y quién te puede ayudar.",
+      "yaHaces": "Lo que ya haces bien",
+      "quieresCambiar": "Lo que te gustaría cambiar",
+      "animo_one": "Ya haces {{count}} cosa buena por tu salud. Sigue así.",
+      "animo_other": "Ya haces {{count}} cosas buenas por tu salud. Sigue así.",
+      "efectoCambiar": "Debajo, cómo empezar con «{{habito}}».",
+      "verComoEmpezar": "Ver cómo empezar",
+      "comoEmpezar": "Cómo empezar",
+      "teAyuda": "Te puede ayudar:",
+      "error": "No se ha podido guardar. Inténtalo de nuevo.",
+      "privacidad": "Solo lo ves tú: no se envía a la IA, no se comparte y se borra con tu cuenta.",
+      "lista": {
+        "walk": "Caminar a diario",
+        "moveDaily": "Moverme al menos 30 minutos al día",
+        "water": "Beber agua a lo largo del día",
+        "fruitVeg": "Comer fruta y verdura cada día",
+        "cookHome": "Cocinar en casa",
+        "sleepSameHour": "Dormir a horas parecidas",
+        "meditate": "Meditar o respirar con calma",
+        "nature": "Salir a la naturaleza",
+        "checkups": "Ir a mis revisiones médicas",
+        "tobacco": "Fumar o vapear",
+        "alcohol": "Beber alcohol",
+        "otherDrugs": "Consumir otras drogas",
+        "gambling": "Apostar o jugar con dinero",
+        "nightScreens": "Pantallas antes de dormir",
+        "snacking": "Picar entre horas",
+        "sugar": "Mucho azúcar o refrescos",
+        "caffeine": "Mucho café o bebidas energéticas",
+        "sitting": "Pasar muchas horas sin moverme",
+        "littleSleep": "Dormir poco"
+      },
+      "empezar": {
+        "tobacco": "Elige un día para dejarlo y cuéntaselo a alguien de confianza. En tu centro de salud te ayudan gratis, y en la farmacia te orientan sobre lo que lo hace más fácil.",
+        "alcohol": "Apunta durante una semana cuánto bebes, sin juzgarte: ver el número ayuda. Busca planes sin alcohol y, si te cuesta reducirlo, habla con tu médico de cabecera.",
+        "otherDrugs": "No tienes que hacerlo en soledad: los servicios de adicciones de tu comunidad son gratuitos y confidenciales. Tu centro de salud te dice dónde están.",
+        "gambling": "Puedes pedir que no te dejen jugar: el registro de autoprohibición te cierra el juego online y los locales. Y pon límites de gasto en tu banco y tus apps.",
+        "nightScreens": "Deja el móvil cargando fuera del dormitorio y pon una alarma que te avise de apagar pantallas una hora antes de dormir.",
+        "snacking": "Ten a mano fruta o frutos secos y come a horas parecidas: así el hambre llega menos de golpe.",
+        "sugar": "Cambia los refrescos por agua, con gas o con limón, y mira las etiquetas: el azúcar aparece con muchos nombres.",
+        "caffeine": "Pásate al descafeinado a partir del mediodía y bebe agua cuando notes el bajón.",
+        "sitting": "Levántate unos minutos cada hora: una alarma suave, una llamada de pie o subir por las escaleras ya cuentan.",
+        "littleSleep": "Elige una hora de acostarte y mantenla también el fin de semana. Más abajo puedes crear tu ritual para dormir."
+      }
+    },
+    "quien": {
+      "titulo": "Quién te puede ayudar",
+      "intro": "La app no da consejos médicos. Para lo que te preocupe, estas son las personas a las que acudir.",
+      "buscarCerca": "Buscar cerca de ti",
+      "urgente": "Si estás pasando por un momento muy difícil, puedes hablar ahora con alguien, gratis y a cualquier hora.",
+      "lista": {
+        "doctor": {
+          "nombre": "Médico de cabecera",
+          "texto": "Tu primera puerta: te escucha, te revisa y te deriva a quien haga falta. En España, en tu centro de salud y sin coste.",
+          "buscar": "centro de salud"
+        },
+        "nutritionist": {
+          "nombre": "Dietista-nutricionista",
+          "texto": "Para comer mejor sin dietas milagro. Comprueba que tenga la titulación: es una profesión sanitaria regulada.",
+          "buscar": "dietista nutricionista"
+        },
+        "physio": {
+          "nombre": "Fisioterapeuta",
+          "texto": "Para dolores de espalda, lesiones o volver a moverte con seguridad.",
+          "buscar": "fisioterapeuta"
+        },
+        "psychologist": {
+          "nombre": "Psicología sanitaria",
+          "texto": "Para el estrés, la ansiedad, el insomnio o un hábito que te cuesta cambiar. Tu médico de cabecera también puede derivarte.",
+          "buscar": "psicólogo sanitario"
+        },
+        "pharmacy": {
+          "nombre": "Farmacia",
+          "texto": "Para dudas rápidas sobre medicamentos y para empezar a dejar de fumar. Sin cita.",
+          "buscar": "farmacia"
+        },
+        "addictions": {
+          "nombre": "Servicios de adicciones",
+          "texto": "Atención gratuita y confidencial para alcohol, drogas o juego, en la red pública de tu comunidad.",
+          "buscar": "centro de atención a las adicciones"
+        }
+      }
+    },
+    "ritual": {
+      "titulo": "Tu ritual para dormir",
+      "intro": "Repetir unos pasos a la misma hora cada noche le dice a tu cuerpo que toca descansar. Crea el tuyo o empieza con el ejemplo.",
+      "vacio": "Todavía no tienes pasos. Añade el primero o usa el ejemplo.",
+      "pasos": "Pasos de tu ritual",
+      "hora": "Hora del paso {{numero}}",
+      "que": "Qué haces en el paso {{numero}}",
+      "quePlaceholder": "Por ejemplo, leer un rato",
+      "quitar": "Quitar el paso {{numero}}",
+      "anadir": "Añadir un paso",
+      "usarEjemplo": "Usar el ejemplo",
+      "guardar": "Guardar",
+      "guardado": "Ritual guardado.",
+      "error": "No se ha podido guardar. Revisa las horas y vuelve a intentarlo.",
+      "ejemplo": {
+        "readPhoneOff": "Leer y apagar el móvil",
+        "shower": "Ducha",
+        "meditate": "Meditar",
+        "bed": "A la cama"
+      },
+      "consejosTitulo": "Para dormir mejor",
+      "consejos": {
+        "sameHour": "Acuéstate y levántate a horas parecidas, también el fin de semana.",
+        "morningLight": "Busca luz natural por la mañana: ayuda a ajustar el reloj del cuerpo.",
+        "coffee": "Evita el café y las bebidas con cafeína por la tarde.",
+        "screens": "Apaga las pantallas un rato antes de dormir.",
+        "room": "Un dormitorio oscuro, silencioso y fresco.",
+        "cantSleep": "Si no te duermes en un rato, levántate, haz algo tranquilo con poca luz y vuelve cuando tengas sueño."
+      },
+      "siDura": "Si el insomnio dura semanas o te afecta durante el día, consúltalo con tu médico de cabecera."
+    },
+    "basico": {
+      "titulo": "Lo básico",
+      "intro": "Cuatro pilares, con lo que dicen las fuentes oficiales. Adáptalos a tu cuerpo, tu cultura y tus creencias.",
+      "aviso": "Información general de fuentes oficiales: no sustituye a una consulta. Sin dietas ni productos milagro.",
+      "lista": {
+        "eat": {
+          "titulo": "Comer",
+          "texto": "Más fruta, verdura, legumbres y cereales integrales; menos sal, azúcar y ultraprocesados. No hay una sola forma sana de comer: vale la de tu casa y tu cultura."
+        },
+        "move": {
+          "titulo": "Moverse",
+          "texto": "La OMS recomienda a las personas adultas al menos 150 minutos de actividad moderada a la semana. Caminar a buen paso cuenta, y todo lo que sumes, suma."
+        },
+        "rest": {
+          "titulo": "Descansar",
+          "texto": "Dormir lo suficiente y a horas parecidas es de lo que más se nota en el día a día. Arriba tienes tu ritual para dormir."
+        },
+        "noSmokeDrink": {
+          "titulo": "Sin tabaco ni alcohol",
+          "texto": "No hay una cantidad de tabaco sin riesgo, y con el alcohol, cuanto menos, mejor. Si quieres dejarlo, no tienes que hacerlo en soledad."
+        }
+      }
     }
   }
 }

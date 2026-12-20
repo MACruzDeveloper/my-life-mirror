@@ -43,6 +43,9 @@ import { AiForYouSection } from "@modules/technology/ui/AiForYouSection";
 import { NeverShareSection, ThisAppAiSection } from "@modules/technology/ui/AiSafetySections";
 import { AiHelpLink } from "@modules/technology/ui/AiHelpLink";
 import { RoboticsSection, ScreensSection, SmartHomeSection } from "@modules/technology/ui/TechnologyBlocks";
+import { useHealthHabits, useSleepRitual } from "@modules/health/ui/healthQueries";
+import { BasicsSection, HabitsSection, WhoCanHelpSection } from "@modules/health/ui/HealthSections";
+import { SleepRitualSection } from "@modules/health/ui/SleepRitualSection";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -126,6 +129,9 @@ export function CategoryPage() {
   const family = useFamilyChoice(key === "familia");
   const volunteering = useVolunteerChoice(key === "voluntariado");
   const footprint = useFootprint(key === "voluntariado");
+  // Salud: lo guardado (solo hay algo si la activó, con consentimiento).
+  const healthHabits = useHealthHabits(key === "salud");
+  const sleepRitual = useSleepRitual(key === "salud");
 
   if (labels.isPending) {
     return (
@@ -224,6 +230,8 @@ export function CategoryPage() {
     {key === "familia" && <ImportantDatesSection />}
     {/* En Voluntariado, igual: las causas y la forma de ayudar ordenan lo de debajo. */}
     {key === "voluntariado" && <VolunteerSection choice={volunteering.choice} onChoose={volunteering.choose} />}
+    {/* En Salud, lo primero, tus hábitos: lo que quieres cambiar trae cómo empezar y quién ayuda. */}
+    {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, canSave)} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -284,6 +292,13 @@ export function CategoryPage() {
         <ScreensSection />
         <SmartHomeSection />
         <RoboticsSection />
+      </>
+    )}
+    {key === "salud" && (
+      <>
+        <SleepRitualSection saved={sleepRitual.steps} canSave={canSave} onSave={sleepRitual.save} />
+        <BasicsSection />
+        <WhoCanHelpSection />
       </>
     )}
     {key === "vidaSocial" && (
