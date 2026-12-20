@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AI_AREAS, AI_GUIDE_CONTENT, AI_WORK_GROUPS, aiWorkGroupFor } from "@modules/technology/domain/aiGuide";
+import { TECHNOLOGY_CONTENT, technologyLink } from "@modules/technology/domain/technologyContent";
 import { OCCUPATIONS } from "@modules/accounts/domain/profileInterests";
 import { CATEGORY_PAGES } from "@modules/categories/ui/categoryPages";
 import es from "@shared/ui/i18n/locales/es.json";
@@ -36,5 +37,15 @@ describe("«La IA, para ti» (RF-49, Tecnología)", () => {
     expect(aiWorkGroupFor("cuidados")?.group).toBe("health");
     expect(aiWorkGroupFor("otra")).toBeUndefined();
     expect(aiWorkGroupFor(undefined)).toBeUndefined();
+  });
+
+  it("móvil y ordenador, casa conectada y robótica: cada consejo con su texto en los dos idiomas y cada enlace oficial", () => {
+    const paths = [
+      ...TECHNOLOGY_CONTENT.screens.flatMap(({ key, tips, links }) => [`tecnologia.pantallas.tarjetas.${key}.titulo`, ...tips.map((tip) => `tecnologia.pantallas.tarjetas.${key}.consejos.${tip}`), ...(links ?? []).map((link) => `tecnologia.pantallas.enlaces.${link}`)]),
+      ...Object.entries(TECHNOLOGY_CONTENT.smartHome).flatMap(([group, items]) => items.map((item) => `tecnologia.casa.${group}.${item}`)),
+      ...Object.entries(TECHNOLOGY_CONTENT.robots).flatMap(([group, items]) => items.map((item) => `tecnologia.robots.${group}.${item}`)),
+    ];
+    for (const locale of [es, en]) for (const path of paths) expect(text(locale, path), path).toBeTruthy();
+    for (const { links } of TECHNOLOGY_CONTENT.screens) for (const link of links ?? []) expect(technologyLink(link)?.url, link).toMatch(/^https:\/\//);
   });
 });

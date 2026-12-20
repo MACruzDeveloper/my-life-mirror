@@ -136,7 +136,7 @@ Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer c
 
 ## Tecnología
 
-Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app (decisión del autor, 20 dic.). Fase 1 hecha el 20 dic.: la IA. Fase 2, por hacer: móvil y ordenador, casa conectada, robótica, vídeos, ideas y el vídeo a todo lo ancho. Sin canción (decisión del autor).
+Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app (decisión del autor, 20 dic.). Fases 1 (la IA) y 2 (lo práctico) hechas el 20 dic. Sin canción (decisión del autor).
 
 - **La IA, para ti** (módulo `technology`, solo interfaz): una pestaña por cada página de categoría (`technology/domain/catalog/aiAreas.json`), con tres usos, un prompt para copiar (con lo que se cambia entre corchetes) y «Lo que no le pides». En Salud, Pareja y Espiritualidad (`careful`), además, que una IA no es un profesional, con enlace a las líneas de ayuda. **Contenido escrito por una persona:** la página no llama a ninguna IA ni gasta saldo (RD-09).
 - **La IA en tu trabajo:** sale de la profesión de «Mi perfil» (RF-46), la misma que usa Formación; no se guarda nada nuevo. Las 23 profesiones, en 11 grupos (`aiWork.json`); con «Otra» o sin profesión, un enlace al perfil.
@@ -144,6 +144,11 @@ Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app 
 - **Cómo usa la IA MyLifeMirror:** lo mismo que la política de privacidad, en corto, con el enlace para activarla o apagarla.
 - **En todas las demás páginas,** una línea «Una IA también te puede ayudar aquí», que lleva a su pestaña (`/categorias/tecnologia#ia-<clave>`): la pestaña se abre y la página baja hasta ella.
 - La informática como estudio se queda en Formación.
+- **Tu móvil y tu ordenador** (fase 2, `technology/domain/catalog/everyday.json`): que te sirva (tiempo de uso, notificaciones, escala de grises, fuera del dormitorio), que esté seguro (verificación en dos pasos, gestor de contraseñas, actualizaciones, estafas; con el 017 de INCIBE, gratuito y confidencial, y la comprobación de filtraciones de Have I Been Pwned) y que esté en orden (copias, regla 3-2-1, limpieza y un contacto de confianza para tus cuentas). Sin marcas: solo iPhone y Android, para decir dónde está cada ajuste.
+- **Tu casa conectada** (fase 2): lo que suele merecer la pena (consumo, termostato, fugas, ayudas para mayores y la teleasistencia) y lo que conviene pensarse (cámaras y micrófonos, contraseña de fábrica, Matter, que funcione sin internet). Enlaza con «Tu huella» de Voluntariado.
+- **Robots y lo que viene** (fase 2): los que ya hay alrededor y cómo empezar (kits, simuladores, clubes, competiciones escolares), con búsquedas en Maps.
+- Frase: «La tecnología, a tu servicio; no al revés.» Vídeo: unos niños probando una mano robótica de cartón (Mixkit 23120), en bucle y sin sonido.
+- Inspiración (migración 0055): 3 vídeos y 3 podcasts por idioma sobre usar la IA sin dejar de pensar, su futuro y el móvil, y uno simpático en los dos idiomas: robots bailando («Do You Love Me?», sin diálogo; del canal de la empresa que los fabrica, elegido por el autor). Ninguno patrocinado.
 
 ## Criterios de aceptación
 
@@ -231,3 +236,6 @@ Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app 
 28. Given la profesión «Sanidad» en «Mi perfil»
     When se abre Tecnología
     Then «La IA, para ti» empieza por «La IA en tu trabajo: Sanidad», con «Para ti»
+29. Given la página de Tecnología
+    When se baja hasta «Tu móvil y tu ordenador»
+    Then «Que esté seguro» enlaza al 017 de INCIBE

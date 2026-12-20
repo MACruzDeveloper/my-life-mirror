@@ -1696,6 +1696,62 @@
             "texto": "Use these days to choose a cause and sign up for something regular when you return."
           }
         }
+      },
+      "tecnologia": {
+        "today": {
+          "1": {
+            "titulo": "An hour without alerts",
+            "texto": "Silence your phone for an hour while you do something you enjoy, and notice how it feels."
+          },
+          "2": {
+            "titulo": "Check your screen time",
+            "texto": "Find the app that takes the most hours a week and decide whether it's worth it."
+          },
+          "3": {
+            "titulo": "Two-step verification",
+            "texto": "Turn it on for your email: it's the account that opens all the others."
+          },
+          "4": {
+            "titulo": "Try a prompt",
+            "texto": "Copy an example from \"AI, for you\", adapt it to your situation and see what it says."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "A morning without screens",
+            "texto": "From breakfast to lunch, phone in a drawer. A walk, a book or a chat."
+          },
+          "2": {
+            "titulo": "Sort this year's photos",
+            "texto": "Delete duplicates and keep your favourites in an album; maybe print a few."
+          },
+          "3": {
+            "titulo": "A robotics or maker workshop",
+            "texto": "Look for an open one nearby: many run sessions for the curious of any age."
+          },
+          "4": {
+            "titulo": "Help someone with their phone",
+            "texto": "An older person you know: turn on their backups and go over how to spot a scam together."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A real holiday",
+            "texto": "Phone in airplane mode for part of the day and work email left unopened."
+          },
+          "2": {
+            "titulo": "Back up before you travel",
+            "texto": "Back up your phone before you leave: if you lose it, you don't lose your photos."
+          },
+          "3": {
+            "titulo": "A science museum",
+            "texto": "Look for a science or technology museum where you're staying; many have robots and workshops."
+          },
+          "4": {
+            "titulo": "Build your first robot",
+            "texto": "With a simple kit and a few free afternoons: building it and watching it move is addictive."
+          }
+        }
       }
     }
   },
@@ -1753,7 +1809,10 @@
       "plan": "Plan"
     },
     "ejemplos": {
-      "familia": {"place": "E.g.: Grandma's village house", "plan": "E.g.: Sunday lunch"},
+      "familia": {
+        "place": "E.g.: Grandma's village house",
+        "plan": "E.g.: Sunday lunch"
+      },
       "vidaSocial": {
         "place": "E.g. The café on the square",
         "plan": "E.g. Thursday dinner"
@@ -1785,6 +1844,10 @@
       "voluntariado": {
         "place": "E.g.: The local animal shelter",
         "plan": "E.g.: Saturday dog walks"
+      },
+      "tecnologia": {
+        "place": "E.g. The local maker space",
+        "plan": "E.g. Screen-free Sunday morning"
       }
     }
   },
@@ -1974,7 +2037,8 @@
       "deporte": "You don't have to be fast or strong: you just have to start.",
       "aventura": "You don't have to go far: just do something for the first time.",
       "pareja": "Love is looked after in small things too: some time, a question, a gesture.",
-      "voluntariado": "You help for others, not to be seen."
+      "voluntariado": "You help for others, not to be seen.",
+      "tecnologia": "Technology at your service, not the other way round."
     }
   },
   "cancion": {
@@ -4318,6 +4382,86 @@
     "enlace": {
       "texto": "An AI can help you here too: ideas and an example to copy.",
       "ver": "See it in Technology"
+    },
+    "pantallas": {
+      "titulo": "Your phone and your computer",
+      "intro": "They're part of almost everything you do. Three things make the difference: that they work for you, that they're secure and that they're in order.",
+      "tarjetas": {
+        "wellbeing": {
+          "titulo": "Make it work for you, not the other way round",
+          "consejos": {
+            "usage": "See how much you use it: \"Screen Time\" on iPhone or \"Digital Wellbeing\" on Android shows it app by app.",
+            "notifications": "Turn off notifications for everything that isn't a person writing to you.",
+            "grayscale": "Switch the screen to black and white at night: it's less addictive.",
+            "bedroom": "Keep your phone out of the bedroom and use an old-fashioned alarm clock."
+          }
+        },
+        "security": {
+          "titulo": "Keep it secure",
+          "consejos": {
+            "twoSteps": "Turn on two-step verification for your email, your bank and your social media.",
+            "passwordManager": "Use a password manager: a different password for each site, without having to remember them.",
+            "updates": "Install updates: they close holes that are already being exploited.",
+            "scams": "Be wary of messages that rush you: your bank never asks for codes by text. If in doubt, call the number you always use."
+          }
+        },
+        "order": {
+          "titulo": "Keep it in order",
+          "consejos": {
+            "backup": "Turn on automatic backup for your phone and your photos.",
+            "rule321": "For what you don't want to lose, the 3-2-1 rule: three copies, in two different places, one outside your home.",
+            "cleanup": "Once a month, delete screenshots and duplicate videos: more space and photos that are easier to find.",
+            "legacy": "Decide who will be able to access your accounts if something happens to you: iPhone and Google let you name a trusted contact."
+          }
+        }
+      },
+      "enlaces": {
+        "incibe": "Questions or a security problem in Spain: INCIBE's 017, free and confidential",
+        "breaches": "Check whether your email has appeared in a data breach"
+      },
+      "mayores": "Do you help an older person with their phone? What protects them most is the part about scams and backups.",
+      "programar": "Want to learn computing or programming? That's in Learning."
+    },
+    "casa": {
+      "titulo": "Your connected home",
+      "intro": "You don't need to fill your home with gadgets. Some do help, and others are worth thinking about first.",
+      "worthItTitulo": "What's usually worth it",
+      "thinkFirstTitulo": "What to think about first",
+      "worthIt": {
+        "energyPlugs": "Plugs that measure consumption: you find out what uses power even when it's off.",
+        "thermostat": "A programmable thermostat: it heats when you're in and not when nobody's home.",
+        "leakSensors": "Water leak and smoke sensors that alert your phone.",
+        "olderPeople": "For an older person living alone: lights that turn on as they walk by and a button to call for help. Ask about your local council's telecare service too."
+      },
+      "thinkFirst": {
+        "camerasMics": "Cameras and microphones inside the home: who can see it and where it's stored. Never pointing at neighbours or the street.",
+        "defaultPassword": "Change the factory password and keep it updated, like your phone.",
+        "matter": "Choose devices compatible with Matter, the common standard, so you're not tied to a single brand.",
+        "offline": "If the internet goes down or the company closes, does it still work? Better if the basics also work offline."
+      },
+      "huella": "Saving energy at home also counts for the planet: see \"Your footprint\" in Volunteering."
+    },
+    "robots": {
+      "titulo": "Robots and what's coming",
+      "intro": "Robots aren't science fiction any more: many work near you. And building one is easier than it looks, at any age.",
+      "todayTitulo": "They already live alongside you",
+      "startTitulo": "How to get started",
+      "today": {
+        "home": "At home: vacuum cleaners and lawnmowers that move on their own and go back to charge.",
+        "hospitals": "In hospitals: surgeons who operate with robotic arms, more precise than a hand.",
+        "warehouses": "In warehouses and deliveries: robots that move whole shelves to prepare orders.",
+        "fields": "On farms: machines that pick fruit or remove weeds without chemicals."
+      },
+      "start": {
+        "kits": "A kit to build and program: there are block-based ones for kids from about 6 and open-source electronics boards for adults.",
+        "online": "Free simulators in your browser to program circuits and robots without buying anything.",
+        "clubs": "Robotics clubs and workshops, and maker spaces where people share tools and projects.",
+        "competitions": "School robotics team competitions: you learn to program and, above all, to work as a team."
+      },
+      "buscarClub": "Robotics clubs nearby",
+      "consultaClub": "robotics club",
+      "buscarMaker": "Maker spaces nearby",
+      "consultaMaker": "makerspace"
     }
   }
 }

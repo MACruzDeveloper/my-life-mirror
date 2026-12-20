@@ -42,6 +42,7 @@ import { AffectsYouSection, FootprintSection, HomeAndCarSection } from "@modules
 import { AiForYouSection } from "@modules/technology/ui/AiForYouSection";
 import { NeverShareSection, ThisAppAiSection } from "@modules/technology/ui/AiSafetySections";
 import { AiHelpLink } from "@modules/technology/ui/AiHelpLink";
+import { RoboticsSection, ScreensSection, SmartHomeSection } from "@modules/technology/ui/TechnologyBlocks";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -275,6 +276,14 @@ export function CategoryPage() {
         <FootprintSection footprint={footprint.footprint} onSave={footprint.save} />
         <HomeAndCarSection footprint={footprint.footprint} onSave={footprint.save} />
         <AffectsYouSection />
+      </>
+    )}
+    {/* Tecnología, fase 2: lo práctico del día a día, después de la IA y de los bloques comunes. */}
+    {key === "tecnologia" && (
+      <>
+        <ScreensSection />
+        <SmartHomeSection />
+        <RoboticsSection />
       </>
     )}
     {key === "vidaSocial" && (

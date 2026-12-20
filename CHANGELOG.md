@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Tecnología, fase 2)
+
+- **Tu móvil y tu ordenador:** que te sirva, que esté seguro (con el 017 de INCIBE) y que esté en orden.
+- **Tu casa conectada** y **Robots y lo que viene**, con búsquedas en Maps de clubes de robótica y espacios maker.
+- Página completa: 12 ideas para hoy, el fin de semana y las vacaciones, evolución, próximos planes y «¿Qué te ayuda?». Vídeo de unos niños con una mano robótica de cartón, sin canción, y 3 vídeos y 3 podcasts por idioma, más uno de robots bailando.
+- **Antes de desplegar:** ejecutar la migración `0055_tecnologia_videos.sql`.
+
 ### Añadido (RF-49: Tecnología, fase 1: la IA)
 
 - **La IA, para ti:** una pestaña por cada área de la vida, con usos, un prompt para copiar y lo que no conviene pedirle; en las delicadas, que una IA no es un profesional y las líneas de ayuda. Si tu perfil tiene profesión, primero «La IA en tu trabajo». Todo escrito por una persona: la página no llama a ninguna IA.

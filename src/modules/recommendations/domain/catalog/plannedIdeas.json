@@ -118,5 +118,17 @@
   {"key": "voluntariado.holidays.1", "category": "voluntariado", "moment": "holidays", "clashesWith": ["actividadesEnGrupo", "cambiosDeRutina"]},
   {"key": "voluntariado.holidays.2", "category": "voluntariado", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
   {"key": "voluntariado.holidays.3", "category": "voluntariado", "moment": "holidays", "clashesWith": []},
-  {"key": "voluntariado.holidays.4", "category": "voluntariado", "moment": "holidays", "clashesWith": []}
+  {"key": "voluntariado.holidays.4", "category": "voluntariado", "moment": "holidays", "clashesWith": []},
+  {"key": "tecnologia.today.1", "category": "tecnologia", "moment": "today", "clashesWith": []},
+  {"key": "tecnologia.today.2", "category": "tecnologia", "moment": "today", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "tecnologia.today.3", "category": "tecnologia", "moment": "today", "clashesWith": []},
+  {"key": "tecnologia.today.4", "category": "tecnologia", "moment": "today", "clashesWith": []},
+  {"key": "tecnologia.weekend.1", "category": "tecnologia", "moment": "weekend", "clashesWith": []},
+  {"key": "tecnologia.weekend.2", "category": "tecnologia", "moment": "weekend", "clashesWith": []},
+  {"key": "tecnologia.weekend.3", "category": "tecnologia", "moment": "weekend", "clashesWith": ["salirDeCasa",  "actividadesEnGrupo",  "sitiosConGente"]},
+  {"key": "tecnologia.weekend.4", "category": "tecnologia", "moment": "weekend", "clashesWith": ["contactoConFamilia"]},
+  {"key": "tecnologia.holidays.1", "category": "tecnologia", "moment": "holidays", "clashesWith": []},
+  {"key": "tecnologia.holidays.2", "category": "tecnologia", "moment": "holidays", "clashesWith": []},
+  {"key": "tecnologia.holidays.3", "category": "tecnologia", "moment": "holidays", "clashesWith": ["salirDeCasa",  "sitiosConGente"]},
+  {"key": "tecnologia.holidays.4", "category": "tecnologia", "moment": "holidays", "clashesWith": ["pocoTiempoLibre"]}
 ]

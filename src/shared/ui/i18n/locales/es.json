@@ -1696,6 +1696,62 @@
             "texto": "Aprovecha estos días para elegir una causa y apuntarte a algo con regularidad cuando vuelvas."
           }
         }
+      },
+      "tecnologia": {
+        "today": {
+          "1": {
+            "titulo": "Una hora sin avisos",
+            "texto": "Silencia el móvil una hora mientras haces algo que te guste y mira qué notas."
+          },
+          "2": {
+            "titulo": "Mira tu tiempo de uso",
+            "texto": "Busca qué app se lleva más horas a la semana y decide si te compensa."
+          },
+          "3": {
+            "titulo": "Verificación en dos pasos",
+            "texto": "Actívala en tu correo: es la cuenta que abre todas las demás."
+          },
+          "4": {
+            "titulo": "Prueba un prompt",
+            "texto": "Copia un ejemplo de «La IA, para ti», cámbialo a tu caso y mira qué te responde."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Una mañana sin pantallas",
+            "texto": "Del desayuno a la comida, el móvil en un cajón. Un paseo, un libro o una charla."
+          },
+          "2": {
+            "titulo": "Ordena las fotos del año",
+            "texto": "Borra repetidas y guarda tus favoritas en un álbum; quizá para imprimir alguna."
+          },
+          "3": {
+            "titulo": "Un taller de robótica o maker",
+            "texto": "Busca uno abierto cerca: muchos hacen jornadas para curiosos de cualquier edad."
+          },
+          "4": {
+            "titulo": "Ayuda a alguien con su móvil",
+            "texto": "Una persona mayor de tu entorno: activa sus copias de seguridad y repasad juntos cómo reconocer una estafa."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Unas vacaciones de verdad",
+            "texto": "El móvil en modo avión parte del día y el correo del trabajo, sin abrir."
+          },
+          "2": {
+            "titulo": "Copia antes de viajar",
+            "texto": "Haz una copia de seguridad del móvil antes de salir: si se pierde, no pierdes las fotos."
+          },
+          "3": {
+            "titulo": "Un museo de ciencia",
+            "texto": "Busca un museo de ciencia o de tecnología donde pases las vacaciones; muchos tienen robots y talleres."
+          },
+          "4": {
+            "titulo": "Monta tu primer robot",
+            "texto": "Con un kit sencillo y unas tardes libres: construirlo y verlo moverse engancha."
+          }
+        }
       }
     }
   },
@@ -1753,7 +1809,10 @@
       "plan": "Plan"
     },
     "ejemplos": {
-      "familia": {"place": "Ej.: La casa del pueblo", "plan": "Ej.: Comida de los domingos"},
+      "familia": {
+        "place": "Ej.: La casa del pueblo",
+        "plan": "Ej.: Comida de los domingos"
+      },
       "vidaSocial": {
         "place": "Ej.: El café de la plaza",
         "plan": "Ej.: Cena de los jueves"
@@ -1785,6 +1844,10 @@
       "voluntariado": {
         "place": "Ej.: La protectora del barrio",
         "plan": "Ej.: Paseo de perros los sábados"
+      },
+      "tecnologia": {
+        "place": "Ej.: El taller maker del barrio",
+        "plan": "Ej.: Domingo por la mañana sin pantallas"
       }
     }
   },
@@ -1974,7 +2037,8 @@
       "deporte": "No tienes que ser rápido ni fuerte: solo empezar.",
       "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez.",
       "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto.",
-      "voluntariado": "Se ayuda por los demás, no para que te vean."
+      "voluntariado": "Se ayuda por los demás, no para que te vean.",
+      "tecnologia": "La tecnología, a tu servicio; no al revés."
     }
   },
   "cancion": {
@@ -4318,6 +4382,86 @@
     "enlace": {
       "texto": "Una IA también te puede ayudar aquí: ideas y un ejemplo para copiar.",
       "ver": "Verlo en Tecnología"
+    },
+    "pantallas": {
+      "titulo": "Tu móvil y tu ordenador",
+      "intro": "Están en casi todo lo que haces. Tres cosas que marcan la diferencia: que te sirvan, que estén seguros y que estén en orden.",
+      "tarjetas": {
+        "wellbeing": {
+          "titulo": "Que te sirva, no que te use",
+          "consejos": {
+            "usage": "Mira cuánto lo usas: «Tiempo de uso» en iPhone o «Bienestar digital» en Android te lo dicen app por app.",
+            "notifications": "Quita las notificaciones de todo lo que no sea una persona escribiéndote.",
+            "grayscale": "Pon la pantalla en blanco y negro por la noche: engancha menos.",
+            "bedroom": "Deja el móvil fuera del dormitorio y usa un despertador de los de antes."
+          }
+        },
+        "security": {
+          "titulo": "Que esté seguro",
+          "consejos": {
+            "twoSteps": "Activa la verificación en dos pasos en tu correo, tu banco y tus redes.",
+            "passwordManager": "Usa un gestor de contraseñas: una distinta para cada sitio, sin tener que recordarlas.",
+            "updates": "Instala las actualizaciones: tapan agujeros que ya se están aprovechando.",
+            "scams": "Desconfía de los mensajes con prisa: tu banco nunca te pide claves por SMS. Ante la duda, llama tú al número de siempre."
+          }
+        },
+        "order": {
+          "titulo": "Que esté en orden",
+          "consejos": {
+            "backup": "Activa la copia de seguridad automática del móvil y de tus fotos.",
+            "rule321": "Para lo que no quieres perder, la regla 3-2-1: tres copias, en dos sitios distintos, una fuera de casa.",
+            "cleanup": "Una vez al mes, borra capturas y vídeos repetidos: más espacio y fotos más fáciles de encontrar.",
+            "legacy": "Deja preparado quién podrá acceder a tus cuentas si te pasa algo: iPhone y Google permiten nombrar a un contacto de confianza."
+          }
+        }
+      },
+      "enlaces": {
+        "incibe": "Dudas o un problema de seguridad: el 017 de INCIBE, gratuito y confidencial",
+        "breaches": "Mira si tu correo ha aparecido en alguna filtración"
+      },
+      "mayores": "¿Ayudas a alguien mayor con el móvil? Lo que más le protege es lo de las estafas y las copias de seguridad.",
+      "programar": "¿Quieres aprender informática o a programar? Eso está en Formación."
+    },
+    "casa": {
+      "titulo": "Tu casa conectada",
+      "intro": "No hace falta llenar la casa de aparatos. Algunos sí ayudan, y otros conviene pensárselos.",
+      "worthItTitulo": "Lo que suele merecer la pena",
+      "thinkFirstTitulo": "Lo que conviene pensarse",
+      "worthIt": {
+        "energyPlugs": "Enchufes que miden el consumo: descubres qué gasta aunque esté apagado.",
+        "thermostat": "Un termostato programable: calienta cuando estás y no cuando no hay nadie.",
+        "leakSensors": "Sensores de fugas de agua y de humo, que avisan al móvil.",
+        "olderPeople": "Para una persona mayor que vive sola: luces que se encienden al pasar y un botón para avisar. Pregunta también por la teleasistencia de tu ayuntamiento."
+      },
+      "thinkFirst": {
+        "camerasMics": "Cámaras y micrófonos dentro de casa: quién puede verlo y dónde se guarda. Nunca enfocando a vecinos ni a la calle.",
+        "defaultPassword": "Cambia la contraseña que trae de fábrica y actualízalo, como el móvil.",
+        "matter": "Elige aparatos compatibles con Matter, el estándar común: así no te quedas atado a una sola marca.",
+        "offline": "Si se cae internet o la empresa cierra, ¿sigue funcionando? Mejor que lo básico funcione también sin conexión."
+      },
+      "huella": "Ahorrar energía en casa también cuenta para el planeta: mira «Tu huella» en Voluntariado."
+    },
+    "robots": {
+      "titulo": "Robots y lo que viene",
+      "intro": "Los robots ya no son ciencia ficción: muchos trabajan cerca de ti. Y construir uno es más fácil de lo que parece, a cualquier edad.",
+      "todayTitulo": "Ya conviven contigo",
+      "startTitulo": "Cómo empezar",
+      "today": {
+        "home": "En casa: aspiradores y cortacéspedes que se mueven solos y vuelven a cargarse.",
+        "hospitals": "En hospitales: cirujanos que operan con brazos robóticos, más precisos que la mano.",
+        "warehouses": "En almacenes y repartos: robots que mueven estanterías enteras para preparar pedidos.",
+        "fields": "En el campo: máquinas que recogen fruta o quitan malas hierbas sin productos químicos."
+      },
+      "start": {
+        "kits": "Un kit para montar y programar: los hay por bloques para peques desde unos 6 años y con placas de electrónica libre para adultos.",
+        "online": "Simuladores gratuitos en el navegador para programar circuitos y robots sin comprar nada.",
+        "clubs": "Clubes y talleres de robótica, y espacios «maker» donde la gente comparte herramientas y proyectos.",
+        "competitions": "Competiciones escolares de robótica por equipos: se aprende a programar y, sobre todo, a trabajar en grupo."
+      },
+      "buscarClub": "Clubes de robótica cerca",
+      "consultaClub": "club de robótica",
+      "buscarMaker": "Espacios maker cerca",
+      "consultaMaker": "makerspace"
     }
   }
 }

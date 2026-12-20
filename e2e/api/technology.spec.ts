@@ -21,4 +21,7 @@ test("La IA, para ti: desde Finanzas se abre su pestaña en Tecnología y el pro
   // Otra pestaña: Salud es delicada y lleva a las líneas de ayuda.
   await guide.getByRole("tab", { name: "Salud" }).click();
   await expect(guide.getByRole("tabpanel").getByRole("link", { name: "Ver las líneas de ayuda" })).toHaveAttribute("href", "/ayuda");
+
+  // Fase 2: lo práctico del móvil, con la línea de ayuda en ciberseguridad.
+  await expect(page.getByRole("region", { name: "Tu móvil y tu ordenador" }).getByRole("link", { name: /017 de INCIBE/ })).toHaveAttribute("href", "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad");
 });
