@@ -19,6 +19,7 @@ import type { FootprintRepository } from "#modules/volunteering/domain/Footprint
 import type { HealthHabitsRepository } from "#modules/health/domain/HealthHabits.js";
 import type { SleepRitualRepository } from "#modules/health/domain/SleepRitual.js";
 import type { HabitCounterRepository } from "#modules/health/domain/HabitCounter.js";
+import type { FuturePlan, WorkProfileRepository } from "#modules/work/domain/WorkProfile.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -66,6 +67,8 @@ export interface UserDataExport {
   health: { doing: string[]; changing: string[] } | null;
   sleepRitual: { steps: { time: string; label: string }[] } | null;
   /** RF-49 (Salud, fase 2): los contadores de «Días sin». */
+  /** RF-49 (Trabajo): la situación, dónde se ve y el trabajo soñado; `null` si no respondió. */
+  work: { status?: string; future: Record<string, FuturePlan>; dreamJob?: string } | null;
   habitCounters: { habitKey: string; startedOn: string; dailyCostCents?: number; slips: string[] }[];
   learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
   finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
@@ -99,6 +102,7 @@ interface Dependencies {
   healthHabitsRepository: HealthHabitsRepository;
   sleepRitualRepository: SleepRitualRepository;
   habitCounterRepository: HabitCounterRepository;
+  workProfileRepository: WorkProfileRepository;
   clock: Clock;
 }
 
@@ -110,9 +114,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering, footprint, health, sleepRitual, habitCounters] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering, footprint, health, sleepRitual, habitCounters, work] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -138,6 +142,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       healthHabitsRepository.findByUserId(user.id),
       sleepRitualRepository.findByUserId(user.id),
       habitCounterRepository.findByUserId(user.id),
+      workProfileRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -198,6 +203,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       footprint: footprint ? { doing: [...footprint.doing], wanted: [...footprint.wanted], ...(footprint.homeRating ? { homeRating: footprint.homeRating } : {}), ...(footprint.carLabel ? { carLabel: footprint.carLabel } : {}) } : null,
       health: health ? { doing: [...health.doing], changing: [...health.changing] } : null,
       sleepRitual: sleepRitual ? { steps: sleepRitual.steps.map(({ time, label }) => ({ time, label })) } : null,
+      work: work ? { ...(work.status ? { status: work.status } : {}), future: { ...work.future }, ...(work.dreamJob ? { dreamJob: work.dreamJob } : {}) } : null,
       habitCounters: habitCounters.map(({ habitKey, startedOn, dailyCostCents, slips }) => ({ habitKey, startedOn, ...(dailyCostCents !== undefined ? { dailyCostCents } : {}), slips: [...slips] })),
       family: family ? { ...(family.children ? { children: family.children } : {}), childAges: [...family.childAges], pets: [...family.pets] } : null,
       learningGoals: [...learningGoals]

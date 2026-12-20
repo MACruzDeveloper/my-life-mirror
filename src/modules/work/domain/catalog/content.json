@@ -1,0 +1,38 @@
+{
+  "links": [
+    {"key": "sepe", "url": "https://www.sepe.es/"},
+    {"key": "sepeBenefits", "url": "https://www.sepe.es/HomeSepe/Personas/distributiva-prestaciones.html"},
+    {"key": "itss", "url": "https://www.mites.gob.es/itss/web/"},
+    {"key": "itssReport", "url": "https://www.mites.gob.es/itss/web/Atencion_al_Ciudadano/COLABORA_CON_ITSS.html"},
+    {"key": "socialSecurity", "url": "https://portal.seg-social.gob.es/"},
+    {"key": "workersStatute", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"},
+    {"key": "disconnectLaw", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
+  ],
+  "search": [
+    {"key": "portals", "links": ["sepe"]},
+    {"key": "cv"},
+    {"key": "interview"},
+    {"key": "network"},
+    {"key": "ai"}
+  ],
+  "balance": [
+    {"key": "disconnect", "for": "withJob", "links": ["disconnectLaw"]},
+    {"key": "breaks", "for": "withJob"},
+    {"key": "limits", "for": "withJob"},
+    {"key": "commute", "for": "withJob"},
+    {"key": "routine", "for": "withoutJob"},
+    {"key": "move", "for": "withoutJob"},
+    {"key": "people", "for": "withoutJob"},
+    {"key": "kind", "for": "withoutJob"}
+  ],
+  "rights": [
+    {"key": "contract", "for": "withJob", "links": ["workersStatute"]},
+    {"key": "payslip", "for": "withJob"},
+    {"key": "overtime", "for": "withJob", "links": ["itss"]},
+    {"key": "selfEmployed", "for": "selfEmployed", "links": ["socialSecurity"]},
+    {"key": "harassment", "for": "withJob", "links": ["itssReport"]},
+    {"key": "benefit", "for": "withoutJob", "links": ["sepeBenefits"]},
+    {"key": "freeTraining", "for": "withoutJob", "links": ["sepe"]},
+    {"key": "registered", "for": "withoutJob", "links": ["sepe"]}
+  ]
+}

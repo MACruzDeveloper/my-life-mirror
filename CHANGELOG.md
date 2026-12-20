@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Trabajo, fase 1)
+
+- **Tu situación:** con trabajo, autónomo/a, buscando, estudiando, cuidando o jubilado/a. Ordena los bloques y cambia su contenido según tengas trabajo o no.
+- **Buscar trabajo** (o «¿Pensando en cambiar?»), **Equilibrio y desconexión** (o «Cuidarte en esta etapa») y **Tus derechos**, con el SEPE, la Inspección de Trabajo y la Seguridad Social.
+- **¿Dónde te ves?** a 5, 10 y 20 años, con un consejo para cada dirección, y **Tu trabajo soñado**, con tres pasos pequeños para acercarte, cada uno en otra página.
+- No es sensible: se guarda sin activar la categoría; nunca la empresa ni el sueldo. Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0059_trabajo.sql`.
+
 ### Añadido (RF-49: Salud, fase 2, y «Conectado con»)
 
 - **Días sin:** un contador por cada hábito que quieres dejar, con lo que te ahorras. Una recaída resta su día, pero no vuelve a cero.

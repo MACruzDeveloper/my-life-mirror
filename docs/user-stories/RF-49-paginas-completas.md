@@ -166,6 +166,18 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 - Página completa (fase 2): 12 ideas, frase «Cuidarte hoy es el regalo que te haces mañana.», vídeo de una persona respirando hondo en un bosque con sol (Mixkit 46062, 8 s, en bucle y sin sonido) y canción «Adding the Sun» (Kevin MacLeod, FreePD, dominio público).
 - Inspiración (migración 0058): 3 vídeos y 3 podcasts por idioma sobre dormir mejor, cambiar hábitos, comer y moverse, y salud mental, de médicos, divulgadores y charlas TED, elegidos por el autor. Ninguno marcado como promoción pagada.
 
+## Trabajo
+
+Clave `trabajo`, no sensible: se guarda sin activar la categoría. Nunca la empresa ni el sueldo (decisiones del autor, 20 dic.). Fase 1 hecha el 20 dic.
+
+- **Tu situación** (módulo `work`): por cuenta ajena, autónomo/a, buscando trabajo, estudiando, cuidando de alguien o jubilado/a, de una lista. Decide la variante de cada bloque (con trabajo o sin él; sin responder, como con trabajo) y el orden (`workBlockOrder`): buscando o estudiando, buscar trabajo primero; con trabajo, buscar al final; cuidando, cuidarse primero; jubilado/a, sin buscar trabajo ni derechos.
+- **Buscar trabajo** (con trabajo, «¿Pensando en cambiar?»): dónde buscar (SEPE), currículum, entrevista, contactos y la IA, que lleva a su pestaña de Tecnología.
+- **Equilibrio y desconexión** (con trabajo: derecho a desconectar, art. 88 de la LOPDGDD; pausas; decir que no; el camino al trabajo) o **Cuidarte en esta etapa** (sin trabajo: rutina, moverse, no aislarse, tratarse bien).
+- **Tus derechos,** con fuentes oficiales de España (`work/domain/catalog/content.json`): con trabajo, contrato y convenio, nómina, horas extra y acoso, con la Inspección de Trabajo; autónomos, la Seguridad Social; sin trabajo, prestación, formación gratuita e inscribirse en el SEPE.
+- **¿Dónde te ves?:** a 5, 10 y 20 años, hacia dónde (igual, crecer, otra cosa, algo propio, trabajar menos, no lo sé) y una nota de hasta 120 caracteres; con cada dirección, un consejo para empezar. Se guarda al pulsar Guardar.
+- **Tu trabajo soñado** (`dreamJobs.json`, 19 sueños): con cada uno, tres pasos pequeños para acercarse, cada uno en otra página de la app (diplomático/a: un curso de relaciones internacionales, visitar las instituciones europeas, una ONG de cooperación). Curados, nunca texto de la IA.
+- Datos (migración 0059, tabla `work_profiles`): privados (RLS sin políticas), nunca a la IA; en la exportación y el borrado de datos.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -267,3 +279,9 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 33. Given cualquier página de categoría
     When se baja hasta «Conectado con»
     Then enlaza con sus páginas relacionadas (en Salud, Deporte, Aventura y Espiritualidad), cada una con su motivo
+34. Given la página de Trabajo sin responder
+    When se elige «Busco trabajo»
+    Then «Buscar trabajo» sube por encima de «Cuidarte en esta etapa» y «Tus derechos» enseña la prestación, no la nómina
+35. Given la página de Trabajo
+    When se elige «En otra cosa» a 5 años con una nota, se guarda, se elige «Diplomático/a» y se recarga
+    Then sigue todo marcado, con la nota y los tres pasos hacia el sueño, cada uno con su página

@@ -17,6 +17,7 @@ import { InMemoryFootprintRepository } from "@modules/volunteering/infrastructur
 import { InMemoryHealthHabitsRepository } from "@modules/health/infrastructure/InMemoryHealthHabitsRepository";
 import { InMemorySleepRitualRepository } from "@modules/health/infrastructure/InMemorySleepRitualRepository";
 import { InMemoryHabitCounterRepository } from "@modules/health/infrastructure/InMemoryHabitCounterRepository";
+import { InMemoryWorkProfileRepository } from "@modules/work/infrastructure/InMemoryWorkProfileRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryExperienceRepository } from "@modules/assessments/infrastructure/InMemoryExperienceRepository";
@@ -77,6 +78,7 @@ async function setup() {
     healthHabitsRepository: new InMemoryHealthHabitsRepository(),
     sleepRitualRepository: new InMemorySleepRitualRepository(),
     habitCounterRepository: new InMemoryHabitCounterRepository(),
+    workProfileRepository: new InMemoryWorkProfileRepository(),
     experienceRepository: new InMemoryExperienceRepository(),
     auditRepository,
     registerUser: createRegisterUser(authProvider, updateProfile),

@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. In Work, your situation, where you see yourself in 5, 10 and 20 years (with any note you write) and your dream job; never your company or your salary. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -4857,6 +4857,346 @@
         "formacion": "Train to grow or change.",
         "economia": "Your pay and your accounts.",
         "salud": "Rest is part of work too."
+      }
+    }
+  },
+  "trabajo": {
+    "error": "It couldn't be saved. Please try again.",
+    "situacion": {
+      "titulo": "Your situation",
+      "intro": "Choose the one closest to where you are now: the page orders its blocks for you. We never ask about your company or your salary.",
+      "verlo": "See it",
+      "opciones": {
+        "employed": "I'm employed",
+        "selfEmployed": "I'm self-employed",
+        "jobSeeking": "I'm looking for work",
+        "studying": "I'm studying",
+        "caring": "I care for someone",
+        "retired": "I'm retired"
+      },
+      "efectos": {
+        "employed": "First you'll see how to switch off and your rights; looking for another job comes last.",
+        "selfEmployed": "First you'll see how to switch off and what applies to you as self-employed.",
+        "jobSeeking": "Looking for work moves to the top, with your rights in the meantime.",
+        "studying": "Looking for work moves to the top, with free training.",
+        "caring": "First, looking after yourself too; job hunting stays there for whenever you want it.",
+        "retired": "We've removed job hunting; you keep daily life, the future and your dreams."
+      }
+    },
+    "search": {
+      "titulo": {
+        "conTrabajo": "Thinking of a change?",
+        "sinTrabajo": "Looking for work"
+      },
+      "intro": {
+        "conTrabajo": "If the idea of changing keeps coming back, you can prepare it calmly without leaving what you have.",
+        "sinTrabajo": "Job hunting is tiring. A method and a little every day works better than everything at once."
+      },
+      "verIA": "See how AI can help",
+      "lista": {
+        "portals": {
+          "titulo": "Where to look",
+          "texto": "Public job offers, job sites and the websites of companies you like. Set up alerts so you don't have to check every day."
+        },
+        "cv": {
+          "titulo": "A clear CV",
+          "texto": "One page, most recent first, and concrete achievements rather than tasks. Adapt it a little to each offer: what they ask for goes at the top."
+        },
+        "interview": {
+          "titulo": "Preparing the interview",
+          "texto": "Rehearse three stories of yours out loud: a problem you solved, something you learned and a mistake you recovered from. And bring two questions of your own."
+        },
+        "network": {
+          "titulo": "Your network",
+          "texto": "Many jobs come through someone who knows you. Tell people what you're looking for: it isn't asking a favour, it's giving them the chance to think of you."
+        },
+        "ai": {
+          "titulo": "With help from AI",
+          "texto": "It can help you improve your CV, prepare the interview or write an email. Always check what it gives you: you're the one applying."
+        }
+      }
+    },
+    "balance": {
+      "titulo": {
+        "conTrabajo": "Balance and switching off",
+        "sinTrabajo": "Looking after yourself now"
+      },
+      "intro": {
+        "conTrabajo": "Work is one part of your life, not all of it. A few habits help keep it from taking over.",
+        "sinTrabajo": "Without a work schedule, days can feel long or empty. A little structure helps a lot."
+      },
+      "lista": {
+        "disconnect": {
+          "titulo": "You have the right to switch off",
+          "texto": "Outside your hours you don't have to answer work messages or emails: in Spain it's the law. Mute notifications when you finish."
+        },
+        "breaks": {
+          "titulo": "Real breaks",
+          "texto": "Get up every hour, eat away from the screen and take all your holidays. Resting is part of the work too."
+        },
+        "limits": {
+          "titulo": "Learning to say no",
+          "texto": "Before taking on more, ask what stops being a priority. Saying no in time is better than not making it."
+        },
+        "commute": {
+          "titulo": "The way to work",
+          "texto": "If you can, make it your moment: a podcast, music or walking part of the way. It marks the step from one world to the other."
+        },
+        "routine": {
+          "titulo": "A simple routine",
+          "texto": "Getting up at a similar time and having two or three fixed things a day (going out, a task, a call) gives the week a shape."
+        },
+        "move": {
+          "titulo": "Move every day",
+          "texto": "A daily walk improves mood and sleep. In the sun and with someone, even better."
+        },
+        "people": {
+          "titulo": "Don't isolate yourself",
+          "texto": "See people even if you don't feel like telling them anything. Talking about other things is restful too."
+        },
+        "kind": {
+          "titulo": "Be kind to yourself",
+          "texto": "What you do isn't what you're worth. Celebrate small steps: a call made, a course started, a day well handled."
+        }
+      }
+    },
+    "rights": {
+      "titulo": "Your rights",
+      "intro": {
+        "conTrabajo": "The basics worth knowing about your job. If something doesn't add up, there's someone to ask.",
+        "sinTrabajo": "While you look for work or study, you also have rights and support. They're worth knowing."
+      },
+      "otrosPaises": "Official sources from Spain. If you live in another country, the rules and the bodies change.",
+      "lista": {
+        "contract": {
+          "titulo": "Your contract and collective agreement",
+          "texto": "Keep a copy of your contract and find out which collective agreement applies to you: it sets your minimum pay, hours and holidays."
+        },
+        "payslip": {
+          "titulo": "Understanding your payslip",
+          "texto": "Check the base salary, extras and deductions every month. If something doesn't add up, ask: you have the right to understand it."
+        },
+        "overtime": {
+          "titulo": "Overtime and hours records",
+          "texto": "Your company has to record your hours. Overtime is paid or compensated with time off; it isn't a gift."
+        },
+        "selfEmployed": {
+          "titulo": "If you're self-employed",
+          "texto": "Your contribution depends on what you earn, and you're covered if you stop trading or fall ill. Social Security explains it step by step."
+        },
+        "harassment": {
+          "titulo": "Harassment at work",
+          "texto": "If you suffer harassment or humiliating treatment, write down dates and facts, talk to someone you trust and to the workers' representatives. You can report it to the Labour Inspectorate."
+        },
+        "benefit": {
+          "titulo": "Unemployment benefit",
+          "texto": "If you've worked long enough, you can claim unemployment benefit or an allowance. Apply soon: there are deadlines."
+        },
+        "freeTraining": {
+          "titulo": "Free training",
+          "texto": "Public employment services offer free courses, many with a certificate. They help your CV and you meet people in the field."
+        },
+        "registered": {
+          "titulo": "Registering as a job seeker",
+          "texto": "Being registered with your regional employment service gives you access to offers, courses and personal guidance."
+        }
+      }
+    },
+    "enlaces": {
+      "sepe": "SEPE: jobs and training (Spain)",
+      "sepeBenefits": "SEPE: benefits",
+      "itss": "Labour Inspectorate (Spain)",
+      "itssReport": "Report a breach to the Inspectorate",
+      "socialSecurity": "Social Security (Spain)",
+      "workersStatute": "Workers' Statute (BOE, Spanish)",
+      "disconnectLaw": "Right to digital disconnection, art. 88 (BOE, Spanish)"
+    },
+    "futuro": {
+      "titulo": "Where do you see yourself?",
+      "intro": "Picture your work a few years from now. It isn't a fixed plan: it's a direction, and you can change it whenever you like. Only you can see it.",
+      "plazos": {
+        "five": "In 5 years",
+        "ten": "In 10 years",
+        "twenty": "In 20 years"
+      },
+      "direcciones": {
+        "same": "Same as now",
+        "grow": "Growing where I am",
+        "change": "Doing something else",
+        "ownProject": "With my own project",
+        "lessWork": "Working less",
+        "unsure": "I don't know yet"
+      },
+      "consejos": {
+        "same": "If you're happy where you are, look after what makes you happy: your hours, your team and learning something new now and then.",
+        "grow": "Ask what the next step needs and take on a task slightly bigger than your current ones.",
+        "change": "Talk to someone who already works in that field and try a short course before taking the leap.",
+        "ownProject": "Start small, alongside what you already have: one first person paying for your idea is worth more than a big plan.",
+        "lessWork": "Work out what you really need: sometimes working less is possible sooner than it seems.",
+        "unsure": "That's normal. Notice this week which tasks make time fly: it's a clue."
+      },
+      "nota": "A note, if you like (only for you)",
+      "guardar": "Save",
+      "guardado": "Saved."
+    },
+    "sueno": {
+      "titulo": "Your dream job",
+      "intro": "What did you want to be? Maybe it's not the time any more, but you can almost always get closer. Choose one and we'll suggest three small steps.",
+      "pasosTitulo": "Three steps towards “{{sueno}}”",
+      "verEn": "See in {{pagina}}",
+      "lista": {
+        "diplomat": {
+          "nombre": "Diplomat",
+          "pasos": [
+            "Take a course in international relations or geopolitics, or improve a language.",
+            "Travel to Brussels or Strasbourg and visit the European institutions from the inside.",
+            "Help an international cooperation or refugee support charity."
+          ]
+        },
+        "astronaut": {
+          "nombre": "Astronaut",
+          "pasos": [
+            "Take a free online astronomy course.",
+            "Spend a night stargazing somewhere without artificial light.",
+            "Train your endurance: astronauts start there too."
+          ]
+        },
+        "pilot": {
+          "nombre": "Pilot",
+          "pasos": [
+            "Take a course in meteorology or flight theory.",
+            "Book a trial flight in a light aircraft, microlight or glider.",
+            "Try a flight simulator on your computer."
+          ]
+        },
+        "chef": {
+          "nombre": "Chef",
+          "pasos": [
+            "Sign up for a cooking course in what you like most.",
+            "Prepare a full menu for your friends.",
+            "Bring back a family recipe and cook it with someone at home."
+          ]
+        },
+        "musician": {
+          "nombre": "Musician",
+          "pasos": [
+            "Take up or restart lessons in an instrument or singing.",
+            "Join a choir, a band or some jam sessions.",
+            "Play for people who'll appreciate it, like a care home."
+          ]
+        },
+        "actor": {
+          "nombre": "Actor",
+          "pasos": [
+            "Take a theatre or improv workshop.",
+            "Join an amateur theatre group.",
+            "Read stories aloud in a library or a hospital."
+          ]
+        },
+        "writer": {
+          "nombre": "Writer",
+          "pasos": [
+            "Take a creative writing workshop.",
+            "Join a reading or writing club.",
+            "Start a blog or newsletter and publish something every month."
+          ]
+        },
+        "athlete": {
+          "nombre": "Athlete",
+          "pasos": [
+            "Join a club and sign up for a popular race or tournament.",
+            "Prepare a challenge: an open-water swim, a long route or a trail race.",
+            "Volunteer at a sports event."
+          ]
+        },
+        "doctor": {
+          "nombre": "Doctor",
+          "pasos": [
+            "Take a first aid course.",
+            "Keep people company in a hospital or a care home.",
+            "Give blood: it's the most direct way to save lives."
+          ]
+        },
+        "vet": {
+          "nombre": "Vet",
+          "pasos": [
+            "Take an animal welfare course.",
+            "Help at an animal shelter.",
+            "Foster an animal at home until it finds a family."
+          ]
+        },
+        "architect": {
+          "nombre": "Architect",
+          "pasos": [
+            "Learn drawing, perspective or interior design.",
+            "Take an architecture walk around a city you like.",
+            "Design your ideal home in a free 3D program."
+          ]
+        },
+        "photographer": {
+          "nombre": "Photographer",
+          "pasos": [
+            "Take a photography course, even with your phone.",
+            "Plan a trip around the photos you want to take.",
+            "Join a photography group and its outings."
+          ]
+        },
+        "journalist": {
+          "nombre": "Journalist",
+          "pasos": [
+            "Take a course in journalism or fact-checking.",
+            "Start a blog or podcast on a subject you know well.",
+            "Help out at a local radio station or neighbourhood magazine."
+          ]
+        },
+        "scientist": {
+          "nombre": "Scientist",
+          "pasos": [
+            "Take a free online university course in your favourite science.",
+            "Join a citizen science project.",
+            "Visit a science museum or European Researchers' Night."
+          ]
+        },
+        "teacher": {
+          "nombre": "Teacher",
+          "pasos": [
+            "Take a trainer or teaching course.",
+            "Volunteer as a tutor or literacy teacher.",
+            "Teach something you know to the youngest in your family."
+          ]
+        },
+        "entrepreneur": {
+          "nombre": "Running my own business",
+          "pasos": [
+            "Take a course on starting a business.",
+            "Work out how much you'd need to start and save a cushion.",
+            "Go to entrepreneur meetups and talk about your idea."
+          ]
+        },
+        "aidWorker": {
+          "nombre": "Aid worker",
+          "pasos": [
+            "Start with a charity in your city.",
+            "Take a course in development cooperation.",
+            "Sign up for an international work camp or summer volunteering."
+          ]
+        },
+        "gameDesigner": {
+          "nombre": "Video game designer",
+          "pasos": [
+            "Make a small game with a free engine.",
+            "Take a game design course.",
+            "Take part in a game jam with other people."
+          ]
+        },
+        "other": {
+          "nombre": "Something else",
+          "pasos": [
+            "Look for a short course on that subject.",
+            "Talk to someone who already does it.",
+            "Visit a place where that work is done."
+          ]
+        }
       }
     }
   }

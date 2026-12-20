@@ -1,0 +1,21 @@
+[
+  {"key": "diplomat", "steps": ["formacion", "aventura", "voluntariado"]},
+  {"key": "astronaut", "steps": ["formacion", "aventura", "deporte"]},
+  {"key": "pilot", "steps": ["formacion", "aventura", "tecnologia"]},
+  {"key": "chef", "steps": ["formacion", "vidaSocial", "familia"]},
+  {"key": "musician", "steps": ["formacion", "vidaSocial", "voluntariado"]},
+  {"key": "actor", "steps": ["formacion", "vidaSocial", "voluntariado"]},
+  {"key": "writer", "steps": ["formacion", "vidaSocial", "tecnologia"]},
+  {"key": "athlete", "steps": ["deporte", "aventura", "voluntariado"]},
+  {"key": "doctor", "steps": ["formacion", "voluntariado", "salud"]},
+  {"key": "vet", "steps": ["formacion", "voluntariado", "familia"]},
+  {"key": "architect", "steps": ["formacion", "aventura", "tecnologia"]},
+  {"key": "photographer", "steps": ["formacion", "aventura", "vidaSocial"]},
+  {"key": "journalist", "steps": ["formacion", "tecnologia", "voluntariado"]},
+  {"key": "scientist", "steps": ["formacion", "voluntariado", "aventura"]},
+  {"key": "teacher", "steps": ["formacion", "voluntariado", "familia"]},
+  {"key": "entrepreneur", "steps": ["formacion", "economia", "vidaSocial"]},
+  {"key": "aidWorker", "steps": ["voluntariado", "formacion", "aventura"]},
+  {"key": "gameDesigner", "steps": ["tecnologia", "formacion", "vidaSocial"]},
+  {"key": "other", "steps": ["formacion", "vidaSocial", "aventura"]}
+]

@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -4857,6 +4857,346 @@
         "formacion": "Formarte para crecer o cambiar.",
         "economia": "Tu sueldo y tus cuentas.",
         "salud": "Descansar también es parte del trabajo."
+      }
+    }
+  },
+  "trabajo": {
+    "error": "No se ha podido guardar. Inténtalo de nuevo.",
+    "situacion": {
+      "titulo": "Tu situación",
+      "intro": "Elige la que más se parezca a tu momento: la página ordena los bloques para ti. Nunca te preguntamos por tu empresa ni por tu sueldo.",
+      "verlo": "Verlo",
+      "opciones": {
+        "employed": "Trabajo por cuenta ajena",
+        "selfEmployed": "Soy autónomo/a",
+        "jobSeeking": "Busco trabajo",
+        "studying": "Estudio",
+        "caring": "Cuido de alguien",
+        "retired": "Estoy jubilado/a"
+      },
+      "efectos": {
+        "employed": "Primero verás cómo desconectar y tus derechos; buscar otro trabajo queda al final.",
+        "selfEmployed": "Primero verás cómo desconectar y lo que te toca como autónomo/a.",
+        "jobSeeking": "Buscar trabajo sube al principio, con tus derechos mientras tanto.",
+        "studying": "Buscar trabajo sube al principio, con la formación gratuita.",
+        "caring": "Primero, cuidarte tú también; buscar trabajo queda para cuando quieras.",
+        "retired": "Quitamos la búsqueda de trabajo; te quedan el día a día, el futuro y tus sueños."
+      }
+    },
+    "search": {
+      "titulo": {
+        "conTrabajo": "¿Pensando en cambiar?",
+        "sinTrabajo": "Buscar trabajo"
+      },
+      "intro": {
+        "conTrabajo": "Si te ronda la idea de cambiar, puedes prepararlo sin prisa y sin dejar lo que tienes.",
+        "sinTrabajo": "Buscar trabajo cansa. Mejor con un método y un poco cada día que todo de golpe."
+      },
+      "verIA": "Ver cómo ayuda la IA",
+      "lista": {
+        "portals": {
+          "titulo": "Dónde buscar",
+          "texto": "Las ofertas públicas del SEPE y de tu comunidad, los portales de empleo y las webs de las empresas que te gustan. Crea alertas para no tener que mirar cada día."
+        },
+        "cv": {
+          "titulo": "Un currículum claro",
+          "texto": "Una página, lo más reciente primero y logros concretos en lugar de tareas. Adáptalo un poco a cada oferta: lo que pide, arriba."
+        },
+        "interview": {
+          "titulo": "Preparar la entrevista",
+          "texto": "Ensaya en voz alta tres historias tuyas: un problema que resolviste, algo que aprendiste y un error del que saliste. Y lleva dos preguntas tuyas."
+        },
+        "network": {
+          "titulo": "Tu red de contactos",
+          "texto": "Muchos trabajos llegan por alguien que te conoce. Cuenta a tu gente qué buscas: no es pedir un favor, es darles la oportunidad de pensar en ti."
+        },
+        "ai": {
+          "titulo": "Con ayuda de la IA",
+          "texto": "Puede ayudarte a mejorar el currículum, preparar la entrevista o escribir un correo. Revisa siempre lo que te dé: el que se presenta eres tú."
+        }
+      }
+    },
+    "balance": {
+      "titulo": {
+        "conTrabajo": "Equilibrio y desconexión",
+        "sinTrabajo": "Cuidarte en esta etapa"
+      },
+      "intro": {
+        "conTrabajo": "El trabajo es una parte de tu vida, no toda. Unas pocas costumbres ayudan a que no se lo coma todo.",
+        "sinTrabajo": "Sin un horario de trabajo, los días se pueden hacer largos o vacíos. Un poco de estructura ayuda mucho."
+      },
+      "lista": {
+        "disconnect": {
+          "titulo": "Tienes derecho a desconectar",
+          "texto": "Fuera de tu horario no estás obligado/a a contestar mensajes ni correos del trabajo: lo dice la ley. Silencia las notificaciones al acabar."
+        },
+        "breaks": {
+          "titulo": "Pausas de verdad",
+          "texto": "Levántate cada hora, come lejos de la pantalla y usa tus vacaciones enteras. Descansar también es parte del trabajo."
+        },
+        "limits": {
+          "titulo": "Aprender a decir que no",
+          "texto": "Antes de aceptar algo más, pregunta qué deja de ser prioritario. Decir que no a tiempo es mejor que no llegar."
+        },
+        "commute": {
+          "titulo": "El camino al trabajo",
+          "texto": "Si puedes, conviértelo en tu momento: un pódcast, música o ir andando una parte. Marca el paso de un mundo al otro."
+        },
+        "routine": {
+          "titulo": "Una rutina sencilla",
+          "texto": "Levantarte a una hora parecida y tener dos o tres cosas fijas al día (salir, una tarea, una llamada) da forma a la semana."
+        },
+        "move": {
+          "titulo": "Moverte cada día",
+          "texto": "Un paseo diario mejora el ánimo y el sueño. Si puede ser al sol y con alguien, mejor."
+        },
+        "people": {
+          "titulo": "No te aísles",
+          "texto": "Queda con gente aunque no te apetezca contar nada. Hablar de otras cosas también descansa."
+        },
+        "kind": {
+          "titulo": "Trátate bien",
+          "texto": "Lo que haces no es lo que vales. Celebra los pasos pequeños: una llamada hecha, un curso empezado, un día bien llevado."
+        }
+      }
+    },
+    "rights": {
+      "titulo": "Tus derechos",
+      "intro": {
+        "conTrabajo": "Lo básico que conviene conocer de tu trabajo. Si algo no cuadra, hay a quién preguntar.",
+        "sinTrabajo": "Mientras buscas o te formas, también tienes derechos y ayudas. Merece la pena conocerlos."
+      },
+      "otrosPaises": "Fuentes oficiales de España. Si vives en otro país, las reglas y los organismos cambian.",
+      "lista": {
+        "contract": {
+          "titulo": "Tu contrato y el convenio",
+          "texto": "Guarda una copia del contrato y busca qué convenio colectivo te aplica: ahí están tu sueldo mínimo, tus horas y tus vacaciones."
+        },
+        "payslip": {
+          "titulo": "Entender la nómina",
+          "texto": "Revisa cada mes el salario base, los complementos y las retenciones. Si algo no te cuadra, pregunta: tienes derecho a entenderla."
+        },
+        "overtime": {
+          "titulo": "Horas extra y registro de jornada",
+          "texto": "Tu empresa tiene que registrar tus horas. Las horas extra se pagan o se compensan con descanso; no son un regalo."
+        },
+        "selfEmployed": {
+          "titulo": "Si eres autónomo/a",
+          "texto": "Tu cuota va según lo que ganas, y tienes protección si cesas la actividad o enfermas. La Seguridad Social lo explica paso a paso."
+        },
+        "harassment": {
+          "titulo": "Acoso en el trabajo",
+          "texto": "Si sufres acoso o un trato humillante, apunta fechas y hechos, habla con alguien de confianza y con la representación de los trabajadores. Puedes denunciarlo a la Inspección de Trabajo."
+        },
+        "benefit": {
+          "titulo": "Prestación por desempleo",
+          "texto": "Si has trabajado lo suficiente, puedes cobrar el paro o un subsidio. Pídelo pronto: hay plazos."
+        },
+        "freeTraining": {
+          "titulo": "Formación gratuita",
+          "texto": "Los servicios públicos de empleo ofrecen cursos gratis, muchos con certificado. Sirven para el currículum y para conocer gente del sector."
+        },
+        "registered": {
+          "titulo": "Inscribirte como demandante",
+          "texto": "Estar inscrito/a en el servicio de empleo de tu comunidad da acceso a ofertas, cursos y orientación personal."
+        }
+      }
+    },
+    "enlaces": {
+      "sepe": "SEPE: empleo y formación",
+      "sepeBenefits": "SEPE: prestaciones",
+      "itss": "Inspección de Trabajo",
+      "itssReport": "Comunicar un incumplimiento a la Inspección",
+      "socialSecurity": "Seguridad Social",
+      "workersStatute": "Estatuto de los Trabajadores (BOE)",
+      "disconnectLaw": "Derecho a la desconexión digital, art. 88 (BOE)"
+    },
+    "futuro": {
+      "titulo": "¿Dónde te ves?",
+      "intro": "Imagina tu trabajo dentro de unos años. No es un plan cerrado: es una dirección, y puedes cambiarla cuando quieras. Solo lo ves tú.",
+      "plazos": {
+        "five": "Dentro de 5 años",
+        "ten": "Dentro de 10 años",
+        "twenty": "Dentro de 20 años"
+      },
+      "direcciones": {
+        "same": "Igual que ahora",
+        "grow": "Crecer donde estoy",
+        "change": "En otra cosa",
+        "ownProject": "Con algo propio",
+        "lessWork": "Trabajando menos",
+        "unsure": "No lo sé aún"
+      },
+      "consejos": {
+        "same": "Si estás bien donde estás, cuida lo que te hace estar bien: tus horarios, tu equipo y aprender algo nuevo de vez en cuando.",
+        "grow": "Pregunta qué hace falta para el siguiente paso y pide una tarea un poco más grande que las de ahora.",
+        "change": "Habla con alguien que ya trabaje en eso y prueba un curso corto antes de dar el salto.",
+        "ownProject": "Empieza en pequeño, al lado de lo que ya tienes: una primera persona que pague por tu idea vale más que un gran plan.",
+        "lessWork": "Haz las cuentas de lo que necesitas de verdad: a veces trabajar menos es posible antes de lo que parece.",
+        "unsure": "Es normal. Fíjate esta semana en qué tareas se te pasa el tiempo volando: es una pista."
+      },
+      "nota": "Una nota, si quieres (solo para ti)",
+      "guardar": "Guardar",
+      "guardado": "Guardado."
+    },
+    "sueno": {
+      "titulo": "Tu trabajo soñado",
+      "intro": "¿Qué querías ser? Quizá ya no sea el momento, pero casi siempre se puede uno acercar. Elige uno y te proponemos tres pasos pequeños.",
+      "pasosTitulo": "Tres pasos hacia «{{sueno}}»",
+      "verEn": "Ver en {{pagina}}",
+      "lista": {
+        "diplomat": {
+          "nombre": "Diplomático/a",
+          "pasos": [
+            "Haz un curso de relaciones internacionales o geopolítica, o mejora un idioma.",
+            "Viaja a Bruselas o Estrasburgo y visita las instituciones europeas por dentro.",
+            "Colabora con una ONG de cooperación internacional o de acogida."
+          ]
+        },
+        "astronaut": {
+          "nombre": "Astronauta",
+          "pasos": [
+            "Haz un curso de astronomía en línea gratuito.",
+            "Pasa una noche observando estrellas en un lugar sin luz artificial.",
+            "Entrena tu resistencia: los astronautas también empiezan por ahí."
+          ]
+        },
+        "pilot": {
+          "nombre": "Piloto",
+          "pasos": [
+            "Haz un curso de meteorología o de teoría de vuelo.",
+            "Date un vuelo de bautismo en avioneta, ultraligero o planeador.",
+            "Prueba un simulador de vuelo en el ordenador."
+          ]
+        },
+        "chef": {
+          "nombre": "Chef",
+          "pasos": [
+            "Apúntate a un curso de cocina de lo que más te guste.",
+            "Prepara un menú completo para tus amigos.",
+            "Recupera una receta de la familia y cocínala con alguien de casa."
+          ]
+        },
+        "musician": {
+          "nombre": "Músico/a",
+          "pasos": [
+            "Retoma o empieza clases de un instrumento o de canto.",
+            "Únete a un coro, una banda o unas jam sessions.",
+            "Toca para alguien que lo agradezca, como una residencia."
+          ]
+        },
+        "actor": {
+          "nombre": "Actor o actriz",
+          "pasos": [
+            "Haz un taller de teatro o de improvisación.",
+            "Únete a un grupo de teatro aficionado.",
+            "Lee cuentos en voz alta en una biblioteca o un hospital."
+          ]
+        },
+        "writer": {
+          "nombre": "Escritor/a",
+          "pasos": [
+            "Haz un taller de escritura creativa.",
+            "Únete a un club de lectura o de escritura.",
+            "Abre un blog o una newsletter y publica algo cada mes."
+          ]
+        },
+        "athlete": {
+          "nombre": "Deportista",
+          "pasos": [
+            "Apúntate a un club y a una carrera o torneo popular.",
+            "Prepara un reto: una travesía, una ruta larga o una carrera de montaña.",
+            "Colabora como voluntario/a en un evento deportivo."
+          ]
+        },
+        "doctor": {
+          "nombre": "Médico/a",
+          "pasos": [
+            "Haz un curso de primeros auxilios.",
+            "Acompaña a personas en un hospital o en una residencia.",
+            "Dona sangre: es la forma más directa de salvar vidas."
+          ]
+        },
+        "vet": {
+          "nombre": "Veterinario/a",
+          "pasos": [
+            "Haz un curso de bienestar animal.",
+            "Colabora con una protectora de animales.",
+            "Acoge un animal en casa mientras encuentra familia."
+          ]
+        },
+        "architect": {
+          "nombre": "Arquitecto/a",
+          "pasos": [
+            "Aprende dibujo, perspectiva o diseño de interiores.",
+            "Haz una ruta de arquitectura por una ciudad que te guste.",
+            "Diseña tu casa ideal en un programa 3D gratuito."
+          ]
+        },
+        "photographer": {
+          "nombre": "Fotógrafo/a",
+          "pasos": [
+            "Haz un curso de fotografía, aunque sea con el móvil.",
+            "Planea un viaje pensando en las fotos que quieres hacer.",
+            "Únete a un grupo de fotografía y sus salidas."
+          ]
+        },
+        "journalist": {
+          "nombre": "Periodista",
+          "pasos": [
+            "Haz un curso de periodismo o de verificación de noticias.",
+            "Abre un blog o un pódcast sobre un tema que conozcas bien.",
+            "Colabora con una radio o una revista de tu barrio."
+          ]
+        },
+        "scientist": {
+          "nombre": "Científico/a",
+          "pasos": [
+            "Haz un curso universitario en línea gratuito de tu ciencia favorita.",
+            "Participa en un proyecto de ciencia ciudadana.",
+            "Visita un museo de ciencia o la Noche Europea de los Investigadores."
+          ]
+        },
+        "teacher": {
+          "nombre": "Profesor/a",
+          "pasos": [
+            "Haz un curso de formador/a o de cómo enseñar.",
+            "Da clases de refuerzo o de alfabetización como voluntario/a.",
+            "Enseña algo que sepas a los pequeños de tu familia."
+          ]
+        },
+        "entrepreneur": {
+          "nombre": "Tener mi propio negocio",
+          "pasos": [
+            "Haz un curso para emprender.",
+            "Calcula cuánto necesitarías para empezar y ahorra un colchón.",
+            "Ve a encuentros de emprendedores y cuenta tu idea."
+          ]
+        },
+        "aidWorker": {
+          "nombre": "Cooperante",
+          "pasos": [
+            "Empieza en una ONG de tu ciudad.",
+            "Haz un curso de cooperación al desarrollo.",
+            "Apúntate a un campo de trabajo o voluntariado internacional en verano."
+          ]
+        },
+        "gameDesigner": {
+          "nombre": "Diseñador/a de videojuegos",
+          "pasos": [
+            "Haz un juego pequeño con un motor gratuito.",
+            "Haz un curso de diseño de juegos.",
+            "Participa en una game jam con otras personas."
+          ]
+        },
+        "other": {
+          "nombre": "Otro",
+          "pasos": [
+            "Busca un curso corto sobre ese tema.",
+            "Habla con alguien que ya se dedique a ello.",
+            "Visita un lugar donde se haga ese trabajo."
+          ]
+        }
       }
     }
   }

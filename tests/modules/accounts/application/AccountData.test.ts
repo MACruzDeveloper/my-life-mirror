@@ -29,6 +29,7 @@ import { InMemoryFootprintRepository } from "@modules/volunteering/infrastructur
 import { InMemoryHealthHabitsRepository } from "@modules/health/infrastructure/InMemoryHealthHabitsRepository";
 import { InMemorySleepRitualRepository } from "@modules/health/infrastructure/InMemorySleepRitualRepository";
 import { InMemoryHabitCounterRepository } from "@modules/health/infrastructure/InMemoryHabitCounterRepository";
+import { InMemoryWorkProfileRepository } from "@modules/work/infrastructure/InMemoryWorkProfileRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryRecommendationRepository } from "@modules/recommendations/infrastructure/InMemoryRecommendationRepository";
@@ -64,7 +65,8 @@ async function setup() {
   const healthHabitsRepository = new InMemoryHealthHabitsRepository();
   const sleepRitualRepository = new InMemorySleepRitualRepository();
   const habitCounterRepository = new InMemoryHabitCounterRepository();
-  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository };
+  const workProfileRepository = new InMemoryWorkProfileRepository();
+  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository };
 
   const ana = await authProvider.register("ana@ejemplo.com", "Bici-Azul-Lluvia-47");
   const luis = await authProvider.register("luis@ejemplo.com", "abcdefgh");
@@ -121,6 +123,8 @@ async function setup() {
   await sleepRitualRepository.save({ userId: luis.id, steps: [], updatedAt: new Date("2026-12-20T10:00:00Z") });
   await habitCounterRepository.save({ userId: ana.id, habitKey: "tobacco", startedOn: "2026-12-01", dailyCostCents: 500, slips: ["2026-12-10"], updatedAt: new Date("2026-12-20T10:00:00Z") });
   await habitCounterRepository.save({ userId: luis.id, habitKey: "alcohol", startedOn: "2026-12-01", slips: [], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await workProfileRepository.save({ userId: ana.id, status: "employed", future: { five: { direction: "grow", note: "Llevar un equipo" } }, dreamJob: "diplomat", updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await workProfileRepository.save({ userId: luis.id, future: {}, updatedAt: new Date("2026-12-20T10:00:00Z") });
   await volunteerProfileRepository.save({ userId: luis.id, causes: ["elderly"], updatedAt: new Date("2026-12-19T10:00:00Z") });
   await importantDateRepository.save({ id: "d2", userId: luis.id, title: "Toby", kind: "pet", month: 6, day: 1, createdAt: new Date("2026-12-18T10:00:00Z") });
   await learningGoalRepository.save({ id: "lg-luis", userId: luis.id, kind: "book", title: "Sapiens", status: "pending", createdAt: new Date("2026-12-16T10:00:00Z") });
@@ -185,6 +189,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     expect(data.footprint).toEqual({ doing: ["publicTransport"], wanted: ["solarPanels"], homeRating: "G", carLabel: "b" });
     expect(data.health).toEqual({ doing: ["walk"], changing: ["tobacco"] });
     expect(data.sleepRitual).toEqual({ steps: [{ time: "23:00", label: "Leer" }] });
+    expect(data.work).toEqual({ status: "employed", future: { five: { direction: "grow", note: "Llevar un equipo" } }, dreamJob: "diplomat" });
     expect(data.habitCounters).toEqual([{ habitKey: "tobacco", startedOn: "2026-12-01", dailyCostCents: 500, slips: ["2026-12-10"] }]);
     expect(data.hobbyMarks).toEqual([{ hobbyKey: "reading", mark: "likes" }, { hobbyKey: "choir", mark: "wantsToTry" }]);
     expect(data.learningGoals).toEqual([
@@ -255,7 +260,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
 
 describe("DeleteAccount (RF-05, derecho al olvido)", () => {
   it("con la contraseña correcta borra evaluaciones, categorías, consentimientos, perfil y la cuenta de acceso", async () => {
-    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, luis } = await setup();
+    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, luis } = await setup();
 
     const result = await deleteAccount({ userId: ana.id, email: ana.email, password: "Bici-Azul-Lluvia-47" });
 
@@ -300,6 +305,8 @@ describe("DeleteAccount (RF-05, derecho al olvido)", () => {
     expect(await sleepRitualRepository.findByUserId(luis.id)).toBeDefined();
     expect(await habitCounterRepository.findByUserId(ana.id)).toEqual([]);
     expect(await habitCounterRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await workProfileRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await workProfileRepository.findByUserId(luis.id)).toBeDefined();
     expect(await experienceRepository.findByUserId(ana.id)).toEqual([]);
     expect(await assessmentRepository.findByUserId(ana.id)).toEqual([]);
     expect(await categoryRepository.findByUserId(ana.id)).toEqual([]);

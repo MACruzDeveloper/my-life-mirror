@@ -49,6 +49,8 @@ import { BreatheSection, ForEveryoneSection, NatureSection, TherapiesSection } f
 import { ConnectedSection } from "@modules/categories/ui/landing/ConnectedSection";
 import { BasicsSection, HabitsSection, WhoCanHelpSection } from "@modules/health/ui/HealthSections";
 import { SleepRitualSection } from "@modules/health/ui/SleepRitualSection";
+import { useWorkProfile } from "@modules/work/ui/workQueries";
+import { WorkBlocks, WorkSituationSection } from "@modules/work/ui/WorkSections";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -136,6 +138,8 @@ export function CategoryPage() {
   const healthHabits = useHealthHabits(key === "salud");
   const sleepRitual = useSleepRitual(key === "salud");
   const habitCounters = useHabitCounters(key === "salud");
+  // Trabajo: la situación ordena los bloques (no es sensible: se guarda sin activar la categoría).
+  const work = useWorkProfile(key === "trabajo");
 
   if (labels.isPending) {
     return (
@@ -238,6 +242,8 @@ export function CategoryPage() {
     {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, canSave)} />}
     {/* Y justo debajo, «Días sin»: lo que quiere dejar, contado. */}
     {key === "salud" && <DaysWithoutSection counters={habitCounters.counters} changing={healthHabits.habits.changing} canSave={canSave} actions={habitCounters} />}
+    {/* En Trabajo, lo primero, tu situación: decide qué variante de cada bloque se ve y en qué orden. */}
+    {key === "trabajo" && <WorkSituationSection choice={work.choice} onChoose={work.save} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -300,6 +306,7 @@ export function CategoryPage() {
         <RoboticsSection />
       </>
     )}
+    {key === "trabajo" && !work.isPending && <WorkBlocks choice={work.choice} onChoose={work.save} />}
     {key === "salud" && (
       <>
         <SleepRitualSection saved={sleepRitual.steps} canSave={canSave} onSave={sleepRitual.save} />
