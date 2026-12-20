@@ -19,6 +19,10 @@ test("Trabajo: buscando trabajo, buscar sube arriba; el futuro y el trabajo soñ
   const rights = page.getByRole("region", { name: "Tus derechos" });
   await expect(rights.getByRole("link", { name: "SEPE: prestaciones" })).toHaveAttribute("href", /sepe\.es/);
   await expect(rights).not.toContainText("Entender la nómina");
+  // Fase 2, «Crecer o cambiar»: sin trabajo, capitalizar el paro; la formación que paga la empresa, no.
+  const grow = page.getByRole("region", { name: "Crecer o cambiar" });
+  await expect(grow.getByRole("link", { name: "SEPE: capitalizar la prestación" })).toHaveAttribute("href", /sepe\.es/);
+  await expect(grow).not.toContainText("Formación que paga tu empresa");
 
   const future = page.getByRole("region", { name: "¿Dónde te ves?" });
   const fiveYears = future.getByRole("region", { name: "Dentro de 5 años" });

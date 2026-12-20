@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Trabajo, fase 2)
+
+- **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.
+- Página completa: 12 ideas, frase, vídeo de una persona que cierra el portátil junto a un río y canción «One Step Closer» (Rafael Krux, dominio público), y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar la migración `0060_trabajo_videos.sql`.
+
 ### Añadido (RF-49: Trabajo, fase 1)
 
 - **Tu situación:** con trabajo, autónomo/a, buscando, estudiando, cuidando o jubilado/a. Ordena los bloques y cambia su contenido según tengas trabajo o no.

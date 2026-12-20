@@ -6,7 +6,12 @@
     {"key": "itssReport", "url": "https://www.mites.gob.es/itss/web/Atencion_al_Ciudadano/COLABORA_CON_ITSS.html"},
     {"key": "socialSecurity", "url": "https://portal.seg-social.gob.es/"},
     {"key": "workersStatute", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"},
-    {"key": "disconnectLaw", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
+    {"key": "disconnectLaw", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"},
+    {"key": "fundae", "url": "https://www.fundae.es/trabajadores"},
+    {"key": "fundaePif", "url": "https://www.fundae.es/trabajadores/solicita-tiempo-a-tu-empresa-pif"},
+    {"key": "accreditation", "url": "https://www.todofp.es/acreditacion-de-competencias.html"},
+    {"key": "pae", "url": "https://paeelectronico.es/"},
+    {"key": "sepeCapitalize", "url": "https://www.sepe.es/HomeSepe/autonomos/capitaliza-tu-prestacion.html"}
   ],
   "search": [
     {"key": "portals", "links": ["sepe"]},
@@ -34,5 +39,14 @@
     {"key": "benefit", "for": "withoutJob", "links": ["sepeBenefits"]},
     {"key": "freeTraining", "for": "withoutJob", "links": ["sepe"]},
     {"key": "registered", "for": "withoutJob", "links": ["sepe"]}
+  ],
+  "grow": [
+    {"key": "training", "for": "withJob", "links": ["fundae"]},
+    {"key": "pif", "for": "withJob", "links": ["fundaePif"]},
+    {"key": "accredit", "links": ["accreditation"]},
+    {"key": "sideProject"},
+    {"key": "startBusiness", "links": ["pae"]},
+    {"key": "payOnce", "for": "withoutJob", "links": ["sepeCapitalize"]},
+    {"key": "mentor"}
   ]
 }

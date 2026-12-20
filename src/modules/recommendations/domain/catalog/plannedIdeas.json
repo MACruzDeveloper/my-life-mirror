@@ -142,5 +142,17 @@
   {"key": "salud.holidays.1", "category": "salud", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
   {"key": "salud.holidays.2", "category": "salud", "moment": "holidays", "clashesWith": ["llamarPorTelefono", "darElPrimerPaso"]},
   {"key": "salud.holidays.3", "category": "salud", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
-  {"key": "salud.holidays.4", "category": "salud", "moment": "holidays", "clashesWith": []}
+  {"key": "salud.holidays.4", "category": "salud", "moment": "holidays", "clashesWith": []},
+  {"key": "trabajo.today.1", "category": "trabajo", "moment": "today", "clashesWith": []},
+  {"key": "trabajo.today.2", "category": "trabajo", "moment": "today", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "trabajo.today.3", "category": "trabajo", "moment": "today", "clashesWith": ["darElPrimerPaso"]},
+  {"key": "trabajo.today.4", "category": "trabajo", "moment": "today", "clashesWith": []},
+  {"key": "trabajo.weekend.1", "category": "trabajo", "moment": "weekend", "clashesWith": []},
+  {"key": "trabajo.weekend.2", "category": "trabajo", "moment": "weekend", "clashesWith": ["apuntarYRegistrar"]},
+  {"key": "trabajo.weekend.3", "category": "trabajo", "moment": "weekend", "clashesWith": []},
+  {"key": "trabajo.weekend.4", "category": "trabajo", "moment": "weekend", "clashesWith": ["actividadesEnGrupo", "sitiosConGente", "salirDeCasa"]},
+  {"key": "trabajo.holidays.1", "category": "trabajo", "moment": "holidays", "clashesWith": []},
+  {"key": "trabajo.holidays.2", "category": "trabajo", "moment": "holidays", "clashesWith": []},
+  {"key": "trabajo.holidays.3", "category": "trabajo", "moment": "holidays", "clashesWith": ["salirDeCasa", "sitiosConGente"]},
+  {"key": "trabajo.holidays.4", "category": "trabajo", "moment": "holidays", "clashesWith": ["darElPrimerPaso", "llamarPorTelefono"]}
 ]

@@ -16,7 +16,7 @@ export interface WorkCard {
 
 /**
  * RF-49 (Trabajo): las tarjetas que solo informan, como datos (CAT-01). Textos
- * en `trabajo.search`, `trabajo.balance`, `trabajo.rights` y `trabajo.enlaces`.
+ * en `trabajo.search`, `trabajo.balance`, `trabajo.rights`, `trabajo.grow` y `trabajo.enlaces`.
  * Con fuentes oficiales de España; fuera de España, se dice que cambia.
  */
 export const WORK_CONTENT: {
@@ -24,6 +24,7 @@ export const WORK_CONTENT: {
   readonly search: readonly WorkCard[];
   readonly balance: readonly WorkCard[];
   readonly rights: readonly WorkCard[];
+  readonly grow: readonly WorkCard[];
 } = content as never;
 
 export function workLink(key: string): WorkLink {

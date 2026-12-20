@@ -26,10 +26,13 @@ import volunteeringPoster from "../../../assets/categories/voluntariado-river.we
 import volunteeringVideo from "../../../assets/categories/voluntariado-river.mp4";
 import volunteeringSong from "../../../assets/audio/voluntariado-rain.m4a";
 import healthSong from "../../../assets/audio/salud-adding-the-sun.m4a";
+import workSong from "../../../assets/audio/trabajo-one-step-closer.m4a";
 import technologyPoster from "../../../assets/categories/tecnologia-robot-hand.webp";
 import technologyVideo from "../../../assets/categories/tecnologia-robot-hand.mp4";
 import healthPoster from "../../../assets/categories/salud-forest-breath.webp";
 import healthVideo from "../../../assets/categories/salud-forest-breath.mp4";
+import workPoster from "../../../assets/categories/trabajo-riverside.webp";
+import workVideo from "../../../assets/categories/trabajo-riverside.mp4";
 import type { CategoryPageKey } from "./categoryPages";
 import { type MonthDay, isInSeason } from "./songSeason";
 
@@ -65,6 +68,8 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   voluntariado: { kind: "video", url: volunteeringVideo, poster: volunteeringPoster },
   tecnologia: { kind: "video", url: technologyVideo, poster: technologyPoster },
   salud: { kind: "video", url: healthVideo, poster: healthPoster },
+  // Cierra el portátil junto al río y se queda (Mixkit 16996, del segundo 30 al 39).
+  trabajo: { kind: "video", url: workVideo, poster: workPoster },
   espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },
@@ -86,10 +91,10 @@ export function familyMedia(answers: FamilyAnswers | null): CategoryMedia {
 }
 
 /**
- * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) "Morning Snowflake" (Familia), "Rain" (Voluntariado) y "Adding the Sun" (Kevin MacLeod, Salud), de FreePD
+ * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) "Morning Snowflake" (Familia), "Rain" (Voluntariado) "Adding the Sun" (Kevin MacLeod, Salud) y "One Step Closer" (Rafael Krux, Trabajo), de FreePD
  * (dominio público, CC0), de la copia de archive.org/details/freepd.
  */
-export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong, familia: familySong, voluntariado: volunteeringSong, salud: healthSong };
+export const CATEGORY_SONGS: Partial<Record<CategoryPageKey, string>> = { vidaSocial: socialSong, espiritualidad: spiritualitySong, deporte: sportSong, aventura: adventureSong, pareja: partnerSong, familia: familySong, voluntariado: volunteeringSong, salud: healthSong, trabajo: workSong };
 
 /**
  * Canciones de temporada, que sustituyen a la de todo el año en esas fechas

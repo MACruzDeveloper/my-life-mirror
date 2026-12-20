@@ -1808,6 +1808,62 @@
             "texto": "Keep work email closed and mute notifications during your holiday."
           }
         }
+      },
+      "trabajo": {
+        "today": {
+          "1": {
+            "titulo": "Mute work when you leave",
+            "texto": "When your day ends, mute work email and group chats until tomorrow."
+          },
+          "2": {
+            "titulo": "One more line on your CV",
+            "texto": "Add the latest thing you've learned or achieved. It takes five minutes."
+          },
+          "3": {
+            "titulo": "Message someone in your field",
+            "texto": "A short message to a former colleague, just to see how they're doing."
+          },
+          "4": {
+            "titulo": "A real break",
+            "texto": "Ten minutes away from the screen: a coffee, a short walk or a stretch."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Find a free course",
+            "texto": "From a public employment service or training body, one that brings you closer to where you see yourself in five years."
+          },
+          "2": {
+            "titulo": "Sketch your ideal work week",
+            "texto": "Write down how many hours, where and with whom. Compare it with now and pick one small change."
+          },
+          "3": {
+            "titulo": "A step towards your dream job",
+            "texto": "Take one of the three steps we suggest in “Your dream job”."
+          },
+          "4": {
+            "titulo": "Go to an event in your field",
+            "texto": "Talks, meetups or job fairs: many are free and at weekends."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Set an out-of-office reply",
+            "texto": "And turn off work notifications: holidays are also for not being available."
+          },
+          "2": {
+            "titulo": "A short course in something that draws you",
+            "texto": "A few hours are enough to know whether you want to keep going."
+          },
+          "3": {
+            "titulo": "Visit a trade you like",
+            "texto": "Many workshops, wineries, studios or farms offer open visits."
+          },
+          "4": {
+            "titulo": "Talk to someone who does what you'd like to do",
+            "texto": "Ask them for a coffee and how they started, and what they'd do in your place today."
+          }
+        }
       }
     }
   },
@@ -1908,6 +1964,10 @@
       "salud": {
         "place": "E.g.: The park by the river",
         "plan": "E.g.: A long walk on Sunday morning"
+      },
+      "trabajo": {
+        "place": "E.g.: The local library",
+        "plan": "E.g.: Go over my CV on Sunday afternoon"
       }
     }
   },
@@ -2099,7 +2159,8 @@
       "pareja": "Love is looked after in small things too: some time, a question, a gesture.",
       "voluntariado": "You help for others, not to be seen.",
       "tecnologia": "Technology at your service, not the other way round.",
-      "salud": "Looking after yourself today is a gift to tomorrow's you."
+      "salud": "Looking after yourself today is a gift to tomorrow's you.",
+      "trabajo": "Your work is part of your life, not all of it."
     }
   },
   "cancion": {
@@ -5009,7 +5070,12 @@
       "itssReport": "Report a breach to the Inspectorate",
       "socialSecurity": "Social Security (Spain)",
       "workersStatute": "Workers' Statute (BOE, Spanish)",
-      "disconnectLaw": "Right to digital disconnection, art. 88 (BOE, Spanish)"
+      "disconnectLaw": "Right to digital disconnection, art. 88 (BOE, Spanish)",
+      "fundae": "FUNDAE: training for workers (Spanish)",
+      "fundaePif": "FUNDAE: individual training leave (Spanish)",
+      "accreditation": "Recognising your experience (TodoFP, Spanish)",
+      "pae": "Entrepreneur Support Points (Spanish)",
+      "sepeCapitalize": "SEPE: lump-sum benefit (Spanish)"
     },
     "futuro": {
       "titulo": "Where do you see yourself?",
@@ -5196,6 +5262,43 @@
             "Talk to someone who already does it.",
             "Visit a place where that work is done."
           ]
+        }
+      }
+    },
+    "grow": {
+      "titulo": "Grow or change",
+      "intro": {
+        "conTrabajo": "Learning something new doesn't have to cost you money or make you give everything up.",
+        "sinTrabajo": "This time can also help you change direction: there's free training and support to start something of your own."
+      },
+      "lista": {
+        "training": {
+          "titulo": "Training your company pays for",
+          "texto": "In Spain, companies have a credit to train their staff through FUNDAE, at no cost to you. Ask what courses there are or suggest one."
+        },
+        "pif": {
+          "titulo": "Time to study",
+          "texto": "With an individual training leave, and if your company agrees, you can use up to 200 working hours a year for official training."
+        },
+        "accredit": {
+          "titulo": "Make what you know count",
+          "texto": "If you've done a job for years without a qualification, you can have that experience recognised with an official certificate."
+        },
+        "sideProject": {
+          "titulo": "Try before you jump",
+          "texto": "A small project in your free time tells you whether you really like something, without risking what you have."
+        },
+        "startBusiness": {
+          "titulo": "Starting a business with help",
+          "texto": "Entrepreneur Support Points help you for free with the paperwork to register as self-employed or set up a company."
+        },
+        "payOnce": {
+          "titulo": "Taking your benefit as a lump sum",
+          "texto": "If you receive unemployment benefit and want to start a business, you can ask for part or all of it at once to get started."
+        },
+        "mentor": {
+          "titulo": "Someone to guide you",
+          "texto": "Public employment services offer free career guidance. And many people will happily have a coffee and tell you how they started."
         }
       }
     }

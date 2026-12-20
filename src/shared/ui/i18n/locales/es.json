@@ -1808,6 +1808,62 @@
             "texto": "Deja el correo del trabajo cerrado y silencia las notificaciones durante las vacaciones."
           }
         }
+      },
+      "trabajo": {
+        "today": {
+          "1": {
+            "titulo": "Silencia el trabajo al salir",
+            "texto": "Al acabar la jornada, silencia el correo y los grupos del trabajo hasta mañana."
+          },
+          "2": {
+            "titulo": "Una línea más en tu currículum",
+            "texto": "Añade lo último que has aprendido o conseguido. Son cinco minutos."
+          },
+          "3": {
+            "titulo": "Escribe a alguien de tu sector",
+            "texto": "Un mensaje corto a un antiguo compañero o compañera, solo para saber qué tal le va."
+          },
+          "4": {
+            "titulo": "Una pausa de verdad",
+            "texto": "Diez minutos lejos de la pantalla: un café, un paseo corto o estirar."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Busca un curso gratis",
+            "texto": "En FUNDAE o en el servicio de empleo de tu comunidad, uno que te acerque a dónde te ves en cinco años."
+          },
+          "2": {
+            "titulo": "Dibuja tu semana ideal de trabajo",
+            "texto": "Apunta cuántas horas, dónde y con quién. Compárala con la de ahora y elige un cambio pequeño."
+          },
+          "3": {
+            "titulo": "Un paso hacia tu trabajo soñado",
+            "texto": "Haz uno de los tres pasos que te proponemos en «Tu trabajo soñado»."
+          },
+          "4": {
+            "titulo": "Ve a un encuentro de tu sector",
+            "texto": "Charlas, meetups o ferias de empleo: muchas son gratis y en fin de semana."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Deja una respuesta automática",
+            "texto": "Y apaga las notificaciones del trabajo: las vacaciones también son para no estar disponible."
+          },
+          "2": {
+            "titulo": "Un curso corto de algo que te tire",
+            "texto": "Unas pocas horas bastan para saber si quieres seguir."
+          },
+          "3": {
+            "titulo": "Visita un oficio que te guste",
+            "texto": "Muchos talleres, bodegas, estudios o granjas hacen visitas abiertas."
+          },
+          "4": {
+            "titulo": "Habla con quien ya hace lo que te gustaría",
+            "texto": "Pídele un café y pregúntale cómo empezó y qué haría hoy en tu lugar."
+          }
+        }
       }
     }
   },
@@ -1908,6 +1964,10 @@
       "salud": {
         "place": "Ej.: El parque junto al río",
         "plan": "Ej.: Paseo largo el domingo por la mañana"
+      },
+      "trabajo": {
+        "place": "Ej.: La biblioteca del barrio",
+        "plan": "Ej.: Repasar el currículum el domingo por la tarde"
       }
     }
   },
@@ -2099,7 +2159,8 @@
       "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto.",
       "voluntariado": "Se ayuda por los demás, no para que te vean.",
       "tecnologia": "La tecnología, a tu servicio; no al revés.",
-      "salud": "Cuidarte hoy es el regalo que te haces mañana."
+      "salud": "Cuidarte hoy es el regalo que te haces mañana.",
+      "trabajo": "Tu trabajo es una parte de tu vida, no toda tu vida."
     }
   },
   "cancion": {
@@ -5009,7 +5070,12 @@
       "itssReport": "Comunicar un incumplimiento a la Inspección",
       "socialSecurity": "Seguridad Social",
       "workersStatute": "Estatuto de los Trabajadores (BOE)",
-      "disconnectLaw": "Derecho a la desconexión digital, art. 88 (BOE)"
+      "disconnectLaw": "Derecho a la desconexión digital, art. 88 (BOE)",
+      "fundae": "FUNDAE: formación para trabajadores",
+      "fundaePif": "FUNDAE: permiso individual de formación",
+      "accreditation": "Acreditar tu experiencia (TodoFP)",
+      "pae": "Puntos de Atención al Emprendedor",
+      "sepeCapitalize": "SEPE: capitalizar la prestación"
     },
     "futuro": {
       "titulo": "¿Dónde te ves?",
@@ -5196,6 +5262,43 @@
             "Habla con alguien que ya se dedique a ello.",
             "Visita un lugar donde se haga ese trabajo."
           ]
+        }
+      }
+    },
+    "grow": {
+      "titulo": "Crecer o cambiar",
+      "intro": {
+        "conTrabajo": "Aprender algo nuevo no tiene por qué costarte dinero ni obligarte a dejarlo todo.",
+        "sinTrabajo": "Este momento también sirve para reorientarte: hay formación gratis y ayuda para empezar algo propio."
+      },
+      "lista": {
+        "training": {
+          "titulo": "Formación que paga tu empresa",
+          "texto": "Las empresas tienen un crédito para formar a su plantilla a través de FUNDAE, sin coste para ti. Pregunta qué cursos hay o propón uno."
+        },
+        "pif": {
+          "titulo": "Tiempo para estudiar",
+          "texto": "Con el permiso individual de formación, y si tu empresa lo autoriza, puedes dedicar hasta 200 horas de tu jornada al año a una formación oficial."
+        },
+        "accredit": {
+          "titulo": "Que cuente lo que ya sabes",
+          "texto": "Si llevas años haciendo un trabajo sin título, puedes acreditar esa experiencia con un certificado oficial."
+        },
+        "sideProject": {
+          "titulo": "Probar antes de saltar",
+          "texto": "Un proyecto pequeño en tu tiempo libre te dice si algo te gusta de verdad, sin arriesgar lo que tienes."
+        },
+        "startBusiness": {
+          "titulo": "Emprender con ayuda",
+          "texto": "Los Puntos de Atención al Emprendedor te ayudan gratis con los trámites para darte de alta como autónomo/a o crear una empresa."
+        },
+        "payOnce": {
+          "titulo": "Capitalizar el paro",
+          "texto": "Si cobras la prestación y quieres emprender, puedes pedir una parte o toda de una vez para empezar tu proyecto."
+        },
+        "mentor": {
+          "titulo": "Alguien que te oriente",
+          "texto": "Los servicios públicos de empleo tienen orientación profesional gratuita. Y mucha gente acepta un café para contarte cómo empezó."
         }
       }
     }

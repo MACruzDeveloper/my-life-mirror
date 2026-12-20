@@ -168,7 +168,7 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 
 ## Trabajo
 
-Clave `trabajo`, no sensible: se guarda sin activar la categoría. Nunca la empresa ni el sueldo (decisiones del autor, 20 dic.). Fase 1 hecha el 20 dic.
+Clave `trabajo`, no sensible: se guarda sin activar la categoría. Nunca la empresa ni el sueldo (decisiones del autor, 20 dic.). Fases 1 y 2 hechas el 20 dic.
 
 - **Tu situación** (módulo `work`): por cuenta ajena, autónomo/a, buscando trabajo, estudiando, cuidando de alguien o jubilado/a, de una lista. Decide la variante de cada bloque (con trabajo o sin él; sin responder, como con trabajo) y el orden (`workBlockOrder`): buscando o estudiando, buscar trabajo primero; con trabajo, buscar al final; cuidando, cuidarse primero; jubilado/a, sin buscar trabajo ni derechos.
 - **Buscar trabajo** (con trabajo, «¿Pensando en cambiar?»): dónde buscar (SEPE), currículum, entrevista, contactos y la IA, que lleva a su pestaña de Tecnología.
@@ -177,6 +177,9 @@ Clave `trabajo`, no sensible: se guarda sin activar la categoría. Nunca la empr
 - **¿Dónde te ves?:** a 5, 10 y 20 años, hacia dónde (igual, crecer, otra cosa, algo propio, trabajar menos, no lo sé) y una nota de hasta 120 caracteres; con cada dirección, un consejo para empezar. Se guarda al pulsar Guardar.
 - **Tu trabajo soñado** (`dreamJobs.json`, 19 sueños): con cada uno, tres pasos pequeños para acercarse, cada uno en otra página de la app (diplomático/a: un curso de relaciones internacionales, visitar las instituciones europeas, una ONG de cooperación). Curados, nunca texto de la IA.
 - Datos (migración 0059, tabla `work_profiles`): privados (RLS sin políticas), nunca a la IA; en la exportación y el borrado de datos.
+- **Crecer o cambiar** (fase 2): con trabajo, la formación que paga la empresa (FUNDAE) y el permiso individual de formación (hasta 200 horas al año, si la empresa lo autoriza); sin trabajo, capitalizar el paro; para todo el mundo, acreditar la experiencia (TodoFP), probar antes de saltar, los Puntos de Atención al Emprendedor y alguien que te oriente. Sube después de buscar trabajo a quien busca o estudia; no sale a quien está jubilado/a.
+- Página completa (fase 2): 12 ideas, frase «Tu trabajo es una parte de tu vida, no toda tu vida.» y vídeo de una persona que cierra el portátil junto a un río y se queda (Mixkit 16996, del segundo 30 al 39, en bucle y sin sonido) y canción «One Step Closer» (Rafael Krux, FreePD, dominio público).
+- Inspiración (migración 0060): 3 vídeos y 3 podcasts por idioma sobre elegir qué estudiar, buscar trabajo, reinventarse, el equilibrio con la vida y cambiar de carrera, de divulgadores, psicólogos y charlas TED, elegidos por el autor. Ninguno marcado como promoción pagada.
 
 ## Criterios de aceptación
 
@@ -281,7 +284,7 @@ Clave `trabajo`, no sensible: se guarda sin activar la categoría. Nunca la empr
     Then enlaza con sus páginas relacionadas (en Salud, Deporte, Aventura y Espiritualidad), cada una con su motivo
 34. Given la página de Trabajo sin responder
     When se elige «Busco trabajo»
-    Then «Buscar trabajo» sube por encima de «Cuidarte en esta etapa» y «Tus derechos» enseña la prestación, no la nómina
+    Then «Buscar trabajo» sube por encima de «Cuidarte en esta etapa», «Tus derechos» enseña la prestación, no la nómina, y «Crecer o cambiar», capitalizar el paro, no la formación que paga la empresa
 35. Given la página de Trabajo
     When se elige «En otra cosa» a 5 años con una nota, se guarda, se elige «Diplomático/a» y se recarga
     Then sigue todo marcado, con la nota y los tres pasos hacia el sueño, cada uno con su página

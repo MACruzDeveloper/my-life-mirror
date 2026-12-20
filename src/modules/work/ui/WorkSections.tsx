@@ -14,6 +14,7 @@ import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
 import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import TimelineOutlinedIcon from "@mui/icons-material/TimelineOutlined";
+import TrendingUpOutlinedIcon from "@mui/icons-material/TrendingUpOutlined";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 import WorkOutlineOutlinedIcon from "@mui/icons-material/WorkOutlineOutlined";
 import { useTranslation } from "react-i18next";
@@ -58,7 +59,7 @@ function CardLinks({ keys }: { keys: readonly string[] }) {
 }
 
 /** Las tarjetas de un bloque que tocan a esta situación. La de la IA lleva a su pestaña en Tecnología. */
-function Cards({ block, status }: { block: "search" | "balance" | "rights"; status: WorkStatus | undefined }) {
+function Cards({ block, status }: { block: "search" | "balance" | "rights" | "grow"; status: WorkStatus | undefined }) {
   const { t } = useTranslation();
   return (
     <InfoCardList>
@@ -161,6 +162,16 @@ export function RightsSection({ status }: { status: WorkStatus | undefined }) {
       <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 2 }}>
         {t("trabajo.rights.otrosPaises")}
       </Typography>
+    </LandingSection>
+  );
+}
+
+/** RF-49 (Trabajo, fase 2): crecer donde estás o cambiar: formación pagada, acreditar lo que sabes y emprender. */
+export function GrowSection({ status }: { status: WorkStatus | undefined }) {
+  const { t } = useTranslation();
+  return (
+    <LandingSection id={WORK_ANCHORS.grow} icon={TrendingUpOutlinedIcon} title={t("trabajo.grow.titulo")} intro={t(`trabajo.grow.intro.${variantOf(status)}`)}>
+      <Cards block="grow" status={status} />
     </LandingSection>
   );
 }
@@ -330,6 +341,8 @@ export function WorkBlocks({ choice, onChoose }: { choice: WorkChoice; onChoose:
           <BalanceSection key={block} status={choice.status} />
         ) : block === "rights" ? (
           <RightsSection key={block} status={choice.status} />
+        ) : block === "grow" ? (
+          <GrowSection key={block} status={choice.status} />
         ) : block === "future" ? (
           <FutureSection key={block} choice={choice} onChoose={onChoose} />
         ) : (

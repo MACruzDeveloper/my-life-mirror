@@ -24,10 +24,10 @@ describe("Catálogo de Trabajo (RF-49)", () => {
     const paths = [
       ...WORK_STATUSES.map((status) => `trabajo.situacion.opciones.${status}`),
       ...FUTURE_DIRECTIONS.flatMap((direction) => [`trabajo.futuro.direcciones.${direction}`, `trabajo.futuro.consejos.${direction}`]),
-      ...(["search", "balance", "rights"] as const).flatMap((block) => WORK_CONTENT[block].flatMap(({ key }) => [`trabajo.${block}.lista.${key}.titulo`, `trabajo.${block}.lista.${key}.texto`])),
+      ...(["search", "balance", "rights", "grow"] as const).flatMap((block) => WORK_CONTENT[block].flatMap(({ key }) => [`trabajo.${block}.lista.${key}.titulo`, `trabajo.${block}.lista.${key}.texto`])),
       ...WORK_CONTENT.links.map(({ key }) => `trabajo.enlaces.${key}`),
     ];
     for (const locale of [es, en]) for (const path of paths) expect(text(locale, path), path).toBeTruthy();
-    for (const block of ["search", "balance", "rights"] as const) for (const { links = [] } of WORK_CONTENT[block]) for (const link of links) expect(workLink(link)?.url, link).toMatch(/^https:\/\//);
+    for (const block of ["search", "balance", "rights", "grow"] as const) for (const { links = [] } of WORK_CONTENT[block]) for (const link of links) expect(workLink(link)?.url, link).toMatch(/^https:\/\//);
   });
 });
