@@ -5,4 +5,4 @@ import type { CategoryPageKey } from "./categoryPages";
  * momento, próximos planes, qué ayuda y qué lo pone difícil). Se añaden de una en
  * una; cada una necesita sus ideas en `plannedIdeas.json` (un test lo comprueba).
  */
-export const COMPLETE_PAGES: readonly CategoryPageKey[] = ["vidaSocial", "espiritualidad", "economia", "formacion", "deporte", "aventura", "pareja", "familia", "voluntariado", "tecnologia"];
+export const COMPLETE_PAGES: readonly CategoryPageKey[] = ["vidaSocial", "espiritualidad", "economia", "formacion", "deporte", "aventura", "pareja", "familia", "voluntariado", "tecnologia", "salud"];

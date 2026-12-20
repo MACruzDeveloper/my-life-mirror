@@ -9,7 +9,7 @@ export interface HealthLink {
 
 /**
  * RF-49 (Salud): lo que solo informa, como datos (CAT-01). Textos en
- * `salud.quien`, `salud.basico`, `salud.ritual` y `salud.enlaces`. Sin consejos
+ * `salud.quien`, `salud.basico`, `salud.ritual`, `salud.naturaleza`, `salud.terapias`, `salud.aTuManera` y `salud.enlaces`. Sin consejos
  * médicos ni dietas: hábitos con fuentes oficiales (OMS, Ministerio de Sanidad)
  * y a quién acudir (decisión del autor, 20 dic. 2026).
  */
@@ -19,6 +19,12 @@ export const HEALTH_CONTENT: {
   readonly links: readonly HealthLink[];
   /** "Lo básico": cada tarjeta, con sus fuentes. */
   readonly basics: readonly { readonly key: string; readonly links?: readonly string[] }[];
+  /** Fase 2: «La naturaleza es salud». */
+  readonly nature: readonly { readonly key: string; readonly links?: readonly string[] }[];
+  /** Fase 2: otras terapias con evidencia (criterio del NCCIH y Cochrane); fuera, las pseudoterapias. */
+  readonly therapies: readonly { readonly key: string; readonly links?: readonly string[] }[];
+  /** Fase 2: «Salud a tu manera», para todo el mundo y sin preguntar nada. */
+  readonly forEveryone: readonly string[];
   readonly sleepTips: readonly string[];
   /** El ejemplo de ritual (el del autor): la hora y la clave de su texto. */
   readonly ritualTemplate: readonly { readonly time: string; readonly step: string }[];

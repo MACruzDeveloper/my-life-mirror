@@ -17,6 +17,8 @@ export interface HealthHabit {
   readonly kind: HabitKind;
   readonly helpers?: readonly string[];
   readonly links?: readonly string[];
+  /** Si dejarlo ahorra dinero: «Días sin» pregunta cuánto se gastaba al día. */
+  readonly money?: boolean;
 }
 
 export const HEALTH_HABITS = catalog as readonly HealthHabit[];

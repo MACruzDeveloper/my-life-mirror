@@ -19,12 +19,13 @@ Una página está "completa" cuando está en `completePages.ts`, y necesita sus 
 - **Vídeos y podcasts:** tres de cada por idioma, curados por el autor (migraciones con su lista).
 - **Lo que te ayuda y lo que te cuesta**, con **tus sitios y planes favoritos** de esa categoría.
 - **De la comunidad**, salvo en las sensibles y en Pareja.
+- **Conectado con** (decisión del autor, 20 dic.): 2 o 3 páginas relacionadas, cada una con su motivo (`categories/domain/catalog/connections.json`, textos en `conectado.motivos.<desde>.<hacia>`). Igual para todo el mundo.
 - **Las preguntas de una página responden** (decisión del autor, 19 dic.): al guardar «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» o «Tu punto de partida» (Deporte), una línea bajo la pregunta dice qué ha cambiado más abajo y un enlace lleva allí; el bloque se resalta un momento con el color de acento (sin animación con «reducir movimiento»). Lo que sube por la respuesta lleva «Para ti», y la introducción del bloque dice qué va primero. Componentes comunes: `ChoiceFeedback`, `ForYouTag` y `revealSection` en `categories/ui/landing/`. Una pregunta nueva en una página usa lo mismo.
 - **Administración → Páginas (ADM-05):** en cualquier página se puede cambiar el vídeo por otro o por una imagen, la frase en cada idioma y la canción. Los archivos van a Supabase Storage, en el depósito público `landing`.
 
 **Favoritos** (tabla `favorites`, migraciones 0036 y 0038): cada uno es de una página (`category_key`). Los sitios y planes van en todas; las personas, solo en Vida social; las prácticas, solo en Espiritualidad. Guardan lo mínimo, son privados, nunca van a la IA y están en la exportación y en el borrado. **En una categoría sensible solo se guarda con ella activa**, que es lo que pide el consentimiento: lo comprueba el servidor (409) y la página invita a activarla. Borrar se puede siempre.
 
-**Sin presión** (RN-04): nada de esto cambia la nota; no hay rachas ni colores de aviso. Nunca suenan dos audios a la vez.
+**Sin presión** (RN-04): nada de esto cambia la nota; no hay rachas ni colores de aviso. La única cuenta de días es «Días sin» de Salud, pedida por el autor, y está hecha para no presionar: una recaída resta su día pero no pone a cero lo conseguido. Nunca suenan dos audios a la vez.
 
 ## Vida social
 
@@ -152,13 +153,17 @@ Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app 
 
 ## Salud
 
-Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide tenerla activa, con consentimiento. Sin consejos médicos ni dietas: buenos hábitos con fuentes oficiales y a quién acudir (decisión del autor, 20 dic.). Fase 1 hecha el 20 dic.
+Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide tenerla activa, con consentimiento. Sin consejos médicos ni dietas: buenos hábitos con fuentes oficiales y a quién acudir (decisión del autor, 20 dic.). Fases 1 y 2 hechas el 20 dic.
 
 - **Tus hábitos** (módulo `health`, `health/domain/catalog/habits.json`): «Lo que ya haces bien» (9) y «Lo que te gustaría cambiar» (10: tabaco, alcohol, otras drogas, juego, pantallas, picar, azúcar, cafeína, sedentarismo, dormir poco), de una lista: sin texto libre ni puntuación. Para cada cosa que se quiere cambiar, «Cómo empezar»: un primer paso, quién ayuda y, si hay, el enlace oficial (Alcohólicos Anónimos, Fad con su teléfono, RGIAJ, Ministerio de Sanidad). La app no deduce nada de lo marcado (RES-09). Sin activar Salud se puede marcar y ver cómo empezar, pero no se guarda (como en Pareja).
 - **Tu ritual para dormir:** hasta 8 pasos con su hora, ordenados como una noche (de 22:00 a 00:15, no al revés), un ejemplo para empezar (el del autor: 22:00 leer y apagar el móvil, 22:30 ducha, 23:00 meditar, 23:30 a la cama), consejos de sueño y «si el insomnio dura semanas, consulta». Se guarda al pulsar Guardar.
 - **Lo básico:** comer, moverse, descansar y sin tabaco ni alcohol, con la OMS y el Ministerio de Sanidad. Sin dietas; respeta cultura y creencias.
 - **Quién te puede ayudar,** siempre a la vista e igual para todo el mundo: médico de cabecera, dietista-nutricionista, fisioterapeuta, psicología sanitaria, farmacia y servicios de adicciones, con búsqueda en Maps, y el enlace a las líneas de ayuda de `/ayuda`.
 - Datos (migración 0056): `health_habits` y `sleep_rituals`, privados (RLS sin políticas), nunca a la IA; en la exportación y el borrado de datos.
+- **Días sin** (fase 2, migración 0057, tabla `habit_counters`): un contador por cada hábito que se quiere dejar, con la fecha de inicio y, en los que cuestan dinero (`money` en el catálogo), lo que se gastaba al día. «Hoy he recaído» resta ese día y cuenta desde ahí, sin borrar el total ni lo ahorrado. El resumen lo calcula la interfaz con la fecha de la persona; el servidor admite un día de margen por la zona horaria.
+- **Respira:** uno, dos o tres minutos con el círculo de «Medita ahora» (`BreathingCircle`, compartido), sin música ni campana. No guarda nada.
+- **La naturaleza es salud,** con el paso a Aventura; **Otras terapias, con evidencia** (yoga, taichí, mindfulness, masaje y acupuntura, con las fichas del NCCIH), siempre como complemento, y fuera las pseudoterapias (homeopatía, reiki, bioneuroemoción), con enlace a #CoNPrueba; **Salud a tu manera:** movilidad reducida, enfermedad crónica, cultura y creencias, y el ritmo de cada cual, sin preguntar nada.
+- Página completa (fase 2): 12 ideas, frase «Cuidarte hoy es el regalo que te haces mañana.» y canción «Adding the Sun» (Kevin MacLeod, FreePD, dominio público).
 
 ## Criterios de aceptación
 
@@ -255,3 +260,9 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 31. Given Salud activa
     When se marcan «Caminar a diario» y «Beber alcohol», se usa el ejemplo de ritual, se guarda y se recarga
     Then siguen marcados, «Cómo empezar» enlaza a Alcohólicos Anónimos y el ritual empieza a las 22:00
+32. Given Salud activa y un contador «Sin alcohol» empezado hace 10 días con 5 € al día
+    When se pulsa «Hoy he recaído» y se recarga
+    Then pone 9 días sin (no vuelve a cero) y 0 días desde la última recaída
+33. Given cualquier página de categoría
+    When se baja hasta «Conectado con»
+    Then enlaza con sus páginas relacionadas (en Salud, Deporte, Aventura y Espiritualidad), cada una con su motivo

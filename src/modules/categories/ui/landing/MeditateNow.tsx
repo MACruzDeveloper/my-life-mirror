@@ -6,7 +6,7 @@ import Switch from "@mui/material/Switch";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { alpha, keyframes } from "@mui/material/styles";
+import { alpha } from "@mui/material/styles";
 import SelfImprovementIcon from "@mui/icons-material/SelfImprovement";
 import { useTranslation } from "react-i18next";
 import { useFavoriteActions, useFavorites } from "@modules/agenda/ui/favoriteQueries";
@@ -16,12 +16,10 @@ import { pauseOtherAudio } from "@shared/ui/audio/pauseOtherAudio";
 import { PALETTE } from "@shared/ui/theme";
 import { MEDITATION_IMAGE, MEDITATION_MUSIC } from "../categoryMedia";
 import { LandingSection } from "./LandingSection";
+import { BreathingCircle } from "./BreathingCircle";
 
 const DURATIONS = [3, 5, 10, 20] as const;
 type Phase = "idle" | "running" | "paused" | "done";
-
-/** Crece 4 segundos y baja 6: soltar el aire más despacio de lo que entra. */
-const breathe = keyframes({ "0%, 100%": { transform: "scale(0.72)" }, "40%": { transform: "scale(1)" } });
 
 interface MeditateNowProps {
   categoryKey: string;
@@ -138,12 +136,11 @@ export function MeditateNow({ categoryKey, canSave }: MeditateNowProps) {
         )}
         {active && (
           <>
-            <Box sx={{ position: "relative", width: 200, height: 200, display: "grid", placeItems: "center" }}>
-              <Box aria-hidden sx={{ position: "absolute", inset: 0, borderRadius: "50%", border: `2px solid ${PALETTE.countryBlue}`, bgcolor: alpha(PALETTE.midnight, 0.35), animation: `${breathe} 10s ease-in-out infinite`, animationPlayState: phase === "paused" ? "paused" : "running", "@media (prefers-reduced-motion: reduce)": { animation: "none" } }} />
+            <BreathingCircle paused={phase === "paused"}>
               <Typography role="timer" aria-label={t("meditar.queda")} sx={{ position: "relative", fontSize: "2.25rem", fontVariantNumeric: "tabular-nums" }}>
                 {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
               </Typography>
-            </Box>
+            </BreathingCircle>
             <Typography variant="body2">{t("meditar.respira")}</Typography>
             <Box sx={{ display: "flex", gap: 1 }}>
               <Button variant="outlined" color="inherit" onClick={phase === "running" ? pause : () => run(secondsLeft)}>

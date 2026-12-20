@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Salud, fase 2, y «Conectado con»)
+
+- **Días sin:** un contador por cada hábito que quieres dejar, con lo que te ahorras. Una recaída resta su día, pero no vuelve a cero.
+- **Respira** (el círculo de «Medita ahora», de 1 a 3 minutos), **La naturaleza es salud**, **Otras terapias, con evidencia** (sin pseudoterapias) y **Salud a tu manera**.
+- Página completa: 12 ideas, frase y canción «Adding the Sun» (Kevin MacLeod, dominio público).
+- **Conectado con,** en todas las páginas: 2 o 3 páginas relacionadas, cada una con su motivo.
+- **Antes de desplegar:** ejecutar la migración `0057_salud_dias_sin.sql`.
+
 ### Añadido (RF-49: Salud, fase 1)
 
 - **Tus hábitos:** lo que ya haces bien y lo que te gustaría cambiar, de una lista y sin puntuación; para cada cosa que cambiar, cómo empezar, quién ayuda y enlaces oficiales.

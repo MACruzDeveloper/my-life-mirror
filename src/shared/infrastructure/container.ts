@@ -101,6 +101,10 @@ import { InMemoryHealthHabitsRepository } from "#modules/health/infrastructure/I
 import { InMemorySleepRitualRepository } from "#modules/health/infrastructure/InMemorySleepRitualRepository.js";
 import { SupabaseHealthHabitsRepository } from "#modules/health/infrastructure/SupabaseHealthHabitsRepository.js";
 import { SupabaseSleepRitualRepository } from "#modules/health/infrastructure/SupabaseSleepRitualRepository.js";
+import type { HabitCounterRepository } from "#modules/health/domain/HabitCounter.js";
+import { createAddCounterSlip, createDeleteHabitCounter, createListHabitCounters, createStartHabitCounter } from "#modules/health/application/HabitCounters.js";
+import { InMemoryHabitCounterRepository } from "#modules/health/infrastructure/InMemoryHabitCounterRepository.js";
+import { SupabaseHabitCounterRepository } from "#modules/health/infrastructure/SupabaseHabitCounterRepository.js";
 import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
@@ -321,6 +325,12 @@ function createSleepRitualRepository(environment: Environment): SleepRitualRepos
   if (environment === "test") return new InMemorySleepRitualRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseSleepRitualRepository(url, serviceRoleKey);
+}
+
+function createHabitCounterRepository(environment: Environment): HabitCounterRepository {
+  if (environment === "test") return new InMemoryHabitCounterRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseHabitCounterRepository(url, serviceRoleKey);
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
@@ -574,6 +584,10 @@ export interface AppContext {
   saveHealthHabits: ReturnType<typeof createSaveHealthHabits>;
   getSleepRitual: ReturnType<typeof createGetSleepRitual>;
   saveSleepRitual: ReturnType<typeof createSaveSleepRitual>;
+  listHabitCounters: ReturnType<typeof createListHabitCounters>;
+  startHabitCounter: ReturnType<typeof createStartHabitCounter>;
+  addCounterSlip: ReturnType<typeof createAddCounterSlip>;
+  deleteHabitCounter: ReturnType<typeof createDeleteHabitCounter>;
   addFavorite: ReturnType<typeof createAddFavorite>;
   listFavorites: ReturnType<typeof createListFavorites>;
   setLastMet: ReturnType<typeof createSetLastMet>;
@@ -623,6 +637,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const footprintRepository = createFootprintRepository(environment);
   const healthHabitsRepository = createHealthHabitsRepository(environment);
   const sleepRitualRepository = createSleepRitualRepository(environment);
+  const habitCounterRepository = createHabitCounterRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -669,15 +684,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       footprintRepository,
       healthHabitsRepository,
       sleepRitualRepository,
+      habitCounterRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -770,6 +786,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     saveHealthHabits: createSaveHealthHabits({ healthHabitsRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     getSleepRitual: createGetSleepRitual(sleepRitualRepository),
     saveSleepRitual: createSaveSleepRitual({ sleepRitualRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    listHabitCounters: createListHabitCounters(habitCounterRepository),
+    startHabitCounter: createStartHabitCounter({ habitCounterRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    addCounterSlip: createAddCounterSlip({ habitCounterRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    deleteHabitCounter: createDeleteHabitCounter(habitCounterRepository),
     addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listFavorites: createListFavorites(favoriteRepository),
     setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),

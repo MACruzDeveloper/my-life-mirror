@@ -31,6 +31,7 @@ Los que eligen una respuesta (chips y grupos de botones: «Tu familia», «Tu hu
 - Lo propio de la categoría va primero; si una pregunta decide lo de debajo («Tu situación», «Tu familia»), la pregunta va la primera.
 - Al responder, `ChoiceFeedback` dice «Guardado» y qué ha cambiado, con un enlace que baja al bloque y lo resalta. En una categoría sensible sin activar no dice «Guardado»: pide activarla (`ActivateFirst`).
 - Una nota de privacidad pequeña al pie de lo que se guarda.
+- Al final de cada página, «Conectado con»: tarjetas-enlace con el icono de la categoría y el borde izquierdo de acento.
 
 ## 5. Imágenes, vídeo y música
 

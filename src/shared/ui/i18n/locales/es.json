@@ -203,7 +203,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) y los pasos y las horas de «Tu ritual para dormir»; nunca diagnósticos, medicación ni enfermedades. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -1752,6 +1752,62 @@
             "texto": "Con un kit sencillo y unas tardes libres: construirlo y verlo moverse engancha."
           }
         }
+      },
+      "salud": {
+        "today": {
+          "1": {
+            "titulo": "Diez minutos andando",
+            "texto": "Sal a la calle diez minutos, sin prisa y sin mirar el móvil. Lo que sumes, suma."
+          },
+          "2": {
+            "titulo": "Agua a la vista",
+            "texto": "Deja un vaso o una botella en la mesa y bebe un poco cada vez que lo veas."
+          },
+          "3": {
+            "titulo": "Tres respiraciones lentas",
+            "texto": "Coge aire contando cuatro y suéltalo contando seis, tres veces. Sirve en cualquier sitio."
+          },
+          "4": {
+            "titulo": "Prepara tu ritual",
+            "texto": "Elige a qué hora apagas pantallas esta noche y apúntalo en tu ritual para dormir."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "Paseo por un parque o un bosque",
+            "texto": "Una hora entre árboles, a tu ritmo. Si puedes, con alguien con quien te guste hablar."
+          },
+          "2": {
+            "titulo": "Cocina para la semana",
+            "texto": "Prepara legumbres o verduras para varios días: comer bien entre semana será más fácil."
+          },
+          "3": {
+            "titulo": "Una mañana sin alarma",
+            "texto": "Duerme lo que te pida el cuerpo y fíjate en cómo te encuentras después."
+          },
+          "4": {
+            "titulo": "Prueba una clase de yoga o taichí",
+            "texto": "Muchos centros cívicos y parques tienen clases abiertas o de prueba."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "Un día de mar o montaña",
+            "texto": "Busca un sitio con agua o con vistas y pasa allí el día, sin agenda."
+          },
+          "2": {
+            "titulo": "Pide cita para tu revisión",
+            "texto": "Aprovecha para pedir esa cita con tu médico o tu dentista que siempre dejas para luego."
+          },
+          "3": {
+            "titulo": "Una semana con un hábito nuevo",
+            "texto": "Elige uno de «Lo que te gustaría cambiar», pruébalo siete días y luego decides."
+          },
+          "4": {
+            "titulo": "Desconecta de verdad",
+            "texto": "Deja el correo del trabajo cerrado y silencia las notificaciones durante las vacaciones."
+          }
+        }
       }
     }
   },
@@ -1848,6 +1904,10 @@
       "tecnologia": {
         "place": "Ej.: El taller maker del barrio",
         "plan": "Ej.: Domingo por la mañana sin pantallas"
+      },
+      "salud": {
+        "place": "Ej.: El parque junto al río",
+        "plan": "Ej.: Paseo largo el domingo por la mañana"
       }
     }
   },
@@ -2038,7 +2098,8 @@
       "aventura": "No hace falta ir lejos: basta con hacer algo por primera vez.",
       "pareja": "El amor también se cuida en lo pequeño: un rato, una pregunta, un gesto.",
       "voluntariado": "Se ayuda por los demás, no para que te vean.",
-      "tecnologia": "La tecnología, a tu servicio; no al revés."
+      "tecnologia": "La tecnología, a tu servicio; no al revés.",
+      "salud": "Cuidarte hoy es el regalo que te haces mañana."
     }
   },
   "cancion": {
@@ -4472,7 +4533,14 @@
       "fad": "Fad: información y orientación sobre drogas",
       "rgiaj": "Registro de autoprohibición del juego (RGIAJ)",
       "whoDiet": "OMS: alimentación sana",
-      "whoActivity": "OMS: actividad física"
+      "whoActivity": "OMS: actividad física",
+      "nccihAcupuncture": "NCCIH: acupuntura (en inglés)",
+      "nccihYoga": "NCCIH: yoga (en inglés)",
+      "nccihTaiChi": "NCCIH: taichí (en inglés)",
+      "nccihMassage": "NCCIH: masaje (en inglés)",
+      "nccihMindfulness": "NCCIH: meditación y mindfulness (en inglés)",
+      "conprueba": "#CoNPrueba (Ministerios de Sanidad y Ciencia)",
+      "whoGreenSpaces": "OMS Europa: espacios verdes y salud (en inglés)"
     },
     "habitos": {
       "titulo": "Tus hábitos",
@@ -4611,6 +4679,184 @@
           "titulo": "Sin tabaco ni alcohol",
           "texto": "No hay una cantidad de tabaco sin riesgo, y con el alcohol, cuanto menos, mejor. Si quieres dejarlo, no tienes que hacerlo en soledad."
         }
+      }
+    },
+    "naturaleza": {
+      "titulo": "La naturaleza es salud",
+      "intro": "Pasar tiempo al aire libre ayuda a bajar el ritmo, moverte sin darte cuenta y dormir mejor. No hace falta irse lejos.",
+      "aventura": "¿Buscas dónde ir? En Aventura tienes experiencias en la naturaleza para todos los niveles.",
+      "irAventura": "Ir a Aventura",
+      "lista": {
+        "green": {
+          "titulo": "Verde cerca de casa",
+          "texto": "Un parque, un río o un camino entre árboles. La OMS recoge los beneficios de los espacios verdes para la salud física y mental."
+        },
+        "water": {
+          "titulo": "Mar, río o lago",
+          "texto": "Caminar por la orilla, nadar con calma o simplemente mirar el agua. Con cuidado: báñate solo donde esté permitido."
+        },
+        "city": {
+          "titulo": "También en la ciudad",
+          "texto": "Un balcón con plantas, un huerto urbano o tomar el sol diez minutos por la mañana también cuentan."
+        },
+        "senses": {
+          "titulo": "Con los cinco sentidos",
+          "texto": "Sin auriculares de vez en cuando: escucha los pájaros, huele la tierra mojada, nota el aire. Es una forma sencilla de estar presente."
+        }
+      }
+    },
+    "respira": {
+      "titulo": "Respira",
+      "intro": "Uno, dos o tres minutos para soltar tensión, en cualquier sitio. Coge aire cuando el círculo crece y suéltalo despacio cuando baja.",
+      "cuanto": "¿Cuántos minutos?",
+      "empezar": "Empezar a respirar",
+      "terminado": "Hecho. Nota cómo estás ahora."
+    },
+    "terapias": {
+      "titulo": "Otras terapias, con evidencia",
+      "intro": "Algunas prácticas tienen estudios que las respaldan para ciertos problemas, siempre como complemento y nunca en lugar de tu tratamiento. Solo información: consulta antes con tu médico.",
+      "pseudo": "Fuera de esta lista, a propósito, la homeopatía, el reiki, la bioneuroemoción y otras pseudoterapias: no han demostrado eficacia y pueden hacer que se retrase un tratamiento que sí funciona. Más información en",
+      "lista": {
+        "yoga": {
+          "titulo": "Yoga",
+          "texto": "Puede ayudar con el dolor de espalda baja, el estrés y el equilibrio. Empieza con clases suaves y adapta las posturas a tu cuerpo."
+        },
+        "taiChi": {
+          "titulo": "Taichí",
+          "texto": "Movimientos lentos que mejoran el equilibrio y ayudan a prevenir caídas, sobre todo con la edad."
+        },
+        "mindfulness": {
+          "titulo": "Mindfulness y meditación",
+          "texto": "Programas de varias semanas pueden reducir el estrés y la ansiedad. En Espiritualidad tienes «Medita ahora»."
+        },
+        "massage": {
+          "titulo": "Masaje",
+          "texto": "Puede aliviar a corto plazo el dolor de espalda o de cuello. Con fisioterapeutas o masajistas con formación."
+        },
+        "acupuncture": {
+          "titulo": "Acupuntura",
+          "texto": "Hay estudios que la apoyan para algunos dolores crónicos, como el de espalda o el de rodilla. Siempre con una persona sanitaria titulada."
+        }
+      }
+    },
+    "aTuManera": {
+      "titulo": "Salud a tu manera",
+      "intro": "Cada cuerpo, cada vida y cada cultura son distintos. Todo lo de esta página se puede adaptar: no te preguntamos nada, tú decides qué te sirve.",
+      "lista": {
+        "mobility": {
+          "titulo": "Con movilidad reducida",
+          "texto": "Moverse también es estirar sentado, nadar o usar una bici adaptada. Un fisioterapeuta te ayuda a encontrar lo tuyo."
+        },
+        "chronic": {
+          "titulo": "Con una enfermedad crónica",
+          "texto": "Los buenos hábitos también suman, pero a tu ritmo y con el visto bueno de quien te trata."
+        },
+        "culture": {
+          "titulo": "Con tu cultura y tus creencias",
+          "texto": "Ayunos, celebraciones o lo que comes en casa: una dieta sana puede respetarlos. Un dietista-nutricionista te ayuda a encajarlo."
+        },
+        "ownPace": {
+          "titulo": "A tu ritmo",
+          "texto": "Sin compararte con nadie. Un paso pequeño que mantienes vale más que un cambio grande que dejas a la semana."
+        }
+      }
+    },
+    "diasSin": {
+      "titulo": "Días sin",
+      "intro": "Cuenta los días desde que lo dejaste y, si quieres, lo que te ahorras. Si un día recaes, apúntalo: no vuelves a cero, sigues sumando.",
+      "tusContadores": "Tus contadores",
+      "dias_one": "día sin",
+      "dias_other": "días sin",
+      "racha_one": "{{count}} día desde la última recaída",
+      "racha_other": "{{count}} días desde la última recaída",
+      "ahorrado": "Llevas {{cantidad}} sin gastar",
+      "recaida": "Hoy he recaído",
+      "recaidaApuntada": "Apuntado. Mañana, otra vez",
+      "quitar": "Quitar",
+      "empezarTitulo": "Empezar un contador",
+      "que": "¿Qué dejas?",
+      "desdeCuando": "¿Desde cuándo?",
+      "gasto": "Gastabas al día (€), opcional",
+      "empezar": "Empezar a contar",
+      "error": "No se ha podido guardar. Revisa la fecha y el gasto, y vuelve a intentarlo.",
+      "nota": "Solo lo ves tú: no se envía a la IA, no se comparte y se borra con tu cuenta.",
+      "nombres": {
+        "tobacco": "Sin tabaco",
+        "alcohol": "Sin alcohol",
+        "otherDrugs": "Sin otras drogas",
+        "gambling": "Sin apuestas",
+        "nightScreens": "Sin pantallas antes de dormir",
+        "snacking": "Sin picar entre horas",
+        "sugar": "Sin refrescos ni azúcar de más",
+        "caffeine": "Con menos café",
+        "sitting": "Moviéndome cada hora",
+        "littleSleep": "Durmiendo lo que necesito"
+      }
+    }
+  },
+  "conectado": {
+    "titulo": "Conectado con",
+    "intro": "Tu vida no va por categorías separadas. Esto también tiene que ver con lo de aquí:",
+    "motivos": {
+      "economia": {
+        "trabajo": "Tu trabajo es tu principal ingreso: cuídalo.",
+        "formacion": "Aprender es de las inversiones que más rinden.",
+        "tecnologia": "Apps e IA para llevar tus cuentas sin esfuerzo."
+      },
+      "vidaSocial": {
+        "aventura": "Planes al aire libre para hacer en grupo.",
+        "voluntariado": "Ayudar es una buena forma de conocer gente.",
+        "deporte": "Un deporte en equipo también une."
+      },
+      "pareja": {
+        "vidaSocial": "Amistades propias y en común.",
+        "aventura": "Un viaje o una escapada juntos.",
+        "familia": "Las fechas importantes y la vida en casa."
+      },
+      "deporte": {
+        "salud": "Moverte es de lo que más cuida tu salud.",
+        "aventura": "Deporte en plena naturaleza.",
+        "vidaSocial": "Entrenar con más gente motiva."
+      },
+      "aventura": {
+        "salud": "La naturaleza también es salud.",
+        "deporte": "Prepárate para tu próxima aventura.",
+        "voluntariado": "Cuidar los sitios que visitas."
+      },
+      "espiritualidad": {
+        "salud": "Respirar y descansar también es cuidarte.",
+        "aventura": "El silencio de la naturaleza.",
+        "voluntariado": "Ayudar da sentido."
+      },
+      "familia": {
+        "pareja": "Cuidar la pareja también cuida la familia.",
+        "aventura": "Planes al aire libre para todas las edades.",
+        "voluntariado": "Ayudar en familia."
+      },
+      "salud": {
+        "deporte": "Encuentra un deporte que te guste.",
+        "aventura": "Sal a la naturaleza: también es salud.",
+        "espiritualidad": "Medita y encuentra calma."
+      },
+      "tecnologia": {
+        "formacion": "Aprende algo nuevo en línea.",
+        "salud": "Que el móvil no te robe el sueño.",
+        "trabajo": "La IA en tu trabajo."
+      },
+      "formacion": {
+        "trabajo": "Lo que aprendes también cuenta en tu trabajo.",
+        "tecnologia": "La IA como profesora particular.",
+        "economia": "Aprende a llevar tu dinero."
+      },
+      "voluntariado": {
+        "vidaSocial": "Conoce gente mientras ayudas.",
+        "familia": "Ayudar en familia.",
+        "aventura": "Cuidar la naturaleza que disfrutas."
+      },
+      "trabajo": {
+        "formacion": "Formarte para crecer o cambiar.",
+        "economia": "Tu sueldo y tus cuentas.",
+        "salud": "Descansar también es parte del trabajo."
       }
     }
   }

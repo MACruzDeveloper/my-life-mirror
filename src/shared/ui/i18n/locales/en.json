@@ -203,7 +203,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) and the steps and times of “Your bedtime ritual”; never diagnoses, medication or illnesses. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -1752,6 +1752,62 @@
             "texto": "With a simple kit and a few free afternoons: building it and watching it move is addictive."
           }
         }
+      },
+      "salud": {
+        "today": {
+          "1": {
+            "titulo": "Ten minutes on foot",
+            "texto": "Go out for ten minutes, unhurried and without looking at your phone. Every bit adds up."
+          },
+          "2": {
+            "titulo": "Water in sight",
+            "texto": "Leave a glass or a bottle on the table and take a sip every time you see it."
+          },
+          "3": {
+            "titulo": "Three slow breaths",
+            "texto": "Breathe in counting to four and out counting to six, three times. Works anywhere."
+          },
+          "4": {
+            "titulo": "Plan your ritual",
+            "texto": "Choose what time you switch off screens tonight and add it to your bedtime ritual."
+          }
+        },
+        "weekend": {
+          "1": {
+            "titulo": "A walk in a park or a wood",
+            "texto": "An hour among trees, at your own pace. If you can, with someone you like talking to."
+          },
+          "2": {
+            "titulo": "Cook for the week",
+            "texto": "Prepare pulses or vegetables for several days: eating well midweek gets easier."
+          },
+          "3": {
+            "titulo": "A morning without an alarm",
+            "texto": "Sleep as long as your body asks and notice how you feel afterwards."
+          },
+          "4": {
+            "titulo": "Try a yoga or tai chi class",
+            "texto": "Many community centres and parks have open or trial classes."
+          }
+        },
+        "holidays": {
+          "1": {
+            "titulo": "A day by the sea or in the mountains",
+            "texto": "Find a place with water or a view and spend the day there, with no plans."
+          },
+          "2": {
+            "titulo": "Book your check-up",
+            "texto": "Use the time to book that doctor or dentist appointment you keep putting off."
+          },
+          "3": {
+            "titulo": "A week with a new habit",
+            "texto": "Pick one from “What you'd like to change”, try it for seven days, then decide."
+          },
+          "4": {
+            "titulo": "Switch off for real",
+            "texto": "Keep work email closed and mute notifications during your holiday."
+          }
+        }
       }
     }
   },
@@ -1848,6 +1904,10 @@
       "tecnologia": {
         "place": "E.g. The local maker space",
         "plan": "E.g. Screen-free Sunday morning"
+      },
+      "salud": {
+        "place": "E.g.: The park by the river",
+        "plan": "E.g.: A long walk on Sunday morning"
       }
     }
   },
@@ -2038,7 +2098,8 @@
       "aventura": "You don't have to go far: just do something for the first time.",
       "pareja": "Love is looked after in small things too: some time, a question, a gesture.",
       "voluntariado": "You help for others, not to be seen.",
-      "tecnologia": "Technology at your service, not the other way round."
+      "tecnologia": "Technology at your service, not the other way round.",
+      "salud": "Looking after yourself today is a gift to tomorrow's you."
     }
   },
   "cancion": {
@@ -4472,7 +4533,14 @@
       "fad": "Fad: drug information and guidance (Spain)",
       "rgiaj": "Gambling self-exclusion register (RGIAJ, Spain)",
       "whoDiet": "WHO: healthy diet",
-      "whoActivity": "WHO: physical activity"
+      "whoActivity": "WHO: physical activity",
+      "nccihAcupuncture": "NCCIH: acupuncture",
+      "nccihYoga": "NCCIH: yoga",
+      "nccihTaiChi": "NCCIH: tai chi",
+      "nccihMassage": "NCCIH: massage therapy",
+      "nccihMindfulness": "NCCIH: meditation and mindfulness",
+      "conprueba": "#CoNPrueba (Spanish Ministries of Health and Science)",
+      "whoGreenSpaces": "WHO Europe: urban green spaces and health"
     },
     "habitos": {
       "titulo": "Your habits",
@@ -4611,6 +4679,184 @@
           "titulo": "No tobacco or alcohol",
           "texto": "There's no risk-free amount of tobacco, and with alcohol, the less the better. If you want to stop, you don't have to do it alone."
         }
+      }
+    },
+    "naturaleza": {
+      "titulo": "Nature is health",
+      "intro": "Time outdoors helps you slow down, move without noticing and sleep better. You don't need to go far.",
+      "aventura": "Looking for somewhere to go? Adventure has nature experiences for every level.",
+      "irAventura": "Go to Adventure",
+      "lista": {
+        "green": {
+          "titulo": "Green near home",
+          "texto": "A park, a river or a tree-lined path. The WHO reviews the benefits of green spaces for physical and mental health."
+        },
+        "water": {
+          "titulo": "Sea, river or lake",
+          "texto": "Walk along the shore, swim calmly or just watch the water. Take care: only swim where it's allowed."
+        },
+        "city": {
+          "titulo": "In the city too",
+          "texto": "A balcony with plants, an urban garden or ten minutes of morning sun all count."
+        },
+        "senses": {
+          "titulo": "With all five senses",
+          "texto": "Leave the headphones off now and then: listen to the birds, smell the wet earth, feel the air. A simple way to be present."
+        }
+      }
+    },
+    "respira": {
+      "titulo": "Breathe",
+      "intro": "One, two or three minutes to release tension, anywhere. Breathe in as the circle grows and out slowly as it shrinks.",
+      "cuanto": "How many minutes?",
+      "empezar": "Start breathing",
+      "terminado": "Done. Notice how you feel now."
+    },
+    "terapias": {
+      "titulo": "Other therapies, with evidence",
+      "intro": "Some practices have studies supporting them for certain problems, always as a complement and never instead of your treatment. Information only: check with your doctor first.",
+      "pseudo": "Deliberately left out: homeopathy, reiki, “bioneuroemotion” and other pseudotherapies. They haven't been shown to work and can delay a treatment that does. More information at",
+      "lista": {
+        "yoga": {
+          "titulo": "Yoga",
+          "texto": "It can help with low back pain, stress and balance. Start with gentle classes and adapt the poses to your body."
+        },
+        "taiChi": {
+          "titulo": "Tai chi",
+          "texto": "Slow movements that improve balance and help prevent falls, especially with age."
+        },
+        "mindfulness": {
+          "titulo": "Mindfulness and meditation",
+          "texto": "Programmes lasting several weeks can reduce stress and anxiety. Spirituality has “Meditate now”."
+        },
+        "massage": {
+          "titulo": "Massage",
+          "texto": "It can ease back or neck pain in the short term. With trained physiotherapists or massage therapists."
+        },
+        "acupuncture": {
+          "titulo": "Acupuncture",
+          "texto": "Some studies support it for certain chronic pain, such as back or knee pain. Always with a qualified health professional."
+        }
+      }
+    },
+    "aTuManera": {
+      "titulo": "Health your way",
+      "intro": "Every body, every life and every culture is different. Everything on this page can be adapted: we don't ask you anything, you decide what works for you.",
+      "lista": {
+        "mobility": {
+          "titulo": "With reduced mobility",
+          "texto": "Moving also means seated stretches, swimming or an adapted bike. A physiotherapist can help you find yours."
+        },
+        "chronic": {
+          "titulo": "With a chronic condition",
+          "texto": "Good habits help too, but at your pace and with the go-ahead of whoever treats you."
+        },
+        "culture": {
+          "titulo": "With your culture and beliefs",
+          "texto": "Fasts, celebrations or what you eat at home: a healthy diet can respect them. A dietitian can help you fit it in."
+        },
+        "ownPace": {
+          "titulo": "At your own pace",
+          "texto": "No comparing yourself with anyone. A small step you keep beats a big change you drop after a week."
+        }
+      }
+    },
+    "diasSin": {
+      "titulo": "Days without",
+      "intro": "Count the days since you stopped and, if you like, what you're saving. If you slip one day, note it: you don't go back to zero, you keep adding up.",
+      "tusContadores": "Your counters",
+      "dias_one": "day without",
+      "dias_other": "days without",
+      "racha_one": "{{count}} day since your last slip",
+      "racha_other": "{{count}} days since your last slip",
+      "ahorrado": "{{cantidad}} not spent so far",
+      "recaida": "I slipped today",
+      "recaidaApuntada": "Noted. Tomorrow, again",
+      "quitar": "Remove",
+      "empezarTitulo": "Start a counter",
+      "que": "What are you giving up?",
+      "desdeCuando": "Since when?",
+      "gasto": "Daily spend (€), optional",
+      "empezar": "Start counting",
+      "error": "It couldn't be saved. Check the date and the amount and try again.",
+      "nota": "Only you can see this: it isn't sent to the AI, it isn't shared and it's deleted with your account.",
+      "nombres": {
+        "tobacco": "No tobacco",
+        "alcohol": "No alcohol",
+        "otherDrugs": "No other drugs",
+        "gambling": "No gambling",
+        "nightScreens": "No screens before bed",
+        "snacking": "No snacking between meals",
+        "sugar": "No soft drinks or extra sugar",
+        "caffeine": "Less coffee",
+        "sitting": "Moving every hour",
+        "littleSleep": "Sleeping what I need"
+      }
+    }
+  },
+  "conectado": {
+    "titulo": "Connected with",
+    "intro": "Your life doesn't come in separate categories. These are related too:",
+    "motivos": {
+      "economia": {
+        "trabajo": "Your job is your main income: look after it.",
+        "formacion": "Learning is one of the best investments.",
+        "tecnologia": "Apps and AI to keep your accounts effortlessly."
+      },
+      "vidaSocial": {
+        "aventura": "Outdoor plans to do as a group.",
+        "voluntariado": "Helping is a good way to meet people.",
+        "deporte": "Team sports bring people together too."
+      },
+      "pareja": {
+        "vidaSocial": "Your own friends and shared ones.",
+        "aventura": "A trip or a getaway together.",
+        "familia": "Important dates and life at home."
+      },
+      "deporte": {
+        "salud": "Moving is one of the best things for your health.",
+        "aventura": "Sport out in nature.",
+        "vidaSocial": "Training with others keeps you going."
+      },
+      "aventura": {
+        "salud": "Nature is health too.",
+        "deporte": "Get ready for your next adventure.",
+        "voluntariado": "Look after the places you visit."
+      },
+      "espiritualidad": {
+        "salud": "Breathing and resting are self-care too.",
+        "aventura": "The silence of nature.",
+        "voluntariado": "Helping gives meaning."
+      },
+      "familia": {
+        "pareja": "Caring for your relationship cares for the family.",
+        "aventura": "Outdoor plans for all ages.",
+        "voluntariado": "Helping as a family."
+      },
+      "salud": {
+        "deporte": "Find a sport you enjoy.",
+        "aventura": "Get out into nature: it's health too.",
+        "espiritualidad": "Meditate and find calm."
+      },
+      "tecnologia": {
+        "formacion": "Learn something new online.",
+        "salud": "Don't let your phone steal your sleep.",
+        "trabajo": "AI at work."
+      },
+      "formacion": {
+        "trabajo": "What you learn counts at work too.",
+        "tecnologia": "AI as a private tutor.",
+        "economia": "Learn to manage your money."
+      },
+      "voluntariado": {
+        "vidaSocial": "Meet people while you help.",
+        "familia": "Helping as a family.",
+        "aventura": "Look after the nature you enjoy."
+      },
+      "trabajo": {
+        "formacion": "Train to grow or change.",
+        "economia": "Your pay and your accounts.",
+        "salud": "Rest is part of work too."
       }
     }
   }

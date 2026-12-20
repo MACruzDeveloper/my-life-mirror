@@ -130,5 +130,17 @@
   {"key": "tecnologia.holidays.1", "category": "tecnologia", "moment": "holidays", "clashesWith": []},
   {"key": "tecnologia.holidays.2", "category": "tecnologia", "moment": "holidays", "clashesWith": []},
   {"key": "tecnologia.holidays.3", "category": "tecnologia", "moment": "holidays", "clashesWith": ["salirDeCasa",  "sitiosConGente"]},
-  {"key": "tecnologia.holidays.4", "category": "tecnologia", "moment": "holidays", "clashesWith": ["pocoTiempoLibre"]}
+  {"key": "tecnologia.holidays.4", "category": "tecnologia", "moment": "holidays", "clashesWith": ["pocoTiempoLibre"]},
+  {"key": "salud.today.1", "category": "salud", "moment": "today", "clashesWith": ["salirDeCasa"]},
+  {"key": "salud.today.2", "category": "salud", "moment": "today", "clashesWith": []},
+  {"key": "salud.today.3", "category": "salud", "moment": "today", "clashesWith": []},
+  {"key": "salud.today.4", "category": "salud", "moment": "today", "clashesWith": ["cambiosDeRutina"]},
+  {"key": "salud.weekend.1", "category": "salud", "moment": "weekend", "clashesWith": ["salirDeCasa"]},
+  {"key": "salud.weekend.2", "category": "salud", "moment": "weekend", "clashesWith": []},
+  {"key": "salud.weekend.3", "category": "salud", "moment": "weekend", "clashesWith": []},
+  {"key": "salud.weekend.4", "category": "salud", "moment": "weekend", "clashesWith": ["actividadesEnGrupo", "sitiosConGente", "salirDeCasa"]},
+  {"key": "salud.holidays.1", "category": "salud", "moment": "holidays", "clashesWith": ["salirDeCasa"]},
+  {"key": "salud.holidays.2", "category": "salud", "moment": "holidays", "clashesWith": ["llamarPorTelefono", "darElPrimerPaso"]},
+  {"key": "salud.holidays.3", "category": "salud", "moment": "holidays", "clashesWith": ["cambiosDeRutina"]},
+  {"key": "salud.holidays.4", "category": "salud", "moment": "holidays", "clashesWith": []}
 ]

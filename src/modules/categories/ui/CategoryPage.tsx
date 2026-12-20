@@ -43,7 +43,10 @@ import { AiForYouSection } from "@modules/technology/ui/AiForYouSection";
 import { NeverShareSection, ThisAppAiSection } from "@modules/technology/ui/AiSafetySections";
 import { AiHelpLink } from "@modules/technology/ui/AiHelpLink";
 import { RoboticsSection, ScreensSection, SmartHomeSection } from "@modules/technology/ui/TechnologyBlocks";
-import { useHealthHabits, useSleepRitual } from "@modules/health/ui/healthQueries";
+import { useHabitCounters, useHealthHabits, useSleepRitual } from "@modules/health/ui/healthQueries";
+import { DaysWithoutSection } from "@modules/health/ui/DaysWithoutSection";
+import { BreatheSection, ForEveryoneSection, NatureSection, TherapiesSection } from "@modules/health/ui/WellbeingSections";
+import { ConnectedSection } from "@modules/categories/ui/landing/ConnectedSection";
 import { BasicsSection, HabitsSection, WhoCanHelpSection } from "@modules/health/ui/HealthSections";
 import { SleepRitualSection } from "@modules/health/ui/SleepRitualSection";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
@@ -132,6 +135,7 @@ export function CategoryPage() {
   // Salud: lo guardado (solo hay algo si la activó, con consentimiento).
   const healthHabits = useHealthHabits(key === "salud");
   const sleepRitual = useSleepRitual(key === "salud");
+  const habitCounters = useHabitCounters(key === "salud");
 
   if (labels.isPending) {
     return (
@@ -232,6 +236,8 @@ export function CategoryPage() {
     {key === "voluntariado" && <VolunteerSection choice={volunteering.choice} onChoose={volunteering.choose} />}
     {/* En Salud, lo primero, tus hábitos: lo que quieres cambiar trae cómo empezar y quién ayuda. */}
     {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, canSave)} />}
+    {/* Y justo debajo, «Días sin»: lo que quiere dejar, contado. */}
+    {key === "salud" && <DaysWithoutSection counters={habitCounters.counters} changing={healthHabits.habits.changing} canSave={canSave} actions={habitCounters} />}
     {/* En Formación, igual: lo primero, los retos de aprendizaje. */}
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
@@ -297,7 +303,12 @@ export function CategoryPage() {
     {key === "salud" && (
       <>
         <SleepRitualSection saved={sleepRitual.steps} canSave={canSave} onSave={sleepRitual.save} />
+        <BreatheSection />
         <BasicsSection />
+        {/* Fase 2: la naturaleza, otras terapias con evidencia y la salud de cada cual (decisión del autor, 20 dic.). */}
+        <NatureSection />
+        <TherapiesSection />
+        <ForEveryoneSection />
         <WhoCanHelpSection />
       </>
     )}
@@ -328,6 +339,8 @@ export function CategoryPage() {
     {key === "espiritualidad" && <MeditateNow categoryKey={key} canSave={canSave} />}
     <ExploreSection categoryKey={key} />
     <VideosSection categoryKey={key} kind="podcast" />
+    {/* En todas: las páginas relacionadas (Salud con Deporte, Aventura y Espiritualidad…). */}
+    <ConnectedSection categoryKey={key} />
     {allowsSharing && (
       <Box sx={{ py: SECTION_SPACING }}>
         <CommunitySection categoryId={ownCategoryId} />
