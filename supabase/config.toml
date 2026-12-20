@@ -114,7 +114,8 @@ port = 54324
 # sender_name = "Admin"
 
 [storage]
-enabled = false
+# ADM-05: los vídeos, imágenes y canciones de las páginas de categoría.
+enabled = true
 # The maximum file size allowed (e.g. "5MB", "500KB").
 file_size_limit = "50MiB"
 

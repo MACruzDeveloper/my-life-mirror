@@ -21,3 +21,117 @@
 .mlm-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* RF-49 (Aventura): el masonry de "Experiencias para probar" (ActivitiesSection.tsx).
+   Sin hueco entre tarjetas; al pasar el ratón (o llegar con el teclado), un velo
+   oscuro con el "+" de ver más. `--mlm-accent` lo pone el componente desde el tema. */
+.mlm-activities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 0;
+}
+@media (min-width: 600px) {
+  .mlm-activities { column-count: 3; }
+}
+@media (min-width: 900px) {
+  .mlm-activities { column-count: 4; }
+}
+.mlm-activity {
+  break-inside: avoid;
+}
+.mlm-activity__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+  background: #fff;
+}
+.mlm-activity__image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.mlm-activity__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.mlm-activity__info {
+  display: block;
+  padding: 10px 12px 12px;
+}
+.mlm-activity__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.mlm-activity__plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+}
+.mlm-activity__button:hover .mlm-activity__overlay,
+.mlm-activity__button:focus-visible .mlm-activity__overlay {
+  opacity: 1;
+}
+.mlm-activity__button:hover .mlm-activity__image {
+  transform: scale(1.04);
+}
+/* "Quiero probarlo": un marco del color de acento por dentro (no hay hueco para un borde) y la estrella. */
+.mlm-activity--wished::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px var(--mlm-accent);
+  pointer-events: none;
+}
+.mlm-activity__star {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--mlm-accent);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlm-activity__image,
+  .mlm-activity__overlay { transition: none; }
+}
+
+/* RF-49: al llegar a un bloque desde la respuesta a una pregunta ("Ver las ideas"),
+   un borde del color de acento que se apaga (revealSection.ts). `--mlm-accent` lo
+   pone revealSection desde el tema. Sin animación con "reducir movimiento". */
+.mlm-reveal {
+  border-radius: 8px;
+  animation: mlm-reveal 1.6s ease-out;
+}
+@keyframes mlm-reveal {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px var(--mlm-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlm-reveal {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { CategoryPage } from "@modules/categories/ui/CategoryPage";
@@ -18,31 +18,40 @@ vi.mock("@modules/agenda/ui/trips/TripsMap", () => ({
   ),
 }));
 
+// La canción propia se guarda en IndexedDB, que jsdom no tiene.
+const songs = vi.hoisted(() => new Map<string, File>());
+vi.mock("@modules/categories/ui/ownSongStore", () => ({
+  readOwnSong: async (_email: string, key: string) => songs.get(key) ?? null,
+  saveOwnSong: async (_email: string, key: string, file: File) => void songs.set(key, file),
+  deleteOwnSong: async (_email: string, key: string) => void songs.delete(key),
+}));
+
 const LABELS = [
   { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "Nuevas experiencias y retos." } } },
   { catalogId: "k-dep", key: "deporte", translations: { es: { name: "Deporte", description: "Actividad física." } } },
   { catalogId: "k-esp", key: "espiritualidad", translations: { es: { name: "Espiritualidad", description: "Creencias y práctica espiritual." } } },
-  { catalogId: "k-sex", key: "sexo", translations: { es: { name: "Sexo", description: "Tu vida sexual." } } },
   { catalogId: "k-par", key: "pareja", aiExcluded: true, translations: { es: { name: "Pareja", description: "Tu relación de pareja." } } },
+  { catalogId: "k-soc", key: "vidaSocial", translations: { es: { name: "Vida social", description: "Amistades." } } },
   { catalogId: "k-sal", key: "salud", translations: { es: { name: "Salud", description: "Cómo te encuentras." } } },
 ];
 const CATEGORIES = [
   { id: "c-ave", catalogId: "k-ave", name: "Aventura", status: "active" },
   { id: "c-dep", catalogId: "k-dep", name: "Deporte", status: "inactive" },
   { id: "c-esp", catalogId: "k-esp", name: "Espiritualidad", status: "inactive", isSensitiveData: true },
-  { id: "c-sex", catalogId: "k-sex", name: "Sexo", status: "active", isSensitiveData: true },
-  { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active" },
+  { id: "c-par", catalogId: "k-par", name: "Pareja", status: "active", isSensitiveData: true },
+  { id: "c-soc", catalogId: "k-soc", name: "Vida social", status: "active", experienceTags: ["vidaSocial.quedarEnPersona"], difficultyTags: ["darElPrimerPaso"] },
   { id: "c-sal", catalogId: "k-sal", name: "Salud", status: "inactive", isSensitiveData: true },
 ];
 
 /** Tres vídeos de ejemplo de Deporte, en inglés (ADM-04: vienen de la API). */
-const SPORT_VIDEOS = ["AAAAAAAAAAA", "BBBBBBBBBBB", "CCCCCCCCCCC"].map((youtubeId, index) => ({ id: `v${index}`, categoryKey: "deporte", locale: "en", youtubeId, title: `Talk ${index}` }));
+const SPORT_VIDEOS = ["AAAAAAAAAAA", "BBBBBBBBBBB", "CCCCCCCCCCC"].map((youtubeId, index) => ({ id: `v${index}`, kind: "video", categoryKey: "deporte", locale: "en", youtubeId, title: `Talk ${index}` }));
+const SPORT_PODCAST = { id: "p0", kind: "podcast", categoryKey: "deporte", locale: "es", youtubeId: "PPPPPPPPPPP", title: "Correr a los 60", minutes: 75 };
 
 function stubApi({ trips = [] as unknown[], latest = [] as unknown[], diary = [] as unknown[], milestones = {} as Record<string, unknown[]>, shared = {} as Record<string, unknown[]> } = {}) {
   const fetchMock = vi.fn((url: string, init?: RequestInit) => {
     if (init?.method === "POST") return Promise.resolve({ ok: true, status: 201, json: async () => ({ id: "t-nuevo", ...JSON.parse(init.body as string) }) });
     if (init?.method === "DELETE") return Promise.resolve({ ok: true, json: async () => ({ deleted: true }) });
-    const data: Record<string, unknown> = { "/api/categories/translations": LABELS, "/api/categories": CATEGORIES, "/api/agenda/trips": trips, "/api/assessments": latest, "/api/categories/diary": diary, "/api/categories/videos?category=deporte&locale=es": SPORT_VIDEOS, ...Object.fromEntries(Object.entries(milestones).map(([key, list]) => [`/api/agenda/milestones?category=${key}`, list])), ...Object.fromEntries(Object.entries(shared).map(([categoryId, list]) => [`/api/categories/shared?categoryId=${categoryId}&locale=es`, list])) };
+    const data: Record<string, unknown> = { "/api/categories/translations": LABELS, "/api/categories": CATEGORIES, "/api/agenda/trips": trips, "/api/assessments": latest, "/api/categories/diary": diary, "/api/categories/videos?category=deporte&locale=es": [...SPORT_VIDEOS, SPORT_PODCAST], ...Object.fromEntries(Object.entries(milestones).map(([key, list]) => [`/api/agenda/milestones?category=${key}`, list])), ...Object.fromEntries(Object.entries(shared).map(([categoryId, list]) => [`/api/categories/shared?categoryId=${categoryId}&locale=es`, list])) };
     return Promise.resolve({ ok: true, json: async () => data[url] ?? [] });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -248,6 +257,11 @@ describe("CategoryPage: vídeos y comunidad (RF-49)", () => {
     const player = videos.querySelector("iframe")!;
     expect(player.getAttribute("src")).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}\?autoplay=1$/);
     expect(player).toHaveAttribute("title");
+
+    // Los podcasts, en su propio bloque y con su duración.
+    const podcasts = screen.getByRole("region", { name: /podcasts/i });
+    expect(within(podcasts).getAllByRole("listitem")).toHaveLength(1);
+    expect(podcasts).toHaveTextContent(/Correr a los 60[\s\S]*1 h 15 min/);
   });
 
   it("'De la comunidad': lo que comparten otras personas en esta categoría, con su aviso y la opción de reportar", async () => {
@@ -324,13 +338,13 @@ describe("CategoryPage: Espiritualidad", () => {
 describe("CategoryPage: las demás categorías (RF-49)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("una de las páginas nuevas (Sexo) tiene su imagen de cabecera, dice que está generada con IA y, al ser sensible, no tiene 'De la comunidad'", async () => {
+  it("una de las páginas nuevas (Salud) tiene su imagen de cabecera, dice que está generada con IA y, al ser sensible, no tiene 'De la comunidad'", async () => {
     stubApi();
-    renderPage("sexo");
+    renderPage("salud");
 
     const hero = await screen.findByTestId("category-hero");
-    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Sexo");
-    expect(within(hero).getByText("Tu vida sexual.")).toBeInTheDocument();
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent("Salud");
+    expect(within(hero).getByText("Cómo te encuentras.")).toBeInTheDocument();
     expect(hero.querySelector("img")).toBeInTheDocument();
     expect(within(hero).getByText(/imagen generada con ia/i)).toBeInTheDocument();
     await screen.findByRole("region", { name: /tus experiencias/i });
@@ -364,5 +378,161 @@ describe("CategoryPage: las demás categorías (RF-49)", () => {
     await screen.findByTestId("category-hero");
     await screen.findByRole("region", { name: /tus experiencias/i });
     expect(screen.queryByRole("region", { name: /de la comunidad/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("CategoryPage: Vida social, la página completa (RF-49)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("una idea para el fin de semana se apunta en el calendario y sale en los próximos planes, sin las que chocan con lo que le cuesta", async () => {
+    const fetchMock = stubApi();
+    renderPage("vidaSocial");
+
+    const help = await screen.findByRole("region", { name: /lo que te ayuda/i });
+    expect(await within(help).findByText("Quedar en persona")).toBeInTheDocument();
+    expect(within(help).getByText("Dar el primer paso con otras personas")).toBeInTheDocument();
+
+    const ideas = screen.getByRole("region", { name: /una idea para/i });
+    // Hoy, con "dar el primer paso" marcado, quedan dos ideas; el fin de semana, solo una: no hay otra que enseñar.
+    expect(within(ideas).getByRole("button", { name: /otra idea/i })).toBeInTheDocument();
+    fireEvent.click(within(ideas).getByRole("button", { name: /el fin de semana/i }));
+    expect(within(ideas).queryByRole("button", { name: /otra idea/i })).not.toBeInTheDocument();
+    const add = within(ideas).getByRole("button", { name: /apuntar en mi calendario/i });
+    await waitFor(() => expect(add).toBeEnabled());
+    fireEvent.click(add);
+
+    const plans = within(ideas).getByRole("region", { name: /próximos planes/i });
+    expect(await within(plans).findByRole("listitem")).toBeInTheDocument();
+    const post = fetchMock.mock.calls.find(([url, init]) => url === "/api/agenda/events" && init?.method === "POST")!;
+    expect(JSON.parse(post[1]!.body as string)).toMatchObject({ categoryIds: ["c-soc"] });
+  });
+
+  it("la canción: un botón en la imagen; al pulsarlo sale la barra, con el lápiz para poner un archivo propio (que no se envía) o volver a la de la app", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:propia", revokeObjectURL: () => {} }));
+    const fetchMock = stubApi();
+    const { container } = renderPage("vidaSocial");
+
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: /escuchar la canción/i }));
+    expect(screen.getByRole("slider", { name: /posición/i })).toBeInTheDocument();
+    const appSong = container.querySelector("audio")!.getAttribute("src");
+
+    fireEvent.click(screen.getByRole("button", { name: /cambiar la canción/i }));
+    const input = screen.getByLabelText(/elegir un archivo/i, { selector: "input" });
+    fireEvent.change(input, { target: { files: [new File(["x"], "foto.png", { type: "image/png" })] } });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/no es de audio/i);
+    fireEvent.change(input, { target: { files: [new File(["x"], "happy.mp3", { type: "audio/mpeg" })] } });
+    await waitFor(() => expect(container.querySelector("audio")).toHaveAttribute("src", "blob:propia"));
+    expect(fetchMock.mock.calls.every(([, init]) => !init?.method)).toBe(true);
+
+    fireEvent.click(await screen.findByRole("button", { name: /escuchar la canción/i }));
+    fireEvent.click(screen.getByRole("button", { name: /cambiar la canción/i }));
+    expect(screen.getByText(/happy\.mp3/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /volver a la de la app/i }));
+    await waitFor(() => expect(container.querySelector("audio")).toHaveAttribute("src", appSong));
+  });
+
+  it("lo que cambia administración sustituye a lo de la app: una imagen en lugar del vídeo, su frase y su canción", async () => {
+    const base = stubApi();
+    const landing = { categoryKey: "vidaSocial", media: { kind: "image", url: "https://files.test/a.webp" }, songUrl: "https://files.test/b.mp3", phrases: { es: "Quedar sienta bien" } };
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) => (url.startsWith("/api/categories/landing") ? Promise.resolve({ ok: true, status: 200, json: async () => landing }) : base(url, init)));
+    const { container } = renderPage("vidaSocial");
+
+    expect(await screen.findByText("Quedar sienta bien")).toBeInTheDocument();
+    expect(container.querySelector("img[src='https://files.test/a.webp']")).toBeInTheDocument();
+    expect(container.querySelector("video")).toBeNull();
+    await waitFor(() => expect(container.querySelector("audio")).toHaveAttribute("src", "https://files.test/b.mp3"));
+  });
+
+  it("contactos: «Hemos quedado» se puede deshacer y «Poner fecha» lo apunta en el calendario; los sitios y planes van con lo que ayuda", async () => {
+    let marta: Record<string, unknown> = { id: "f1", kind: "person", categoryKey: "vidaSocial", name: "Marta", everyDays: 30, lastMetOn: "2026-01-10", addedOn: "2026-01-01" };
+    const base = stubApi();
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {
+      if (url !== "/api/agenda/favorites") return base(url, init);
+      if (init?.method === "PATCH") marta = { ...marta, lastMetOn: JSON.parse(init.body as string).lastMetOn };
+      return Promise.resolve({ ok: true, status: 200, json: async () => (init?.method === "PATCH" ? marta : [marta, { id: "f2", kind: "place", categoryKey: "vidaSocial", name: "El café", addedOn: "2026-01-01" }, { id: "f3", kind: "place", categoryKey: "espiritualidad", name: "El mirador", addedOn: "2026-01-01" }]) });
+    });
+    renderPage("vidaSocial");
+
+    const contacts = await screen.findByRole("region", { name: /contactos/i });
+    expect(await within(contacts).findByText(/cada mes · os visteis el 10 de enero.*quizá os apetezca veros pronto/i)).toBeInTheDocument();
+    expect(within(contacts).queryByText("El café")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: /lo que te ayuda/i })).getByText("El café")).toBeInTheDocument();
+    expect(screen.queryByText("El mirador")).not.toBeInTheDocument();
+
+    fireEvent.click(within(contacts).getByRole("button", { name: /hemos quedado: marta/i }));
+    expect(await within(contacts).findByText(/os habéis visto hoy$/i)).toBeInTheDocument();
+    fireEvent.click(await within(contacts).findByRole("button", { name: /deshacer/i }));
+    expect(await within(contacts).findByText(/os visteis el 10 de enero/i)).toBeInTheDocument();
+
+    fireEvent.click(within(contacts).getByRole("button", { name: /poner fecha: marta/i }));
+    fireEvent.click(await within(contacts).findByRole("button", { name: /^apuntar$/i }));
+    expect(await within(contacts).findByText(/cada mes.*planeado para el/i)).toBeInTheDocument();
+    const post = base.mock.calls.find(([url, init]) => url === "/api/agenda/events" && init?.method === "POST")!;
+    expect(JSON.parse(post[1]!.body as string)).toMatchObject({ title: "Quedar con Marta", categoryIds: ["c-soc"] });
+  });
+});
+
+describe("CategoryPage: Espiritualidad, la página completa (RF-49)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  /** Espiritualidad activa y sus favoritos, guardados como lo haría el servidor. */
+  function stubSpirituality(status: "active" | "inactive") {
+    const base = stubApi();
+    let favorites: Record<string, unknown>[] = [];
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (url === "/api/categories") return Promise.resolve({ ok: true, json: async () => CATEGORIES.map((category) => (category.id === "c-esp" ? { ...category, status } : category)) });
+      if (url !== "/api/agenda/favorites") return base(url, init);
+      const body = init?.body ? JSON.parse(init.body as string) : {};
+      if (init?.method === "POST") favorites = [...favorites, { id: `f${favorites.length}`, addedOn: "2026-12-14", ...body }];
+      if (init?.method === "PATCH") favorites = favorites.map((favorite) => (favorite.id === body.id ? { ...favorite, lastMetOn: body.lastMetOn ?? undefined } : favorite));
+      const saved = init?.method === "POST" ? favorites.at(-1) : favorites.find((favorite) => favorite.id === body.id);
+      return Promise.resolve({ ok: true, json: async () => (init?.method ? saved : favorites) });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+
+  it("sin activarla no guarda momentos ni sitios: invita a activarla. Meditar y explorar, sí se puede", async () => {
+    stubSpirituality("inactive");
+    renderPage("espiritualidad");
+
+    const moments = await screen.findByRole("region", { name: /tus momentos de calma/i });
+    expect(await within(moments).findByRole("link", { name: /activar/i })).toHaveAttribute("href", "/categorias");
+    expect(screen.queryByRole("button", { name: /^añadir$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /empezar/i })).toBeInTheDocument();
+
+    const explore = screen.getByRole("region", { name: /para explorar/i });
+    fireEvent.click(within(explore).getByRole("button", { name: /reiki/i }));
+    expect(within(explore).getAllByText(/no sustituye a un médico ni a un psicólogo/i)[0]).toBeInTheDocument();
+  });
+
+  it("al terminar el tiempo elegido avisa, y se puede apuntar en los momentos de calma, donde sale hecho hoy", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
+    const fetchMock = stubSpirituality("active");
+    renderPage("espiritualidad");
+    const meditate = await screen.findByRole("region", { name: /medita ahora/i });
+    const moments = screen.getByRole("region", { name: /tus momentos de calma/i });
+    await within(moments).findByRole("button", { name: /^añadir$/i });
+
+    vi.useFakeTimers();
+    fireEvent.click(within(meditate).getByRole("button", { name: "3 min" }));
+    fireEvent.click(within(meditate).getByRole("button", { name: /empezar/i }));
+    expect(within(meditate).getByRole("timer")).toHaveTextContent("3:00");
+    act(() => void vi.advanceTimersByTime(60_000));
+    expect(within(meditate).getByRole("timer")).toHaveTextContent("2:00");
+    act(() => void vi.advanceTimersByTime(121_000));
+    vi.useRealTimers();
+
+    fireEvent.click(within(meditate).getByRole("button", { name: /apuntarlo/i }));
+    expect(await within(moments).findByText(/hecho hoy$/i)).toBeInTheDocument();
+    const post = fetchMock.mock.calls.find(([url, init]) => url === "/api/agenda/favorites" && init?.method === "POST")!;
+    expect(JSON.parse(post[1]!.body as string)).toEqual({ categoryKey: "espiritualidad", kind: "practice", name: "Meditación" });
   });
 });

@@ -12,6 +12,8 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { deleteAllOwnSongs } from "@modules/categories/ui/ownSongStore";
+import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { AiIdeasSection, AiSuggestionsSection } from "./AiOptInSection";
 import { SharedExperiencesSection } from "./SharedExperiencesSection";
 
@@ -26,6 +28,7 @@ export function DataPrivacyPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const email = useOptionalSession()?.email ?? "";
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -77,6 +80,8 @@ export function DataPrivacyPage() {
       }
       // La cuenta ya no existe: nada de sus datos debe quedar en memoria.
       queryClient.clear();
+      // RF-49: ni su canción, que solo está en este navegador. Si falla, la cuenta ya está borrada: se sigue.
+      await deleteAllOwnSongs(email).catch(() => {});
       navigate("/", { replace: true });
     } catch {
       setDeleteError(t("comun.errorServidor"));

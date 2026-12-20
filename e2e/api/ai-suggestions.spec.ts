@@ -62,7 +62,11 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
 
     const interview = new InterviewPage(page);
     await interview.open();
-    await interview.activate("Pareja");
+    // Pareja es sensible desde el 18 dic.: se activa aceptando el consentimiento.
+    await interview.startIfFirstTime();
+    await interview.categoryOption("Pareja").click();
+    await interview.consentDialog().getByRole("button", { name: "Aceptar y activar" }).click();
+    await expect(interview.categoryOption("Pareja")).toHaveAttribute("aria-pressed", "true");
     await interview.goToQuestions();
     const question = interview.question("Pareja");
     await question.getByRole("button", { name: /tus experiencias/i }).click();

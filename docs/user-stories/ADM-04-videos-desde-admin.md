@@ -23,6 +23,7 @@ Los vídeos de "Para inspirarte" vivían en un JSON del código: cambiar uno exi
   - El mismo vídeo no se repite en la misma categoría e idioma.
   - Como mucho 6 por categoría e idioma en el panel.
 - **En la página, como mucho 3** (una fila), los más recientes primero: un vídeo nuevo sustituye en la página al más antiguo, que sigue en el panel.
+- **Podcasts** (desde el 13 dic. 2026): los vídeos son cortos; los podcasts, conversaciones largas para quien quiera profundizar. Comparten tabla, panel y reglas, y se distinguen por el **tipo**, que se elige al añadirlos. Llevan su duración en minutos (opcional) y salen en su propio bloque, debajo de los vídeos. Los topes (6 en el panel, 3 en la página) y la caída a otro idioma van por tipo. Migración 0035, con los primeros de Vida social.
 - **En la página de la categoría:** los del idioma de la interfaz; si no hay ninguno en ese idioma, los de otro. Cada uno lleva el icono de YouTube.
 - **Solo administración:** sin sesión, 401; sin rol de administración, 403, que queda en el log. El rol sale de la sesión verificada en el servidor, nunca del cuerpo.
 - **Datos:** tabla `inspiration_videos` (**migración 0033**), solo accesible desde el servidor, con los seis vídeos de ejemplo que había en el código. Va en las funciones que ya existen: `/api/admin/videos` y `/api/categories/videos`.

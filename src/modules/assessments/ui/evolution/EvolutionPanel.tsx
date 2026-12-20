@@ -57,7 +57,7 @@ export function EvolutionPanel({ latestScores, sessions, historyError, renderCar
         onPrevious={() => setPeriodOffset((offset) => offset - 1)}
         onNext={() => setPeriodOffset((offset) => offset + 1)}
       />
-      <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" } }}>
+      <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: latestScores.length > 1 ? "repeat(2, 1fr)" : "minmax(0, 1fr)" } }}>
         {latestScores.map((latestScore, index) => (
           <CategoryEvolutionCard
             key={latestScore.categoryId}

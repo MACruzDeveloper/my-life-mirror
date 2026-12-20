@@ -5,7 +5,7 @@ import { InMemoryInspirationVideoRepository } from "@modules/categories/infrastr
 
 const ADMIN = { rol: "admin" };
 const USER = { rol: "usuario" };
-const video = (overrides: Record<string, string> = {}) => ({ categoryKey: "deporte", locale: "es", youtubeUrl: "https://youtu.be/BHY0FxzoKZE", title: "Los beneficios del ejercicio", ...overrides });
+const video = (overrides: Record<string, string | number> = {}) => ({ kind: "video", categoryKey: "deporte", locale: "es", youtubeUrl: "https://youtu.be/BHY0FxzoKZE", title: "Los beneficios del ejercicio", ...overrides });
 
 function setup() {
   const repository = new InMemoryInspirationVideoRepository();
@@ -25,7 +25,7 @@ describe("vídeos de inspiración desde administración (ADM-04)", () => {
 
     const added = await add(ADMIN, video({ title: "  Los beneficios del ejercicio " }));
 
-    expect(added.ok && added.value).toEqual({ id: expect.any(String), categoryKey: "deporte", locale: "es", youtubeId: "BHY0FxzoKZE", title: "Los beneficios del ejercicio" });
+    expect(added.ok && added.value).toEqual({ id: expect.any(String), kind: "video", categoryKey: "deporte", locale: "es", youtubeId: "BHY0FxzoKZE", title: "Los beneficios del ejercicio" });
     const all = await listAll(ADMIN);
     expect(all.ok && all.value).toHaveLength(1);
   });
@@ -48,6 +48,8 @@ describe("vídeos de inspiración desde administración (ADM-04)", () => {
       video({ youtubeUrl: "https://vimeo.com/1" }),
       video({ title: "  " }),
       video({ title: "x".repeat(121) }),
+      video({ kind: "película" }),
+      video({ kind: "podcast", minutes: 0 }),
     ]) {
       expect((await add(ADMIN, input)).ok, JSON.stringify(input)).toBe(false);
     }
@@ -122,5 +124,23 @@ describe("vídeos de inspiración desde administración (ADM-04)", () => {
     const shown = await list({ categoryKey: "deporte", locale: "es" });
 
     expect(shown.ok && shown.value.map((item) => item.title)).toEqual(["Vídeo 4", "Vídeo 3", "Vídeo 2"]);
+  });
+
+  it("los podcasts tienen su propio cupo y su duración, y la página enseña hasta 3 de cada tipo, con su idioma por separado", async () => {
+    const { add, update, list } = setup();
+    for (let index = 0; index < MAX_VIDEOS_PER_PAGE; index++) await add(ADMIN, video({ youtubeUrl: `AAAAAAAAAA${index}` }));
+
+    // La página ya tiene todos sus vídeos: el podcast entra igual. El mismo enlace, no, aunque sea de otro tipo.
+    const podcast = await add(ADMIN, video({ kind: "podcast", locale: "en", youtubeUrl: "PPPPPPPPPPP", minutes: 45 }));
+    expect(podcast.ok && podcast.value).toMatchObject({ kind: "podcast", minutes: 45 });
+    const repeated = await add(ADMIN, video({ kind: "podcast", youtubeUrl: "AAAAAAAAAA0" }));
+    expect(!repeated.ok && repeated.error.code).toBe("CONFLICT");
+
+    const shown = await list({ categoryKey: "deporte", locale: "es" });
+    expect(shown.ok && shown.value.map((item) => item.kind)).toEqual(["video", "video", "video", "podcast"]);
+
+    // Al pasarlo a vídeo, la duración se quita.
+    const asVideo = await update(ADMIN, podcast.ok ? podcast.value.id : "", video({ locale: "en", youtubeUrl: "PPPPPPPPPPP", minutes: 45 }));
+    expect(asVideo.ok && asVideo.value.minutes).toBeUndefined();
   });
 });

@@ -3,6 +3,21 @@ import { describe, expect, it } from "vitest";
 import { InMemoryEventRepository } from "@modules/agenda/infrastructure/InMemoryEventRepository";
 import { InMemoryTripRepository } from "@modules/agenda/infrastructure/InMemoryTripRepository";
 import { InMemoryMilestoneRepository } from "@modules/agenda/infrastructure/InMemoryMilestoneRepository";
+import { InMemoryFavoriteRepository } from "@modules/agenda/infrastructure/InMemoryFavoriteRepository";
+import { InMemoryFinanceRepository } from "@modules/finances/infrastructure/InMemoryFinanceRepository";
+import { InMemoryLearningGoalRepository } from "@modules/learning/infrastructure/InMemoryLearningGoalRepository";
+import { InMemorySportProfileRepository } from "@modules/sport/infrastructure/InMemorySportProfileRepository";
+import { InMemoryAdventureWishRepository } from "@modules/adventure/infrastructure/InMemoryAdventureWishRepository";
+import { InMemoryHobbyMarkRepository } from "@modules/hobbies/infrastructure/InMemoryHobbyMarkRepository";
+import { InMemoryRelationshipProfileRepository } from "@modules/relationship/infrastructure/InMemoryRelationshipProfileRepository";
+import { InMemoryFamilyProfileRepository } from "@modules/family/infrastructure/InMemoryFamilyProfileRepository";
+import { InMemoryImportantDateRepository } from "@modules/family/infrastructure/InMemoryImportantDateRepository";
+import { InMemoryVolunteerProfileRepository } from "@modules/volunteering/infrastructure/InMemoryVolunteerProfileRepository";
+import { InMemoryFootprintRepository } from "@modules/volunteering/infrastructure/InMemoryFootprintRepository";
+import { InMemoryHealthHabitsRepository } from "@modules/health/infrastructure/InMemoryHealthHabitsRepository";
+import { InMemorySleepRitualRepository } from "@modules/health/infrastructure/InMemorySleepRitualRepository";
+import { InMemoryHabitCounterRepository } from "@modules/health/infrastructure/InMemoryHabitCounterRepository";
+import { InMemoryWorkProfileRepository } from "@modules/work/infrastructure/InMemoryWorkProfileRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryExperienceRepository } from "@modules/assessments/infrastructure/InMemoryExperienceRepository";
@@ -49,6 +64,21 @@ async function setup() {
     eventRepository: new InMemoryEventRepository(),
     tripRepository: new InMemoryTripRepository(),
     milestoneRepository: new InMemoryMilestoneRepository(),
+    favoriteRepository: new InMemoryFavoriteRepository(),
+    financeRepository: new InMemoryFinanceRepository(),
+    learningGoalRepository: new InMemoryLearningGoalRepository(),
+    sportProfileRepository: new InMemorySportProfileRepository(),
+    adventureWishRepository: new InMemoryAdventureWishRepository(),
+    hobbyMarkRepository: new InMemoryHobbyMarkRepository(),
+    relationshipProfileRepository: new InMemoryRelationshipProfileRepository(),
+    familyProfileRepository: new InMemoryFamilyProfileRepository(),
+    importantDateRepository: new InMemoryImportantDateRepository(),
+    volunteerProfileRepository: new InMemoryVolunteerProfileRepository(),
+    footprintRepository: new InMemoryFootprintRepository(),
+    healthHabitsRepository: new InMemoryHealthHabitsRepository(),
+    sleepRitualRepository: new InMemorySleepRitualRepository(),
+    habitCounterRepository: new InMemoryHabitCounterRepository(),
+    workProfileRepository: new InMemoryWorkProfileRepository(),
     experienceRepository: new InMemoryExperienceRepository(),
     auditRepository,
     registerUser: createRegisterUser(authProvider, updateProfile),

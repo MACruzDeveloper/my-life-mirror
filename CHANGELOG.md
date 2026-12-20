@@ -5,9 +5,182 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Trabajo, fase 2)
+
+- **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.
+- Página completa: 12 ideas, frase, vídeo de una persona que cierra el portátil junto a un río y canción «One Step Closer» (Rafael Krux, dominio público), y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar la migración `0060_trabajo_videos.sql`.
+
+### Añadido (RF-49: Trabajo, fase 1)
+
+- **Tu situación:** con trabajo, autónomo/a, buscando, estudiando, cuidando o jubilado/a. Ordena los bloques y cambia su contenido según tengas trabajo o no.
+- **Buscar trabajo** (o «¿Pensando en cambiar?»), **Equilibrio y desconexión** (o «Cuidarte en esta etapa») y **Tus derechos**, con el SEPE, la Inspección de Trabajo y la Seguridad Social.
+- **¿Dónde te ves?** a 5, 10 y 20 años, con un consejo para cada dirección, y **Tu trabajo soñado**, con tres pasos pequeños para acercarte, cada uno en otra página.
+- No es sensible: se guarda sin activar la categoría; nunca la empresa ni el sueldo. Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0059_trabajo.sql`.
+
+### Añadido (RF-49: Salud, fase 2, y «Conectado con»)
+
+- **Días sin:** un contador por cada hábito que quieres dejar, con lo que te ahorras. Una recaída resta su día, pero no vuelve a cero.
+- **Respira** (el círculo de «Medita ahora», de 1 a 3 minutos), **La naturaleza es salud**, **Otras terapias, con evidencia** (sin pseudoterapias) y **Salud a tu manera**.
+- Página completa: 12 ideas, frase, vídeo de una persona respirando hondo en un bosque y canción «Adding the Sun» (Kevin MacLeod, dominio público), y 3 vídeos y 3 podcasts por idioma.
+- **Conectado con,** en todas las páginas: 2 o 3 páginas relacionadas, cada una con su motivo.
+- **Antes de desplegar:** ejecutar las migraciones `0057_salud_dias_sin.sql` y `0058_salud_videos.sql`.
+
+### Añadido (RF-49: Salud, fase 1)
+
+- **Tus hábitos:** lo que ya haces bien y lo que te gustaría cambiar, de una lista y sin puntuación; para cada cosa que cambiar, cómo empezar, quién ayuda y enlaces oficiales.
+- **Tu ritual para dormir:** pasos con su hora, con un ejemplo, consejos de sueño y cuándo consultar.
+- **Lo básico** (OMS y Ministerio de Sanidad) y **Quién te puede ayudar**, con las líneas de ayuda.
+- Solo se guarda con Salud activa (sensible, con consentimiento); privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0056_salud.sql`.
+
+### Cambiado (diseño de los botones de opciones)
+
+- Los botones que eligen una respuesta (chips y grupos de botones) tienen fondo suave en vez de transparente y, marcados, van rellenos de acento. Las reglas de diseño, en `docs/design.md`.
+
+### Añadido (RF-49: Tecnología, fase 2)
+
+- **Tu móvil y tu ordenador:** que te sirva, que esté seguro (con el 017 de INCIBE) y que esté en orden.
+- **Tu casa conectada** y **Robots y lo que viene**, con búsquedas en Maps de clubes de robótica y espacios maker.
+- Página completa: 12 ideas para hoy, el fin de semana y las vacaciones, evolución, próximos planes y «¿Qué te ayuda?». Vídeo de unos niños con una mano robótica de cartón, sin canción, y 3 vídeos y 3 podcasts por idioma, más uno de robots bailando.
+- **Antes de desplegar:** ejecutar la migración `0055_tecnologia_videos.sql`.
+
+### Añadido (RF-49: Tecnología, fase 1: la IA)
+
+- **La IA, para ti:** una pestaña por cada área de la vida, con usos, un prompt para copiar y lo que no conviene pedirle; en las delicadas, que una IA no es un profesional y las líneas de ayuda. Si tu perfil tiene profesión, primero «La IA en tu trabajo». Todo escrito por una persona: la página no llama a ninguna IA.
+- **Lo que nunca le das a una IA** y **Cómo usa la IA MyLifeMirror.**
+- En las demás páginas, una línea que lleva a su pestaña.
+
+### Cambiado (RF-49: las preguntas de las páginas responden)
+
+- Al responder «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» (Voluntariado) o «Tu punto de partida» (Deporte), la página dice qué ha cambiado y lleva al bloque, que se resalta un momento. Las ideas y planes que suben por la respuesta llevan «Para ti».
+
+### Añadido (RF-49: Voluntariado, fase 2)
+
+- **Tu huella:** 18 hábitos sostenibles en cinco áreas, cada uno «Ya lo hago» o «Quiero empezar», sin puntuación.
+- **Tu casa y tu coche:** la letra del certificado energético y la etiqueta ambiental, cada una con su consejo y enlaces oficiales (IDAE, DGT).
+- **Lo que te puede afectar:** la directiva europea de edificios, las zonas de bajas emisiones y la devolución de envases, revisado a mano en diciembre de 2026.
+- Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0054_voluntariado_huella.sql`.
+
+### Añadido (RF-49: Voluntariado, fase 1)
+
+- **Cómo quieres ayudar:** las causas que te mueven y si prefieres ayudar con tiempo o con dinero, para ordenar la página. Privado, en la exportación y el borrado de datos; nunca a qué organizaciones perteneces. La política de privacidad lo explica.
+- **Ideas para ayudar** (18, con búsqueda en Maps y filtros; en Navidad, «Estas fiestas»), dónde encontrar voluntariados (con Worldpackers), antes de ayudar, cómo elegir una ONG y cómo donar.
+- Vídeo de una limpieza en un río, canción «Rain» y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar las migraciones `0052_voluntariado.sql` y `0053_voluntariado_videos.sql`.
+
+### Añadido (RF-49: Familia, fase 2)
+
+- **Fechas importantes:** cumpleaños, aniversarios, días para recordar a alguien o el de una mascota (solo día y mes). La campana avisa una semana antes y el mismo día, cada año. Privadas, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- Canción para todo el año y otra navideña del 1 de diciembre al 6 de enero.
+- 3 vídeos y 3 podcasts por idioma.
+- **Imagen según «Tu familia»:** una mesa vista desde arriba, solo manos y sin caras. Con hijos, con manos pequeñas y un juego de mesa; sin hijos pero con mascotas, con un perro; si no, solo adultos. Cambia en cuanto se responde. Generadas con IA por el autor, y la página lo dice.
+- **Antes de desplegar:** ejecutar las migraciones `0050_familia_fechas.sql` y `0051_familia_videos.sql`.
+
+### Añadido (RF-49: Familia, fase 1)
+
+- **Tu familia:** si tienes hijos (y sus edades por tramos) y si hay mascotas en casa, para ordenar los planes y las ideas. Privado, en la exportación y el borrado de datos; nunca nombres ni fechas de nacimiento. La política de privacidad lo explica.
+- **Planes en familia**, con filtros (con peques, entre adultos, en casa, fuera, a distancia), y **planes compartidos entre categorías**: la sala de escape de Aventura sale también en Vida social y en Familia, con la misma marca.
+- Familias de muchas formas (con mediación, terapia familiar y el teléfono de ANAR), los momentos del año en familia y un bloque de mascotas.
+- **Antes de desplegar:** ejecutar la migración `0049_familia.sql`.
+
+### Añadido (RF-49: Formación, aprender a tocar)
+
+- **Aprender a tocar:** 12 instrumentos y la voz, con lo que cuesta empezar, si se puede practicar en casa sin molestar y lo que hay que gastar. Filtros, «Apuntar como reto» (un tipo de reto nuevo: instrumento musical), clases cerca en Google Maps y consejos para empezar.
+- **Antes de desplegar:** ejecutar la migración `0048_formacion_instrumentos.sql`.
+
+### Añadido (RF-49: Pareja, fase 2)
+
+- **Intimidad**, para todo el mundo: deseo, comunicación, consentimiento, salud sexual y dónde buscar sexología o un centro de salud sexual. Solo informa: no pregunta ni guarda nada.
+- Vídeo de un pícnic al atardecer, canción y 3 vídeos y 3 podcasts por idioma (con pareja, sin pareja y después de una ruptura).
+- Las recomendaciones de Pareja sirven también sin pareja.
+- En «Tu situación», la etapa lleva a sus planes.
+- **Antes de desplegar:** ejecutar la migración `0047_pareja_videos.sql`.
+
+### Añadido (RF-49: Pareja, fase 1)
+
+- **Tu situación:** sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos. Solo se guarda con Pareja activa (con su consentimiento); privado, en la exportación y el borrado de datos; nunca el género de la pareja ni la orientación. La política de privacidad lo explica.
+- Según la situación, la página enseña sus bloques y sus ideas: con pareja, planes para vuestra etapa, cuidar la relación y terapia de pareja (con el aviso de que, si hay violencia, no es el camino, y el 016); sin pareja, conocer gente (apps de citas, citas rápidas, viajes, aficiones) con una guía de seguridad, estar bien sin pareja y después de una ruptura.
+- «Qué te ayuda» de Pareja: tres opciones nuevas que sirven también sin pareja, en lugar de dos que se solapaban.
+- **Antes de desplegar:** ejecutar la migración `0046_pareja_situacion.sql`.
+
+### Añadido (RF-49: el ocio en Vida social)
+
+- **Tus aficiones:** 24 aficiones, de leer y los juegos de mesa al coro o el karaoke, con filtros. Cada una se marca con «Me gusta» o «Quiero probar» (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y busca un grupo cerca en Google Maps.
+- La descripción de Vida social incluye las aficiones, y tres ideas y una opción de «Qué te ayuda» son de ocio.
+- Inspiración: dos vídeos y un podcast de ocio en lugar de dos que ya encajaban en otras páginas (Aventura y Trabajo) y otro podcast.
+- **Antes de desplegar:** ejecutar las migraciones `0044_vida_social_aficiones.sql` y `0045_vida_social_videos_ocio.sql`.
+
+### Cambiado (categorías, 18 dic.)
+
+- **Pareja pasa a ser sensible:** incluye la intimidad (tendrá su bloque en la página) y también a quien no tiene pareja. Pide consentimiento al activarla; quien la tenía activa la verá desactivada, con sus notas, hasta que la vuelva a activar.
+- **Sexo se retira** como categoría aparte, y **entra Trabajo**: tu trabajo u ocupación principal, cómo te sientes en lo que haces cada día.
+- La política de privacidad y los avisos de la IA lo reflejan.
+- **Antes de desplegar:** ejecutar la migración `0043_pareja_trabajo_sin_sexo.sql`. **Borra todo lo de cada usuario en Sexo** (notas, recomendaciones y experiencias): versión MAJOR.
+
+### Añadido (RF-49: Aventura, la página completa)
+
+- Aventura tiene los bloques comunes, con sus 12 ideas, su frase, su canción y su vídeo, y tres vídeos y tres podcasts por idioma, además del mapa de viajes, los retos superados y un bloque nuevo:
+  - **Experiencias para probar:** 36 actividades, del paseo en globo al paracaidismo, en un masonry con filtros. Cada una abre una ventana con qué necesitas, qué mirar antes de reservar y una búsqueda en Google Maps. «Quiero probarlo» las guarda (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y «Lo he hecho» las apunta en Retos superados.
+- **Antes de desplegar:** ejecutar la migración `0042_aventura.sql`.
+
+### Añadido (RF-49: Deporte, la página completa)
+
+- Deporte tiene los bloques comunes, con sus 12 ideas, su frase, y tres vídeos y tres podcasts por idioma (con testimonios de gente que empezó tarde), además de sus hitos y un bloque nuevo:
+  - **Encuentra tu deporte:** tu punto de partida (si haces deporte, cuántos días, en grupo o por tu cuenta y qué buscas) y 35 deportes ordenados por tus respuestas y tu edad, sin quitar ninguno, con filtros y deporte adaptado. Son preferencias, nunca datos de salud; privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0041_deporte.sql`.
+
+### Añadido (RF-49: Formación, la página completa)
+
+- Formación tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tus retos de aprendizaje:** idiomas, cursos, carreras, FP, oposiciones, certificados, carnés y libros, con fecha límite y estado; lo conseguido queda como logro. Privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Ideas para formarte:** según la profesión del perfil y para cualquiera; cada una se apunta como reto.
+  - **Caminos para formarte:** de la carrera y las vías para mayores de 25, 40 y 45 a las becas.
+- **Antes de desplegar:** ejecutar la migración `0040_formacion.sql`.
+
+### Añadido (RF-49: Finanzas, la página completa)
+
+- Finanzas tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tu dinero:** ingresos, gastos, lo que tienes, lo que debes y objetivos de ahorro, con el resumen de cada mes y el patrimonio neto. Solo nombres y cantidades, privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Calculadora:** «Si invierto» y «Si dejo de pagar», con rendimientos de referencia y su aviso.
+  - **Inversiones: qué ofrece el mercado:** de los depósitos a las criptomonedas, con riesgo, liquidez y coste. "Para explorar" tiene ahora una introducción por página.
+- **Antes de desplegar:** ejecutar la migración `0039_finanzas.sql`.
+
+### Añadido (RF-49: Espiritualidad, la página completa)
+
+- Espiritualidad tiene los mismos bloques que Vida social, con sus 12 ideas, su imagen y su frase, su canción, tres vídeos y tres podcasts por idioma, y tres bloques propios:
+  - **Medita ahora:** 3, 5, 10 o 20 minutos, con música o en silencio, con una campana al empezar y al terminar.
+  - **Tus momentos de calma:** lo que sienta bien, cada cuánto, y "Hecho hoy". Sin recordatorios ni rachas.
+  - **Para explorar:** qué son la meditación, el yoga, el kundalini, los templos budistas, los retiros, el reiki y las constelaciones familiares, con sus avisos.
+- "Tus sitios y planes favoritos" es ahora de cada página. En una categoría sensible solo se guarda con ella activa (con consentimiento); lo comprueba el servidor. La política de privacidad lo explica y la exportación dice de qué categoría es cada uno.
+- Nunca suenan dos audios a la vez en la misma página.
+- **Antes de desplegar:** ejecutar la migración `0038_espiritualidad.sql`.
+
+### Añadido (RF-49: Vida social, la página completa)
+
+- La página de Vida social enseña la evolución de la categoría, una idea para hoy, el fin de semana o las vacaciones (con las que le cuestan a la persona, fuera) que se puede apuntar en el calendario, los próximos planes y lo que ayuda o lo pone difícil. Es el modelo para las demás categorías (`completePages.ts`).
+- **Contactos:** cada cuánto apetece verse, "Hemos quedado" (con deshacer) y "Poner fecha", que crea el plan en el calendario. Si se acerca el tiempo elegido y no hay plan, lo recuerda la campana.
+- **Sitios y planes favoritos**, dentro de "Lo que te ayuda y lo que te cuesta". Como los contactos, privados, fuera de la IA, y en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Una canción** en el centro de la imagen de cabecera, que suena al pulsarla, con la misma barra de la portada. Cada persona puede poner un archivo suyo, que se queda en su navegador.
+- **Administración → Páginas (ADM-05):** cambiar el vídeo por otro o por una imagen, su frase y la canción de cada página de categoría. Los archivos van a Supabase Storage.
+- Un vídeo corto a todo lo ancho, sin sonido, que se reproduce al llegar a él, con botón de pausa. Y, en todas las páginas de categoría, "Volver arriba" abajo a la derecha.
+- **Antes de desplegar:** ejecutar las migraciones `0036_favorites.sql` y `0037_landing_content.sql`.
+
+### Cambiado (desarrollo en local)
+
+- `npm run dev:local` crea, si faltan, una cuenta de prueba con datos y otra de administración, y enseña cómo entrar.
+
 ### Añadido (RF-49: páginas de todas las categorías)
 
 - Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Cada una con su imagen de cabecera, generada con IA y revisada a mano (sin logotipos ni texto).
+
+### Añadido (RF-49 / ADM-04: podcasts)
+
+- Las páginas de categoría tienen un bloque de **Podcasts**, debajo de los vídeos, con su duración. Se gestionan en la misma pestaña del panel, eligiendo el tipo.
+- Vida social estrena tres vídeos y tres podcasts en cada idioma: amistad, trabajo, comunidad y todas las edades.
+- **Antes de desplegar:** ejecutar la migración `0035_podcasts.sql`.
 
 ### Corregido (RF-49)
 

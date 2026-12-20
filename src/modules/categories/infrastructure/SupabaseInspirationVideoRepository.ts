@@ -1,25 +1,27 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
-import type { InspirationVideo, InspirationVideoRepository } from "../domain/InspirationVideo.js";
+import type { InspirationVideo, InspirationVideoRepository, MediaKind } from "../domain/InspirationVideo.js";
 
 interface VideoRow {
   id: string;
+  kind: MediaKind;
   category_key: string;
   locale: string;
   youtube_id: string;
   title: string;
+  minutes: number | null;
   created_at: string;
 }
 
 /** Un id que no es un uuid no existe (y Postgres respondería con un error, no con "no encontrado"). */
 const UUID = /^[0-9a-f-]{36}$/i;
-const COLUMNS = "id, category_key, locale, youtube_id, title, created_at";
+const COLUMNS = "id, kind, category_key, locale, youtube_id, title, minutes, created_at";
 
 function fromRow(row: VideoRow): InspirationVideo {
-  return { id: row.id, categoryKey: row.category_key, locale: row.locale, youtubeId: row.youtube_id, title: row.title, createdAt: new Date(row.created_at) };
+  return { id: row.id, kind: row.kind, categoryKey: row.category_key, locale: row.locale, youtubeId: row.youtube_id, title: row.title, minutes: row.minutes ?? undefined, createdAt: new Date(row.created_at) };
 }
 
-/** Adaptador real (migración 0033). Sin test propio: solo mapea filas, como el resto de adaptadores Supabase. */
+/** Adaptador real (migraciones 0033 y 0035). Sin test propio: solo mapea filas, como el resto de adaptadores Supabase. */
 export class SupabaseInspirationVideoRepository implements InspirationVideoRepository {
   private readonly client: SupabaseClient;
 
@@ -49,10 +51,12 @@ export class SupabaseInspirationVideoRepository implements InspirationVideoRepos
   async save(video: InspirationVideo): Promise<void> {
     const { error } = await this.client.from("inspiration_videos").upsert({
       id: video.id,
+      kind: video.kind,
       category_key: video.categoryKey,
       locale: video.locale,
       youtube_id: video.youtubeId,
       title: video.title,
+      minutes: video.minutes ?? null,
       created_at: video.createdAt.toISOString(),
     });
     if (error) throw new Error(`No se pudo guardar el vídeo: ${error.message}`);

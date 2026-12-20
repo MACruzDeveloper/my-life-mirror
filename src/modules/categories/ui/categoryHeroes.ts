@@ -12,12 +12,12 @@ import partnerDesktop from "../../../assets/categories/pareja-1672.webp";
 import partnerMobile from "../../../assets/categories/pareja-828.webp";
 import healthDesktop from "../../../assets/categories/salud-1672.webp";
 import healthMobile from "../../../assets/categories/salud-828.webp";
-import sexDesktop from "../../../assets/categories/sexo-1672.webp";
-import sexMobile from "../../../assets/categories/sexo-828.webp";
 import spiritualityDesktop from "../../../assets/categories/espiritualidad-1672.webp";
 import spiritualityMobile from "../../../assets/categories/espiritualidad-828.webp";
 import technologyDesktop from "../../../assets/categories/tecnologia-1672.webp";
 import technologyMobile from "../../../assets/categories/tecnologia-828.webp";
+import workDesktop from "../../../assets/categories/trabajo-1672.webp";
+import workMobile from "../../../assets/categories/trabajo-828.webp";
 import socialLifeDesktop from "../../../assets/categories/vidaSocial-1672.webp";
 import socialLifeMobile from "../../../assets/categories/vidaSocial-828.webp";
 import volunteeringDesktop from "../../../assets/categories/voluntariado-1672.webp";
@@ -50,8 +50,8 @@ export const CATEGORY_HEROES: Record<CategoryPageKey, CategoryHero> = {
   formacion: { desktop: learningDesktop, mobile: learningMobile },
   pareja: { desktop: partnerDesktop, mobile: partnerMobile },
   salud: { desktop: healthDesktop, mobile: healthMobile },
-  sexo: { desktop: sexDesktop, mobile: sexMobile },
   tecnologia: { desktop: technologyDesktop, mobile: technologyMobile, resemblesBrands: true },
   vidaSocial: { desktop: socialLifeDesktop, mobile: socialLifeMobile },
   voluntariado: { desktop: volunteeringDesktop, mobile: volunteeringMobile },
+  trabajo: { desktop: workDesktop, mobile: workMobile },
 };

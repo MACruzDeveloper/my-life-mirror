@@ -5,6 +5,21 @@ import type { CategoryRepository } from "#modules/categories/domain/CategoryRepo
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import type { TripRepository } from "#modules/agenda/domain/Trip.js";
 import type { MilestoneRepository } from "#modules/agenda/domain/Milestone.js";
+import type { FavoriteRepository } from "#modules/agenda/domain/Favorite.js";
+import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
+import type { LearningGoalRepository } from "#modules/learning/domain/LearningGoal.js";
+import type { SportProfileRepository } from "#modules/sport/domain/SportProfile.js";
+import type { AdventureWishRepository } from "#modules/adventure/domain/AdventureWish.js";
+import type { HobbyMarkRepository } from "#modules/hobbies/domain/HobbyMark.js";
+import type { RelationshipProfileRepository } from "#modules/relationship/domain/RelationshipProfile.js";
+import type { FamilyProfileRepository } from "#modules/family/domain/FamilyProfile.js";
+import type { ImportantDateRepository } from "#modules/family/domain/ImportantDate.js";
+import type { VolunteerProfileRepository } from "#modules/volunteering/domain/VolunteerProfile.js";
+import type { FootprintRepository } from "#modules/volunteering/domain/Footprint.js";
+import type { HealthHabitsRepository } from "#modules/health/domain/HealthHabits.js";
+import type { SleepRitualRepository } from "#modules/health/domain/SleepRitual.js";
+import type { HabitCounterRepository } from "#modules/health/domain/HabitCounter.js";
+import type { FuturePlan, WorkProfileRepository } from "#modules/work/domain/WorkProfile.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -34,6 +49,29 @@ export interface UserDataExport {
   trips: { country: string; year: number; month?: number }[];
   /** RF-49: sus hitos, con la clave de la página de categoría (aventura, deporte). */
   milestones: { category: string; title: string; year: number; month?: number }[];
+  /** RF-49: sus personas, sitios y planes favoritos. */
+  favorites: { category: string; kind: string; name: string; everyDays?: number; lastMetOn?: string }[];
+  /** RF-49 (Finanzas): las filas de Tu dinero, en céntimos y con los campos de su tipo. */
+  sportProfile: { current: string; daysPerWeek: number; company: string; intensity: string } | null;
+  /** RF-49 (Aventura): las experiencias marcadas con "Quiero probarlo" (claves del catálogo), en el orden en que se marcaron. */
+  adventureWishes: string[];
+  /** RF-49 (Vida social): las aficiones marcadas ("likes" o "wantsToTry"), en el orden en que se marcaron. */
+  hobbyMarks: { hobbyKey: string; mark: string }[];
+  /** RF-49 (Pareja): su situación y, con pareja, el año en que empezaron; `null` si no respondió. */
+  relationship: { status: string; sinceYear?: number } | null;
+  family: { children?: string; childAges: string[]; pets: string[] } | null;
+  importantDates: { title: string; kind: string; month: number; day: number }[];
+  volunteering: { causes: string[]; way?: string } | null;
+  footprint: { doing: string[]; wanted: string[]; homeRating?: string; carLabel?: string } | null;
+  /** RF-49 (Salud): sus hábitos y su ritual para dormir; `null` si no respondió. */
+  health: { doing: string[]; changing: string[] } | null;
+  sleepRitual: { steps: { time: string; label: string }[] } | null;
+  /** RF-49 (Salud, fase 2): los contadores de «Días sin». */
+  /** RF-49 (Trabajo): la situación, dónde se ve y el trabajo soñado; `null` si no respondió. */
+  work: { status?: string; future: Record<string, FuturePlan>; dreamJob?: string } | null;
+  habitCounters: { habitKey: string; startedOn: string; dailyCostCents?: number; slips: string[] }[];
+  learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
+  finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
   /** RF-44: el diario de experiencias, de la más antigua a la más reciente. */
   experiences: { category: string; text: string; createdAt: string; sharedAt?: string; reportedAt?: string }[];
 }
@@ -50,6 +88,21 @@ interface Dependencies {
   eventRepository: EventRepository;
   tripRepository: TripRepository;
   milestoneRepository: MilestoneRepository;
+  favoriteRepository: FavoriteRepository;
+  financeRepository: FinanceRepository;
+  learningGoalRepository: LearningGoalRepository;
+  sportProfileRepository: SportProfileRepository;
+  adventureWishRepository: AdventureWishRepository;
+  hobbyMarkRepository: HobbyMarkRepository;
+  relationshipProfileRepository: RelationshipProfileRepository;
+  familyProfileRepository: FamilyProfileRepository;
+  importantDateRepository: ImportantDateRepository;
+  volunteerProfileRepository: VolunteerProfileRepository;
+  footprintRepository: FootprintRepository;
+  healthHabitsRepository: HealthHabitsRepository;
+  sleepRitualRepository: SleepRitualRepository;
+  habitCounterRepository: HabitCounterRepository;
+  workProfileRepository: WorkProfileRepository;
   clock: Clock;
 }
 
@@ -61,9 +114,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering, footprint, health, sleepRitual, habitCounters, work] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -75,6 +128,21 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       eventRepository.findByUserId(user.id),
       tripRepository.findByUserId(user.id),
       milestoneRepository.findByUserId(user.id),
+      favoriteRepository.findByUserId(user.id),
+      financeRepository.findByUserId(user.id),
+      learningGoalRepository.findByUserId(user.id),
+      sportProfileRepository.findByUserId(user.id),
+      adventureWishRepository.findByUserId(user.id),
+      hobbyMarkRepository.findByUserId(user.id),
+      relationshipProfileRepository.findByUserId(user.id),
+      familyProfileRepository.findByUserId(user.id),
+      importantDateRepository.findByUserId(user.id),
+      volunteerProfileRepository.findByUserId(user.id),
+      footprintRepository.findByUserId(user.id),
+      healthHabitsRepository.findByUserId(user.id),
+      sleepRitualRepository.findByUserId(user.id),
+      habitCounterRepository.findByUserId(user.id),
+      workProfileRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -112,6 +180,35 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       milestones: [...milestones]
         .sort((a, b) => a.year - b.year || (a.month ?? 0) - (b.month ?? 0))
         .map(({ categoryKey, title, year, month }) => ({ category: categoryKey, title, year, ...(month !== undefined ? { month } : {}) })),
+      favorites: [...favorites]
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+        .map(({ categoryKey, kind, name, everyDays, lastMetOn }) => ({ category: categoryKey, kind, name, ...(everyDays ? { everyDays } : {}), ...(lastMetOn ? { lastMetOn } : {}) })),
+      finances: [...finances]
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+        .map(({ kind, name, amountCents, period, monthlyPaymentCents, savedCents, dueOn }) => ({
+          kind,
+          name,
+          amountCents,
+          ...(period !== undefined ? { period } : {}),
+          ...(monthlyPaymentCents !== undefined ? { monthlyPaymentCents } : {}),
+          ...(savedCents !== undefined ? { savedCents } : {}),
+          ...(dueOn !== undefined ? { dueOn } : {}),
+        })),
+      sportProfile: sportProfile ? { current: sportProfile.current, daysPerWeek: sportProfile.daysPerWeek, company: sportProfile.company, intensity: sportProfile.intensity } : null,
+      adventureWishes: [...adventureWishes].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map((wish) => wish.activityKey),
+      hobbyMarks: [...hobbyMarks].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map(({ hobbyKey, mark }) => ({ hobbyKey, mark })),
+      relationship: relationship ? { status: relationship.status, ...(relationship.sinceYear !== undefined ? { sinceYear: relationship.sinceYear } : {}) } : null,
+      importantDates: importantDates.map(({ title, kind, month, day }) => ({ title, kind, month, day })),
+      volunteering: volunteering ? { causes: [...volunteering.causes], ...(volunteering.way ? { way: volunteering.way } : {}) } : null,
+      footprint: footprint ? { doing: [...footprint.doing], wanted: [...footprint.wanted], ...(footprint.homeRating ? { homeRating: footprint.homeRating } : {}), ...(footprint.carLabel ? { carLabel: footprint.carLabel } : {}) } : null,
+      health: health ? { doing: [...health.doing], changing: [...health.changing] } : null,
+      sleepRitual: sleepRitual ? { steps: sleepRitual.steps.map(({ time, label }) => ({ time, label })) } : null,
+      work: work ? { ...(work.status ? { status: work.status } : {}), future: { ...work.future }, ...(work.dreamJob ? { dreamJob: work.dreamJob } : {}) } : null,
+      habitCounters: habitCounters.map(({ habitKey, startedOn, dailyCostCents, slips }) => ({ habitKey, startedOn, ...(dailyCostCents !== undefined ? { dailyCostCents } : {}), slips: [...slips] })),
+      family: family ? { ...(family.children ? { children: family.children } : {}), childAges: [...family.childAges], pets: [...family.pets] } : null,
+      learningGoals: [...learningGoals]
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+        .map(({ kind, title, status, dueOn, achievedOn }) => ({ kind, title, status, ...(dueOn !== undefined ? { dueOn } : {}), ...(achievedOn !== undefined ? { achievedOn } : {}) })),
       experiences: [...experiences]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         .map((experience) => ({

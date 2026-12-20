@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
+import { useFavorites } from "@modules/agenda/ui/favoriteQueries";
 import { useEvents } from "@modules/agenda/ui/queries";
 import { useProfile } from "@modules/accounts/ui/queries";
 import { readDismissedFollowUps } from "@modules/agenda/ui/followUps";
@@ -16,6 +17,7 @@ import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { useCategories } from "@modules/categories/ui/queries";
 import { useIdeaReactions } from "@modules/recommendations/ui/ideaReactions";
 import { formatDay } from "@modules/recommendations/ui/planDates";
+import { useImportantDates } from "@modules/family/ui/importantDateQueries";
 import { type AppNotification, buildNotifications } from "./notifications";
 
 // Preferencia de este navegador: los avisos que ya se vieron (el contador solo cuenta los nuevos).
@@ -41,7 +43,7 @@ function saveSeen(ids: string[]) {
 /**
  * La campana de la cabecera: reúne los avisos que la app ya daba en Inicio
  * (revisar la nota tras un evento, ideas con fecha que ha llegado, categorías
- * sin revisar desde hace un mes). El número cuenta los que aún no se han
+ * sin revisar desde hace un mes, contactos con los que apetecía quedar, fechas importantes de la semana). El número cuenta los que aún no se han
  * visto; al abrirla, dejan de ser nuevos. Todo dentro de la app: sin correo
  * ni notificaciones del sistema. Los datos salen de la caché de cada pantalla.
  */
@@ -53,6 +55,8 @@ export function NotificationsBell() {
   const events = useEvents().data;
   const reactions = useIdeaReactions().data;
   const latest = useLatestScores().data;
+  const favorites = useFavorites().data;
+  const importantDates = useImportantDates().data;
   const categories = useCategories().data;
   const profile = useProfile();
   const { categoryLabel } = useCategoryLabel();
@@ -65,6 +69,8 @@ export function NotificationsBell() {
     dismissedFollowUps: readDismissedFollowUps(),
     reactions: Array.isArray(reactions) ? reactions : [],
     latestScores: (Array.isArray(latest) ? latest : []).map((score) => ({ ...score, categoryName: categoryNames[score.categoryId] ?? score.categoryName })),
+    favorites: Array.isArray(favorites) ? favorites : [],
+    importantDates: Array.isArray(importantDates) ? importantDates : [],
     // Solo si ha llegado bien: un fallo al cargarlo no es "perfil vacío".
     profile: profile.isSuccess ? profile.data : undefined,
   });
@@ -79,7 +85,12 @@ export function NotificationsBell() {
 
   function text(item: AppNotification): string {
     if (item.kind === "event") return t("avisos.evento", { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories) });
+    if (item.kind === "meet") return t("avisos.quedar", { nombre: item.name, frecuencia: t(`contactos.frecuencias.${item.everyDays}`).toLocaleLowerCase(i18n.language) });
     if (item.kind === "profile") return t("avisos.perfil");
+    if (item.kind === "date") {
+      const values = { tipo: t(`familia.fechas.tipos.${item.dateKind}`), titulo: item.title, count: item.daysUntil };
+      return item.daysUntil === 0 ? t("avisos.fechaHoy", values) : item.daysUntil === 1 ? t("avisos.fechaManana", values) : t("avisos.fechaDias", values);
+    }
     if (item.kind === "idea") return t("avisos.idea", { categoria: item.category, fecha: formatDay(item.day, i18n.language) });
     return t("avisos.revisar", { categoria: item.category, count: item.weeks });
   }

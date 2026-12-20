@@ -1,0 +1,14 @@
+[
+  {"key": "ukulele", "start": "easy", "quietAtHome": false, "budget": "low"},
+  {"key": "keyboard", "start": "easy", "quietAtHome": true, "budget": "medium"},
+  {"key": "voice", "start": "easy", "quietAtHome": false, "budget": "low"},
+  {"key": "cajon", "start": "easy", "quietAtHome": false, "budget": "low"},
+  {"key": "harmonica", "start": "easy", "quietAtHome": false, "budget": "low"},
+  {"key": "guitar", "start": "medium", "quietAtHome": false, "budget": "low"},
+  {"key": "electricGuitar", "start": "medium", "quietAtHome": true, "budget": "medium"},
+  {"key": "bass", "start": "medium", "quietAtHome": true, "budget": "medium"},
+  {"key": "drums", "start": "medium", "quietAtHome": true, "budget": "high"},
+  {"key": "saxophone", "start": "medium", "quietAtHome": false, "budget": "high"},
+  {"key": "flute", "start": "hard", "quietAtHome": false, "budget": "medium"},
+  {"key": "violin", "start": "hard", "quietAtHome": false, "budget": "medium"}
+]

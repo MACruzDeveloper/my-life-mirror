@@ -84,7 +84,7 @@ describe("compartir una experiencia (RF-43)", () => {
 
   it("nunca en una categoría sensible ni excluida de la IA (Pareja)", async () => {
     const { share, experience } = await setup();
-    for (const name of ["Sexo", "Pareja"]) {
+    for (const name of ["Salud", "Pareja"]) {
       const saved = await experience("autora", name, "Algo que me funciona", 9);
       const result = await share({ userId: "autora", experienceId: saved.id, locale: "es" });
       expect(result.ok, name).toBe(false);

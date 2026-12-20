@@ -9,7 +9,7 @@ const text = (name: string, description = "d") => ({ name, description });
 
 const CATALOG = [
   { id: "k1", key: "economia", translations: { es: text("Finanzas", "Tus finanzas."), en: text("Finances", "Your finances.") }, isSensitiveData: false },
-  { id: "k2", key: "sexo", translations: { es: text("Sexo", "Tu vida sexual."), en: text("Sex", "Your sex life.") }, isSensitiveData: true },
+  { id: "k2", key: "salud", translations: { es: text("Salud", "Cómo te encuentras."), en: text("Health", "How you feel.") }, isSensitiveData: true },
   { id: "k3", translations: { es: text("Antigua", "Ya no se usa.") }, isSensitiveData: false, retiredAt: "2026-09-01T10:00:00.000Z" },
 ];
 
@@ -54,7 +54,7 @@ describe("AdminCategories (ADM-02)", () => {
     expect(within(finances).getByText("Finances")).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Nombre (español)" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Nombre (inglés)" })).toBeInTheDocument();
-    expect(within(rowOf("Sexo")).getByText(/sensible/i)).toBeInTheDocument();
+    expect(within(rowOf("Salud")).getByText(/sensible/i)).toBeInTheDocument();
     const retired = rowOf("Antigua");
     expect(within(retired).getByText(/retirada/i)).toBeInTheDocument();
     // Sin traducción en ese idioma: se indica, no se inventa.

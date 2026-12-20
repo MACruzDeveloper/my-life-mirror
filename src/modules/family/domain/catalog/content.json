@@ -1,0 +1,5 @@
+{
+  "shapes": ["reconstituida", "crianzaCompartida", "monoparental", "lejos", "elegida", "cuidarMayores"],
+  "seasons": ["vacaciones", "puentes", "grandesFiestas", "fiestasDelPueblo", "cumpleanos"],
+  "pets": ["planes", "adoptar", "vacaciones", "basico", "despedida"]
+}

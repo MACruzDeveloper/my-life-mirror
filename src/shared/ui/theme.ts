@@ -1,4 +1,4 @@
-import { createTheme } from "@mui/material/styles";
+import { alpha, createTheme } from "@mui/material/styles";
 
 /**
  * La paleta de la app, "Black Mirror" (elegida por el autor, 14 oct. 2026;
@@ -63,6 +63,25 @@ export const theme = createTheme({
   components: {
     // El título de cada página (un h1, sea cual sea su variante), en negrita.
     MuiTypography: { styleOverrides: { root: { "&:is(h1)": { fontWeight: 700 } } } },
+    // Los botones de opciones (docs/design.md): sin marcar, con un fondo suave del acento (no transparentes);
+    // marcados, rellenos de acento con texto blanco, como las pestañas. Un `sx` propio sigue ganando (MeditateNow, sobre el vídeo).
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          backgroundColor: alpha(ACCENT, 0.07),
+          color: PALETTE.midnight,
+          "&:hover": { backgroundColor: alpha(ACCENT, 0.16) },
+          "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: ACCENT, color: "#FFFFFF" },
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          "&.MuiChip-clickable.MuiChip-outlined.MuiChip-colorDefault": { backgroundColor: alpha(ACCENT, 0.07), "&:hover": { backgroundColor: alpha(ACCENT, 0.16) } },
+        },
+      },
+    },
   },
 });
 

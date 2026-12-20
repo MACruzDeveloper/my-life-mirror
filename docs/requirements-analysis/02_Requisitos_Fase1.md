@@ -59,7 +59,7 @@ Prioridad **MoSCoW**: Must / Should / Could / Won't (esta fase).
 | RF-01 | El sistema debe permitir registrar una cuenta mediante email y contraseña. | Must |
 | RF-02 | El sistema debe permitir iniciar sesión mediante proveedores externos (Google/Apple) además de email/contraseña. | Should |
 | RF-03 | El sistema debe permitir al usuario configurar su perfil (nombre, edad, género opcional, zona horaria). | Must |
-| RF-04 | El sistema debe solicitar consentimiento explícito y granular antes de activar categorías sensibles (sexo, espiritualidad/religión). | Must |
+| RF-04 | El sistema debe solicitar consentimiento explícito y granular antes de activar categorías sensibles (pareja, que incluye la vida sexual; espiritualidad/religión; salud). | Must |
 | RF-05 | El sistema debe permitir al usuario exportar y eliminar completamente sus datos ("derecho al olvido"). | Must |
 | RF-26 | El sistema debe ofrecer al usuario, en su perfil, un catálogo cerrado de avatares predefinidos generados con IA y revisados editorialmente por el equipo (el usuario elige entre las opciones existentes, no genera avatares nuevos), evitando estereotipos culturales, de género o de apariencia. Relacionado con RF-25. | Should |
 | RF-38 | El sistema debe permitir a un usuario recuperar el acceso a su cuenta mediante un enlace de restablecimiento de contraseña enviado a su email, sin necesidad de contactar con soporte. | Should |
@@ -69,7 +69,7 @@ Prioridad **MoSCoW**: Must / Should / Could / Won't (esta fase).
 ### 2.2 Configuración de categorías de vida
 | ID | Descripción | Prioridad |
 |---|---|---|
-| RF-06 | El sistema debe ofrecer un catálogo inicial de categorías predefinidas (mínimo: economía, vida social, pareja, sexo, deporte, aventura, espiritualidad, familia, inversiones). | Must |
+| RF-06 | El sistema debe ofrecer un catálogo inicial de categorías predefinidas (mínimo: economía, vida social, pareja, sexo, deporte, aventura, espiritualidad, familia, inversiones). Desde el 18 dic. 2026, sin sexo (pasa a un bloque de pareja) y con trabajo. | Must |
 | RF-07 | El usuario debe poder activar/desactivar categorías individualmente. | Must |
 | RF-08 | El usuario debe poder crear categorías personalizadas adicionales. | Could |
 | RF-09 | El sistema debe permitir configurar la frecuencia de evaluación por categoría (semanal, mensual). | Should |
@@ -176,7 +176,7 @@ Prioridad **MoSCoW**: Must / Should / Could / Won't (esta fase).
 | RES-01 | Tiempo | El desarrollo debe ajustarse al calendario académico del TFM: entrega hacia el 20 de octubre de 2026 y, como máximo, el 26 (se planificó con el 31 de octubre como límite). El alcance se abordará de forma incremental, desde un MVP hasta las fases adicionales que el tiempo permita. |
 | RES-02 | Equipo | Desarrollo por una única persona (o equipo reducido), lo que limita el alcance funcional realista para v1. |
 | RES-03 | Presupuesto | Sin presupuesto para infraestructura de pago significativa; se priorizarán servicios con capa gratuita (Firebase, Supabase, Vercel, etc.) o self-hosted. |
-| RES-04 | Legal | Las categorías "sexo" y "espiritualidad/religión" constituyen datos de categoría especial bajo el Art. 9 RGPD → requieren consentimiento explícito diferenciado y medidas de seguridad reforzadas. (Deporte lo fue hasta el 6 oct. 2026: habla de actividad física y no pide datos de salud.) |
+| RES-04 | Legal | Las categorías "pareja" (incluye la vida sexual; hasta el 18 dic. 2026 lo fue "sexo"), "espiritualidad/religión" y "salud" constituyen datos de categoría especial bajo el Art. 9 RGPD → requieren consentimiento explícito diferenciado y medidas de seguridad reforzadas. (Deporte lo fue hasta el 6 oct. 2026: habla de actividad física y no pide datos de salud.) |
 | RES-05 | Legal | El sistema no debe emitir recomendaciones que puedan interpretarse como asesoramiento médico, financiero o psicológico profesional (disclaimer obligatorio). |
 | RES-06 | Técnica | La v1 no incluirá app nativa iOS/Android; se optará por web responsive / PWA por limitación de tiempo. |
 | RES-07 | Ética | El motor de recomendaciones no debe inducir comportamientos compulsivos ni ansiedad (evitar patrones de "dark pattern" tipo notificaciones culpabilizadoras — referencia explícita a la crítica que hace *Black Mirror* a este tipo de sistemas). |
@@ -196,7 +196,7 @@ Prioridad **MoSCoW**: Must / Should / Could / Won't (esta fase).
 | RD-03 | El sistema debe modelar una entidad `Evaluación` (check-in) con: usuario, categoría, puntuación, fecha, nota opcional. | Must |
 | RD-04 | El sistema debe modelar una entidad `Recomendación` con: usuario destinatario, categoría asociada, texto, condición de disparo (umbral), estado (pendiente de respuesta / hecha / descartada / pospuesta). Cada recomendación queda registrada como propuesta a un usuario concreto, con el estado de su respuesta. | Must |
 | RD-05 | El sistema debe modelar un registro de `Consent` por usuario y por categoría sensible, con fecha y versión de política aceptada. | Must |
-| RD-06 | Los datos de categorías sensibles (sexo, espiritualidad, salud) deben estar lógicamente separados/etiquetados para poder aplicarles cifrado y controles de acceso diferenciados. | Must |
+| RD-06 | Los datos de categorías sensibles (pareja, espiritualidad, salud) deben estar lógicamente separados/etiquetados para poder aplicarles cifrado y controles de acceso diferenciados. | Must |
 | RD-07 | El sistema debe conservar el histórico de evaluaciones sin sobrescritura, para permitir análisis de evolución temporal. | Should |
 | RD-08 | El sistema debe poder anonimizar o pseudonimizar datos de usuario en caso de eliminación de cuenta, si existen registros necesarios por obligación legal (p. ej. facturación). | Could |
 | RD-09 | El catálogo de recomendaciones debe poder gestionarse como contenido versionable (para poder ampliarlo sin tocar código). | Could |

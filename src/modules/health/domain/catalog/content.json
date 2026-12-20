@@ -1,0 +1,45 @@
+{
+  "professionals": ["doctor", "nutritionist", "physio", "psychologist", "pharmacy", "addictions"],
+  "links": [
+    {"key": "sanidad", "url": "https://estilosdevidasaludable.sanidad.gob.es/"},
+    {"key": "aa", "url": "https://www.aa.org/es/find-aa"},
+    {"key": "fad", "url": "https://fad.es/", "phone": "900161515"},
+    {"key": "rgiaj", "url": "https://www.ordenacionjuego.es/participantes-juego/juego-seguro/rgiaj"},
+    {"key": "whoDiet", "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet"},
+    {"key": "whoActivity", "url": "https://www.who.int/es/news-room/fact-sheets/detail/physical-activity"},
+    {"key": "nccihAcupuncture", "url": "https://www.nccih.nih.gov/health/acupuncture-what-you-need-to-know"},
+    {"key": "nccihYoga", "url": "https://www.nccih.nih.gov/health/yoga-what-you-need-to-know"},
+    {"key": "nccihTaiChi", "url": "https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know"},
+    {"key": "nccihMassage", "url": "https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know"},
+    {"key": "nccihMindfulness", "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-what-you-need-to-know"},
+    {"key": "conprueba", "url": "https://www.conprueba.es/informate"},
+    {"key": "whoGreenSpaces", "url": "https://www.who.int/europe/publications/i/item/9789289052498"}
+  ],
+  "basics": [
+    {"key": "eat", "links": ["whoDiet"]},
+    {"key": "move", "links": ["whoActivity"]},
+    {"key": "rest"},
+    {"key": "noSmokeDrink", "links": ["sanidad"]}
+  ],
+  "nature": [
+    {"key": "green", "links": ["whoGreenSpaces"]},
+    {"key": "water"},
+    {"key": "city"},
+    {"key": "senses"}
+  ],
+  "therapies": [
+    {"key": "yoga", "links": ["nccihYoga"]},
+    {"key": "taiChi", "links": ["nccihTaiChi"]},
+    {"key": "mindfulness", "links": ["nccihMindfulness"]},
+    {"key": "massage", "links": ["nccihMassage"]},
+    {"key": "acupuncture", "links": ["nccihAcupuncture"]}
+  ],
+  "forEveryone": ["mobility", "chronic", "culture", "ownPace"],
+  "sleepTips": ["sameHour", "morningLight", "coffee", "screens", "room", "cantSleep"],
+  "ritualTemplate": [
+    {"time": "22:00", "step": "readPhoneOff"},
+    {"time": "22:30", "step": "shower"},
+    {"time": "23:00", "step": "meditate"},
+    {"time": "23:30", "step": "bed"}
+  ]
+}

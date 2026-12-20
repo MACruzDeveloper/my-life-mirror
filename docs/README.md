@@ -41,7 +41,7 @@ Mapa de todo lo que hay en `docs/`, una línea por documento, y por dónde empez
 
 ### Historias de usuario (`user-stories/`)
 
-Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). [Ver carpeta](user-stories/).
+Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). [Ver carpeta](user-stories/). Las páginas completas de las categorías (Fase 2) comparten una sola: [RF-49, páginas completas](user-stories/RF-49-paginas-completas.md), con un apartado por categoría.
 
 ### Gestión del proyecto (`project-management/`)
 
@@ -69,6 +69,8 @@ Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-
 ### Otros
 
 - [Historial de prompts](Historial_Prompts.md): las peticiones que fijaron una decisión durante el TFM. Cerrado el 30 nov. 2026.
+- [Diseño de la interfaz](design.md): reglas visuales de las páginas (color, botones de opciones, tarjetas, bloques e imágenes).
+- [Informe SEO](informe-seo.md): estado del SEO (20 dic. 2026), tareas propuestas, decisiones por tomar y cómo sacar a público la parte general de las páginas de categoría.
 - [CHANGELOG](../CHANGELOG.md): qué cambió en cada versión.
 - [Presentación del TFM](https://claude.ai/artifact/HiVp8AhXmQk9i75Dt2Z15B): 19 diapositivas con notas del orador, con dos diagramas del análisis de septiembre.
 - [Vídeo del TFM](https://youtu.be/jByPmsKAlOI): la explicación del proyecto, con la app en directo.

@@ -9,11 +9,11 @@ import { prefersReducedMotion } from "../motion";
 const SHOW_AFTER_PX = 400;
 
 /**
- * Botón flotante "Volver arriba", abajo a la izquierda (a la derecha quedan
- * los avisos emergentes). Aparece con un fundido al bajar por la página y
+ * Botón flotante "Volver arriba", abajo a la izquierda si en la pantalla hay
+ * avisos emergentes (salen a la derecha), o a la derecha con `side="right"`. Aparece con un fundido al bajar por la página y
  * desaparece arriba del todo.
  */
-export function ScrollToTopButton() {
+export function ScrollToTopButton({ side = "left" }: { side?: "left" | "right" }) {
   const { t } = useTranslation();
   const visible = useScrollTrigger({ disableHysteresis: true, threshold: SHOW_AFTER_PX });
   return (
@@ -23,7 +23,7 @@ export function ScrollToTopButton() {
         color="primary"
         aria-label={t("comun.volverArriba")}
         onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })}
-        sx={{ position: "fixed", left: { xs: 16, sm: 24 }, bottom: { xs: 16, sm: 24 }, zIndex: (theme) => theme.zIndex.speedDial }}
+        sx={{ position: "fixed", [side]: { xs: 16, sm: 24 }, bottom: { xs: 16, sm: 24 }, zIndex: (theme) => theme.zIndex.speedDial }}
       >
         <KeyboardArrowUpIcon />
       </Fab>
