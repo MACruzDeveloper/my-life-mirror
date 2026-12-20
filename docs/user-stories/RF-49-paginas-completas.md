@@ -164,6 +164,7 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 - **Respira:** uno, dos o tres minutos con el círculo de «Medita ahora» (`BreathingCircle`, compartido), sin música ni campana. No guarda nada.
 - **La naturaleza es salud,** con el paso a Aventura; **Otras terapias, con evidencia** (yoga, taichí, mindfulness, masaje y acupuntura, con las fichas del NCCIH), siempre como complemento, y fuera las pseudoterapias (homeopatía, reiki, bioneuroemoción), con enlace a #CoNPrueba; **Salud a tu manera:** movilidad reducida, enfermedad crónica, cultura y creencias, y el ritmo de cada cual, sin preguntar nada.
 - Página completa (fase 2): 12 ideas, frase «Cuidarte hoy es el regalo que te haces mañana.», vídeo de una persona respirando hondo en un bosque con sol (Mixkit 46062, 8 s, en bucle y sin sonido) y canción «Adding the Sun» (Kevin MacLeod, FreePD, dominio público).
+- Inspiración (migración 0058): 3 vídeos y 3 podcasts por idioma sobre dormir mejor, cambiar hábitos, comer y moverse, y salud mental, de médicos, divulgadores y charlas TED, elegidos por el autor. Ninguno marcado como promoción pagada.
 
 ## Criterios de aceptación
 
