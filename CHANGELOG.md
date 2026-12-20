@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (RF-49: Tecnología, fase 1: la IA)
+
+- **La IA, para ti:** una pestaña por cada área de la vida, con usos, un prompt para copiar y lo que no conviene pedirle; en las delicadas, que una IA no es un profesional y las líneas de ayuda. Si tu perfil tiene profesión, primero «La IA en tu trabajo». Todo escrito por una persona: la página no llama a ninguna IA.
+- **Lo que nunca le das a una IA** y **Cómo usa la IA MyLifeMirror.**
+- En las demás páginas, una línea que lleva a su pestaña.
+
 ### Cambiado (RF-49: las preguntas de las páginas responden)
 
 - Al responder «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» (Voluntariado) o «Tu punto de partida» (Deporte), la página dice qué ha cambiado y lleva al bloque, que se resalta un momento. Las ideas y planes que suben por la respuesta llevan «Para ti».

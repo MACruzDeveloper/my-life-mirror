@@ -1,0 +1,13 @@
+[
+  {"group": "tech", "occupations": ["desarrolloWeb", "informatica", "ingenieria"], "uses": ["reviewWork", "documentation", "learnNew"]},
+  {"group": "education", "occupations": ["docencia", "investigacion"], "uses": ["lessonIdeas", "exercises", "summarizePapers"]},
+  {"group": "health", "occupations": ["sanidad", "cuidados"], "uses": ["plainLanguage", "organizeShifts", "reviewProtocols"]},
+  {"group": "office", "occupations": ["administracion", "finanzas", "derecho"], "uses": ["emails", "spreadsheets", "summarizeDocs"]},
+  {"group": "customers", "occupations": ["comercio", "hosteleria"], "uses": ["customerReplies", "productTexts", "translations"]},
+  {"group": "trades", "occupations": ["construccion", "industria", "transporte", "agricultura"], "uses": ["quotes", "identifyFromPhoto", "checklists"]},
+  {"group": "creative", "occupations": ["diseno", "comunicacion"], "uses": ["brainstorm", "drafts", "feedback"]},
+  {"group": "home", "occupations": ["hogar"], "uses": ["mealPlan", "householdBudget", "chores"]},
+  {"group": "student", "occupations": ["estudiante"], "uses": ["studyPlan", "explainConcepts", "practiceExams"]},
+  {"group": "jobSearch", "occupations": ["buscandoEmpleo"], "uses": ["tailorCv", "interviewPractice", "skillsInDemand"]},
+  {"group": "retired", "occupations": ["jubilacion"], "uses": ["newHobby", "phoneHelp", "writeMemories"]}
+]

@@ -4066,5 +4066,258 @@
         }
       }
     }
+  },
+  "tecnologia": {
+    "ia": {
+      "titulo": "La IA, para ti",
+      "intro": "Ideas para usar un asistente de IA (ChatGPT, Claude, Gemini…) en cada área de tu vida, con un ejemplo para copiar y adaptar. Todo esto lo ha escrito una persona, no una IA.",
+      "consejoTitulo": "Cómo pedírselo bien",
+      "consejo": "Cuéntale quién eres y qué necesitas, pon un ejemplo de lo que buscas y pídele que te pregunte lo que le falte antes de responder. Y comprueba lo importante: a veces se equivoca con mucha seguridad.",
+      "pestanas": "Áreas de tu vida",
+      "paraQue": "Para qué te sirve",
+      "prompt": "Un ejemplo para copiar",
+      "promptAyuda": "Cambia lo que va entre corchetes por lo tuyo.",
+      "copiar": "Copiar",
+      "copiado": "Copiado. Pégalo en tu asistente.",
+      "errorCopiar": "No se pudo copiar: selecciona el texto y cópialo a mano.",
+      "limiteTitulo": "Lo que no le pides",
+      "sensible": "Esta área es delicada: una IA puede ayudarte a ordenar ideas, pero no es un profesional ni sabe cómo estás. Si lo estás pasando mal, habla con alguien de confianza.",
+      "lineasAyuda": "Ver las líneas de ayuda",
+      "areas": {
+        "economia": {
+          "usos": {
+            "sortExpenses": "Ordenar tus gastos del mes por categorías y ver en qué se te va el dinero.",
+            "explainDocument": "Explicarte una factura, una nómina o un contrato con palabras sencillas.",
+            "compareOffers": "Comparar dos ofertas (luz, móvil, un seguro) en una tabla de pros y contras."
+          },
+          "prompt": "Te paso mis gastos del mes: [pega la lista, sin números de cuenta]. Agrúpalos por categorías, dime cuánto se va en cada una y sugiéreme tres sitios donde podría ahorrar sin dejar de hacer lo que me gusta.",
+          "limite": "Que decida tus inversiones o qué producto contratar: para eso, un asesor que responda de lo que te recomienda. Y las ofertas cambian: compruébalas en la web oficial."
+        },
+        "trabajo": {
+          "usos": {
+            "improveCv": "Mejorar tu currículum para una oferta concreta.",
+            "prepareInterview": "Ensayar una entrevista: que te haga las preguntas y te diga qué mejorarías.",
+            "writeEmail": "Escribir un correo delicado (pedir un aumento, decir que no) con el tono justo."
+          },
+          "prompt": "Voy a una entrevista para [puesto] en [tipo de empresa]. Hazme, una a una, las 5 preguntas más probables, espera mi respuesta y dime qué mejorarías de cada una.",
+          "limite": "Que invente experiencia que no tienes: se nota y se comprueba. Y no pegues documentos internos de tu empresa."
+        },
+        "formacion": {
+          "usos": {
+            "studyPlan": "Hacer un plan de estudio realista con el tiempo que tienes.",
+            "explainSimply": "Explicarte algo difícil con un ejemplo de tu día a día.",
+            "quizMe": "Hacerte preguntas para repasar antes de un examen."
+          },
+          "prompt": "Quiero aprender [tema] y tengo [horas] a la semana. Hazme un plan de 4 semanas, empezando desde cero, con un pequeño ejercicio práctico al final de cada semana.",
+          "limite": "Que lo haga por ti: si te da la respuesta, no aprendes. Pídele pistas, no soluciones. Y contrasta los datos con fuentes fiables."
+        },
+        "salud": {
+          "usos": {
+            "prepareAppointment": "Preparar las preguntas para tu próxima cita médica, para no olvidarte de nada.",
+            "understandTerms": "Explicarte con palabras sencillas un término que no entiendes, sin datos que te identifiquen.",
+            "restRoutine": "Pensar una rutina para desconectar antes de dormir."
+          },
+          "prompt": "Tengo cita con [especialidad] por [lo que te pasa, sin tu nombre]. Ayúdame a preparar una lista corta de preguntas para aprovechar la consulta y a ordenar lo que quiero contar.",
+          "limite": "Un diagnóstico, una dosis o si dejar un tratamiento: eso, siempre con tu médico o en la farmacia. Ante una urgencia, el 112."
+        },
+        "deporte": {
+          "usos": {
+            "trainingPlan": "Un plan para empezar con el tiempo y el material que tienes.",
+            "explainSport": "Explicarte las reglas o la técnica básica de un deporte nuevo.",
+            "progressLog": "Montar una tabla sencilla para apuntar tu progreso."
+          },
+          "prompt": "Quiero empezar a [deporte] y puedo dedicarle [días] a la semana, unos [minutos] cada vez. Hazme un plan suave de 6 semanas para empezar sin lesionarme y dime cómo saber si voy demasiado rápido.",
+          "limite": "Que sustituya a un profesional si tienes una lesión o algún problema de salud: pregunta antes a tu médico o a un fisioterapeuta."
+        },
+        "familia": {
+          "usos": {
+            "familyPlans": "Ideas de planes según las edades y el presupuesto.",
+            "mealPlan": "El menú de la semana con su lista de la compra.",
+            "explainToKids": "Cómo explicar algo difícil a un niño, según su edad."
+          },
+          "prompt": "Somos [quiénes, con sus edades] y tenemos [presupuesto] para el fin de semana cerca de [ciudad o zona, sin tu dirección]. Propón 5 planes distintos, y uno de ellos para un día de lluvia.",
+          "limite": "Fotos o datos de tus hijos: mejor no subirlos. Y las decisiones importantes de crianza o de salud, con profesionales."
+        },
+        "pareja": {
+          "usos": {
+            "planDate": "Ideas de citas que se salgan de lo de siempre.",
+            "prepareTalk": "Ordenar lo que sientes antes de una conversación importante.",
+            "giftIdeas": "Ideas de regalos a partir de sus gustos."
+          },
+          "prompt": "Quiero hablar con mi pareja sobre [tema] y me cuesta empezar. Ayúdame a decir lo que siento sin culpar, con frases en primera persona, y a pensar qué le preguntaría para entenderle.",
+          "limite": "Que decida por ti o juzgue a tu pareja: solo conoce tu versión. Si en la relación hay miedo o control, eso no lo resuelve una IA."
+        },
+        "vidaSocial": {
+          "usos": {
+            "groupPlans": "Planes para un grupo con gustos y presupuestos distintos.",
+            "reconnectMessage": "Un mensaje para retomar el contacto con alguien sin que suene raro.",
+            "findGroups": "Qué grupos o actividades buscar para conocer gente con tus aficiones."
+          },
+          "prompt": "Hace [tiempo] que no hablo con [quién es para ti, sin su nombre] y me gustaría retomar el contacto. Escríbeme tres mensajes cortos y naturales, con tonos distintos, para elegir el que vaya más conmigo.",
+          "limite": "Pegar conversaciones de otras personas sin su permiso. Y comprueba los sitios que te proponga: a veces se los inventa."
+        },
+        "aventura": {
+          "usos": {
+            "tripItinerary": "Un itinerario día a día a tu ritmo y con tu presupuesto.",
+            "packingList": "La lista de lo que llevar según el destino y la época.",
+            "localPhrases": "Frases básicas del idioma del destino, con su pronunciación."
+          },
+          "prompt": "Voy [días] días a [destino] en [mes], con un presupuesto de [cantidad], y me gusta [lo que te gusta]. Propón un itinerario tranquilo, con un plan alternativo por si llueve.",
+          "limite": "Requisitos de entrada, visados, vacunas o la seguridad del destino: consúltalos siempre en la web oficial de tu país. Y no le des tu número de pasaporte."
+        },
+        "espiritualidad": {
+          "usos": {
+            "guidedPause": "Un texto para una pausa guiada de cinco minutos.",
+            "explainTraditions": "Explicarte una tradición, una filosofía o una práctica, con respeto.",
+            "journalQuestions": "Preguntas para escribir un diario y pensar con calma."
+          },
+          "prompt": "Guíame en una pausa de 5 minutos para soltar tensión: frases cortas, sin prisa, centradas en la respiración y en lo que noto en el cuerpo.",
+          "limite": "Que te diga qué creer o haga de guía espiritual o de terapeuta. Si lo estás pasando mal, habla con alguien de confianza."
+        },
+        "voluntariado": {
+          "usos": {
+            "findCauses": "Qué tipo de organizaciones buscar para una causa que te importa.",
+            "offerHelp": "Un mensaje para ofrecerte como voluntario, contando lo que sabes hacer.",
+            "organizeEvent": "Organizar una recogida o una limpieza con amigos o vecinos."
+          },
+          "prompt": "Me importa [causa] y tengo [horas] al mes. ¿Qué formas de ayudar hay, qué tipo de organizaciones busco y qué les preguntaría antes de apuntarme?",
+          "limite": "Que te recomiende una ONG concreta: puede inventarse datos. Comprueba siempre que está registrada y qué hace con el dinero."
+        },
+        "tecnologia": {
+          "usos": {
+            "learnTool": "Aprender a usar una herramienta paso a paso, a tu ritmo.",
+            "automateTask": "Automatizar una tarea repetitiva, como una fórmula en una hoja de cálculo.",
+            "fixProblem": "Encontrar por qué algo no funciona en tu móvil o tu ordenador."
+          },
+          "prompt": "Cada semana hago a mano [tarea] en [programa]. Explícame, paso a paso y sin dar nada por sabido, cómo hacerlo más rápido o automatizarlo.",
+          "limite": "Instalar programas o cambiar ajustes que no entiendes solo porque te lo diga: pregúntale qué hace cada paso. Y nunca le des tus contraseñas."
+        }
+      },
+      "trabajo": {
+        "titulo": "La IA en tu trabajo: {{profesion}}",
+        "sinProfesion": "Si indicas tu profesión en tu perfil, aquí verás cómo te puede ayudar la IA en tu trabajo.",
+        "otra": "Con «Otra» como profesión no hay ejemplos concretos, pero las pestañas de Trabajo y Formación te sirven igual.",
+        "irAlPerfil": "Ir a mi perfil",
+        "grupos": {
+          "tech": {
+            "usos": {
+              "reviewWork": "Revisar y explicar código, cálculos o un diseño técnico.",
+              "documentation": "Redactar documentación y resúmenes técnicos.",
+              "learnNew": "Ponerte al día con una tecnología nueva, con ejemplos."
+            },
+            "prompt": "Explícame este fragmento: [pega el código o el cálculo, sin claves ni datos de clientes]. Qué hace, qué podría fallar y cómo lo harías más claro."
+          },
+          "education": {
+            "usos": {
+              "lessonIdeas": "Actividades para una clase, adaptadas a distintos niveles.",
+              "exercises": "Ejercicios y rúbricas para evaluar.",
+              "summarizePapers": "Resumir artículos para decidir cuáles leer enteros (y comprobar las citas)."
+            },
+            "prompt": "Doy clase de [materia] a [edad o curso]. Propón 3 actividades de 15 minutos para explicar [tema]: una para quien va más rápido y otra para quien necesita más apoyo."
+          },
+          "health": {
+            "usos": {
+              "plainLanguage": "Explicar algo a un paciente o a su familia con palabras sencillas, sin sus datos.",
+              "organizeShifts": "Organizar tareas, turnos o una lista de comprobación.",
+              "reviewProtocols": "Repasar un tema, contrastándolo siempre con las guías oficiales."
+            },
+            "prompt": "Tengo que explicar [tema] a una persona mayor sin formación sanitaria. Escríbeme una explicación de 5 frases cortas, sin tecnicismos, y las tres preguntas que suele hacer la gente."
+          },
+          "office": {
+            "usos": {
+              "emails": "Correos claros y con el tono adecuado.",
+              "spreadsheets": "Fórmulas y tablas en tu hoja de cálculo.",
+              "summarizeDocs": "Resumir documentos largos que no sean confidenciales."
+            },
+            "prompt": "En una hoja de cálculo tengo [qué columnas]. Quiero saber [lo que necesitas]. Dame la fórmula y explícamela para poder cambiarla yo."
+          },
+          "customers": {
+            "usos": {
+              "customerReplies": "Responder a una reseña o una queja con calma y amabilidad.",
+              "productTexts": "Descripciones de productos, la carta o un cartel.",
+              "translations": "Traducir mensajes para clientes de otros países."
+            },
+            "prompt": "Un cliente ha dejado esta reseña: [pega la reseña, sin su nombre]. Escríbeme una respuesta breve, amable y profesional, que reconozca lo que falló sin poner excusas."
+          },
+          "trades": {
+            "usos": {
+              "quotes": "Presupuestos y mensajes a clientes claros y ordenados.",
+              "identifyFromPhoto": "Pistas sobre una pieza, una avería o una plaga a partir de una foto, que luego compruebas.",
+              "checklists": "Listas de comprobación de seguridad o de un trabajo."
+            },
+            "prompt": "Trabajo en [oficio] y tengo que presupuestar [trabajo]. Ayúdame a ordenar las partidas en una tabla clara para el cliente y a escribir un mensaje corto para enviársela."
+          },
+          "creative": {
+            "usos": {
+              "brainstorm": "Una lluvia de ideas para arrancar un proyecto.",
+              "drafts": "Primeros borradores que luego pules con tu estilo.",
+              "feedback": "Una opinión sincera sobre un texto o una propuesta."
+            },
+            "prompt": "Estoy con [proyecto] para [público]. Dame 10 ideas muy distintas entre sí, de la más prudente a la más arriesgada, y en una frase por qué podría funcionar cada una."
+          },
+          "home": {
+            "usos": {
+              "mealPlan": "El menú de la semana con lo que tienes en la nevera.",
+              "householdBudget": "Ordenar el presupuesto de casa.",
+              "chores": "Repartir las tareas de casa de forma justa."
+            },
+            "prompt": "En casa somos [quiénes] y las tareas acaban siempre en las mismas manos. Propón un reparto semanal justo, según el tiempo de cada cual, y una forma sencilla de revisarlo cada mes."
+          },
+          "student": {
+            "usos": {
+              "studyPlan": "Un calendario de estudio hasta tus exámenes.",
+              "explainConcepts": "Otra forma de explicártelo cuando no lo entiendes.",
+              "practiceExams": "Preguntas de examen para practicar."
+            },
+            "prompt": "Tengo examen de [asignatura] el [fecha] y estos temas: [lista]. Hazme un calendario de repaso realista y, al final de cada día, 5 preguntas para comprobar lo que sé."
+          },
+          "jobSearch": {
+            "usos": {
+              "tailorCv": "Adaptar tu currículum a cada oferta.",
+              "interviewPractice": "Ensayar entrevistas y saber qué mejorar.",
+              "skillsInDemand": "Ver qué habilidades piden las ofertas que te interesan."
+            },
+            "prompt": "Te pego una oferta de trabajo: [pega la oferta]. Y estos son mis puntos fuertes: [lista]. Dime qué destacaría en mi currículum para esta oferta y qué me falta que podría aprender pronto."
+          },
+          "retired": {
+            "usos": {
+              "newHobby": "Descubrir una afición nueva y cómo empezar.",
+              "phoneHelp": "Instrucciones paso a paso para hacer algo con el móvil.",
+              "writeMemories": "Ordenar y escribir tus recuerdos para la familia."
+            },
+            "prompt": "Quiero [hacer algo con el móvil, por ejemplo una videollamada]. Explícamelo paso a paso, con frases cortas, como si fuera la primera vez, y espera a que te diga «hecho» antes de seguir."
+          }
+        }
+      }
+    },
+    "nuncaCompartas": {
+      "titulo": "Lo que nunca le das a una IA",
+      "intro": "Lo que escribes en un asistente sale de tu dispositivo y puede guardarse. Antes de pegar algo, piensa si te importaría que lo leyera alguien más.",
+      "items": {
+        "passwords": "Contraseñas, códigos de verificación y claves de acceso.",
+        "idNumbers": "Tu DNI o pasaporte, y números de cuenta o de tarjeta.",
+        "healthRecords": "Informes médicos con tu nombre: si preguntas algo de salud, hazlo sin datos que te identifiquen.",
+        "otherPeople": "Datos, fotos o conversaciones de otras personas sin su permiso.",
+        "workSecrets": "Documentos internos de tu empresa o de tus clientes, salvo que tu empresa lo permita.",
+        "whereYouAre": "Tu dirección o dónde estás ahora mismo."
+      },
+      "ajustes": "En los ajustes de la mayoría de asistentes puedes pedir que tus conversaciones no se usen para entrenar el modelo. Merece la pena mirarlo."
+    },
+    "estaApp": {
+      "titulo": "Cómo usa la IA MyLifeMirror",
+      "intro": "La IA de esta app hace pocas cosas, y todas las eliges tú.",
+      "items": {
+        "ideas": "Ideas personalizadas: reescribe las ideas de la app para ti, a partir de tu puntuación y de opciones de una lista, nunca de lo que escribes. Se comprueban antes de enseñártelas y, si algo no cuadra, ves la idea original.",
+        "sugerencias": "Sugerencias desde tu diario: analiza solo la experiencia que le pidas, para proponerte opciones de «¿Qué te ayuda?». Tú aceptas o descartas cada una.",
+        "nunca": "Nunca usa las categorías sensibles, tu nombre ni tu email, no valora cómo estás y no da consejos fuera de lo que ha escrito una persona.",
+        "apagado": "Las dos están desactivadas hasta que tú las actives, y puedes apagarlas cuando quieras."
+      },
+      "ajustes": "Activarlas o desactivarlas",
+      "politica": "Política de privacidad"
+    },
+    "enlace": {
+      "texto": "Una IA también te puede ayudar aquí: ideas y un ejemplo para copiar.",
+      "ver": "Verlo en Tecnología"
+    }
   }
 }

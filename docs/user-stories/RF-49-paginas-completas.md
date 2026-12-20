@@ -134,6 +134,17 @@ Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer c
 - Inspiración (migración 0053): 3 vídeos y 3 podcasts por idioma sobre altruismo, empezar a ayudar y las personas sin hogar. Ninguno patrocinado (se descartó uno con patrocinador).
 - Contenido como datos: `volunteering/domain/catalog/content.json`; textos en `voluntariado.*`.
 
+## Tecnología
+
+Clave `tecnologia`, no sensible. La IA es el corazón de la página y de la app (decisión del autor, 20 dic.). Fase 1 hecha el 20 dic.: la IA. Fase 2, por hacer: móvil y ordenador, casa conectada, robótica, vídeos, ideas y el vídeo a todo lo ancho. Sin canción (decisión del autor).
+
+- **La IA, para ti** (módulo `technology`, solo interfaz): una pestaña por cada página de categoría (`technology/domain/catalog/aiAreas.json`), con tres usos, un prompt para copiar (con lo que se cambia entre corchetes) y «Lo que no le pides». En Salud, Pareja y Espiritualidad (`careful`), además, que una IA no es un profesional, con enlace a las líneas de ayuda. **Contenido escrito por una persona:** la página no llama a ninguna IA ni gasta saldo (RD-09).
+- **La IA en tu trabajo:** sale de la profesión de «Mi perfil» (RF-46), la misma que usa Formación; no se guarda nada nuevo. Las 23 profesiones, en 11 grupos (`aiWork.json`); con «Otra» o sin profesión, un enlace al perfil.
+- **Lo que nunca le das a una IA:** contraseñas, documentos de identidad y cuentas, informes médicos con tu nombre, datos de otras personas, documentos de tu empresa y dónde estás.
+- **Cómo usa la IA MyLifeMirror:** lo mismo que la política de privacidad, en corto, con el enlace para activarla o apagarla.
+- **En todas las demás páginas,** una línea «Una IA también te puede ayudar aquí», que lleva a su pestaña (`/categorias/tecnologia#ia-<clave>`): la pestaña se abre y la página baja hasta ella.
+- La informática como estudio se queda en Formación.
+
 ## Criterios de aceptación
 
 1. Given una idea para el fin de semana
@@ -214,3 +225,9 @@ Clave `voluntariado`, no sensible. La página se centra en lo que quiere hacer c
 26. Given la página de Voluntariado
     When se marca la causa «Animales»
     Then bajo la pregunta pone «Guardado. Las ideas para ayudar empiezan ahora por Animales.», «Ver las ideas» lleva al bloque y sus tarjetas de animales llevan «Para ti»
+27. Given la página de Finanzas
+    When se pulsa «Verlo en Tecnología»
+    Then se abre Tecnología con la pestaña Finanzas de «La IA, para ti» seleccionada, y «Copiar» copia su prompt
+28. Given la profesión «Sanidad» en «Mi perfil»
+    When se abre Tecnología
+    Then «La IA, para ti» empieza por «La IA en tu trabajo: Sanidad», con «Para ti»

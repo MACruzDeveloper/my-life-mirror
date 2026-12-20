@@ -39,6 +39,9 @@ import { HelpIdeasSection } from "@modules/volunteering/ui/HelpIdeasSection";
 import { BeforeYouHelpSection, ChoosingCharitySection, DonateSection, WhereToLookSection } from "@modules/volunteering/ui/VolunteeringBlocks";
 import { useFootprint } from "@modules/volunteering/ui/footprintQueries";
 import { AffectsYouSection, FootprintSection, HomeAndCarSection } from "@modules/volunteering/ui/FootprintSections";
+import { AiForYouSection } from "@modules/technology/ui/AiForYouSection";
+import { NeverShareSection, ThisAppAiSection } from "@modules/technology/ui/AiSafetySections";
+import { AiHelpLink } from "@modules/technology/ui/AiHelpLink";
 import { InstrumentsSection } from "@modules/learning/ui/InstrumentsSection";
 import { SuggestionsSection } from "@modules/learning/ui/SuggestionsSection";
 import { SportFinderSection } from "@modules/sport/ui/SportFinderSection";
@@ -224,6 +227,14 @@ export function CategoryPage() {
     {key === "formacion" && <LearningGoalsSection />}
     {/* En Deporte, encontrar el deporte va antes que los hitos. */}
     {key === "deporte" && <SportFinderSection />}
+    {/* En Tecnología, lo primero, la IA (decisión del autor, 20 dic.): la guía por áreas, lo que nunca le das y cómo la usa la app. */}
+    {key === "tecnologia" && (
+      <>
+        <AiForYouSection />
+        <NeverShareSection />
+        <ThisAppAiSection />
+      </>
+    )}
     {/* Los hitos: en Aventura, después de los viajes; en Deporte, lo propio de la página. Las demás no tienen. */}
     {isMilestoneCategory(key) && (
       <Box sx={{ py: SECTION_SPACING }}>
@@ -286,6 +297,8 @@ export function CategoryPage() {
     {key === "formacion" && <InstrumentsSection />}
     {/* Inspiración: vídeos y podcasts curados por el autor y lo que comparten otras personas (RF-43). */}
     {/* Con su propio espacio: sin vídeos o sin podcasts, no ocupan sitio. */}
+    {/* En las demás, una línea que lleva a su pestaña de "La IA, para ti". */}
+    {key !== "tecnologia" && <AiHelpLink categoryKey={key} />}
     <VideosSection categoryKey={key} kind="video" />
     {COMPLETE_PAGES.includes(key) && <HelpSection category={ownCategory}>{canSave ? <PlacesAndPlans categoryKey={key} /> : ownCategory && <ActivateFirst />}</HelpSection>}
     {key === "espiritualidad" && <MeditateNow categoryKey={key} canSave={canSave} />}
