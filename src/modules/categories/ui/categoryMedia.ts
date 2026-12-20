@@ -18,11 +18,21 @@ import partnerVideo from "../../../assets/categories/pareja-picnic.mp4";
 import partnerSong from "../../../assets/audio/pareja-romantic-inspiration.m4a";
 import familySong from "../../../assets/audio/familia-morning-snowflake.m4a";
 import familyChristmasSong from "../../../assets/audio/familia-merry-christmas.m4a";
+import familyKidsImage from "../../../assets/categories/familia-peques.webp";
+import familyPetImage from "../../../assets/categories/familia-mascota.webp";
+import familyAdultsImage from "../../../assets/categories/familia-adultos.webp";
+import type { ChildrenAnswer, FamilyPet } from "@modules/family/domain/FamilyProfile";
 import volunteeringPoster from "../../../assets/categories/voluntariado-river.webp";
 import volunteeringVideo from "../../../assets/categories/voluntariado-river.mp4";
 import volunteeringSong from "../../../assets/audio/voluntariado-rain.m4a";
 import type { CategoryPageKey } from "./categoryPages";
 import { type MonthDay, isInSeason } from "./songSeason";
+
+/** Lo que la imagen de Familia necesita saber de "Tu familia". */
+interface FamilyAnswers {
+  children?: ChildrenAnswer;
+  pets: readonly FamilyPet[];
+}
 
 /** El bloque de vídeo o imagen a todo lo ancho de una página. */
 export type CategoryMedia =
@@ -54,6 +64,19 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   // Una clase en una academia informal, con la pizarra «¿Cómo aprende una IA?» (ChatGPT). En móvil, la profesora y la pizarra.
   formacion: { kind: "image", url: learningImage, aiGenerated: true, position: "60% 40%" },
 };
+
+/**
+ * La imagen de Familia, según lo que la persona ha contestado en "Tu familia" (decisión del autor, 18 dic.):
+ * una mesa vista desde arriba, solo manos, sin caras, para que cualquiera pueda verse en ella. Con hijos,
+ * la de las manos pequeñas y el juego de mesa; si no, con mascotas, la del perro; si no (o sin responder),
+ * solo adultos (la del perro, recortada por debajo de él). Las tres, generadas por el autor con ChatGPT.
+ * En móvil, la del perro se recorta hacia él.
+ */
+export function familyMedia(answers: FamilyAnswers | null): CategoryMedia {
+  if (answers?.children === "yes") return { kind: "image", url: familyKidsImage, aiGenerated: true, position: "55% 40%" };
+  if (answers && answers.pets.length > 0) return { kind: "image", url: familyPetImage, aiGenerated: true, position: "75% 30%" };
+  return { kind: "image", url: familyAdultsImage, aiGenerated: true, position: "45% 50%" };
+}
 
 /**
  * La canción de cada página. Procedencia: "Happy Whistling Ukulele" (Rafael Krux), "Space Ambience" (Alexander Nakarada), "House I Aquabeat" (Deporte), "Expedition" (Aventura), "Romantic Inspiration" (Pareja) "Morning Snowflake" (Familia) y "Rain" (Voluntariado), de FreePD

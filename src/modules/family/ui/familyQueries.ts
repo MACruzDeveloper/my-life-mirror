@@ -38,5 +38,6 @@ export function useFamilyChoice(enabled: boolean) {
     return saved;
   }
 
-  return { choice: query.data ?? null, choose };
+  // `isPending`: la imagen de Familia espera a saberlo, para no enseñar una y luego otra.
+  return { choice: query.data ?? null, isPending: query.isPending, choose };
 }

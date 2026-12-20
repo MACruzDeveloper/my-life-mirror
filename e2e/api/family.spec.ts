@@ -22,6 +22,8 @@ test("Familia: hijos de 4 a 12 y perro siguen tras recargar; la sala de escape m
 
   await page.reload();
   for (const name of ["Sí", "De 4 a 12", "Perro"]) await expect(family.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
+  // Con hijos, la imagen de la página es la de la mesa con peques.
+  await expect(page.locator('img[src*="familia-peques"]')).toBeAttached();
   await expect(page.getByRole("region", { name: "Familias de muchas formas" }).getByRole("link", { name: /ANAR/ })).toHaveAttribute("href", "tel:900202010");
 
   const plans = page.getByRole("region", { name: "Planes en familia" });

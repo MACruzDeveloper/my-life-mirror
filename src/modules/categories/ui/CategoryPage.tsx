@@ -49,7 +49,7 @@ import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import { ContactsSection } from "@modules/agenda/ui/favorites/ContactsSection";
 import { PlacesAndPlans } from "@modules/agenda/ui/favorites/PlacesAndPlans";
 import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
-import { CATEGORY_MEDIA, type CategoryMedia, categorySong } from "./categoryMedia";
+import { CATEGORY_MEDIA, type CategoryMedia, categorySong, familyMedia } from "./categoryMedia";
 import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
@@ -146,7 +146,9 @@ export function CategoryPage() {
   const label = categoryLabel(entry.catalogId);
   const hero = CATEGORY_HEROES[key];
   // Lo que cambió administración (ADM-05) o, si no cambió nada o no se pudo saber, lo de la app. Mientras llega, nada: no se ve uno y luego otro.
-  const media: CategoryMedia | undefined = landing.isPending ? undefined : (landing.data?.media ?? CATEGORY_MEDIA[key]);
+  // En Familia, la imagen depende de "Tu familia" (y cambia en cuanto se responde).
+  const appMedia = key === "familia" ? (family.isPending ? undefined : familyMedia(family.choice)) : CATEGORY_MEDIA[key];
+  const media: CategoryMedia | undefined = landing.isPending ? undefined : (landing.data?.media ?? appMedia);
   const song = landing.isPending ? undefined : (landing.data?.songUrl ?? categorySong(key, new Date()));
   const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.

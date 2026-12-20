@@ -29,6 +29,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Fechas importantes:** cumpleaños, aniversarios, días para recordar a alguien o el de una mascota (solo día y mes). La campana avisa una semana antes y el mismo día, cada año. Privadas, en la exportación y el borrado de datos; la política de privacidad lo explica.
 - Canción para todo el año y otra navideña del 1 de diciembre al 6 de enero.
 - 3 vídeos y 3 podcasts por idioma.
+- **Imagen según «Tu familia»:** una mesa vista desde arriba, solo manos y sin caras. Con hijos, con manos pequeñas y un juego de mesa; sin hijos pero con mascotas, con un perro; si no, solo adultos. Cambia en cuanto se responde. Generadas con IA por el autor, y la página lo dice.
 - **Antes de desplegar:** ejecutar las migraciones `0050_familia_fechas.sql` y `0051_familia_videos.sql`.
 
 ### Añadido (RF-49: Familia, fase 1)
