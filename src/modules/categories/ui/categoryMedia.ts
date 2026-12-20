@@ -28,6 +28,8 @@ import volunteeringSong from "../../../assets/audio/voluntariado-rain.m4a";
 import healthSong from "../../../assets/audio/salud-adding-the-sun.m4a";
 import technologyPoster from "../../../assets/categories/tecnologia-robot-hand.webp";
 import technologyVideo from "../../../assets/categories/tecnologia-robot-hand.mp4";
+import healthPoster from "../../../assets/categories/salud-forest-breath.webp";
+import healthVideo from "../../../assets/categories/salud-forest-breath.mp4";
 import type { CategoryPageKey } from "./categoryPages";
 import { type MonthDay, isInSeason } from "./songSeason";
 
@@ -51,7 +53,7 @@ export type CategoryMedia =
  *
  * Procedencia: "Group of friends talking sitting in a garden" (Mixkit 42722, Mixkit Stock
  * Video Free License), recortado y comprimido; el de Deporte, una clase de estiramientos en grupo de Pexels
- * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio; el de Voluntariado, un grupo limpiando la orilla de un río (Mixkit 33076, la misma licencia), recortado a 14 s y a 720p; el de Tecnología, unos niños probando una mano robótica de cartón (Mixkit 23120, la misma licencia), recortado a 14 s, a 720p y sin audio. Solo vídeos con esa licencia: los
+ * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio; el de Voluntariado, un grupo limpiando la orilla de un río (Mixkit 33076, la misma licencia), recortado a 14 s y a 720p; el de Tecnología, unos niños probando una mano robótica de cartón (Mixkit 23120, la misma licencia), recortado a 14 s, a 720p y sin audio; el de Salud, una persona respirando hondo en un bosque con sol (Mixkit 46062, la misma licencia), de 8 s, a 720p y sin audio. Solo vídeos con esa licencia: los
  * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad, Finanzas y Formación las generó
  * el autor con ChatGPT (en la de Finanzas se tapó un reflejo con forma de logotipo en el portátil).
  */
@@ -62,6 +64,7 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   pareja: { kind: "video", url: partnerVideo, poster: partnerPoster },
   voluntariado: { kind: "video", url: volunteeringVideo, poster: volunteeringPoster },
   tecnologia: { kind: "video", url: technologyVideo, poster: technologyPoster },
+  salud: { kind: "video", url: healthVideo, poster: healthPoster },
   espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },

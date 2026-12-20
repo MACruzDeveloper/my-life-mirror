@@ -163,7 +163,7 @@ Clave `salud`, **sensible** (datos de salud, RGPD art. 9): lo que se guarda pide
 - **Días sin** (fase 2, migración 0057, tabla `habit_counters`): un contador por cada hábito que se quiere dejar, con la fecha de inicio y, en los que cuestan dinero (`money` en el catálogo), lo que se gastaba al día. «Hoy he recaído» resta ese día y cuenta desde ahí, sin borrar el total ni lo ahorrado. El resumen lo calcula la interfaz con la fecha de la persona; el servidor admite un día de margen por la zona horaria.
 - **Respira:** uno, dos o tres minutos con el círculo de «Medita ahora» (`BreathingCircle`, compartido), sin música ni campana. No guarda nada.
 - **La naturaleza es salud,** con el paso a Aventura; **Otras terapias, con evidencia** (yoga, taichí, mindfulness, masaje y acupuntura, con las fichas del NCCIH), siempre como complemento, y fuera las pseudoterapias (homeopatía, reiki, bioneuroemoción), con enlace a #CoNPrueba; **Salud a tu manera:** movilidad reducida, enfermedad crónica, cultura y creencias, y el ritmo de cada cual, sin preguntar nada.
-- Página completa (fase 2): 12 ideas, frase «Cuidarte hoy es el regalo que te haces mañana.» y canción «Adding the Sun» (Kevin MacLeod, FreePD, dominio público).
+- Página completa (fase 2): 12 ideas, frase «Cuidarte hoy es el regalo que te haces mañana.», vídeo de una persona respirando hondo en un bosque con sol (Mixkit 46062, 8 s, en bucle y sin sonido) y canción «Adding the Sun» (Kevin MacLeod, FreePD, dominio público).
 
 ## Criterios de aceptación
 

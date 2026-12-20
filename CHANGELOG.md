@@ -9,7 +9,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Días sin:** un contador por cada hábito que quieres dejar, con lo que te ahorras. Una recaída resta su día, pero no vuelve a cero.
 - **Respira** (el círculo de «Medita ahora», de 1 a 3 minutos), **La naturaleza es salud**, **Otras terapias, con evidencia** (sin pseudoterapias) y **Salud a tu manera**.
-- Página completa: 12 ideas, frase y canción «Adding the Sun» (Kevin MacLeod, dominio público).
+- Página completa: 12 ideas, frase, vídeo de una persona respirando hondo en un bosque y canción «Adding the Sun» (Kevin MacLeod, dominio público).
 - **Conectado con,** en todas las páginas: 2 o 3 páginas relacionadas, cada una con su motivo.
 - **Antes de desplegar:** ejecutar la migración `0057_salud_dias_sin.sql`.
 
