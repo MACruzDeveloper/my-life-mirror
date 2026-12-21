@@ -55,4 +55,14 @@ describe("CategoriesPage (RF-49)", () => {
     expect(card("Finanzas").querySelector("[data-testid='AccountBalanceWalletOutlinedIcon']")).toBeInTheDocument();
     expect(card("Creatividad").querySelector("[data-testid='CategoryOutlinedIcon']")).toBeInTheDocument();
   });
+
+  it("una creada desde administración, con su página publicada, enlaza a ella por su id y lleva el icono elegido (ADM-06)", async () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ ok: true, json: async () => LABELS.map((label) => (label.catalogId === "k-new" ? { ...label, page: { icon: "palette" } } : label)) })));
+
+    render(withClient(<MemoryRouter><CategoriesPage /></MemoryRouter>));
+
+    const link = await screen.findByRole("link", { name: /creatividad/i });
+    expect(link).toHaveAttribute("href", "/categorias/k-new");
+    expect(link.querySelector("[data-testid='PaletteOutlinedIcon']")).toBeInTheDocument();
+  });
 });

@@ -6,12 +6,14 @@ import { createListCategories } from "@modules/categories/application/ListCatego
 import { createRetireCatalogCategory } from "@modules/categories/application/RetireCatalogCategory";
 import { InMemoryCategoryCatalogRepository } from "@modules/categories/infrastructure/InMemoryCategoryCatalogRepository";
 import { InMemoryCategoryRepository } from "@modules/categories/infrastructure/InMemoryCategoryRepository";
+import { InMemoryCatalogUsageRepository } from "@modules/categories/infrastructure/InMemoryCatalogUsageRepository";
+import { InMemoryLandingContentRepository } from "@modules/categories/infrastructure/InMemoryLandingContentRepository";
 import { STANDARD_CATEGORIES } from "@modules/categories/domain/standardCategories";
 import { SUPPORTED_LOCALES } from "@shared/domain/locales";
 import { ForbiddenError, ValidationError } from "@shared/domain/DomainError";
 
-const admin = { rol: "admin" };
-const user = { rol: "usuario" };
+const admin = { id: "a", rol: "admin" };
+const user = { id: "u", rol: "usuario" };
 
 /** Textos de una categoría nueva en todos los idiomas soportados. */
 const creativity = {
@@ -25,8 +27,8 @@ function setup() {
   return {
     catalog,
     categoryRepository,
-    listCatalog: createListCatalog(catalog),
-    listLabels: createListCatalogLabels(catalog),
+    listCatalog: createListCatalog(catalog, new InMemoryCatalogUsageRepository()),
+    listLabels: createListCatalogLabels(catalog, new InMemoryLandingContentRepository()),
     add: createAddCatalogCategory(catalog),
     retire: createRetireCatalogCategory(catalog, categoryRepository),
     listCategories: createListCategories(categoryRepository, catalog),

@@ -26,6 +26,7 @@ Hoy cada usuario tiene su copia de las categorías, sembrada desde una lista fij
 - Ambas siembras (`category_catalog` y `public.categories`) ignoran duplicados por nombre, para que dos listados simultáneos del mismo usuario no choquen.
 - Endpoints solo admin (mismo patrón que ADM-01: sesión en servidor + comprobación en el caso de uso): `GET/POST /api/admin/categories`, `POST /api/admin/categories/retire`. Casos de uso `AddCatalogCategory`, `RetireCatalogCategory`, `ListCatalog`.
 - Pestaña "Categorías" en `/admin` (implementada): tabla del catálogo, formulario para añadir (nombre, descripción, ¿sensible?) y botón de retirar con confirmación.
+- **Eliminar del todo** (21 dic.): solo una creada desde el panel y que **no use nadie más** que quien la elimina (p. ej. una prueba). Usarla es tenerla activa o tener en ella notas, experiencias, ideas, opciones marcadas, eventos o consentimientos; la copia vacía que se crea a cada persona no cuenta. Se borran la categoría, su página ([ADM-06](ADM-06-pagina-de-una-categoria-nueva.md)) y sus archivos. Si la usa alguien, el panel dice cuántas personas y solo deja retirarla. La base comprueba y borra en una sola operación (`delete_unused_category`, migración 0062). Se descartó borrar siempre avisando: se perderían datos de otras personas sin vuelta atrás, y no hay forma de avisarles.
 - La marca `is_sensitive_data` **no se puede cambiar** tras crear la categoría (cambiarla afectaría a consentimientos ya otorgados): para eso se retira y se crea otra.
 
 ## Criterios de aceptación
@@ -33,6 +34,10 @@ Hoy cada usuario tiene su copia de las categorías, sembrada desde una lista fij
 1. Given un admin
    When añade una categoría con nombre único, descripción y marca de sensible
    Then entra en el catálogo y aparece, inactiva, en la entrevista de cada usuario la próxima vez que la abra
+
+1.1. Given una categoría creada desde el panel
+   When el admin la elimina
+   Then desaparece si nadie más la usa; si alguien la usa, se rechaza y no se borra nada
 
 2. Given un nombre ya existente en el catálogo (vigente o retirado)
    When se intenta añadir

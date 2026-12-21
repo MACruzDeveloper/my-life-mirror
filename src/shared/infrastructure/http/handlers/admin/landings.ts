@@ -7,15 +7,16 @@ const UploadSchema = z.object({ categoryKey: z.string().max(MAX_ID_LENGTH), cont
 // Límites holgados: el caso de uso recorta y comprueba los suyos (frase 120, ruta de esa categoría).
 const UpdateSchema = z.object({
   categoryKey: z.string().max(MAX_ID_LENGTH),
+  page: z.object({ heroPath: z.string().max(200).optional(), heroMobilePath: z.string().max(200).optional(), icon: z.string().max(40) }).nullable().optional(),
   mediaPath: z.string().max(200).nullable().optional(),
   songPath: z.string().max(200).nullable().optional(),
   phrases: z.object({ es: z.string().max(MAX_TEXT_LENGTH).optional(), en: z.string().max(MAX_TEXT_LENGTH).optional() }).strict().optional(),
 });
 
 /**
- * Controlador HTTP — ADM-05, el contenido de las páginas de categoría (`/api/admin/landings`):
+ * Controlador HTTP — ADM-05 y ADM-06, el contenido de las páginas de categoría (`/api/admin/landings`):
  * GET lista lo cambiado, POST prepara la subida de un archivo (el navegador lo sube
- * directamente al almacén) y PATCH lo usa, vuelve al de la app o cambia la frase. Solo admin.
+ * directamente al almacén) y PATCH lo usa, vuelve al de la app, cambia la frase o publica la página de una categoría creada. Solo admin.
  */
 export default sessionHandler({
   route: "/api/admin/landings",

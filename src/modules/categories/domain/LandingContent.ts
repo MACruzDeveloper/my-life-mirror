@@ -1,4 +1,5 @@
 import type { Locale } from "#shared/domain/locales.js";
+import type { LandingIcon } from "./landingIcons.js";
 
 /** Lo que se puede subir para la página de una categoría. */
 export const LANDING_FILE_KINDS = ["video", "image", "song"] as const;
@@ -19,13 +20,23 @@ export const LANDING_FILE_TYPES = {
 export const MAX_LANDING_FILE_BYTES = 20 * 1024 * 1024;
 export const MAX_LANDING_PHRASE_LENGTH = 120;
 
+/** ADM-06: lo que da página a una categoría creada desde administración: la imagen de cabecera, en dos tamaños, y el icono. Siempre los tres. */
+export interface LandingPage {
+  readonly heroPath: string;
+  readonly heroMobilePath: string;
+  readonly icon: LandingIcon;
+}
+
 /**
  * ADM-05: lo que administración cambia en la página de una categoría: el vídeo o
  * la imagen a todo lo ancho, su frase en cada idioma y la canción. Lo que falta,
  * es lo que trae la app. Contenido curado: nunca de un usuario ni de la IA.
  */
 export interface LandingContent {
+  /** La clave estable de una categoría estándar o, en una creada desde administración, su id del catálogo. */
   readonly categoryKey: string;
+  /** Solo en las creadas desde administración: las estándar traen la suya en la app. */
+  readonly page?: LandingPage;
   /** La ruta en el almacén: `<categoría>/<uuid>.<extensión>`. La extensión dice si es vídeo o imagen. */
   readonly mediaPath?: string;
   readonly songPath?: string;
@@ -38,6 +49,11 @@ export function landingFileKind(categoryKey: string, path: string): LandingFileK
   const extension = file?.match(/^[0-9a-f-]{36}\.([a-z0-9]+)$/)?.[1];
   if (folder !== categoryKey || rest.length > 0) return undefined;
   return Object.values(LANDING_FILE_TYPES).find((type) => type.extension === extension)?.kind;
+}
+
+/** Las rutas de todos sus archivos. */
+export function landingFilesOf({ page, mediaPath, songPath }: LandingContent): string[] {
+  return [page?.heroPath, page?.heroMobilePath, mediaPath, songPath].filter((path) => path !== undefined);
 }
 
 /** Puerto — ADR-03 apartado 3.3. */

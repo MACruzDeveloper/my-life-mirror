@@ -41,7 +41,7 @@ Mapa de todo lo que hay en `docs/`, una línea por documento, y por dónde empez
 
 ### Historias de usuario (`user-stories/`)
 
-Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). [Ver carpeta](user-stories/). Las páginas completas de las categorías (Fase 2) comparten una sola: [RF-49, páginas completas](user-stories/RF-49-paginas-completas.md), con un apartado por categoría.
+Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). [Ver carpeta](user-stories/). Las páginas completas de las categorías (Fase 2) comparten una sola: [RF-49, páginas completas](user-stories/RF-49-paginas-completas.md), con un apartado por categoría. La página de una categoría creada desde el panel: [ADM-06](user-stories/ADM-06-pagina-de-una-categoria-nueva.md).
 
 ### Gestión del proyecto (`project-management/`)
 

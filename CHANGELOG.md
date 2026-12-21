@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (ADM-06: la página de una categoría nueva)
+
+- **Una categoría creada desde el panel puede tener su página:** el panel copia el prompt y abre ChatGPT, recorta la imagen a los dos tamaños, pide revisarla antes de publicar y deja elegir el icono. Al quitar la página, vuelve a «Próximamente».
+- La página lleva la nota, las experiencias, la evolución, qué ayuda, la comunidad y, si se suben, el vídeo o imagen y la canción.
+- **Eliminar una categoría creada desde el panel** (ADM-02), solo si nadie más la usa. Si la usa alguien, el panel dice cuántas personas y solo se puede retirar.
+- **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql` y `0062_eliminar_categoria.sql`.
+
 ### Añadido (RF-49: Trabajo, fase 2)
 
 - **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.

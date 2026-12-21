@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { DEFAULT_LOCALE, isSupportedLocale } from "@shared/domain/locales";
+import { categoryPageKey } from "./categoryPages";
 import { useCategoryLabelsQuery, type CatalogLabelDto } from "./queries";
 
 export interface CategoryLabel {
@@ -10,6 +11,8 @@ export interface CategoryLabel {
   key?: string;
   /** RF-45: fuera de la IA (además de las sensibles). */
   aiExcluded?: boolean;
+  /** Si tiene página, lo que va en su dirección (`/categorias/<pageKey>`). */
+  pageKey?: string;
 }
 
 const EMPTY_LABEL: CategoryLabel = { name: "", description: "" };
@@ -25,7 +28,8 @@ export function resolveCategoryLabel(labelsById: Map<string, CatalogLabelDto>, c
   const locale = isSupportedLocale(language) ? language : DEFAULT_LOCALE;
   const text = entry.translations[locale] ?? entry.translations[DEFAULT_LOCALE];
   if (!text) return EMPTY_LABEL;
-  return { name: text.name, description: text.description, ...(entry.key ? { key: entry.key } : {}), ...(entry.aiExcluded ? { aiExcluded: true } : {}) };
+  const pageKey = categoryPageKey(entry);
+  return { name: text.name, description: text.description, ...(entry.key ? { key: entry.key } : {}), ...(entry.aiExcluded ? { aiExcluded: true } : {}), ...(pageKey ? { pageKey } : {}) };
 }
 
 /**

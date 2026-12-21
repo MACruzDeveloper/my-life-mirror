@@ -12,6 +12,8 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
+import WebOutlinedIcon from "@mui/icons-material/WebOutlined";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ArchiveOutlinedIcon from "@mui/icons-material/ArchiveOutlined";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -20,6 +22,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
+import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX, ADMIN_TABLE_HEAD_SX } from "./adminStyles";
 import { useTranslation } from "react-i18next";
@@ -40,6 +43,8 @@ interface CatalogDto {
   translations: Partial<Record<Locale, CategoryTextDto>>;
   isSensitiveData: boolean;
   retiredAt?: string;
+  /** Personas que la usan, sin contar a quien mira. */
+  users?: number;
 }
 
 interface NewCategoryForm {
@@ -55,27 +60,31 @@ const ADMIN_CATALOG_KEY = ["admin", "catalog"] as const;
 const MAX_NAME_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 200;
 
-const postJson = (body: unknown) => ({
-  method: "POST",
+const sendJson = (method: "POST" | "DELETE", body: unknown) => ({
+  method,
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
 
 /**
- * Gestión del catálogo de categorías (ADM-02): añadir y retirar. Una categoría
+ * Gestión del catálogo de categorías (ADM-02): añadir, retirar y, si
+ * nadie la usa, eliminar una creada aquí. Una categoría
  * nueva se crea con nombre y descripción en **cada idioma soportado** (RNF-10):
  * el formulario y la tabla se generan a partir de `SUPPORTED_LOCALES`, así que
  * añadir un idioma añade sus campos sin tocar este componente. Solo refleja lo
  * que responde la API — el permiso lo decide el servidor.
  */
-export function AdminCategories() {
+export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: string) => void }) {
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const catalog = useQuery({ queryKey: ADMIN_CATALOG_KEY, queryFn: ({ signal }) => getJson<CatalogDto[]>("/api/admin/categories", signal) });
   const [form, setForm] = useState<NewCategoryForm>(emptyForm);
+  const [added, setAdded] = useState<{ id: string; name: string } | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string | undefined>();
   const [categoryToRetire, setCategoryToRetire] = useState<CatalogDto | null>(null);
+
+  const [categoryToDelete, setCategoryToDelete] = useState<CatalogDto | null>(null);
 
   const interfaceLocale: Locale = isSupportedLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE;
   const languageName = (locale: Locale) => t(`idiomas.${locale}`);
@@ -99,13 +108,16 @@ export function AdminCategories() {
     event.preventDefault();
     setIsSubmitting(true);
     setActionError(undefined);
+    setAdded(undefined);
     try {
-      const response = await fetch("/api/admin/categories", postJson(form));
+      const response = await fetch("/api/admin/categories", sendJson("POST", form));
       if (!response.ok) {
         const data = await response.json();
         setActionError(data.error ?? t("admin.errorGuardar"));
         return;
       }
+      const { id } = (await response.json()) as { id: string };
+      setAdded({ id, name: form.translations[interfaceLocale].name.trim() });
       setForm(emptyForm());
       await refresh();
     } catch {
@@ -121,12 +133,28 @@ export function AdminCategories() {
     setCategoryToRetire(null);
     setActionError(undefined);
     try {
-      const response = await fetch("/api/admin/categories/retire", postJson({ categoryId: category.id }));
+      const response = await fetch("/api/admin/categories/retire", sendJson("POST", { categoryId: category.id }));
       if (!response.ok) {
         const data = await response.json();
         setActionError(data.error ?? t("admin.errorGuardar"));
         return;
       }
+      await refresh();
+    } catch {
+      setActionError(t("admin.errorGuardar"));
+    }
+  }
+
+  async function confirmDeletion() {
+    if (!categoryToDelete) return;
+    const { id } = categoryToDelete;
+    setCategoryToDelete(null);
+    setActionError(undefined);
+    try {
+      const response = await fetch("/api/admin/categories", sendJson("DELETE", { categoryId: id }));
+      // 409: alguien ha empezado a usarla mientras tanto; la lista recargada lo enseña.
+      if (!response.ok) setActionError(t(response.status === 409 ? "admin.eliminarEnUso" : "admin.errorGuardar"));
+      else if (added?.id === id) setAdded(undefined);
       await refresh();
     } catch {
       setActionError(t("admin.errorGuardar"));
@@ -175,12 +203,34 @@ export function AdminCategories() {
                   </TableCell>
                 ))}
                 <TableCell>{textIn(category, interfaceLocale)?.description}</TableCell>
-                <TableCell>{category.retiredAt ? t("admin.retirada") : t("admin.vigente")}</TableCell>
+                <TableCell>
+                  {category.retiredAt ? t("admin.retirada") : t("admin.vigente")}
+                  {!category.key && (category.users ?? 0) > 0 && (
+                    <Typography variant="caption" color="text.secondary" component="p">
+                      {t("admin.enUso", { count: category.users })}
+                    </Typography>
+                  )}
+                </TableCell>
                 <TableCell align="center">
+                  {/* ADM-06: solo las creadas aquí; las estándar traen su página en la app. */}
+                  {!category.key && !category.retiredAt && (
+                    <Tooltip title={t("admin.paginaDe", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
+                      <IconButton size="small" color="secondary" onClick={() => onCreatePage(category.id)} aria-label={t("admin.paginaDe", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
+                        <WebOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  )}
                   {!category.retiredAt && (
                     <IconButton size="small" color="warning" onClick={() => setCategoryToRetire(category)} aria-label={t("admin.retirarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
                       <ArchiveOutlinedIcon fontSize="small" />
                     </IconButton>
+                  )}
+                  {!category.key && category.users === 0 && (
+                    <Tooltip title={t("admin.eliminarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
+                      <IconButton size="small" color="error" onClick={() => setCategoryToDelete(category)} aria-label={t("admin.eliminarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
+                        <DeleteOutlineIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
                   )}
                 </TableCell>
               </TableRow>
@@ -194,7 +244,7 @@ export function AdminCategories() {
           <Typography variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
             {t("admin.anadirTitulo")}
           </Typography>
-          {/* Sin página propia todavía: la tarjeta sale en Categorías como "Próximamente" (RF-49). */}
+          {/* Hasta que se publica su página (ADM-06), la tarjeta sale en Categorías como "Próximamente". */}
           <Typography variant="body2" color="text.secondary">
             {t("admin.anadirPagina")}
           </Typography>
@@ -227,6 +277,19 @@ export function AdminCategories() {
           control={<Checkbox checked={form.isSensitiveData} onChange={(event) => setForm((current) => ({ ...current, isSensitiveData: event.target.checked }))} />}
           label={t("admin.anadirDatosSensibles")}
         />
+        {added && (
+          <Alert
+            severity="success"
+            role="status"
+            action={
+              <Button color="inherit" size="small" onClick={() => onCreatePage(added.id)}>
+                {t("admin.crearPagina")}
+              </Button>
+            }
+          >
+            {t("admin.anadida", { nombre: added.name })}
+          </Alert>
+        )}
         <Box>
           <Button type="submit" variant="contained" disabled={isSubmitting || !isFormComplete}>
             {isSubmitting ? t("admin.anadiendo") : t("admin.anadir")}
@@ -243,6 +306,19 @@ export function AdminCategories() {
           <Button onClick={() => setCategoryToRetire(null)}>{t("admin.cancelar")}</Button>
           <Button onClick={() => void confirmRetirement()} color="warning" variant="contained">
             {t("admin.retirarConfirmar")}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog open={categoryToDelete !== null} onClose={() => setCategoryToDelete(null)}>
+        <DialogTitle>{t("admin.eliminarTitulo", { nombre: categoryToDelete ? (textIn(categoryToDelete, interfaceLocale)?.name ?? "") : "" })}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>{t("admin.eliminarTexto")}</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setCategoryToDelete(null)}>{t("admin.cancelar")}</Button>
+          <Button onClick={() => void confirmDeletion()} color="error" variant="contained">
+            {t("admin.eliminarConfirmar")}
           </Button>
         </DialogActions>
       </Dialog>

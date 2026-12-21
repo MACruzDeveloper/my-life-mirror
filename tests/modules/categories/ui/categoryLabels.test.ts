@@ -11,7 +11,7 @@ const labelsById = new Map(
 
 describe("resolveCategoryLabel (RNF-10: la categoría se nombra por su id, en el idioma de la interfaz)", () => {
   it("devuelve el nombre y la descripción en el idioma pedido, y la clave estable si es estándar", () => {
-    expect(resolveCategoryLabel(labelsById, catalogIdOf("economia"), "en")).toEqual({ name: "Finances", description: "Your finances: savings, spending, debts and long-term investing.", key: "economia" });
+    expect(resolveCategoryLabel(labelsById, catalogIdOf("economia"), "en")).toEqual({ name: "Finances", description: "Your finances: savings, spending, debts and long-term investing.", key: "economia", pageKey: "economia" });
     expect(resolveCategoryLabel(labelsById, catalogIdOf("economia"), "es").name).toBe("Finanzas");
   });
 

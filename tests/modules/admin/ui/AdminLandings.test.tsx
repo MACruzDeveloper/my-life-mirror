@@ -5,6 +5,12 @@ import "@testing-library/jest-dom/vitest";
 import { withClient } from "../../../helpers/queryClient";
 import { AdminLandings } from "@modules/admin/ui/AdminLandings";
 
+// jsdom no tiene lienzo: el recorte se prueba en el E2E, con un navegador.
+vi.mock("@modules/admin/ui/heroImages", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@modules/admin/ui/heroImages")>()),
+  cropHeroImages: async () => ({ desktop: new Blob(["grande"], { type: "image/webp" }), mobile: new Blob(["móvil"], { type: "image/webp" }) }),
+}));
+
 const LABELS = [{ catalogId: "k-soc", key: "vidaSocial", translations: { es: { name: "Vida social", description: "d" } } }];
 
 describe("AdminLandings (ADM-05)", () => {
@@ -32,5 +38,42 @@ describe("AdminLandings (ADM-05)", () => {
     fireEvent.click(within(block).getByRole("button", { name: /volver al de la app/i }));
     await vi.waitFor(() => expect(block.querySelector("video")).toBeInTheDocument());
     expect(JSON.parse(calls.findLast((call) => call.init?.method === "PATCH")!.init!.body as string)).toEqual({ categoryKey: "vidaSocial", mediaPath: null });
+  });
+
+  it("publica la página de una categoría creada: prompt, imagen revisada en dos tamaños e icono (ADM-06)", async () => {
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:vista", revokeObjectURL: () => {} }));
+    const writeText = vi.fn<(text: string) => Promise<void>>(async () => {});
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    const uploads: string[] = [];
+    let saved: unknown;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (init?.method === "PUT") uploads.push(url);
+      if (init?.method === "PATCH") saved = JSON.parse(init.body as string);
+      const prepared = { path: `k-new/${uploads.length}.webp`, uploadUrl: `https://files.test/subir/${uploads.length}` };
+      const page = { hero: { desktop: "https://files.test/0.webp", mobile: "https://files.test/1.webp" }, icon: "music" };
+      const data = init?.method === "POST" ? prepared : init?.method === "PATCH" ? { categoryKey: "k-new", page, phrases: {} } : url === "/api/categories/translations" ? [...LABELS, { catalogId: "k-new", translations: { es: { name: "Creatividad", description: "Arte y hobbies." } } }] : [];
+      return { ok: true, status: 200, json: async () => data };
+    });
+    render(withClient(<AdminLandings initialCategoryKey="k-new" />));
+
+    const header = await screen.findByRole("region", { name: /cabecera e icono/i });
+    // Sin página, no hay dónde poner un vídeo o una canción.
+    expect(screen.queryByRole("region", { name: /vídeo o imagen/i })).not.toBeInTheDocument();
+    fireEvent.click(within(header).getByRole("button", { name: /copiar el prompt/i }));
+    await vi.waitFor(() => expect(open).toHaveBeenCalledWith("https://chatgpt.com/", "_blank", "noopener"));
+    expect(writeText.mock.calls[0][0]).toContain("«Creatividad»");
+
+    fireEvent.change(within(header).getByLabelText(/elegir la imagen/i, { selector: "input" }), { target: { files: [new File(["x"], "a.png", { type: "image/png" })] } });
+    fireEvent.click(await within(header).findByRole("radio", { name: "Música" }));
+    const publish = within(header).getByRole("button", { name: /publicar la página/i });
+    expect(publish).toBeDisabled();
+    fireEvent.click(within(header).getByRole("checkbox", { name: /he revisado/i }));
+    fireEvent.click(publish);
+
+    expect(await screen.findByRole("region", { name: /vídeo o imagen/i })).toBeInTheDocument();
+    expect(uploads).toHaveLength(2);
+    expect(saved).toEqual({ categoryKey: "k-new", page: { heroPath: "k-new/0.webp", heroMobilePath: "k-new/1.webp", icon: "music" } });
   });
 });

@@ -1,6 +1,5 @@
 import Tooltip from "@mui/material/Tooltip";
 import { Link as RouterLink } from "react-router";
-import { hasCategoryPage } from "@modules/categories/ui/categoryPages";
 import { useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -203,9 +202,9 @@ export function CategoryQuestion({
             </IconButton>
           )}
           {/* RF-49: si la categoría tiene su propia página, un acceso a ella. */}
-          {hasCategoryPage(label.key) && (
+          {label.pageKey && (
             <Tooltip title={t("entrevista.verPagina", { categoria: label.name })}>
-              <IconButton size="small" component={RouterLink} to={`/categorias/${label.key}`} aria-label={t("entrevista.verPagina", { categoria: label.name })} color="secondary">
+              <IconButton size="small" component={RouterLink} to={`/categorias/${label.pageKey}`} aria-label={t("entrevista.verPagina", { categoria: label.name })} color="secondary">
                 <ArrowOutwardIcon fontSize="small" />
               </IconButton>
             </Tooltip>

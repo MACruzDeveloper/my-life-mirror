@@ -1,4 +1,5 @@
 import type { MediaKind } from "@modules/categories/domain/InspirationVideo";
+import type { LandingIcon } from "@modules/categories/domain/landingIcons";
 import { useQuery } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { Locale } from "@shared/domain/locales";
@@ -25,6 +26,8 @@ export interface CatalogLabelDto {
   aiExcluded?: boolean;
   /** Retirada del catálogo (ADM-02): no se ofrece, pero el historial la nombra. */
   retired?: boolean;
+  /** ADM-06: creada desde administración y con su página publicada. */
+  page?: { icon: LandingIcon };
   translations: Partial<Record<Locale, { name: string; description: string }>>;
 }
 
@@ -56,6 +59,8 @@ export interface InspirationVideoDto {
 /** RF-49 / ADM-05: lo que administración ha cambiado en una página; lo que falta es lo que trae la app. */
 export interface LandingContentDto {
   categoryKey: string;
+  /** ADM-06: solo en las creadas desde administración, con su página publicada. */
+  page?: { hero: { desktop: string; mobile: string }; icon: LandingIcon };
   media?: { kind: "video" | "image"; url: string };
   songUrl?: string;
   phrases: Partial<Record<Locale, string>>;

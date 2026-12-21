@@ -162,6 +162,10 @@ import { createListCatalogLabels } from "#modules/categories/application/ListCat
 import { createListCatalog } from "#modules/categories/application/ListCatalog.js";
 import { createAddCatalogCategory } from "#modules/categories/application/AddCatalogCategory.js";
 import { createRetireCatalogCategory } from "#modules/categories/application/RetireCatalogCategory.js";
+import { createDeleteCatalogCategory } from "#modules/categories/application/DeleteCatalogCategory.js";
+import { InMemoryCatalogUsageRepository } from "#modules/categories/infrastructure/InMemoryCatalogUsageRepository.js";
+import { SupabaseCatalogUsageRepository } from "#modules/categories/infrastructure/SupabaseCatalogUsageRepository.js";
+import type { CatalogUsageRepository } from "#modules/categories/domain/CatalogUsageRepository.js";
 import { createListCategories } from "#modules/categories/application/ListCategories.js";
 import { createActivateCategory } from "#modules/categories/application/ActivateCategory.js";
 import { createDeactivateCategory } from "#modules/categories/application/DeactivateCategory.js";
@@ -448,6 +452,13 @@ function createAdminAuditRepository(environment: Environment): AdminAuditReposit
   return new SupabaseAdminAuditRepository(url, serviceRoleKey);
 }
 
+/** ADM-02: quién usa cada categoría del catálogo, y eliminar las que no usa nadie. */
+function createCatalogUsageRepository(environment: Environment): CatalogUsageRepository {
+  if (environment === "test") return new InMemoryCatalogUsageRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseCatalogUsageRepository(url, serviceRoleKey);
+}
+
 /** Catálogo global de categorías (ADM-02, supabase/migrations/0005_category_catalog.sql). */
 function createCategoryCatalogRepository(environment: Environment): CategoryCatalogRepository {
   if (environment === "test") {
@@ -533,6 +544,7 @@ export interface AppContext {
   updateInspirationVideo: ReturnType<typeof createUpdateInspirationVideo>;
   listCatalogLabels: ReturnType<typeof createListCatalogLabels>;
   addCatalogCategory: ReturnType<typeof createAddCatalogCategory>;
+  deleteCatalogCategory: ReturnType<typeof createDeleteCatalogCategory>;
   retireCatalogCategory: ReturnType<typeof createRetireCatalogCategory>;
   listCategories: ReturnType<typeof createListCategories>;
   activateCategory: ReturnType<typeof createActivateCategory>;
@@ -623,6 +635,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const profileRepository = createProfileRepository(environment);
   const categoryRepository = createCategoryRepository(environment);
   const categoryCatalogRepository = createCategoryCatalogRepository(environment);
+  const catalogUsageRepository = createCatalogUsageRepository(environment);
   const checkConsent = createCheckConsent(consentRepository);
   const assessmentRepository = createAssessmentRepository(environment);
   const recommendationRepository = createRecommendationRepository(environment);
@@ -634,7 +647,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const eventRepository = createEventRepository(environment);
   const tripRepository = createTripRepository(environment);
   const inspirationVideoRepository = createInspirationVideoRepository(environment);
-  const landingContent = createLandingContentDependencies(environment);
+  const landingContent = { ...createLandingContentDependencies(environment), catalog: categoryCatalogRepository };
   const milestoneRepository = createMilestoneRepository(environment);
   const favoriteRepository = createFavoriteRepository(environment);
   const financeRepository = createFinanceRepository(environment);
@@ -718,18 +731,19 @@ export function createAppContext(environment: Environment = detectEnvironment())
     getProfile: createGetProfile(profileRepository),
     categoryRepository,
     categoryCatalogRepository,
-    listCatalog: createListCatalog(categoryCatalogRepository),
+    listCatalog: createListCatalog(categoryCatalogRepository, catalogUsageRepository),
     listInspirationVideos: createListInspirationVideos(inspirationVideoRepository),
     listAllInspirationVideos: createListAllInspirationVideos(inspirationVideoRepository),
     getLandingContent: createGetLandingContent(landingContent),
     listLandingContent: createListLandingContent(landingContent),
-    prepareLandingUpload: createPrepareLandingUpload(landingContent.storage),
+    prepareLandingUpload: createPrepareLandingUpload(landingContent),
     updateLandingContent: createUpdateLandingContent(landingContent),
     addInspirationVideo: createAddInspirationVideo({ repository: inspirationVideoRepository, clock }),
     deleteInspirationVideo: createDeleteInspirationVideo(inspirationVideoRepository),
     updateInspirationVideo: createUpdateInspirationVideo(inspirationVideoRepository),
-    listCatalogLabels: createListCatalogLabels(categoryCatalogRepository),
+    listCatalogLabels: createListCatalogLabels(categoryCatalogRepository, landingContent.repository),
     addCatalogCategory: createAddCatalogCategory(categoryCatalogRepository),
+    deleteCatalogCategory: createDeleteCatalogCategory({ catalog: categoryCatalogRepository, usage: catalogUsageRepository, landings: landingContent.repository, storage: landingContent.storage }),
     retireCatalogCategory: createRetireCatalogCategory(categoryCatalogRepository, categoryRepository, () => clock.now()),
     listCategories: createListCategories(categoryRepository, categoryCatalogRepository),
     // activateCategory depende de checkConsent (RF-04 extiende a RF-07 para categorías sensibles).
