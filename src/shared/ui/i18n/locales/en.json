@@ -480,7 +480,7 @@
     "pestanaUsuarios": "Users",
     "pestanaCategorias": "Categories",
     "catalogoTitulo": "Category catalog",
-    "catalogoAyuda": "New categories appear, inactive, in every user's interview, in Spanish or English depending on each user's language. Retiring one hides it and deactivates it for everyone, but scores already saved are kept. Those created here that nobody uses can be deleted for good.",
+    "catalogoAyuda": "New categories appear, inactive, in every user's interview, in Spanish or English depending on each user's language. Retiring one hides it and deactivates it for everyone, but scores already saved are kept, and it can be restored. Those created here that nobody uses can be deleted for good.",
     "nombre": "Name",
     "descripcion": "Description",
     "estado": "Status",
@@ -672,7 +672,11 @@
     "eliminarTexto": "Nobody else uses it. The category, its page and its images are deleted and, if you have tried it yourself, so are your scores and experiences in it. This cannot be undone.",
     "eliminarConfirmar": "Delete forever",
     "eliminarEnUso": "Not deleted: someone has started using it. You can retire it.",
-    "editarPagina": "Edit page"
+    "editarPagina": "Edit page",
+    "recuperar": "Restore",
+    "recuperarCategoria": "Restore “{{nombre}}”",
+    "verRetiradas": "Show retired ({{count}})",
+    "ocultarRetiradas": "Hide retired ({{count}})"
   },
   "datos": {
     "titulo": "Privacy & data",

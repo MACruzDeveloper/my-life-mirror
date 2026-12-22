@@ -480,7 +480,7 @@
     "pestanaUsuarios": "Usuarios",
     "pestanaCategorias": "Categorías",
     "catalogoTitulo": "Catálogo de categorías",
-    "catalogoAyuda": "Las categorías nuevas aparecen, sin activar, en la entrevista de todos los usuarios, en español y en inglés según el idioma de cada uno. Retirar una la oculta y la desactiva para todos, pero las puntuaciones ya guardadas se conservan. Las creadas aquí que no use nadie se pueden eliminar del todo.",
+    "catalogoAyuda": "Las categorías nuevas aparecen, sin activar, en la entrevista de todos los usuarios, en español y en inglés según el idioma de cada uno. Retirar una la oculta y la desactiva para todos, pero las puntuaciones ya guardadas se conservan, y se puede recuperar. Las creadas aquí que no use nadie se pueden eliminar del todo.",
     "nombre": "Nombre",
     "descripcion": "Descripción",
     "estado": "Estado",
@@ -672,7 +672,11 @@
     "eliminarTexto": "Nadie más la usa. Se borran la categoría, su página y sus imágenes y, si la has probado tú, también tus notas y experiencias en ella. No se puede deshacer.",
     "eliminarConfirmar": "Eliminar para siempre",
     "eliminarEnUso": "No se ha eliminado: alguien ha empezado a usarla. Puedes retirarla.",
-    "editarPagina": "Editar página"
+    "editarPagina": "Editar página",
+    "recuperar": "Recuperar",
+    "recuperarCategoria": "Recuperar «{{nombre}}»",
+    "verRetiradas": "Ver las retiradas ({{count}})",
+    "ocultarRetiradas": "Ocultar las retiradas ({{count}})"
   },
   "datos": {
     "titulo": "Privacidad y datos",

@@ -3,6 +3,7 @@ import { createAddCatalogCategory } from "@modules/categories/application/AddCat
 import { createListCatalog } from "@modules/categories/application/ListCatalog";
 import { createListCatalogLabels } from "@modules/categories/application/ListCatalogLabels";
 import { createListCategories } from "@modules/categories/application/ListCategories";
+import { createRestoreCatalogCategory } from "@modules/categories/application/RestoreCatalogCategory";
 import { createRetireCatalogCategory } from "@modules/categories/application/RetireCatalogCategory";
 import { InMemoryCategoryCatalogRepository } from "@modules/categories/infrastructure/InMemoryCategoryCatalogRepository";
 import { InMemoryCategoryRepository } from "@modules/categories/infrastructure/InMemoryCategoryRepository";
@@ -31,6 +32,7 @@ function setup() {
     listLabels: createListCatalogLabels(catalog, new InMemoryLandingContentRepository()),
     add: createAddCatalogCategory(catalog),
     retire: createRetireCatalogCategory(catalog, categoryRepository),
+    restore: createRestoreCatalogCategory(catalog),
     listCategories: createListCategories(categoryRepository, catalog),
   };
 }
@@ -112,6 +114,23 @@ describe("Catálogo de categorías — administración (ADM-02)", () => {
     expect(result.ok).toBe(true);
     expect((await catalog.findAll()).find((category) => category.id === finances.id)?.retiredAt).toBeInstanceOf(Date);
     expect((await categoryRepository.findById("u1", financesOfU1.id))?.status).toBe("inactive");
+  });
+
+  it("recuperar una retirada la vuelve a ofrecer, sin activar, con el historial de cada persona intacto; nada sin ser administración", async () => {
+    const { retire, restore, catalog, categoryRepository, listCategories } = setup();
+    const listed = await listCategories("u1");
+    if (!listed.ok) throw new Error("setup falló");
+    const financesOfU1 = listed.value.find((category) => category.name === "Finanzas")!;
+    const finances = await findByEsName(catalog, "Finanzas");
+    await retire(admin, finances.id);
+
+    expect(!(await restore(user, finances.id)).ok).toBe(true);
+    expect((await restore(admin, finances.id)).ok).toBe(true);
+    expect((await catalog.findAll()).find((category) => category.id === finances.id)?.retiredAt).toBeUndefined();
+    const again = await listCategories("u1");
+    expect(again.ok && again.value.find((category) => category.catalogId === finances.id)).toMatchObject({ id: financesOfU1.id, status: "inactive" });
+    expect((await categoryRepository.findByUserId("u1")).filter((category) => category.catalogId === finances.id)).toHaveLength(1);
+    expect(!(await restore(admin, "no-existe")).ok).toBe(true);
   });
 
   it("retirar una categoría inexistente da NotFound", async () => {

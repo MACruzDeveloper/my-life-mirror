@@ -55,6 +55,9 @@ describe("AdminCategories (ADM-02)", () => {
     expect(screen.getByRole("columnheader", { name: "Nombre (español)" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Nombre (inglés)" })).toBeInTheDocument();
     expect(within(rowOf("Salud")).getByText(/sensible/i)).toBeInTheDocument();
+    // Las retiradas, plegadas aparte.
+    expect(screen.queryByText("Antigua")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ver las retiradas (1)" }));
     const retired = rowOf("Antigua");
     expect(within(retired).getByText(/retirada/i)).toBeInTheDocument();
     // Sin traducción en ese idioma: se indica, no se inventa.
@@ -121,6 +124,20 @@ describe("AdminCategories (ADM-02)", () => {
     await waitFor(() => {
       const call = fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE");
       expect([call?.[0], JSON.parse(call?.[1]?.body as string)]).toEqual(["/api/admin/categories", { categoryId: "k4" }]);
+    });
+  });
+
+  it("una retirada se recupera desde su apartado (ADM-02)", async () => {
+    const fetchMock = stubFetch();
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
+    await screen.findByText("Finanzas");
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver las retiradas (1)" }));
+    fireEvent.click(within(rowOf("Antigua")).getByRole("button", { name: "Recuperar «Antigua»" }));
+
+    await waitFor(() => {
+      const call = fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE");
+      expect([call?.[0], JSON.parse(call?.[1]?.body as string)]).toEqual(["/api/admin/categories/retire", { categoryId: "k3" }]);
     });
   });
 

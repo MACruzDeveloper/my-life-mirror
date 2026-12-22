@@ -161,6 +161,7 @@ import { SupabaseCategoryCatalogRepository } from "#modules/categories/infrastru
 import { createListCatalogLabels } from "#modules/categories/application/ListCatalogLabels.js";
 import { createListCatalog } from "#modules/categories/application/ListCatalog.js";
 import { createAddCatalogCategory } from "#modules/categories/application/AddCatalogCategory.js";
+import { createRestoreCatalogCategory } from "#modules/categories/application/RestoreCatalogCategory.js";
 import { createRetireCatalogCategory } from "#modules/categories/application/RetireCatalogCategory.js";
 import { createDeleteCatalogCategory } from "#modules/categories/application/DeleteCatalogCategory.js";
 import { InMemoryCatalogUsageRepository } from "#modules/categories/infrastructure/InMemoryCatalogUsageRepository.js";
@@ -545,6 +546,7 @@ export interface AppContext {
   listCatalogLabels: ReturnType<typeof createListCatalogLabels>;
   addCatalogCategory: ReturnType<typeof createAddCatalogCategory>;
   deleteCatalogCategory: ReturnType<typeof createDeleteCatalogCategory>;
+  restoreCatalogCategory: ReturnType<typeof createRestoreCatalogCategory>;
   retireCatalogCategory: ReturnType<typeof createRetireCatalogCategory>;
   listCategories: ReturnType<typeof createListCategories>;
   activateCategory: ReturnType<typeof createActivateCategory>;
@@ -744,6 +746,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listCatalogLabels: createListCatalogLabels(categoryCatalogRepository, landingContent.repository),
     addCatalogCategory: createAddCatalogCategory(categoryCatalogRepository),
     deleteCatalogCategory: createDeleteCatalogCategory({ catalog: categoryCatalogRepository, usage: catalogUsageRepository, landings: landingContent.repository, storage: landingContent.storage }),
+    restoreCatalogCategory: createRestoreCatalogCategory(categoryCatalogRepository),
     retireCatalogCategory: createRetireCatalogCategory(categoryCatalogRepository, categoryRepository, () => clock.now()),
     listCategories: createListCategories(categoryRepository, categoryCatalogRepository),
     // activateCategory depende de checkConsent (RF-04 extiende a RF-07 para categorías sensibles).

@@ -12,7 +12,10 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import WebOutlinedIcon from "@mui/icons-material/WebOutlined";
+import UnarchiveOutlinedIcon from "@mui/icons-material/UnarchiveOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ArchiveOutlinedIcon from "@mui/icons-material/ArchiveOutlined";
 import Table from "@mui/material/Table";
@@ -85,6 +88,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
   const [actionError, setActionError] = useState<string | undefined>();
   const [categoryToRetire, setCategoryToRetire] = useState<CatalogDto | null>(null);
 
+  const [showRetired, setShowRetired] = useState(false);
   const [categoryToDelete, setCategoryToDelete] = useState<CatalogDto | null>(null);
 
   const categoriesWithPage = new Set((Array.isArray(labels.data) ? labels.data : []).filter((label) => label.page).map((label) => label.catalogId));
@@ -147,6 +151,18 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
     }
   }
 
+  /** Vuelve al catálogo; cada persona la vuelve a ver, sin activar y con su historial. */
+  async function restore(id: string) {
+    setActionError(undefined);
+    try {
+      const response = await fetch("/api/admin/categories/retire", sendJson("DELETE", { categoryId: id }));
+      if (!response.ok) setActionError(t("admin.errorGuardar"));
+      await refresh();
+    } catch {
+      setActionError(t("admin.errorGuardar"));
+    }
+  }
+
   async function confirmDeletion() {
     if (!categoryToDelete) return;
     const { id } = categoryToDelete;
@@ -161,6 +177,60 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
     } catch {
       setActionError(t("admin.errorGuardar"));
     }
+  }
+
+  const current = (catalog.data ?? []).filter((category) => !category.retiredAt);
+  const retired = (catalog.data ?? []).filter((category) => category.retiredAt);
+
+  function renderTable(list: CatalogDto[]) {
+    return (
+        <TableContainer sx={ADMIN_PANEL_SX}>
+          <Table size="small">
+            <TableHead sx={ADMIN_TABLE_HEAD_SX}>
+              <TableRow>
+                {SUPPORTED_LOCALES.map((locale) => (
+                  <TableCell key={locale}>{t("admin.nombreEnIdioma", { idioma: languageName(locale) })}</TableCell>
+                ))}
+                <TableCell>{t("admin.descripcion")}</TableCell>
+                <TableCell>{t("admin.estado")}</TableCell>
+                <TableCell align="right">{t("admin.acciones")}</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {list.map((category) => (
+                <TableRow key={category.id} sx={category.retiredAt ? { opacity: 0.6 } : undefined}>
+                  {SUPPORTED_LOCALES.map((locale, index) => (
+                    <TableCell key={locale} lang={locale}>
+                      {category.translations[locale]?.name ?? "—"}
+                      {index === 0 && category.isSensitiveData && <Chip size="small" label={t("admin.sensible")} sx={{ ml: 0.5 }} />}
+                    </TableCell>
+                  ))}
+                  <TableCell>{textIn(category, interfaceLocale)?.description}</TableCell>
+                  <TableCell>
+                    {category.retiredAt ? t("admin.retirada") : t("admin.vigente")}
+                    {!category.key && (category.users ?? 0) > 0 && (
+                      <Typography variant="caption" color="text.secondary" component="p">
+                        {t("admin.enUso", { count: category.users })}
+                      </Typography>
+                    )}
+                  </TableCell>
+                  <TableCell align="right">
+                    <CategoryActions
+                      name={textIn(category, interfaceLocale)?.name ?? ""}
+                      hasPage={categoriesWithPage.has(category.id)}
+                      // ADM-06: solo las creadas aquí; las estándar traen su página en la app.
+                      onPage={!category.key && !category.retiredAt ? () => onCreatePage(category.id) : undefined}
+                      onRetire={category.retiredAt ? undefined : () => setCategoryToRetire(category)}
+                      onRestore={category.retiredAt ? () => void restore(category.id) : undefined}
+                      onDelete={!category.key && category.users === 0 ? () => setCategoryToDelete(category) : undefined}
+                    />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+    );
   }
 
   if (catalog.isPending) {
@@ -183,51 +253,16 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
       </Box>
       {actionError && <Alert severity="error">{actionError}</Alert>}
 
-      <TableContainer sx={ADMIN_PANEL_SX}>
-        <Table size="small">
-          <TableHead sx={ADMIN_TABLE_HEAD_SX}>
-            <TableRow>
-              {SUPPORTED_LOCALES.map((locale) => (
-                <TableCell key={locale}>{t("admin.nombreEnIdioma", { idioma: languageName(locale) })}</TableCell>
-              ))}
-              <TableCell>{t("admin.descripcion")}</TableCell>
-              <TableCell>{t("admin.estado")}</TableCell>
-              <TableCell align="right">{t("admin.acciones")}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {(catalog.data ?? []).map((category) => (
-              <TableRow key={category.id} sx={category.retiredAt ? { opacity: 0.6 } : undefined}>
-                {SUPPORTED_LOCALES.map((locale, index) => (
-                  <TableCell key={locale} lang={locale}>
-                    {category.translations[locale]?.name ?? "—"}
-                    {index === 0 && category.isSensitiveData && <Chip size="small" label={t("admin.sensible")} sx={{ ml: 0.5 }} />}
-                  </TableCell>
-                ))}
-                <TableCell>{textIn(category, interfaceLocale)?.description}</TableCell>
-                <TableCell>
-                  {category.retiredAt ? t("admin.retirada") : t("admin.vigente")}
-                  {!category.key && (category.users ?? 0) > 0 && (
-                    <Typography variant="caption" color="text.secondary" component="p">
-                      {t("admin.enUso", { count: category.users })}
-                    </Typography>
-                  )}
-                </TableCell>
-                <TableCell align="right">
-                  <CategoryActions
-                    name={textIn(category, interfaceLocale)?.name ?? ""}
-                    hasPage={categoriesWithPage.has(category.id)}
-                    // ADM-06: solo las creadas aquí; las estándar traen su página en la app.
-                    onPage={!category.key && !category.retiredAt ? () => onCreatePage(category.id) : undefined}
-                    onRetire={category.retiredAt ? undefined : () => setCategoryToRetire(category)}
-                    onDelete={!category.key && category.users === 0 ? () => setCategoryToDelete(category) : undefined}
-                  />
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+      {renderTable(current)}
+      {/* Las retiradas, aparte y plegadas: se pueden recuperar y, si son de aquí y nadie las usa, eliminar. */}
+      {retired.length > 0 && (
+        <Box>
+          <Button size="small" aria-expanded={showRetired} onClick={() => setShowRetired((open) => !open)} endIcon={showRetired ? <ExpandLessIcon /> : <ExpandMoreIcon />}>
+            {t(showRetired ? "admin.ocultarRetiradas" : "admin.verRetiradas", { count: retired.length })}
+          </Button>
+          {showRetired && <Box sx={{ mt: 1 }}>{renderTable(retired)}</Box>}
+        </Box>
+      )}
 
       <Box component="form" onSubmit={addCategory} sx={{ ...ADMIN_PANEL_SX, p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
         <Box>
@@ -322,16 +357,19 @@ interface CategoryActionsProps {
   /** Sin una acción, no se ofrece; su hueco se queda, para que los iconos estén en columna en todas las filas. */
   onPage?: () => void;
   onRetire?: () => void;
+  onRestore?: () => void;
   onDelete?: () => void;
 }
 
-function CategoryActions({ name, hasPage, onPage, onRetire, onDelete }: CategoryActionsProps) {
+function CategoryActions({ name, hasPage, onPage, onRetire, onRestore, onDelete }: CategoryActionsProps) {
   const { t } = useTranslation();
   const pageTitle = t(hasPage ? "admin.editarPagina" : "admin.crearPagina");
   // El title, corto; el nombre accesible lleva además la categoría.
   const actions = [
     { key: "page", onClick: onPage, title: pageTitle, label: t("admin.paginaDe", { accion: pageTitle, nombre: name }), color: "secondary" as const, Icon: WebOutlinedIcon },
-    { key: "retire", onClick: onRetire, title: t("admin.retirar"), label: t("admin.retirarCategoria", { nombre: name }), color: "warning" as const, Icon: ArchiveOutlinedIcon },
+    onRestore
+      ? { key: "retire", onClick: onRestore, title: t("admin.recuperar"), label: t("admin.recuperarCategoria", { nombre: name }), color: "secondary" as const, Icon: UnarchiveOutlinedIcon }
+      : { key: "retire", onClick: onRetire, title: t("admin.retirar"), label: t("admin.retirarCategoria", { nombre: name }), color: "warning" as const, Icon: ArchiveOutlinedIcon },
     { key: "delete", onClick: onDelete, title: t("admin.eliminar"), label: t("admin.eliminarCategoria", { nombre: name }), color: "error" as const, Icon: DeleteOutlineIcon },
   ];
   return (
