@@ -5,6 +5,11 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Seguridad
+
+- **Cerrar sesión, solo desde la propia app:** `logout` pasa a la plantilla `publicHandler`, que comprueba el origen. Antes, otra web podía cerrarte la sesión con un formulario.
+- `session` solo responde a GET (405 a lo demás).
+
 ### Añadido (RF-49: Trabajo, fase 2)
 
 - **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.

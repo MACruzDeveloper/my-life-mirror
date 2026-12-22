@@ -1,14 +1,16 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import { z } from "zod";
 import { clearedSessionCookies } from "#shared/infrastructure/cookies.js";
+import { publicHandler } from "#shared/infrastructure/http/publicHandler.js";
+import { reply } from "#shared/infrastructure/http/sessionHandler.js";
 
-/** Borra las dos cookies de sesión (SEC-05). El token de acceso caduca solo en una hora y, sin su cookie, el de renovación ya no llega a usarse. */
-export default function handler(req: IncomingMessage, res: ServerResponse) {
-  if (req.method !== "POST") {
-    res.writeHead(405, { "Content-Type": "application/json", "Cache-Control": "no-store" });
-    res.end(JSON.stringify({ error: "Método no permitido" }));
-    return;
-  }
-
-  res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store", "Set-Cookie": clearedSessionCookies() });
-  res.end(JSON.stringify({ ok: true }));
-}
+/**
+ * Borra las dos cookies de sesión (SEC-05). El token de acceso caduca solo en una hora y, sin su cookie, el de renovación ya no llega a usarse.
+ * Con la plantilla pública: solo POST y desde la propia app, para que otra web no pueda cerrarte la sesión con un formulario (CSRF).
+ * Sin tope de intentos: no hay nada que adivinar.
+ */
+export default publicHandler({
+  route: "/api/accounts/logout",
+  // No lee el cuerpo (la app no manda ninguno); la plantilla sigue cortando uno desmesurado.
+  schema: z.unknown(),
+  execute: async () => reply(200, { ok: true }, { "Set-Cookie": clearedSessionCookies() }),
+});

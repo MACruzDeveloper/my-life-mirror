@@ -9,8 +9,18 @@ import { logger } from "#shared/infrastructure/logger.js";
  * `name` (RF-03) para que el Header pueda mostrarlo sin una llamada aparte
  * a /api/accounts/profile solo para pintar la cabecera — este endpoint ya
  * se llama en cada pantalla protegida (SessionContext).
+ *
+ * Escrito a mano porque ninguna plantilla encaja: es GET y la sesión es
+ * opcional (sin ella responde `autenticado: false`, no 401). Por eso repite
+ * aquí lo que pondría la plantilla: solo GET (405) y `no-store`. Al ser GET,
+ * no hace falta comprobar el origen.
  */
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "GET") {
+    res.writeHead(405, { "Content-Type": "application/json", "Cache-Control": "no-store", Allow: "GET" });
+    res.end(JSON.stringify({ error: "Método no permitido" }));
+    return;
+  }
   try {
     const { resumeSession, getProfile, aiIdeasAvailable } = getAppContext();
     // SEC-05: si el token de acceso caducó, se renueva aquí también (es lo primero que pide cada pantalla protegida).
