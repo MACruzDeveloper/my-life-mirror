@@ -8,10 +8,11 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 ### Añadido (ADM-06: la página de una categoría nueva)
 
 - **Una categoría creada desde el panel puede tener su página:** el panel copia el prompt y abre ChatGPT, recorta la imagen a los dos tamaños, pide revisarla antes de publicar y deja elegir el icono. Al quitar la página, vuelve a «Próximamente».
-- La página lleva la nota, las experiencias, la evolución, qué ayuda, la comunidad y, si se suben, el vídeo o imagen y la canción.
+- La página lleva la nota, las experiencias, la evolución, qué ayuda, la comunidad y, si se suben, el vídeo o imagen, la canción, y vídeos y podcasts.
+- **Vídeos y podcasts, dentro de cada página** (ADM-04): el gestor pasa a la pestaña «Páginas», con la página ya elegida; desaparece la pestaña «Vídeos y podcasts» y su filtro. Al eliminar una categoría se borran también sus vídeos.
 - **Recuperar una categoría retirada** (ADM-02): vuelve, sin activar, con el historial de cada persona. En el panel, las retiradas van en un apartado plegado.
 - **Eliminar una categoría creada desde el panel** (ADM-02), solo si nadie más la usa. Si la usa alguien, el panel dice cuántas personas y solo se puede retirar.
-- **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql` y `0062_eliminar_categoria.sql`.
+- **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql`, `0062_eliminar_categoria.sql` y `0063_eliminar_categoria_videos.sql`.
 
 ### Añadido (RF-49: Trabajo, fase 2)
 

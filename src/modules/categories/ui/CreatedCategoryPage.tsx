@@ -9,13 +9,14 @@ import { EvolutionSection } from "./landing/EvolutionSection";
 import { HelpSection } from "./landing/HelpSection";
 import { HeroSong } from "./landing/HeroSong";
 import { MediaBanner } from "./landing/MediaBanner";
+import { VideosSection } from "./landing/VideosSection";
 import { SECTION_SPACING } from "./landing/landingLayout";
 import { type CatalogLabelDto, useCategories, useLandingContent } from "./queries";
 
 /**
  * ADM-06: la página de una categoría creada desde administración. Lo común a todas: la cabecera, la nota,
  * las experiencias, la evolución, qué ayuda y la comunidad; y, si administración los puso, el bloque a todo
- * lo ancho y la canción. Sin ideas, vídeos ni "Conectado con": ese contenido curado es solo de las estándar.
+ * lo ancho, la canción, los vídeos y los podcasts. Sin ideas ni "Conectado con": ese contenido curado es solo de las estándar.
  */
 export function CreatedCategoryPage({ entry }: { entry: CatalogLabelDto }) {
   const { i18n } = useTranslation();
@@ -32,7 +33,9 @@ export function CreatedCategoryPage({ entry }: { entry: CatalogLabelDto }) {
       <CategoryHeader catalogId={catalogId} title={name} description={description} hero={landing?.page?.hero} song={landing?.songUrl && <HeroSong key={catalogId} categoryKey={catalogId} appSong={landing.songUrl} />} />
       <EvolutionSection catalogId={catalogId} categoryName={name} />
       {landing?.media && <MediaBanner key={landing.media.url} media={landing.media} text={landing.phrases?.[i18n.language as Locale]} />}
+      <VideosSection categoryKey={catalogId} kind="video" />
       <HelpSection category={ownCategory} />
+      <VideosSection categoryKey={catalogId} kind="podcast" />
       {allowsSharing && (
         <Box sx={{ py: SECTION_SPACING }}>
           <CommunitySection categoryId={ownCategory?.id} />

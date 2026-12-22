@@ -4,6 +4,7 @@ import { type ForbiddenError, ValidationError } from "#shared/domain/DomainError
 import { type Locale, isSupportedLocale } from "#shared/domain/locales.js";
 import { type Result, err, ok } from "#shared/domain/Result.js";
 import type { CategoryCatalogRepository } from "../domain/CategoryCatalogRepository.js";
+import { isPageCategory as isCategory } from "./pageCategories.js";
 import { LANDING_FILE_TYPES, type LandingContent, type LandingContentRepository, type LandingFileStorage, type LandingPage, MAX_LANDING_PHRASE_LENGTH, landingFileKind, landingFilesOf } from "../domain/LandingContent.js";
 import { type LandingIcon, isLandingIcon } from "../domain/landingIcons.js";
 import { STANDARD_CATEGORIES } from "../domain/standardCategories.js";
@@ -34,11 +35,6 @@ function toView({ categoryKey, page, mediaPath, songPath, phrases }: LandingCont
 }
 
 const isStandard = (key: string) => STANDARD_CATEGORIES.some((category) => category.key === key);
-
-/** Una estándar, por su clave, o una creada desde administración (ADM-06), por su id del catálogo, si no está retirada. */
-async function isCategory(key: string, catalog: CategoryCatalogRepository) {
-  return isStandard(key) || (await catalog.findAll()).some((entry) => entry.id === key && !entry.key && !entry.retiredAt);
-}
 
 /** Caso de uso — RF-49 / ADM-05: lo que administración ha cambiado en la página de una categoría. */
 export function createGetLandingContent({ repository, storage }: Omit<Dependencies, "catalog">) {

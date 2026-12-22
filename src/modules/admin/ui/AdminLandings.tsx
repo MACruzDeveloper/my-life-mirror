@@ -18,6 +18,7 @@ import { SUPPORTED_LOCALES } from "@shared/domain/locales";
 import { getJson } from "@shared/ui/api/getJson";
 import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX } from "./adminStyles";
 import { CreatedPageForm } from "./CreatedPageForm";
+import { AdminVideos } from "./AdminVideos";
 import { FileButton } from "./FileButton";
 import type { HeroImages } from "./heroImages";
 import { uploadLandingFile } from "./uploadLandingFile";
@@ -195,6 +196,8 @@ export function AdminLandings({ initialCategoryKey = "vidaSocial" }: { initialCa
               onReset={content?.songUrl ? () => void save({ songPath: null }) : undefined}
             />
           </Box>
+
+          <AdminVideos categoryKey={categoryKey} />
         </>
       )}
     </Box>

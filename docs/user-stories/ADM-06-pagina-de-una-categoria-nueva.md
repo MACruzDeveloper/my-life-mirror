@@ -14,7 +14,7 @@ Para que no se quede en «Próximamente»
 - **El recorte se hace en el navegador**, a los dos tamaños de las demás cabeceras (1672 × 941 y 828 × 466). Los archivos van a Supabase Storage, como los de ADM-05.
 - **El icono** sale de una lista cerrada (`landingIcons.ts`).
 - La dirección de la página es el id de la categoría en el catálogo: no tiene clave estable, que es solo de las estándar.
-- **Qué lleva:** descripción, nota, experiencias, evolución, qué ayuda, comunidad (si la categoría la admite) y, si administración los sube, el bloque a todo lo ancho y la canción. **No lleva** ideas, vídeos ni «Conectado con»: ese contenido curado hoy solo existe para las estándar.
+- **Qué lleva:** descripción, nota, experiencias, evolución, qué ayuda, comunidad (si la categoría la admite) y, si administración los sube, el bloque a todo lo ancho, la canción, y vídeos y podcasts (desde el 22 dic., gestionados en la misma pestaña «Páginas»; al eliminar la categoría se borran con ella). **No lleva** ideas ni «Conectado con»: ese contenido curado hoy solo existe para las estándar.
 - Las estándar no cambian de imagen ni de icono desde el panel.
 
 ## Criterios de aceptación

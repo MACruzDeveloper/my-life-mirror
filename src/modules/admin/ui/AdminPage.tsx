@@ -9,9 +9,8 @@ import { AdminAudit } from "./AdminAudit";
 import { AdminCategories } from "./AdminCategories";
 import { AdminLandings } from "./AdminLandings";
 import { AdminUsers } from "./AdminUsers";
-import { AdminVideos } from "./AdminVideos";
 
-type AdminTab = "usuarios" | "categorias" | "videos" | "paginas" | "auditoria";
+type AdminTab = "usuarios" | "categorias" | "paginas" | "auditoria";
 
 /**
  * Panel de administración (ADM-01 a ADM-06): usuarios, catálogo de categorías,
@@ -52,13 +51,11 @@ export function AdminPage() {
       >
         <Tab label={t("admin.pestanaUsuarios")} value="usuarios" />
         <Tab label={t("admin.pestanaCategorias")} value="categorias" />
-        <Tab label={t("admin.pestanaVideos")} value="videos" />
         <Tab label={t("admin.pestanaPaginas")} value="paginas" />
         <Tab label={t("admin.pestanaAuditoria")} value="auditoria" />
       </Tabs>
       {tab === "usuarios" && <AdminUsers />}
       {tab === "categorias" && <AdminCategories onCreatePage={createPage} />}
-      {tab === "videos" && <AdminVideos />}
       {tab === "paginas" && <AdminLandings initialCategoryKey={newPageKey} />}
       {tab === "auditoria" && <AdminAudit />}
     </Box>

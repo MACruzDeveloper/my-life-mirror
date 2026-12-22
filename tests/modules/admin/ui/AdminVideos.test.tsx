@@ -5,18 +5,13 @@ import "@testing-library/jest-dom/vitest";
 import { withClient } from "../../../helpers/queryClient";
 import { AdminVideos } from "@modules/admin/ui/AdminVideos";
 
-const LABELS = [
-  { catalogId: "k-dep", key: "deporte", translations: { es: { name: "Deporte", description: "d" } } },
-  { catalogId: "k-ave", key: "aventura", translations: { es: { name: "Aventura", description: "d" } } },
-  { catalogId: "k-new", translations: { es: { name: "Creada a mano", description: "d" } } },
-];
 const video = (id: string, categoryKey: string, title: string, locale = "en") => ({ id, kind: "video", categoryKey, locale, youtubeId: `${id}AAAAAAAAAA`.slice(0, 11), title });
 const VIDEOS = [video("v1", "deporte", "The brain-changing benefits of exercise"), video("v2", "aventura", "Try something new for 30 days")];
 
 function stubFetch({ videos = VIDEOS, writeResponse = { ok: true, status: 200, body: {} as unknown } } = {}) {
   const fetchMock = vi.fn((url: string, init?: RequestInit) => {
     if (init?.method) return Promise.resolve({ ok: writeResponse.ok, status: writeResponse.status, json: async () => writeResponse.body });
-    const data: Record<string, unknown> = { "/api/admin/videos": videos, "/api/categories/translations": LABELS };
+    const data: Record<string, unknown> = { "/api/admin/videos": videos };
     return Promise.resolve({ ok: true, status: 200, json: async () => data[url] ?? [] });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -33,23 +28,22 @@ const rowOf = async (title: string) => (await screen.findByText(title)).closest(
 describe("AdminVideos (ADM-04)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("lista los vídeos con su categoría, idioma, título y el enlace a YouTube", async () => {
+  it("lista solo los vídeos de su página, con su idioma, título y el enlace a YouTube", async () => {
     stubFetch();
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
 
     const row = await rowOf("The brain-changing benefits of exercise");
-    expect(row).toHaveTextContent(/Deporte[\s\S]*Inglés/);
+    expect(row).toHaveTextContent(/Inglés/);
+    expect(screen.queryByText("Try something new for 30 days")).not.toBeInTheDocument();
     expect(within(row).getByRole("link", { name: /ver en youtube/i })).toHaveAttribute("href", "https://www.youtube.com/watch?v=v1AAAAAAAAA");
   });
 
-  it("añade un podcast eligiendo tipo, duración, categoría (solo las del catálogo con clave) e idioma, con el enlace de YouTube", async () => {
+  it("añade un podcast a su página eligiendo tipo, duración e idioma, con el enlace de YouTube", async () => {
     const fetchMock = stubFetch({ writeResponse: { ok: true, status: 201, body: {} } });
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     await rowOf("The brain-changing benefits of exercise");
 
-    fireEvent.mouseDown(screen.getByRole("combobox", { name: /^categoría/i }));
-    expect(screen.queryByRole("option", { name: "Creada a mano" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("option", { name: "Deporte" }));
+    expect(screen.queryByRole("combobox", { name: /^categoría/i })).not.toBeInTheDocument();
     choose(/^idioma/i, "Español");
     // La duración solo se pide en los podcasts.
     expect(screen.queryByLabelText(/duración/i)).not.toBeInTheDocument();
@@ -67,7 +61,7 @@ describe("AdminVideos (ADM-04)", () => {
 
   it("editar rellena el formulario con el vídeo y guarda con PATCH", async () => {
     const fetchMock = stubFetch();
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const row = await rowOf("The brain-changing benefits of exercise");
 
     fireEvent.click(within(row).getByRole("button", { name: /editar/i }));
@@ -84,10 +78,9 @@ describe("AdminVideos (ADM-04)", () => {
 
   it("si el vídeo ya está en esa página, lo dice", async () => {
     stubFetch({ writeResponse: { ok: false, status: 409, body: { code: "CONFLICT" } } });
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     await rowOf("The brain-changing benefits of exercise");
 
-    choose(/^categoría/i, "Deporte");
     choose(/^idioma/i, "Inglés");
     fireEvent.change(screen.getByLabelText(/enlace de youtube/i), { target: { value: "v1AAAAAAAAA" } });
     fireEvent.change(screen.getByLabelText(/título/i), { target: { value: "Otra vez" } });
@@ -98,7 +91,7 @@ describe("AdminVideos (ADM-04)", () => {
 
   it("borra un vídeo con su icono", async () => {
     const fetchMock = stubFetch();
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const row = await rowOf("The brain-changing benefits of exercise");
 
     fireEvent.click(within(row).getByRole("button", { name: /borrar/i }));
@@ -106,24 +99,19 @@ describe("AdminVideos (ADM-04)", () => {
     await waitFor(() => expect(fetchMock.mock.calls.some(([url, init]) => url === "/api/admin/videos?id=v1" && init?.method === "DELETE")).toBe(true));
   });
 
-  it("se filtra por categoría y se pagina (5 por página)", async () => {
-    const many = [...Array.from({ length: 6 }, (_, index) => video(`d${index}`, "deporte", `Deporte ${index}`)), video("a0", "aventura", "Aventura 0")];
+  it("se pagina (5 por página)", async () => {
+    const many = Array.from({ length: 6 }, (_, index) => video(`d${index}`, "deporte", `Deporte ${index}`));
     stubFetch({ videos: many });
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const table = await screen.findByRole("table");
 
     expect(within(table).getAllByRole("row")).toHaveLength(1 + 5);
-    // "Todas" se ve escrito en el filtro (con un valor vacío, el desplegable salía en blanco).
-    expect(screen.getByRole("combobox", { name: /filtrar por categoría/i })).toHaveTextContent("Todas");
-    choose(/filtrar por categoría/i, "Aventura");
-    expect(within(table).getAllByRole("row")).toHaveLength(1 + 1);
-    expect(within(table).getByText("Aventura 0")).toBeInTheDocument();
   });
 
   it("desde la última página, al pasar a 25 por página se ven todos (fallo encontrado por el autor)", async () => {
     const many = Array.from({ length: 7 }, (_, index) => video(`d${index}`, "deporte", `Deporte ${index}`));
     stubFetch({ videos: many });
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const table = await screen.findByRole("table");
 
     fireEvent.click(screen.getByRole("button", { name: /siguiente|next/i }));
@@ -144,11 +132,11 @@ describe("AdminVideos (ADM-04)", () => {
           current = current.filter((item) => !url.endsWith(`id=${item.id}`));
           return Promise.resolve({ ok: true, status: 200, json: async () => ({ deleted: true }) });
         }
-        const data: Record<string, unknown> = { "/api/admin/videos": current, "/api/categories/translations": LABELS };
+        const data: Record<string, unknown> = { "/api/admin/videos": current };
         return Promise.resolve({ ok: true, status: 200, json: async () => data[url] ?? [] });
       }),
     );
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const table = await screen.findByRole("table");
     fireEvent.click(screen.getByRole("button", { name: /siguiente|next/i }));
     const lastRow = await rowOf("Deporte 5");
@@ -161,7 +149,7 @@ describe("AdminVideos (ADM-04)", () => {
   it("al cambiar el número por página, vuelve a la primera (con 30 y 25 por página, se ven los 25 primeros, no los del final)", async () => {
     const many = Array.from({ length: 30 }, (_, index) => video(`v${String(index).padStart(2, "0")}`, "deporte", `Deporte ${String(index).padStart(2, "0")}`));
     stubFetch({ videos: many });
-    render(withClient(<AdminVideos />));
+    render(withClient(<AdminVideos categoryKey="deporte" />));
     const table = await screen.findByRole("table");
     for (let step = 0; step < 5; step++) fireEvent.click(screen.getByRole("button", { name: /siguiente|next/i }));
     expect(within(table).getByText("Deporte 29")).toBeInTheDocument();

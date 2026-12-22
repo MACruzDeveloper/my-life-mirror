@@ -28,6 +28,8 @@ describe("AdminLandings (ADM-05)", () => {
 
     const block = await screen.findByRole("region", { name: /vídeo o imagen/i });
     expect(block.querySelector("video")).toBeInTheDocument();
+    // Los vídeos y podcasts de la página, aquí mismo (antes, en su propia pestaña).
+    expect(screen.getByRole("region", { name: "Vídeos y podcasts" })).toBeInTheDocument();
     const file = new File(["x"], "a.webp", { type: "image/webp" });
     fireEvent.change(within(block).getByLabelText(/subir vídeo o imagen/i, { selector: "input" }), { target: { files: [file] } });
 

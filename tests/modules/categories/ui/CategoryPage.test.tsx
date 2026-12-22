@@ -546,11 +546,12 @@ describe("CategoryPage: una categoría creada desde administración (ADM-06)", (
       "/api/categories": [{ id: "c-new", catalogId: "k-new", name: "Creatividad", status: "active" }],
       "/api/categories/landing?category=k-new": { categoryKey: "k-new", page: { hero: { desktop: "https://files.test/grande.webp", mobile: "https://files.test/movil.webp" }, icon: "palette" }, phrases: {} },
       "/api/assessments": [{ categoryId: "c-new", categoryName: "Creatividad", catalogId: "k-new", score: 6, recordedAt: "2026-12-01T10:00:00Z" }],
+      "/api/categories/videos?category=k-new&locale=es": [{ id: "v0", kind: "video", categoryKey: "k-new", locale: "es", youtubeId: "AAAAAAAAAAA", title: "Pintar sin miedo" }],
     };
     vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve({ ok: true, json: async () => data[url] ?? [] })));
   }
 
-  it("enseña su imagen de cabecera, su nota y los bloques comunes, sin los que necesitan contenido curado", async () => {
+  it("enseña su imagen de cabecera, su nota, los bloques comunes y sus vídeos, sin los que necesitan contenido curado", async () => {
     stubCreated({ icon: "palette" });
     const { container } = renderPage("k-new");
 
@@ -560,6 +561,7 @@ describe("CategoryPage: una categoría creada desde administración (ADM-06)", (
     expect(await within(screen.getByRole("region", { name: /tu nota ahora/i })).findByText("6")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /de la comunidad/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /conectado con/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: /para inspirarte/i })).toHaveTextContent("Pintar sin miedo");
   });
 
   it("sin página publicada, lo dice y lleva a todas las categorías", async () => {

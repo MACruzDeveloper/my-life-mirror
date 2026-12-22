@@ -14,11 +14,11 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   await new AccountPages(page).login(await createAdmin());
   await page.waitForURL(/\/(inicio|perfil)/);
 
-  // La lista se pagina: se filtra por la categoría y se ven todas sus filas, como haría una persona.
+  // Cada página tiene sus vídeos (desde el 22 dic., en la pestaña Páginas). La lista se pagina: se ven todas sus filas.
   async function openSportVideos() {
     await page.goto("/admin");
-    await page.getByRole("tab", { name: "Vídeos" }).click();
-    await page.getByRole("combobox", { name: "Filtrar por categoría" }).click();
+    await page.getByRole("tab", { name: "Páginas" }).click();
+    await page.getByRole("combobox", { name: "Página" }).click();
     await page.getByRole("option", { name: "Deporte" }).click();
     await page.getByRole("combobox", { name: /Por página/ }).click();
     await page.getByRole("option", { name: "25" }).click();
@@ -26,8 +26,6 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
 
   await openSportVideos();
   const form = page.getByRole("form", { name: "Añadir un vídeo" });
-  await form.getByRole("combobox", { name: /Categoría/ }).click();
-  await page.getByRole("option", { name: "Deporte" }).click();
   await form.getByRole("combobox", { name: /Idioma/ }).click();
   await page.getByRole("option", { name: "Español" }).click();
   await form.getByLabel(/Enlace de YouTube/).fill(`https://www.youtube.com/watch?v=${youtubeId}`);
