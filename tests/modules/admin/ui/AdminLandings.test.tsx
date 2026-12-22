@@ -61,8 +61,9 @@ describe("AdminLandings (ADM-05)", () => {
     render(withClient(<AdminLandings initialCategoryKey="k-new" />));
 
     const header = await screen.findByRole("region", { name: /cabecera e icono/i });
-    // Sin página, no hay dónde poner un vídeo o una canción.
+    // Sin página, no hay dónde poner el bloque a todo lo ancho; los vídeos y podcasts sí se preparan ya (se ven al publicarla).
     expect(screen.queryByRole("region", { name: /vídeo o imagen/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Vídeos y podcasts" })).toBeInTheDocument();
     fireEvent.click(within(header).getByRole("button", { name: /copiar el prompt/i }));
     await vi.waitFor(() => expect(open).toHaveBeenCalledWith("https://chatgpt.com/", "_blank", "noopener"));
     expect(writeText.mock.calls[0][0]).toContain("«Creatividad»");

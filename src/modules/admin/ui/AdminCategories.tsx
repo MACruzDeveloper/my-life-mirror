@@ -193,7 +193,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
                 ))}
                 <TableCell>{t("admin.descripcion")}</TableCell>
                 <TableCell>{t("admin.estado")}</TableCell>
-                <TableCell align="right">{t("admin.acciones")}</TableCell>
+                <TableCell align="center">{t("admin.acciones")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -214,7 +214,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
                       </Typography>
                     )}
                   </TableCell>
-                  <TableCell align="right">
+                  <TableCell align="center">
                     <CategoryActions
                       name={textIn(category, interfaceLocale)?.name ?? ""}
                       hasPage={categoriesWithPage.has(category.id)}
@@ -373,9 +373,9 @@ function CategoryActions({ name, hasPage, onPage, onRetire, onRestore, onDelete 
     { key: "delete", onClick: onDelete, title: t("admin.eliminar"), label: t("admin.eliminarCategoria", { nombre: name }), color: "error" as const, Icon: DeleteOutlineIcon },
   ];
   return (
-    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5 }}>
+    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
       {actions.map(({ key, onClick, title, label, color, Icon }) => (
-        <Box key={key} sx={{ width: 34, flexShrink: 0 }}>
+        <Box key={key} sx={{ width: 30, flexShrink: 0 }}>
           {onClick && (
             <Tooltip title={title}>
               <IconButton size="small" color={color} onClick={onClick} aria-label={label}>

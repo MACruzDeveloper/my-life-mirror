@@ -624,7 +624,7 @@
           "star": "Star"
         },
         "prompt": "Generate a landscape image (16:9, at the highest resolution you can) for the header of a web page about “{{nombre}}”: {{descripcion}}\n\nComposition: five everyday scenes related to the topic, side by side in slanted vertical strips (diagonal), separated only by a thin line. Cinematic photography style, natural light, midnight-blue tones with a few warm accents. A white title will sit on top: keep the centre and the left side calm, and nothing important close to the edges, because it will be cropped.\n\nPeople: adults of different ages, skin tones and body types, in plain everyday clothes. Nobody famous or recognisable, and no characters from existing works.\n\nNo text, letters or numbers anywhere. No logos or brands, including on clothes, screens, packaging or vehicles. Natural hands and faces, with well-formed fingers.",
-        "queLleva": "The page comes with the score, the experiences, the trend, what helps and the community (except in sensitive ones). Once published, you can add a video or image with its phrase, a song, and videos and podcasts. A custom block, like those in Relationship or Health, has to be coded."
+        "queLleva": "The page comes with the score, the experiences, the trend, what helps and the community (except in sensitive ones). You can add videos and podcasts right away, below; once published, you can also add a video or image with its phrase, and a song. A custom block, like those in Relationship or Health, has to be coded."
       }
     },
     "videos": {

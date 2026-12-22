@@ -18,7 +18,7 @@ test("administración añade un vídeo en español a Deporte, se ve en su págin
   async function openSportVideos() {
     await page.goto("/admin");
     await page.getByRole("tab", { name: "Páginas" }).click();
-    await page.getByRole("combobox", { name: "Página" }).click();
+    await page.getByRole("combobox", { name: "Página", exact: true }).click();
     await page.getByRole("option", { name: "Deporte" }).click();
     await page.getByRole("combobox", { name: /Por página/ }).click();
     await page.getByRole("option", { name: "25" }).click();

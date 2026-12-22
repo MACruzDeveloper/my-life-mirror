@@ -196,10 +196,10 @@ export function AdminLandings({ initialCategoryKey = "vidaSocial" }: { initialCa
               onReset={content?.songUrl ? () => void save({ songPath: null }) : undefined}
             />
           </Box>
-
-          <AdminVideos categoryKey={categoryKey} />
         </>
       )}
+      {/* Los vídeos y podcasts, también antes de publicar la página: se ven en ella en cuanto existe. */}
+      <AdminVideos categoryKey={categoryKey} />
     </Box>
   );
 }
