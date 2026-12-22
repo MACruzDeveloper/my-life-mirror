@@ -624,7 +624,8 @@
           "idea": "Light bulb",
           "star": "Star"
         },
-        "prompt": "Generate a landscape image (16:9, at the highest resolution you can) for the header of a web page about “{{nombre}}”: {{descripcion}}\n\nComposition: five everyday scenes related to the topic, side by side in slanted vertical strips (diagonal), separated only by a thin line. Cinematic photography style, natural light, midnight-blue tones with a few warm accents. A white title will sit on top: keep the centre and the left side calm, and nothing important close to the edges, because it will be cropped.\n\nPeople: adults of different ages, skin tones and body types, in plain everyday clothes. Nobody famous or recognisable, and no characters from existing works.\n\nNo text, letters or numbers anywhere. No logos or brands, including on clothes, screens, packaging or vehicles. Natural hands and faces, with well-formed fingers."
+        "prompt": "Generate a landscape image (16:9, at the highest resolution you can) for the header of a web page about “{{nombre}}”: {{descripcion}}\n\nComposition: five everyday scenes related to the topic, side by side in slanted vertical strips (diagonal), separated only by a thin line. Cinematic photography style, natural light, midnight-blue tones with a few warm accents. A white title will sit on top: keep the centre and the left side calm, and nothing important close to the edges, because it will be cropped.\n\nPeople: adults of different ages, skin tones and body types, in plain everyday clothes. Nobody famous or recognisable, and no characters from existing works.\n\nNo text, letters or numbers anywhere. No logos or brands, including on clothes, screens, packaging or vehicles. Natural hands and faces, with well-formed fingers.",
+        "queLleva": "The page comes with the score, the experiences, the trend, what helps and the community (except in sensitive ones). Once published, you can add a video or image with its phrase, and a song. A custom block, like those in Relationship or Health, has to be coded."
       }
     },
     "videos": {
@@ -659,18 +660,19 @@
       },
       "duracion": "Length (min)"
     },
-    "anadirPagina": "It will appear in Categories as “Coming soon” until you publish its page.",
+    "anadirPagina": "Once added, you can create its page, with a header image, icon, video and song. Until then, it appears in Categories as “Coming soon”.",
     "retirarCategoria": "Retire “{{nombre}}”",
-    "crearPagina": "Create its page",
+    "crearPagina": "Create page",
     "anadida": "“{{nombre}}” is now in the catalogue.",
-    "paginaDe": "Page of “{{nombre}}”",
+    "paginaDe": "{{accion}} for “{{nombre}}”",
     "enUso_one": "Used by {{count}} person",
     "enUso_other": "Used by {{count}} people",
     "eliminarCategoria": "Delete “{{nombre}}”",
     "eliminarTitulo": "Delete “{{nombre}}” forever?",
     "eliminarTexto": "Nobody else uses it. The category, its page and its images are deleted and, if you have tried it yourself, so are your scores and experiences in it. This cannot be undone.",
     "eliminarConfirmar": "Delete forever",
-    "eliminarEnUso": "Not deleted: someone has started using it. You can retire it."
+    "eliminarEnUso": "Not deleted: someone has started using it. You can retire it.",
+    "editarPagina": "Edit page"
   },
   "datos": {
     "titulo": "Privacy & data",

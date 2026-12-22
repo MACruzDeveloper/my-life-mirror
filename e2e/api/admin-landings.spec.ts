@@ -44,7 +44,7 @@ test("administración crea una categoría y publica su página; otra persona ent
   await page.getByLabel("Nombre (inglés)").fill(`Creativity ${Date.now()}`);
   await page.getByLabel("Descripción (inglés)").fill("Art and hobbies.");
   await page.getByRole("button", { name: "Añadir categoría" }).click();
-  await page.getByRole("button", { name: "Crear su página" }).click();
+  await page.getByRole("button", { name: "Crear página", exact: true }).click();
 
   const header = page.getByRole("region", { name: "Cabecera e icono" });
   await expect(header.getByText(`«${name}»`)).toBeVisible();

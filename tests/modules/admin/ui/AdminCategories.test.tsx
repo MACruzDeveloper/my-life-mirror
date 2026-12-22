@@ -91,19 +91,20 @@ describe("AdminCategories (ADM-02)", () => {
 
     fillForm({ esName: "Creatividad", esDescription: "Arte.", enName: "Creativity", enDescription: "Art." });
     fireEvent.click(screen.getByRole("button", { name: /añadir categoría/i }));
-    fireEvent.click(await screen.findByRole("button", { name: /crear su página/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /^crear página$/i }));
 
     expect(onCreatePage).toHaveBeenCalledWith("k-new");
   });
 
   it("cada categoría creada y vigente lleva siempre a su página, también tras recargar; las estándar y las retiradas, no (ADM-06)", async () => {
-    stubFetch(undefined, [...CATALOG, { id: "k4", translations: { es: text("Creatividad") }, isSensitiveData: false }]);
+    stubFetch((url) => (url === "/api/categories/translations" ? { ok: true, status: 200, json: async () => [{ catalogId: "k6", page: { icon: "star" }, translations: {} }] } : undefined), [...CATALOG, { id: "k4", translations: { es: text("Creatividad") }, isSensitiveData: false }, { id: "k6", translations: { es: text("Cocina") }, isSensitiveData: false }]);
     const onCreatePage = vi.fn();
     render(withClient(<AdminCategories onCreatePage={onCreatePage} />));
     await screen.findByText("Creatividad");
 
-    expect(screen.getAllByRole("button", { name: /^página de/i })).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "Página de «Creatividad»" }));
+    expect(await screen.findByRole("button", { name: "Editar página de «Cocina»" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /página de/i })).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Crear página de «Creatividad»" }));
     expect(onCreatePage).toHaveBeenCalledWith("k4");
   });
 

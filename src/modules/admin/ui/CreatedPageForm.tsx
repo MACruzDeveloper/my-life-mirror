@@ -82,6 +82,9 @@ export function CreatedPageForm({ name, description, page, accept, busy, onPubli
         <Typography variant="body2" color="text.secondary">
           {t(page ? "admin.paginas.nueva.publicada" : "admin.paginas.nueva.sinPagina")}
         </Typography>
+        <Alert severity="info" sx={{ mt: 1.5 }}>
+          {t("admin.paginas.nueva.queLleva")}
+        </Alert>
       </Box>
 
       <Box>

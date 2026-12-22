@@ -28,7 +28,7 @@ import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX, ADMIN_TABLE_HEAD_SX } from "./adm
 import { useTranslation } from "react-i18next";
 import { getJson, HttpError } from "@shared/ui/api/getJson";
 import { DEFAULT_LOCALE, isSupportedLocale, SUPPORTED_LOCALES, type Locale } from "@shared/domain/locales";
-import { CATEGORIES_KEY } from "@modules/categories/ui/queries";
+import { CATEGORIES_KEY, useCategoryLabelsQuery } from "@modules/categories/ui/queries";
 import { ASSESSMENTS_KEY } from "@modules/assessments/ui/queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 
@@ -78,6 +78,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const catalog = useQuery({ queryKey: ADMIN_CATALOG_KEY, queryFn: ({ signal }) => getJson<CatalogDto[]>("/api/admin/categories", signal) });
+  const labels = useCategoryLabelsQuery();
   const [form, setForm] = useState<NewCategoryForm>(emptyForm);
   const [added, setAdded] = useState<{ id: string; name: string } | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -86,6 +87,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
 
   const [categoryToDelete, setCategoryToDelete] = useState<CatalogDto | null>(null);
 
+  const categoriesWithPage = new Set((Array.isArray(labels.data) ? labels.data : []).filter((label) => label.page).map((label) => label.catalogId));
   const interfaceLocale: Locale = isSupportedLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE;
   const languageName = (locale: Locale) => t(`idiomas.${locale}`);
   const isFormComplete = SUPPORTED_LOCALES.every((locale) => form.translations[locale].name.trim() && form.translations[locale].description.trim());
@@ -190,7 +192,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
               ))}
               <TableCell>{t("admin.descripcion")}</TableCell>
               <TableCell>{t("admin.estado")}</TableCell>
-              <TableCell align="center">{t("admin.acciones")}</TableCell>
+              <TableCell align="right">{t("admin.acciones")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -211,27 +213,15 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
                     </Typography>
                   )}
                 </TableCell>
-                <TableCell align="center">
-                  {/* ADM-06: solo las creadas aquí; las estándar traen su página en la app. */}
-                  {!category.key && !category.retiredAt && (
-                    <Tooltip title={t("admin.paginaDe", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
-                      <IconButton size="small" color="secondary" onClick={() => onCreatePage(category.id)} aria-label={t("admin.paginaDe", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
-                        <WebOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  )}
-                  {!category.retiredAt && (
-                    <IconButton size="small" color="warning" onClick={() => setCategoryToRetire(category)} aria-label={t("admin.retirarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
-                      <ArchiveOutlinedIcon fontSize="small" />
-                    </IconButton>
-                  )}
-                  {!category.key && category.users === 0 && (
-                    <Tooltip title={t("admin.eliminarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
-                      <IconButton size="small" color="error" onClick={() => setCategoryToDelete(category)} aria-label={t("admin.eliminarCategoria", { nombre: textIn(category, interfaceLocale)?.name ?? "" })}>
-                        <DeleteOutlineIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  )}
+                <TableCell align="right">
+                  <CategoryActions
+                    name={textIn(category, interfaceLocale)?.name ?? ""}
+                    hasPage={categoriesWithPage.has(category.id)}
+                    // ADM-06: solo las creadas aquí; las estándar traen su página en la app.
+                    onPage={!category.key && !category.retiredAt ? () => onCreatePage(category.id) : undefined}
+                    onRetire={category.retiredAt ? undefined : () => setCategoryToRetire(category)}
+                    onDelete={!category.key && category.users === 0 ? () => setCategoryToDelete(category) : undefined}
+                  />
                 </TableCell>
               </TableRow>
             ))}
@@ -282,7 +272,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
             severity="success"
             role="status"
             action={
-              <Button color="inherit" size="small" onClick={() => onCreatePage(added.id)}>
+              <Button variant="contained" color="secondary" size="small" startIcon={<WebOutlinedIcon />} onClick={() => onCreatePage(added.id)}>
                 {t("admin.crearPagina")}
               </Button>
             }
@@ -322,6 +312,41 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
           </Button>
         </DialogActions>
       </Dialog>
+    </Box>
+  );
+}
+
+interface CategoryActionsProps {
+  name: string;
+  hasPage: boolean;
+  /** Sin una acción, no se ofrece; su hueco se queda, para que los iconos estén en columna en todas las filas. */
+  onPage?: () => void;
+  onRetire?: () => void;
+  onDelete?: () => void;
+}
+
+function CategoryActions({ name, hasPage, onPage, onRetire, onDelete }: CategoryActionsProps) {
+  const { t } = useTranslation();
+  const pageTitle = t(hasPage ? "admin.editarPagina" : "admin.crearPagina");
+  // El title, corto; el nombre accesible lleva además la categoría.
+  const actions = [
+    { key: "page", onClick: onPage, title: pageTitle, label: t("admin.paginaDe", { accion: pageTitle, nombre: name }), color: "secondary" as const, Icon: WebOutlinedIcon },
+    { key: "retire", onClick: onRetire, title: t("admin.retirar"), label: t("admin.retirarCategoria", { nombre: name }), color: "warning" as const, Icon: ArchiveOutlinedIcon },
+    { key: "delete", onClick: onDelete, title: t("admin.eliminar"), label: t("admin.eliminarCategoria", { nombre: name }), color: "error" as const, Icon: DeleteOutlineIcon },
+  ];
+  return (
+    <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5 }}>
+      {actions.map(({ key, onClick, title, label, color, Icon }) => (
+        <Box key={key} sx={{ width: 34, flexShrink: 0 }}>
+          {onClick && (
+            <Tooltip title={title}>
+              <IconButton size="small" color={color} onClick={onClick} aria-label={label}>
+                <Icon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Box>
+      ))}
     </Box>
   );
 }

@@ -624,7 +624,8 @@
           "idea": "Bombilla",
           "star": "Estrella"
         },
-        "prompt": "Genera una imagen apaisada (16:9, en la mayor resolución que puedas) para la cabecera de una página web sobre «{{nombre}}»: {{descripcion}}\n\nComposición: cinco escenas cotidianas relacionadas con el tema, una al lado de otra en franjas verticales inclinadas (en diagonal), separadas solo por una línea fina. Estilo de fotografía de cine, luz natural, tonos azul noche con algún acento cálido. Encima irá un título en blanco: deja tranquilas la zona central y la izquierda, y nada importante pegado a los bordes, porque se recorta.\n\nPersonas: adultas, de edades, tonos de piel y complexiones distintas, con ropa corriente y lisa. Nadie famoso ni reconocible, ni personajes de obras existentes.\n\nSin texto, letras ni números en ningún sitio. Sin logotipos ni marcas, tampoco en la ropa, las pantallas, los envases o los vehículos. Manos y caras naturales, con los dedos bien formados."
+        "prompt": "Genera una imagen apaisada (16:9, en la mayor resolución que puedas) para la cabecera de una página web sobre «{{nombre}}»: {{descripcion}}\n\nComposición: cinco escenas cotidianas relacionadas con el tema, una al lado de otra en franjas verticales inclinadas (en diagonal), separadas solo por una línea fina. Estilo de fotografía de cine, luz natural, tonos azul noche con algún acento cálido. Encima irá un título en blanco: deja tranquilas la zona central y la izquierda, y nada importante pegado a los bordes, porque se recorta.\n\nPersonas: adultas, de edades, tonos de piel y complexiones distintas, con ropa corriente y lisa. Nadie famoso ni reconocible, ni personajes de obras existentes.\n\nSin texto, letras ni números en ningún sitio. Sin logotipos ni marcas, tampoco en la ropa, las pantallas, los envases o los vehículos. Manos y caras naturales, con los dedos bien formados.",
+        "queLleva": "La página trae sola la nota, las experiencias, la evolución, qué ayuda y la comunidad (salvo en las sensibles). Al publicarla podrás añadir un vídeo o imagen con su frase y una canción. Un bloque a medida, como los de Pareja o Salud, hay que programarlo."
       }
     },
     "videos": {
@@ -659,18 +660,19 @@
       },
       "duracion": "Duración (min)"
     },
-    "anadirPagina": "Aparecerá en Categorías como «Próximamente» hasta que publiques su página.",
+    "anadirPagina": "Al añadirla podrás crear su página, con imagen de cabecera, icono, vídeo y canción. Hasta entonces, sale en Categorías como «Próximamente».",
     "retirarCategoria": "Retirar «{{nombre}}»",
-    "crearPagina": "Crear su página",
+    "crearPagina": "Crear página",
     "anadida": "«{{nombre}}» ya está en el catálogo.",
-    "paginaDe": "Página de «{{nombre}}»",
+    "paginaDe": "{{accion}} de «{{nombre}}»",
     "enUso_one": "La usa {{count}} persona",
     "enUso_other": "La usan {{count}} personas",
     "eliminarCategoria": "Eliminar «{{nombre}}»",
     "eliminarTitulo": "¿Eliminar «{{nombre}}» para siempre?",
     "eliminarTexto": "Nadie más la usa. Se borran la categoría, su página y sus imágenes y, si la has probado tú, también tus notas y experiencias en ella. No se puede deshacer.",
     "eliminarConfirmar": "Eliminar para siempre",
-    "eliminarEnUso": "No se ha eliminado: alguien ha empezado a usarla. Puedes retirarla."
+    "eliminarEnUso": "No se ha eliminado: alguien ha empezado a usarla. Puedes retirarla.",
+    "editarPagina": "Editar página"
   },
   "datos": {
     "titulo": "Privacidad y datos",
