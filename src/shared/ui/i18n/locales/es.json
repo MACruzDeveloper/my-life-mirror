@@ -12,7 +12,8 @@
     "seleccionaIdioma": "Selecciona idioma",
     "paginas": "Páginas",
     "miCuenta": "Mi cuenta",
-    "cerrar": "Cerrar"
+    "cerrar": "Cerrar",
+    "sobreMyLifeMirror": "Sobre MyLifeMirror"
   },
   "breadcrumbs": {
     "entrevista": "Entrevista",
@@ -52,7 +53,8 @@
       ],
       "posicion": "Posición del audio",
       "cerrar": "Cerrar el reproductor"
-    }
+    },
+    "irAInicio": "Ir a mi inicio"
   },
   "registro": {
     "titulo": "Crear cuenta",
@@ -1096,7 +1098,8 @@
     "avisoMarcasTitulo": "Disclaimer",
     "avisoMarcas": "La imagen de cabecera está generada con IA y se usa solo con fines ilustrativos en un proyecto académico, sin ánimo de lucro. Los colores o diseños que puedan recordar a marcas reales no implican ninguna relación con ellas ni su respaldo.",
     "guardado": "Guardado.",
-    "paraTi": "Para ti"
+    "paraTi": "Para ti",
+    "volverACategorias": "Categorías"
   },
   "hitos": {
     "titulo": {

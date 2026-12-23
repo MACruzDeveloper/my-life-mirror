@@ -10,6 +10,7 @@ import MenuItem from "@mui/material/MenuItem";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LogoutIcon from "@mui/icons-material/Logout";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import Toolbar from "@mui/material/Toolbar";
@@ -108,6 +109,13 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
           </MenuItem>,
         ]
       : []),
+    // La portada (RF-39), también con sesión: la marca hace que ofrezca volver a Inicio en vez de registrarse.
+    <MenuItem key="about" component={RouterLink} to="/" state={{ fromApp: true }} onClick={closeMenu}>
+      <ListItemIcon>
+        <InfoOutlinedIcon fontSize="small" />
+      </ListItemIcon>
+      {t("comun.sobreMyLifeMirror")}
+    </MenuItem>,
     <Divider key="divider" />,
     <MenuItem
       key="logout"
@@ -145,7 +153,8 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
         }}
       >
         <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease" }}>
-          <Typography variant="h6" component="span" sx={{ alignSelf: "center", fontWeight: 700, fontSize: isCompact ? "1.05rem" : "1.25rem", transition: "font-size 200ms ease" }}>
+          {/* El logo lleva a la portada; con la marca, la portada ofrece volver a Inicio en vez de registrarse. */}
+          <Typography variant="h6" component={RouterLink} to="/" state={{ fromApp: true }} sx={{ alignSelf: "center", fontWeight: 700, fontSize: isCompact ? "1.05rem" : "1.25rem", transition: "font-size 200ms ease", color: "inherit", textDecoration: "none" }}>
             MyLifeMirror
           </Typography>
           {isMobile ? (
