@@ -16,6 +16,9 @@ const TEMPLATES_BY_CATEGORY_KEY: Readonly<Record<string, string[]>> = ideas.redu
 
 export const GENERAL_TEMPLATE_KEYS: string[] = ideas.filter((idea) => idea.category === null).map((idea) => idea.key);
 
+/** DEV-01: las categorías estándar que tienen ideas propias. */
+export const CATEGORIES_WITH_TEMPLATES: string[] = Object.keys(TEMPLATES_BY_CATEGORY_KEY);
+
 /** Por la clave estable de la categoría estándar (`CatalogCategory.key`), no por su nombre. */
 export function templateKeysFor(categoryKey: string | undefined): string[] {
   return (categoryKey && TEMPLATES_BY_CATEGORY_KEY[categoryKey]) || GENERAL_TEMPLATE_KEYS;

@@ -189,11 +189,11 @@ Presupuesto de tokens: **0**. Criterio de aceptación: decisión escrita en ADR-
 **Archivos nuevos**:
 
 - `src/modules/recommendations/application/CatalogQueries.ts`: consultas de solo lectura reutilizables por el agente y por el MCP: `listCategories()`, `listIdeas({ category, locale })` (con `JsonIdeaTexts.candidatesFor` y `GENERAL_TEMPLATE_KEYS` para `category: "general"`) y `checkText({ text })`. Exporta sus esquemas Zod de entrada (`ListIdeasInput`, `CheckTextInput`), con `.max()` en todo texto.
-- `src/shared/infrastructure/ai/agentLoop.ts`: bucle genérico (detalle abajo).
+- `src/devtools/agentLoop.ts`: bucle genérico (detalle abajo). En `src/devtools/` y no en `shared/`, que no debe depender de un módulo; una regla de ESLint impide importarlo desde el producto.
 - `src/devtools/catalogAudit/catalogAuditAgent.ts`: prompt de sistema, herramientas, esquema del informe y validación posterior.
 - `src/devtools/catalogAudit/FakeCatalogAuditClient.ts`: cliente simulado con respuestas guionizadas (por defecto, 0 tokens).
 - `scripts/catalog-audit.mjs`: entrada CLI. Carga el TypeScript con el módulo de Vite, igual que `scripts/demo-reset.mjs` (`createServer` + `createServerModuleRunner`); no hace falta `tsx`.
-- Tests: `tests/modules/recommendations/application/CatalogQueries.test.ts`, `tests/shared/infrastructure/ai/agentLoop.test.ts`, `tests/devtools/catalogAudit/catalogAuditAgent.test.ts`.
+- Tests: `tests/modules/recommendations/application/CatalogQueries.test.ts`, `tests/devtools/agentLoop.test.ts`, `tests/devtools/catalogAudit/catalogAuditAgent.test.ts`.
 
 **Archivos modificados**: `src/modules/recommendations/domain/ideaSafety.ts` (exportar `checkCuratedText(text)`, que reutiliza la longitud y los patrones bloqueados sin necesitar un `IdeaRequest`; es CORE, así que su test cubre el 100 %), `src/modules/recommendations/infrastructure/anthropic/prompts.ts` (exportar `CONTENT_RULES` para no copiarlo), `package.json` (script `"agent:catalog": "node scripts/catalog-audit.mjs"`), `CHANGELOG.md`.
 
@@ -216,7 +216,7 @@ export async function runAgentLoop<T>(options: {
 }): Promise<{ status: AgentStatus; result?: T; steps: AgentStep[]; costUsd: number }>;
 ```
 
-Pasos de cada iteración: (1) `messages.create` con `tools` (cada una con `strict: true` e `input_schema` de `z.toJSONSchema`), `output_config: { effort: "low", format: zodOutputFormat(output) }` (el esquema de salida solo se aplica a la respuesta final, no a las llamadas a herramientas) y caché automática (`cache_control: { type: "ephemeral" }` en el nivel superior; **Por confirmar** el tipado en el SDK 0.133; si no, `cache_control` en el último bloque de `system`). (2) Sumar el coste con `estimateCostUsd` (fase 0) y llamar a `onStep` con iteración, `stop_reason`, herramientas llamadas, tokens (también los de caché) y coste acumulado. (3) Si `stop_reason === "tool_use"`: añadir `response.content` como mensaje `assistant`; ejecutar cada bloque `tool_use` validando su `input` con Zod; responder en un solo mensaje `user` con un `tool_result` por bloque (primero los resultados; `is_error: true` y un mensaje útil si falla). (4) Si `end_turn`: leer el bloque de texto, `JSON.parse` y `output.safeParse`; si no encaja, `invalid_output`. (5) Antes de la siguiente llamada, si `costeAcumulado + costeDeLaÚltima > maxCostUsd`, parar con `budget`. Al llegar a `maxIterations`, parar con `max_iterations`. `refusal` y `max_tokens` paran sin reintentar.
+Pasos de cada iteración: (1) `messages.create` con `tools` (cada una con `input_schema` de `z.toJSONSchema`; **sin** `strict`, porque el modo estricto no admite las longitudes máximas, y el esquema que prepara `zodOutputFormat` convierte también los `enum` en texto: la entrada se valida con zod en el bucle), `output_config: { effort: "low", format: zodOutputFormat(output) }` (el esquema de salida solo se aplica a la respuesta final, no a las llamadas a herramientas) y caché automática (`cache_control: { type: "ephemeral" }` en el nivel superior; confirmado: el SDK 0.133 lo tipa en el nivel superior). (2) Sumar el coste con `estimateCostUsd` (fase 0) y llamar a `onStep` con iteración, `stop_reason`, herramientas llamadas, tokens (también los de caché) y coste acumulado. (3) Si `stop_reason === "tool_use"`: añadir `response.content` como mensaje `assistant`; ejecutar cada bloque `tool_use` validando su `input` con Zod; responder en un solo mensaje `user` con un `tool_result` por bloque (primero los resultados; `is_error: true` y un mensaje útil si falla). (4) Si `end_turn`: leer el bloque de texto, `JSON.parse` y `output.safeParse`; si no encaja, `invalid_output`. (5) Antes de la siguiente llamada, si `costeAcumulado + costeDeLaÚltima > maxCostUsd`, parar con `budget`. Al llegar a `maxIterations`, parar con `max_iterations`. `refusal` y `max_tokens` paran sin reintentar.
 
 **El agente** (`catalogAuditAgent.ts`):
 
@@ -246,13 +246,13 @@ Pasos de cada iteración: (1) `messages.create` con `tools` (cada una con `stric
 
 Pasos:
 
-- [ ] Test de `checkCuratedText` (CORE) y de `CatalogQueries` (claves, idiomas, `general`, entrada inválida).
-- [ ] Tests de `agentLoop` con un cliente simulado: termina en 2 iteraciones (herramienta y respuesta); para en `maxIterations` si el modelo sigue pidiendo herramientas; para en `budget`; una herramienta que lanza produce `is_error: true` y el bucle sigue; una entrada que no cumple el esquema produce `is_error`; `onStep` recibe un paso por iteración.
-- [ ] Test del agente: descarta hallazgos con claves no leídas; el informe cumple el esquema.
-- [ ] Implementar y pasar los tests.
-- [ ] Ejecución simulada: `npm run agent:catalog -- --category deporte`.
-- [ ] Una ejecución real (gasta): `npm run agent:catalog -- --category deporte --real`.
-- [ ] Anotar iteraciones, tokens (también de caché), coste y hallazgos reales.
+- [x] Test de `checkCuratedText` (CORE) y de `CatalogQueries` (claves, idiomas, `general`, entrada inválida).
+- [x] Tests de `agentLoop` con un cliente simulado: termina en 2 iteraciones (herramienta y respuesta); para en `maxIterations` si el modelo sigue pidiendo herramientas; para en `budget`; una herramienta que lanza produce `is_error: true` y el bucle sigue; una entrada que no cumple el esquema produce `is_error`; `onStep` recibe un paso por iteración.
+- [x] Test del agente: descarta hallazgos con claves no leídas; el informe cumple el esquema.
+- [x] Implementar y pasar los tests.
+- [x] Ejecución simulada: `npm run agent:catalog -- --category deporte`.
+- [x] Una ejecución real (gasta): `npm run agent:catalog -- --category deporte --real`.
+- [x] Anotar iteraciones, tokens (también de caché), coste y hallazgos reales. Deporte, 23 dic.: `done` en 2 iteraciones (las dos lecturas en paralelo y el informe), 5 ideas revisadas, 0 hallazgos, **0,00058 USD**. La caché funciona: la segunda llamada leyó 1.910 tokens de caché.
 - [ ] Opcional, con el resultado a la vista: una pasada real por todas las categorías (unas 12 ejecuciones, ~0,03 $).
 
 Comandos: `npm run test -- tests/shared/infrastructure/ai tests/devtools tests/modules/recommendations`, `npm run verify`.

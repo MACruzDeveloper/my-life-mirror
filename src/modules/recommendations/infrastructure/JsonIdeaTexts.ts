@@ -23,6 +23,10 @@ export class JsonIdeaTexts implements IdeaTexts {
   candidatesFor(categoryKey: string, locale: Locale): IdeaCandidate[] {
     const keys = templateKeysFor(categoryKey);
     if (!keys.every((key) => key.startsWith(`${categoryKey}.`))) return []; // solo ideas propias, no las generales
+    return this.templateTexts(keys, locale);
+  }
+
+  templateTexts(keys: readonly string[], locale: Locale): IdeaCandidate[] {
     return keys.flatMap((templateKey) => {
       const text = lookup(RESOURCES[locale], `recomendaciones.plantillas.${templateKey}`);
       return text ? [{ templateKey, text }] : [];

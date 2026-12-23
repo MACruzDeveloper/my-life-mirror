@@ -5,6 +5,13 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (IA: agente revisor del catálogo, local)
+
+- **`npm run agent:catalog -- --category <clave>`**: un agente lee las ideas curadas de una categoría en español e inglés con dos herramientas de solo lectura, comprueba lo que duda con el filtro determinista y devuelve un informe validado con zod: incumplimientos de las reglas de contenido y traducciones que cambian la acción. No cambia nada; descarta los hallazgos sobre ideas que no ha leído. Simulado por defecto; con `--real` usa la API (tope de 8 iteraciones y 0,05 USD) y avisa antes. Cada paso, con tokens y coste, en la consola y en `test-results/agent-runs/`. Historia DEV-01.
+- Bucle de agente propio (`src/devtools/agentLoop.ts`): herramientas descritas con zod, entradas validadas antes de ejecutarlas (un error vuelve al modelo como `is_error`) y caché de prompt en cada iteración.
+- `src/devtools/` es solo para el ordenador del autor: una regla de ESLint impide importarlo desde `api/`, `ui/` y las capas de los módulos.
+- `CatalogQueries` (recomendaciones): consultas de solo lectura sobre el catálogo, para el agente y el futuro servidor MCP local; `checkCuratedText` aplica el filtro a un texto suelto.
+
 ### Añadido (IA: coste en los logs y salida más estricta)
 
 - **Cada llamada real a Claude deja una línea en el log** («Uso de IA»): tokens de entrada, de salida y de caché, modelo, para qué era (`writer`, `reviewer`, `suggester`) y coste estimado en USD. Nunca el id de la persona. El precio vive en un solo sitio (`ANTHROPIC_PRICES`), que usa también `npm run eval:ai`.
