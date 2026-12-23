@@ -10,5 +10,5 @@ const SetDifficultiesSchema = z.object({
 /** Controlador HTTP — RF-42: sustituye las situaciones que le ponen difícil una categoría al usuario. */
 export default sessionHandler({
   route: "/api/categories/difficulties",
-  POST: action({ schema: SetDifficultiesSchema, execute: ({ context, user, body }) => context.setCategoryDifficulties({ userId: user.id, ...body }) }),
+  POST: action({ summary: "Guardar las situaciones que ponen difícil una categoría (RF-42)", schema: SetDifficultiesSchema, execute: ({ context, user, body }) => context.setCategoryDifficulties({ userId: user.id, ...body }) }),
 });

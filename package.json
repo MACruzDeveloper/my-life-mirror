@@ -17,6 +17,7 @@
     "audit": "npm audit --audit-level=high",
     "build": "tsc -b && vite build",
     "check:api": "node scripts/check-api-types.mjs",
+    "docs:api": "node scripts/generate-openapi.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "preview": "vite preview",

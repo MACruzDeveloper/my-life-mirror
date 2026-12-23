@@ -9,5 +9,5 @@ const DeactivateCategorySchema = z.object({
 /** Controlador HTTP — RF-07. Desactivar nunca requiere consentimiento. */
 export default sessionHandler({
   route: "/api/categories/deactivate",
-  POST: action({ schema: DeactivateCategorySchema, execute: ({ context, user, body }) => context.deactivateCategory({ userId: user.id, categoryId: body.categoryId }) }),
+  POST: action({ summary: "Desactivar una categoría", schema: DeactivateCategorySchema, execute: ({ context, user, body }) => context.deactivateCategory({ userId: user.id, categoryId: body.categoryId }) }),
 });

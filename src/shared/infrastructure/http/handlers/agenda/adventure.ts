@@ -11,7 +11,7 @@ const WishSchema = z.object({ activityKey: z.string().max(40) });
  */
 export default sessionHandler({
   route: "/api/agenda/adventure",
-  GET: action({ execute: ({ context, user }) => context.listAdventureWishes(user.id) }),
-  POST: action({ schema: WishSchema, status: 201, execute: ({ context, user, body }) => context.addAdventureWish({ userId: user.id, activityKey: body.activityKey }) }),
-  DELETE: action({ execute: ({ context, user, query }) => context.removeAdventureWish({ userId: user.id, activityKey: (query.get("activity") ?? "").slice(0, 40) }) }),
+  GET: action({ summary: "Las actividades marcadas como «Quiero probarlo»", execute: ({ context, user }) => context.listAdventureWishes(user.id) }),
+  POST: action({ summary: "Marcar una actividad del catálogo", schema: WishSchema, status: 201, execute: ({ context, user, body }) => context.addAdventureWish({ userId: user.id, activityKey: body.activityKey }) }),
+  DELETE: action({ summary: "Quitar la marca (`?activity=`)", execute: ({ context, user, query }) => context.removeAdventureWish({ userId: user.id, activityKey: (query.get("activity") ?? "").slice(0, 40) }) }),
 });

@@ -18,9 +18,10 @@ const AddDateSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/dates",
-  GET: action({ execute: ({ context, user }) => context.listImportantDates(user.id) }),
-  POST: action({ schema: AddDateSchema, status: 201, execute: ({ context, user, body }) => context.addImportantDate({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Las fechas importantes", execute: ({ context, user }) => context.listImportantDates(user.id) }),
+  POST: action({ summary: "Añadir una fecha importante", schema: AddDateSchema, status: 201, execute: ({ context, user, body }) => context.addImportantDate({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar una fecha importante (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteImportantDate({ userId: user.id, dateId: (query.get("id") ?? "").slice(0, 40) });
       return result.ok ? ok({ deleted: true }) : result;

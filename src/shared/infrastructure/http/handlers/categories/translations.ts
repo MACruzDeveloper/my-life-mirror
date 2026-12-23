@@ -9,5 +9,5 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
  */
 export default sessionHandler({
   route: "/api/categories/translations",
-  GET: action({ execute: async ({ context }) => ok(await context.listCatalogLabels()) }),
+  GET: action({ summary: "El nombre y la descripción de cada categoría del catálogo, en cada idioma", execute: async ({ context }) => ok(await context.listCatalogLabels()) }),
 });

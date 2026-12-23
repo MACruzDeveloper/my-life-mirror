@@ -20,6 +20,6 @@ const SetReactionSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/recommendations/reactions",
-  GET: action({ execute: ({ context, user }) => context.listIdeaReactions(user.id) }),
-  POST: action({ schema: SetReactionSchema, execute: ({ context, user, body }) => context.setIdeaReaction({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Lo decidido sobre cada idea (guardada, hecha, descartada)", execute: ({ context, user }) => context.listIdeaReactions(user.id) }),
+  POST: action({ summary: "Fijar o quitar la reacción a una idea y su fecha orientativa", schema: SetReactionSchema, execute: ({ context, user, body }) => context.setIdeaReaction({ userId: user.id, ...body }) }),
 });

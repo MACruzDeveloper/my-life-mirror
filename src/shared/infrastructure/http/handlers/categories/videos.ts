@@ -7,5 +7,5 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
  */
 export default sessionHandler({
   route: "/api/categories/videos",
-  GET: action({ execute: ({ context, query }) => context.listInspirationVideos({ categoryKey: query.get("category") ?? "", locale: query.get("locale") ?? "" }) }),
+  GET: action({ summary: "Los vídeos y podcasts de una página (`?category=&locale=`)", execute: ({ context, query }) => context.listInspirationVideos({ categoryKey: query.get("category") ?? "", locale: query.get("locale") ?? "" }) }),
 });

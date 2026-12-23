@@ -6,5 +6,5 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
  */
 export default sessionHandler({
   route: "/api/categories/landing",
-  GET: action({ execute: ({ context, query }) => context.getLandingContent(query.get("category") ?? "") }),
+  GET: action({ summary: "Lo que administración ha cambiado en la página de una categoría (`?category=`)", execute: ({ context, query }) => context.getLandingContent(query.get("category") ?? "") }),
 });

@@ -5,6 +5,7 @@ import type { AuthenticatedUser } from "#modules/accounts/domain/AuthProvider.js
 import { type AppContext, getAppContext } from "#shared/infrastructure/container.js";
 import { REFRESH_COOKIE, SESSION_COOKIE, readCookie, sessionCookies } from "#shared/infrastructure/cookies.js";
 import { logger } from "#shared/infrastructure/logger.js";
+import { documentHandler } from "./apiDescription.js";
 import type { HttpHandler, HttpRequest } from "./router.js";
 import { isBodyTooLarge, isCrossOrigin } from "./requestChecks.js";
 
@@ -54,19 +55,22 @@ export interface ActionInput<B> {
 export interface SessionAction {
   readonly schema?: z.ZodTypeAny;
   readonly status: number;
+  /** Una línea para la documentación de la API (OpenAPI). */
+  readonly summary?: string;
   readonly execute: (input: ActionInput<unknown>) => Promise<Outcome>;
 }
 
-export function action<S extends z.ZodTypeAny>(definition: { schema: S; status?: number; execute: (input: ActionInput<z.infer<S>>) => Promise<Outcome> }): SessionAction;
-export function action(definition: { status?: number; execute: (input: ActionInput<undefined>) => Promise<Outcome> }): SessionAction;
-export function action(definition: { schema?: z.ZodTypeAny; status?: number; execute: (input: ActionInput<never>) => Promise<Outcome> }): SessionAction {
-  return { schema: definition.schema, status: definition.status ?? 200, execute: definition.execute as SessionAction["execute"] };
+export function action<S extends z.ZodTypeAny>(definition: { schema: S; status?: number; summary?: string; execute: (input: ActionInput<z.infer<S>>) => Promise<Outcome> }): SessionAction;
+export function action(definition: { status?: number; summary?: string; execute: (input: ActionInput<undefined>) => Promise<Outcome> }): SessionAction;
+export function action(definition: { schema?: z.ZodTypeAny; status?: number; summary?: string; execute: (input: ActionInput<never>) => Promise<Outcome> }): SessionAction {
+  return { schema: definition.schema, status: definition.status ?? 200, summary: definition.summary, execute: definition.execute as SessionAction["execute"] };
 }
 
 const METHODS = ["GET", "POST", "PATCH", "DELETE"] as const;
 type Method = (typeof METHODS)[number];
 
-const STATUS_BY_CODE: Record<string, number> = {
+/** Exportada también para la documentación de la API. */
+export const STATUS_BY_CODE: Record<string, number> = {
   NOT_FOUND: 404,
   CONFLICT: 409,
   CONSENT_REQUIRED: 409,
@@ -107,7 +111,7 @@ export function sessionHandler(options: SessionHandlerOptions): HttpHandler {
     res.end(pretty ? JSON.stringify(body, null, 2) : JSON.stringify(body));
   }
 
-  return async (req, res) => {
+  const handler: HttpHandler = async (req, res) => {
     try {
       const method = METHODS.find((candidate) => candidate === req.method);
       const handlerAction = method ? options[method] : undefined;
@@ -145,4 +149,10 @@ export function sessionHandler(options: SessionHandlerOptions): HttpHandler {
       send(res, 500, { error: "Error interno del servidor" });
     }
   };
+  // El cuerpo no se lee en GET: no se documenta.
+  const operations = METHODS.flatMap((method) => {
+    const definition = options[method];
+    return definition ? [{ method, access: "session" as const, status: definition.status, summary: definition.summary, body: method === "GET" ? undefined : definition.schema }] : [];
+  });
+  return documentHandler(handler, { kind: "endpoint", route: options.route, operations });
 }

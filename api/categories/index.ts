@@ -6,5 +6,5 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
  */
 export default sessionHandler({
   route: "/api/categories",
-  GET: action({ execute: ({ context, user }) => context.listCategories(user.id) }),
+  GET: action({ summary: "Las categorías propias (la primera vez, siembra las estándar)", execute: ({ context, user }) => context.listCategories(user.id) }),
 });

@@ -10,6 +10,7 @@ import { reply } from "#shared/infrastructure/http/sessionHandler.js";
  */
 export default publicHandler({
   route: "/api/accounts/logout",
+  summary: "Cerrar sesión: borra las dos cookies",
   // No lee el cuerpo (la app no manda ninguno); la plantilla sigue cortando uno desmesurado.
   schema: z.unknown(),
   execute: async () => reply(200, { ok: true }, { "Set-Cookie": clearedSessionCookies() }),

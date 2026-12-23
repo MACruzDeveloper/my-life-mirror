@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { getAppContext } from "#shared/infrastructure/container.js";
 import { REFRESH_COOKIE, SESSION_COOKIE, readCookie, sessionCookies } from "#shared/infrastructure/cookies.js";
 import { logger } from "#shared/infrastructure/logger.js";
+import { documentHandler } from "#shared/infrastructure/http/apiDescription.js";
 
 /**
  * RF-39 (nota "spec viva"): la cookie de sesión es httpOnly a propósito
@@ -15,7 +16,7 @@ import { logger } from "#shared/infrastructure/logger.js";
  * aquí lo que pondría la plantilla: solo GET (405) y `no-store`. Al ser GET,
  * no hace falta comprobar el origen.
  */
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
+async function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== "GET") {
     res.writeHead(405, { "Content-Type": "application/json", "Cache-Control": "no-store", Allow: "GET" });
     res.end(JSON.stringify({ error: "Método no permitido" }));
@@ -60,3 +61,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.end(JSON.stringify({ error: "Error interno del servidor" }));
   }
 }
+
+export default documentHandler(handler as Parameters<typeof documentHandler>[0], {
+  kind: "endpoint",
+  route: "/api/accounts/session",
+  operations: [{ method: "GET", access: "optional", status: 200, summary: "¿Hay sesión? Devuelve `autenticado` y, si la hay, email, nombre, avatar y rol (y renueva la sesión si caducó)" }],
+});

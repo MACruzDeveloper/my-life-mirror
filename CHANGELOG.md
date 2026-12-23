@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (documentación de la API, fase 1)
+
+- **`npm run docs:api`** genera `docs/api/openapi.json` (OpenAPI 3.1) desde los mismos esquemas zod que validan cada controlador: las plantillas (`sessionHandler`, `publicHandler`, `createRouter`) se describen solas, y cada operación lleva una línea de resumen. 60 rutas y 105 operaciones; no se sube a Git.
+- Un test falla si un endpoint queda sin documentar (un controlador escrito a mano sin descripción) o si su ruta no coincide con su archivo.
+- De paso: el trabajo soñado de Trabajo se valida con una lista cerrada (antes, `.refine`), y `register` y `assessments` declaran su 201.
+
 ### Seguridad
 
 - **Cerrar sesión, solo desde la propia app:** `logout` pasa a la plantilla `publicHandler`, que comprueba el origen. Antes, otra web podía cerrarte la sesión con un formulario.

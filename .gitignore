@@ -19,6 +19,8 @@ dist-ssr
 
 # Copias de seguridad de la base de datos (npm run backup:db): datos personales, nunca a Git
 /backups/
+# Documentación OpenAPI generada (`npm run docs:api`): se genera cuando se quiere leer, no se sube.
+/docs/api/
 
 # Vercel
 .vercel

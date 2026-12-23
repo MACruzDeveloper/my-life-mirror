@@ -25,10 +25,11 @@ const UpdateSchema = AddSchema.extend({ id: z.string().max(MAX_ID_LENGTH) });
 export default sessionHandler({
   route: "/api/admin/videos",
   onDenied: (userId) => logger.warn("Acceso de administración denegado", { route: "/api/admin/videos", userId }),
-  GET: action({ execute: ({ context, user }) => context.listAllInspirationVideos(user) }),
-  POST: action({ schema: AddSchema, status: 201, execute: ({ context, user, body }) => context.addInspirationVideo(user, body) }),
-  PATCH: action({ schema: UpdateSchema, execute: ({ context, user, body: { id, ...fields } }) => context.updateInspirationVideo(user, id, fields) }),
+  GET: action({ summary: "Todos los vídeos y podcasts de inspiración (ADM-04)", execute: ({ context, user }) => context.listAllInspirationVideos(user) }),
+  POST: action({ summary: "Añadir un vídeo o podcast a una página", schema: AddSchema, status: 201, execute: ({ context, user, body }) => context.addInspirationVideo(user, body) }),
+  PATCH: action({ summary: "Editar un vídeo o podcast", schema: UpdateSchema, execute: ({ context, user, body: { id, ...fields } }) => context.updateInspirationVideo(user, id, fields) }),
   DELETE: action({
+    summary: "Quitar un vídeo o podcast (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteInspirationVideo(user, query.get("id") ?? "");
       return result.ok ? ok({ deleted: true }) : result;

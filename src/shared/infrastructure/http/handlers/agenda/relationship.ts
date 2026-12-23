@@ -12,6 +12,6 @@ const ProfileSchema = z.object({ status: z.enum(RELATIONSHIP_STATUSES), sinceYea
  */
 export default sessionHandler({
   route: "/api/agenda/relationship",
-  GET: action({ execute: ({ context, user }) => context.getRelationshipProfile(user.id) }),
-  POST: action({ schema: ProfileSchema, execute: ({ context, user, body }) => context.saveRelationshipProfile({ userId: user.id, status: body.status, ...(body.sinceYear !== undefined ? { sinceYear: body.sinceYear } : {}) }) }),
+  GET: action({ summary: "«Tu situación» en Pareja (o null)", execute: ({ context, user }) => context.getRelationshipProfile(user.id) }),
+  POST: action({ summary: "Guardar «Tu situación» (solo con Pareja activa; si no, 409)", schema: ProfileSchema, execute: ({ context, user, body }) => context.saveRelationshipProfile({ userId: user.id, status: body.status, ...(body.sinceYear !== undefined ? { sinceYear: body.sinceYear } : {}) }) }),
 });

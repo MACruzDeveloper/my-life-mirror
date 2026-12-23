@@ -11,6 +11,7 @@ export default sessionHandler({
   route: "/api/admin/categories/retire",
   onDenied: (userId) => logger.warn("Acceso de administración denegado", { route: "/api/admin/categories/retire", userId }),
   POST: action({
+    summary: "Retirar una categoría del catálogo (no la borra)",
     schema: RetireSchema,
     execute: async ({ context, user, body }) => {
       const result = await context.retireCatalogCategory(user, body.categoryId);

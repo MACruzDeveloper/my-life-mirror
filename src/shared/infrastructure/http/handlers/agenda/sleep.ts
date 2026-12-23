@@ -14,6 +14,6 @@ const SleepRitualSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/sleep",
-  GET: action({ execute: ({ context, user }) => context.getSleepRitual(user.id) }),
-  POST: action({ schema: SleepRitualSchema, execute: ({ context, user, body }) => context.saveSleepRitual({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Tu ritual para dormir» (o null)", execute: ({ context, user }) => context.getSleepRitual(user.id) }),
+  POST: action({ summary: "Guardar el ritual (solo con Salud activa)", schema: SleepRitualSchema, execute: ({ context, user, body }) => context.saveSleepRitual({ userId: user.id, ...body }) }),
 });

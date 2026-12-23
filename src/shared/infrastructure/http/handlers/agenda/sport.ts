@@ -17,6 +17,6 @@ const SportProfileSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/sport",
-  GET: action({ execute: ({ context, user }) => context.getSportProfile(user.id) }),
-  POST: action({ schema: SportProfileSchema, execute: ({ context, user, body }) => context.saveSportProfile({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Tu punto de partida» en Deporte (o null)", execute: ({ context, user }) => context.getSportProfile(user.id) }),
+  POST: action({ summary: "Guardar «Tu punto de partida» entero", schema: SportProfileSchema, execute: ({ context, user, body }) => context.saveSportProfile({ userId: user.id, ...body }) }),
 });

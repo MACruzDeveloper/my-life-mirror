@@ -14,5 +14,5 @@ const SuggestSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/recommendations/suggest-options",
-  POST: action({ schema: SuggestSchema, execute: ({ context, user, body }) => context.suggestExperienceOptions({ userId: user.id, ...body }) }),
+  POST: action({ summary: "Opciones que la IA propone a partir de una experiencia (RF-45)", schema: SuggestSchema, execute: ({ context, user, body }) => context.suggestExperienceOptions({ userId: user.id, ...body }) }),
 });
