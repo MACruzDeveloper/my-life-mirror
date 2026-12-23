@@ -59,7 +59,12 @@ try {
     for (const source of sources) {
       const response = await fetch(source.url, { headers: { "user-agent": "MyLifeMirror-dev-source-fetch" }, redirect: "error" });
       if (!response.ok) throw new Error(`${source.id}: HTTP ${response.status}`);
-      const text = htmlToText(await response.text(), source);
+      let text;
+      try {
+        text = htmlToText(await response.text(), source);
+      } catch (error) {
+        throw new Error(`${source.id}: ${error.message} (¿ha cambiado la página?)`);
+      }
       writeFileSync(`${SOURCES_DIR}/${source.id}.txt`, text + "\n");
       console.log(`${source.id}: ${text.split(/\s+/).length} palabras`);
     }

@@ -7,9 +7,10 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Principales barreras y posibles soluciones"
   },
   {
     "id": "sanidad-af-claves",
@@ -19,9 +20,10 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Claves para alcanzar más fácilmente las recomendaciones"
   },
   {
     "id": "sanidad-af-motivos",
@@ -31,9 +33,10 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "¡Muevete más!"
   },
   {
     "id": "sanidad-af-tu-plan",
@@ -43,9 +46,10 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Haz tu propio plan"
   },
   {
     "id": "sanidad-af-adultos",
@@ -55,9 +59,10 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Recomendaciones generales de actividad física para población adulta"
   },
   {
     "id": "sanidad-sedentarismo",
@@ -67,8 +72,121 @@
     "locale": "es",
     "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
     "lastUpdated": "Sin fecha en la página (© 2020)",
-    "categories": ["deporte"],
-    "startAfter": "Descargar PDF",
-    "endBefore": "Mapa web"
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Recomendaciones para ser una persona menos sedentaria"
+  },
+  {
+    "id": "hhs-myw-cheryl-en",
+    "title": "Move Your Way: historia de Cheryl (inglés)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/moveyourway/stories/cheryl",
+    "locale": "en",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Content last updated on June 29, 2026",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "How I move my way",
+    "endBefore": "How I make every bite count"
+  },
+  {
+    "id": "hhs-myw-cheryl-es",
+    "title": "Move Your Way: historia de Cheryl (español)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/espanol/moveyourway/stories/cheryl",
+    "locale": "es",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Última actualización del contenido: 11 de diciembre de 2023",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Cómo me muevo a mi manera",
+    "endBefore": "Cómo hago para que cada bocado cuente"
+  },
+  {
+    "id": "hhs-myw-jeff-en",
+    "title": "Move Your Way: historia de Jeff (inglés)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/moveyourway/stories/jeff",
+    "locale": "en",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Content last updated on June 29, 2026",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "How I move my way",
+    "endBefore": "How I make every bite count"
+  },
+  {
+    "id": "hhs-myw-jeff-es",
+    "title": "Move Your Way: historia de Jeff (español)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/espanol/moveyourway/stories/jeff",
+    "locale": "es",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Última actualización del contenido: 30 de marzo de 2026",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Cómo me muevo a mi manera",
+    "endBefore": "Cómo hago para que cada bocado cuente"
+  },
+  {
+    "id": "hhs-myw-joni-en",
+    "title": "Move Your Way: historia de Joni (inglés)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/moveyourway/stories/joni",
+    "locale": "en",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Content last updated on June 29, 2026",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "How I move my way",
+    "endBefore": "How I make every bite count"
+  },
+  {
+    "id": "hhs-myw-joni-es",
+    "title": "Move Your Way: historia de Joni (español)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/espanol/moveyourway/stories/joni",
+    "locale": "es",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Última actualización del contenido: 11 de diciembre de 2023",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Cómo me muevo a mi manera",
+    "endBefore": "Cómo hago para que cada bocado cuente"
+  },
+  {
+    "id": "hhs-myw-nikia-en",
+    "title": "Move Your Way: historia de Nikia (inglés)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/moveyourway/stories/nikia",
+    "locale": "en",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Content last updated on June 29, 2026",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "How I move my way",
+    "endBefore": "How I make every bite count"
+  },
+  {
+    "id": "hhs-myw-nikia-es",
+    "title": "Move Your Way: historia de Nikia (español)",
+    "publisher": "U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion (ODPHP)",
+    "url": "https://odphp.health.gov/espanol/moveyourway/stories/nikia",
+    "locale": "es",
+    "license": "Dominio público (política de copyright de ODPHP): se puede copiar y distribuir libremente; pide enlazar su web y citar a ODPHP como fuente. «Move Your Way» es marca registrada del HHS: no se usa el nombre en la app",
+    "lastUpdated": "Última actualización del contenido: 11 de diciembre de 2023",
+    "categories": [
+      "deporte"
+    ],
+    "startAfter": "Cómo me muevo a mi manera",
+    "endBefore": "Cómo hago para que cada bocado cuente"
   }
 ]

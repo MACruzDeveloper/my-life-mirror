@@ -15,6 +15,8 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 ### Cambiado (catálogo de ideas)
 
 - Dos ideas corregidas tras la revisión del agente: `vidaSocial.4` en inglés ya no supone que la persona ha ido aplazando el mensaje ("that pending message"), e `inversiones.5` ya no remite a un profesional ("anótalas antes de decidir nada").
+- **Deporte tiene nueve ideas nuevas** (`deporte.6` a `deporte.14`: escaleras, descansos activos, bajar una parada antes, caminar en compañía, sentadillas mientras te lavas los dientes, aparcar más lejos, caminar en el sitio durante la tele, estirar después y un vídeo corto de ejercicios), propuestas por el RAG desde las guías de Sanidad y de *Move Your Way* y revisadas por el autor, con sus situaciones de RF-42. Los tests piden ahora al menos cinco ideas por categoría, no exactamente cinco.
+- RAG: ocho fuentes más (historias de *Move Your Way*, Departamento de Salud de EE. UU., dominio público) y `htmlToText` falla si falta una marca de recorte, en vez de meter la página entera.
 - Cuatro ideas de Deporte pulidas tras una revisión con la skill del catálogo: `deporte.4` en español (concordancia: "al que sueles ir en coche"), y `deporte.1`, `deporte.3` y `deporte.5` en inglés (más naturales; la 5 dice ahora "nature", como el español).
 
 ### Añadido (IA: servidor MCP local)

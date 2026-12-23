@@ -20,6 +20,8 @@ describe("RAG de ideas (DEV-02)", () => {
     const html = "<nav>menú</nav><p>Descargar PDF</p><h2>Barreras</h2><p>Sal a caminar &amp; sube escaleras.</p><script>x()</script><p>Mapa web</p>";
 
     expect(htmlToText(html, { startAfter: "Descargar PDF", endBefore: "Mapa web" })).toBe("Barreras\n\nSal a caminar & sube escaleras.");
+    // Si la página cambia y la marca ya no está, mejor un error que meter el menú y el pie en el RAG.
+    expect(() => htmlToText(html, { startAfter: "No existe" })).toThrow(/No existe/);
   });
 
   it("encuentra el fragmento relevante sin importar tildes ni mayúsculas", () => {
