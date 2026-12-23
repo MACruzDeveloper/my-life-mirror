@@ -19,6 +19,6 @@ const FootprintSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/footprint",
-  GET: action({ execute: ({ context, user }) => context.getFootprint(user.id) }),
-  POST: action({ schema: FootprintSchema, execute: ({ context, user, body }) => context.saveFootprint({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Tu huella» (o null)", execute: ({ context, user }) => context.getFootprint(user.id) }),
+  POST: action({ summary: "Guardar «Tu huella»", schema: FootprintSchema, execute: ({ context, user, body }) => context.saveFootprint({ userId: user.id, ...body }) }),
 });

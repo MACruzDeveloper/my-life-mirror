@@ -25,10 +25,11 @@ const SetLastMetSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/favorites",
-  GET: action({ execute: ({ context, user }) => context.listFavorites(user.id) }),
-  POST: action({ schema: AddFavoriteSchema, status: 201, execute: ({ context, user, body }) => context.addFavorite({ userId: user.id, ...body }) }),
-  PATCH: action({ schema: SetLastMetSchema, execute: ({ context, user, body }) => context.setLastMet({ userId: user.id, favoriteId: body.id, lastMetOn: body.lastMetOn }) }),
+  GET: action({ summary: "Los favoritos de las páginas de categoría", execute: ({ context, user }) => context.listFavorites(user.id) }),
+  POST: action({ summary: "Añadir un favorito", schema: AddFavoriteSchema, status: 201, execute: ({ context, user, body }) => context.addFavorite({ userId: user.id, ...body }) }),
+  PATCH: action({ summary: "Apuntar «Hemos quedado» o «Hecho hoy»", schema: SetLastMetSchema, execute: ({ context, user, body }) => context.setLastMet({ userId: user.id, favoriteId: body.id, lastMetOn: body.lastMetOn }) }),
   DELETE: action({
+    summary: "Borrar un favorito (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteFavorite({ userId: user.id, favoriteId: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

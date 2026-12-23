@@ -4,11 +4,11 @@ import { JsonIdeaTexts } from "@modules/recommendations/infrastructure/JsonIdeaT
 describe("JsonIdeaTexts (RF-40): textos curados en el servidor", () => {
   const texts = new JsonIdeaTexts();
 
-  it("da las cinco ideas de una categoría, en el idioma pedido", () => {
+  it("da las ideas de una categoría, en el idioma pedido", () => {
     const es = texts.candidatesFor("deporte", "es");
     const en = texts.candidatesFor("deporte", "en");
 
-    expect(es.map((candidate) => candidate.templateKey)).toEqual(["deporte.1", "deporte.2", "deporte.3", "deporte.4", "deporte.5"]);
+    expect(es.map((candidate) => candidate.templateKey)).toEqual(["deporte.1", "deporte.2", "deporte.3", "deporte.4", "deporte.5", "deporte.6", "deporte.7", "deporte.8", "deporte.9", "deporte.10", "deporte.11", "deporte.12", "deporte.13", "deporte.14"]);
     expect(es[0].text).toMatch(/caminar/i);
     expect(en[0].text).toMatch(/walk/i);
   });

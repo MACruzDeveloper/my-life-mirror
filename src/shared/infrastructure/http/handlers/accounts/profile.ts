@@ -27,10 +27,11 @@ const UpdateProfileSchema = z.object({
 export default sessionHandler({
   route: "/api/accounts/profile",
   GET: action({
+    summary: "El perfil propio (o null si aún no hay)",
     execute: async ({ context, user }) => {
       const result = await context.getProfile(user.id);
       return ok(result.ok ? (result.value ?? null) : null);
     },
   }),
-  POST: action({ schema: UpdateProfileSchema, execute: ({ context, user, body }) => context.updateProfile({ userId: user.id, ...body }) }),
+  POST: action({ summary: "Actualizar el perfil (solo los campos enviados)", schema: UpdateProfileSchema, execute: ({ context, user, body }) => context.updateProfile({ userId: user.id, ...body }) }),
 });

@@ -7,6 +7,7 @@ import { action, reply, sessionHandler } from "#shared/infrastructure/http/sessi
 export default sessionHandler({
   route: "/api/accounts/export-data",
   GET: action({
+    summary: "Descargar todos los datos propios en JSON (RF-05)",
     execute: async ({ context, user }) => {
       const result = await context.exportUserData({ id: user.id, email: user.email });
       if (!result.ok) return reply(400, { error: "No se pudieron exportar los datos" });

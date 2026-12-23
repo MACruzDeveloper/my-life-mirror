@@ -38,19 +38,22 @@ const asDto = <E>(result: Result<Experience, E>): Result<ReturnType<typeof toDto
 export default sessionHandler({
   route: "/api/categories/diary",
   GET: action({
+    summary: "Las experiencias del diario",
     execute: async ({ context, user }) => {
       const result = await context.listExperiences(user.id);
       return result.ok ? ok(result.value.map(toDto)) : result;
     },
   }),
-  POST: action({ schema: AddExperienceSchema, status: 201, execute: async ({ context, user, body }) => asDto(await context.addExperience({ userId: user.id, ...body })) }),
+  POST: action({ summary: "Añadir una experiencia", schema: AddExperienceSchema, status: 201, execute: async ({ context, user, body }) => asDto(await context.addExperience({ userId: user.id, ...body })) }),
   DELETE: action({
+    summary: "Borrar una experiencia (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteExperience({ userId: user.id, experienceId: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),
   PATCH: action({
+    summary: "Compartir una experiencia o dejar de compartirla (RF-43)",
     schema: ShareSchema,
     execute: async ({ context, user, body }) =>
       asDto(body.shared ? await context.shareExperience({ userId: user.id, experienceId: body.id, locale: body.locale }) : await context.unshareExperience({ userId: user.id, experienceId: body.id })),

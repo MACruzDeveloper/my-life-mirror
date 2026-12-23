@@ -15,6 +15,6 @@ const ProfileSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/family",
-  GET: action({ execute: ({ context, user }) => context.getFamilyProfile(user.id) }),
-  POST: action({ schema: ProfileSchema, execute: ({ context, user, body }) => context.saveFamilyProfile({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Tu familia» (o null)", execute: ({ context, user }) => context.getFamilyProfile(user.id) }),
+  POST: action({ summary: "Guardar «Tu familia»", schema: ProfileSchema, execute: ({ context, user, body }) => context.saveFamilyProfile({ userId: user.id, ...body }) }),
 });

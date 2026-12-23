@@ -4,6 +4,7 @@ import type { z } from "zod";
 import type { AttemptLimit } from "#shared/domain/AttemptLimiter.js";
 import { type AppContext, getAppContext } from "#shared/infrastructure/container.js";
 import { logger } from "#shared/infrastructure/logger.js";
+import { documentHandler } from "./apiDescription.js";
 import type { HttpHandler, HttpRequest } from "./router.js";
 import { clientIp, isBodyTooLarge, isCrossOrigin } from "./requestChecks.js";
 import { type Outcome, Reply, errorResponse } from "./sessionHandler.js";
@@ -23,6 +24,8 @@ interface PublicHandlerOptions<S extends z.ZodTypeAny> {
   route: string;
   schema: S;
   status?: number;
+  /** Una línea para la documentación de la API (OpenAPI). */
+  summary?: string;
   limit?: PublicLimit<z.infer<S>>;
   execute: (input: { context: AppContext; body: z.infer<S>; req: HttpRequest }) => Promise<Outcome>;
   /** Para los tests; por defecto, el contexto del proceso. */
@@ -65,7 +68,7 @@ export function publicHandler<S extends z.ZodTypeAny>(options: PublicHandlerOpti
     return undefined;
   }
 
-  return async (req, res) => {
+  const handler: HttpHandler = async (req, res) => {
     try {
       if (req.method !== "POST") return send(res, 405, { error: "Método no permitido" });
       if (isCrossOrigin(req)) return send(res, 403, { error: "Origen no permitido" });
@@ -90,4 +93,9 @@ export function publicHandler<S extends z.ZodTypeAny>(options: PublicHandlerOpti
       send(res, 500, { error: "Error interno del servidor" });
     }
   };
+  return documentHandler(handler, {
+    kind: "endpoint",
+    route: options.route,
+    operations: [{ method: "POST", access: "public", status: options.status ?? 200, summary: options.summary, body: options.schema, rateLimited: options.limit !== undefined }],
+  });
 }

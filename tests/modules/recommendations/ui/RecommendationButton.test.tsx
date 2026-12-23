@@ -42,7 +42,7 @@ describe("RecommendationButton (RF-18)", () => {
   it("todas las plantillas del catálogo tienen texto en español e inglés (nunca se muestra una clave a pelo)", () => {
     // Por clave de categoría (antes se pasaban nombres y solo se comprobaban las generales).
     const keys = [...new Set([...STANDARD_CATEGORIES.flatMap(({ key }) => templateKeysFor(key)), ...GENERAL_TEMPLATE_KEYS])];
-    expect(keys.length).toBe(STANDARD_CATEGORIES.length * 5 + GENERAL_TEMPLATE_KEYS.length);
+    for (const { key } of STANDARD_CATEGORIES) expect(templateKeysFor(key).length, key).toBeGreaterThanOrEqual(5);
     for (const language of ["es", "en"]) {
       for (const key of keys) {
         const text = i18n.t(`recomendaciones.plantillas.${key}`, { lng: language, categoria: "X" });

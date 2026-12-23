@@ -18,11 +18,13 @@ interface ErrorWithCode {
  */
 export function adminHandler<S extends z.ZodTypeAny, T>(options: {
   route: string;
+  /** Una línea para la documentación de la API (OpenAPI). */
+  summary?: string;
   method: "GET" | "POST";
   schema?: S;
   execute: (context: AppContext, actor: AuthenticatedUser, body: z.infer<S>) => Promise<Result<T, ErrorWithCode>>;
 }): HttpHandler {
-  const run = action({ schema: options.schema as z.ZodTypeAny, execute: ({ context, user, body }) => options.execute(context, user, body as z.infer<S>) });
+  const run = action({ schema: options.schema as z.ZodTypeAny, summary: options.summary, execute: ({ context, user, body }) => options.execute(context, user, body as z.infer<S>) });
   return sessionHandler({
     route: options.route,
     onDenied: (userId) => logger.warn("Acceso de administración denegado", { route: options.route, userId }),

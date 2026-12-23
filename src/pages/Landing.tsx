@@ -6,7 +6,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
-import { Navigate, Link as RouterLink } from "react-router";
+import { Navigate, Link as RouterLink, useLocation } from "react-router";
 import { isRecoveryHash } from "@modules/accounts/ui/extractTokenFromHash";
 import { HowItWorks } from "@shared/ui/components/HowItWorks";
 import { HelpFooter } from "@shared/ui/components/HelpLink";
@@ -29,6 +29,8 @@ const OVERLAY = "linear-gradient(rgba(8, 14, 20, 0.18) 0%, rgba(8, 14, 20, 0.3) 
 /** RF-39. Página pública — sin lógica de dominio, solo introducción + CTAs sobre la imagen de portada (UX-08), y cómo funciona (UX-01). */
 export function Landing() {
   const { t } = useTranslation();
+  // Llega desde la app ("Sobre MyLifeMirror", en el menú de la cuenta): ya tiene sesión, así que se le ofrece volver.
+  const fromApp = (useLocation().state as { fromApp?: boolean } | null)?.fromApp === true;
 
   // La portada se recorre con la flecha, la rueda, el dedo o el teclado, pero sin barra a la vista
   // (decisión del autor). Solo aquí: al salir de la portada vuelve.
@@ -58,12 +60,20 @@ export function Landing() {
           <PresentationAudio />
           {/* Después del audio, los botones: quien ya tiene cuenta entra desde aquí. Colores de la paleta que no compiten con la imagen. */}
           <Stack direction="row" spacing={2} sx={{ justifyContent: "center", mt: { xs: 2.5, sm: 3 } }}>
-            <Button component={RouterLink} to="/registro" variant="contained" sx={{ bgcolor: PALETTE.richBlack, color: PALETTE.antiFlash, border: "1px solid rgba(243, 241, 244, 0.28)", "&:hover": { bgcolor: "#0E2523" } }}>
-              {t("landing.crearCuenta")}
-            </Button>
-            <Button component={RouterLink} to="/login" variant="contained" sx={{ bgcolor: "rgba(107, 158, 168, 0.55)", color: PALETTE.antiFlash, border: "1px solid rgba(243, 241, 244, 0.28)", boxShadow: "none", "&:hover": { bgcolor: "rgba(107, 158, 168, 0.75)", boxShadow: "none" } }}>
-              {t("landing.iniciarSesion")}
-            </Button>
+            {fromApp ? (
+              <Button component={RouterLink} to="/inicio" variant="contained" sx={{ bgcolor: PALETTE.richBlack, color: PALETTE.antiFlash, border: "1px solid rgba(243, 241, 244, 0.28)", "&:hover": { bgcolor: "#0E2523" } }}>
+                {t("landing.irAInicio")}
+              </Button>
+            ) : (
+              <>
+                <Button component={RouterLink} to="/registro" variant="contained" sx={{ bgcolor: PALETTE.richBlack, color: PALETTE.antiFlash, border: "1px solid rgba(243, 241, 244, 0.28)", "&:hover": { bgcolor: "#0E2523" } }}>
+                  {t("landing.crearCuenta")}
+                </Button>
+                <Button component={RouterLink} to="/login" variant="contained" sx={{ bgcolor: "rgba(107, 158, 168, 0.55)", color: PALETTE.antiFlash, border: "1px solid rgba(243, 241, 244, 0.28)", boxShadow: "none", "&:hover": { bgcolor: "rgba(107, 158, 168, 0.75)", boxShadow: "none" } }}>
+                  {t("landing.iniciarSesion")}
+                </Button>
+              </>
+            )}
           </Stack>
           {/* La flecha lleva a la parte siguiente. Es un enlace: funciona con el teclado y sin JavaScript. */}
           <IconButton

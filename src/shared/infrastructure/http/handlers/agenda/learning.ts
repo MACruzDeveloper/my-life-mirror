@@ -22,10 +22,11 @@ const UpdateLearningGoalSchema = LearningGoalSchema.extend({ id: z.string().max(
  */
 export default sessionHandler({
   route: "/api/agenda/learning",
-  GET: action({ execute: ({ context, user }) => context.listLearningGoals(user.id) }),
-  POST: action({ schema: LearningGoalSchema, status: 201, execute: ({ context, user, body }) => context.addLearningGoal({ userId: user.id, ...body }) }),
-  PATCH: action({ schema: UpdateLearningGoalSchema, execute: ({ context, user, body }) => context.updateLearningGoal({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Los retos de aprendizaje", execute: ({ context, user }) => context.listLearningGoals(user.id) }),
+  POST: action({ summary: "Añadir un reto", schema: LearningGoalSchema, status: 201, execute: ({ context, user, body }) => context.addLearningGoal({ userId: user.id, ...body }) }),
+  PATCH: action({ summary: "Editar un reto o marcarlo como logrado", schema: UpdateLearningGoalSchema, execute: ({ context, user, body }) => context.updateLearningGoal({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar un reto (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteLearningGoal({ userId: user.id, id: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { documentHandler } from "./apiDescription.js";
 
 export type HttpRequest = IncomingMessage & { body: unknown };
 export type HttpHandler = (req: HttpRequest, res: ServerResponse) => Promise<void> | void;
@@ -12,7 +13,7 @@ export type HttpHandler = (req: HttpRequest, res: ServerResponse) => Promise<voi
  * Regla del proyecto: una función por capacidad, no por acción.
  */
 export function createRouter(prefix: string, routes: Record<string, HttpHandler>): HttpHandler {
-  return async (req, res) => {
+  const router: HttpHandler = async (req, res) => {
     const path = (req.url ?? "").split("?")[0];
     const action = path.startsWith(prefix) ? path.slice(prefix.length).replace(/\/$/, "") : undefined;
     const handler = action && Object.hasOwn(routes, action) ? routes[action] : undefined;
@@ -24,4 +25,5 @@ export function createRouter(prefix: string, routes: Record<string, HttpHandler>
     }
     await handler(req, res);
   };
+  return documentHandler(router, { kind: "router", prefix, routes });
 }

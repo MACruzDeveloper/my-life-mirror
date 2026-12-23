@@ -58,7 +58,7 @@ import { PlacesAndPlans } from "@modules/agenda/ui/favorites/PlacesAndPlans";
 import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
 import { CATEGORY_MEDIA, type CategoryMedia, categorySong, familyMedia } from "./categoryMedia";
 import { CreatedCategoryPage } from "./CreatedCategoryPage";
-import { CategoryHeader } from "./landing/CategoryHeader";
+import { AllCategoriesButton, CategoryHeader } from "./landing/CategoryHeader";
 import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
@@ -301,6 +301,7 @@ export function CategoryPage() {
         <CommunitySection categoryId={ownCategoryId} />
       </Box>
     )}
+    <AllCategoriesButton />
     {hero.resemblesBrands && (
       // Al pie: la imagen (generada con IA) tiene elementos que recuerdan a marcas reales, sin relación con la app.
       <Box component="aside" aria-labelledby="aviso-marcas" sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: 2 }}>

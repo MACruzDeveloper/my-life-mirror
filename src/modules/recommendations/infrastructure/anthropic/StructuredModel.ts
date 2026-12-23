@@ -9,5 +9,6 @@ import type { z } from "zod";
 export interface StructuredModel {
   /** Identificador del modelo, que se guarda con cada idea personalizada. */
   readonly model: string;
-  ask<T>(input: { system: string; user: string; schema: z.ZodType<T> }): Promise<T>;
+  /** `label`: para qué es la llamada, solo para el registro de consumo. */
+  ask<T>(input: { system: string; user: string; schema: z.ZodType<T>; label?: string }): Promise<T>;
 }

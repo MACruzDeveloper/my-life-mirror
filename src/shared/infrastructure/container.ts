@@ -28,7 +28,7 @@ import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain
 import { FakeIdeaReviewer, FakeIdeaWriter } from "#modules/recommendations/infrastructure/FakeIdeaWriter.js";
 import { FakeOptionSuggester } from "#modules/recommendations/infrastructure/FakeOptionSuggester.js";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "#modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider.js";
-import { createAnthropicModel } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
+import { createAnthropicModel, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import { createAddEvent, createDeleteEvent, createListEvents } from "#modules/agenda/application/Events.js";
 import { InMemoryEventRepository } from "#modules/agenda/infrastructure/InMemoryEventRepository.js";
@@ -398,7 +398,8 @@ function createIdeaProvider(environment: Environment, clock: Clock): IdeaProvide
   if (provider === "anthropic") {
     const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
     if (apiKey) {
-      const model = createAnthropicModel(apiKey);
+      // E0: cada llamada real deja una línea con tokens y coste (sin nada de la persona), para ver el gasto en los logs de Vercel.
+      const model = createAnthropicModel(apiKey, { onUsage: (usage) => logger.info("Uso de IA", usageLogFields(usage)) });
       const limit = parseAiDailyLimit(process.env.AI_DAILY_LIMIT);
       const { url, serviceRoleKey } = environment === "test" ? { url: "", serviceRoleKey: "" } : supabaseCredentials();
       return {

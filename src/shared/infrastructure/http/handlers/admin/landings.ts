@@ -21,9 +21,10 @@ const UpdateSchema = z.object({
 export default sessionHandler({
   route: "/api/admin/landings",
   onDenied: (userId) => logger.warn("Acceso de administración denegado", { route: "/api/admin/landings", userId }),
-  GET: action({ execute: ({ context, user }) => context.listLandingContent(user) }),
-  POST: action({ schema: UploadSchema, status: 201, execute: ({ context, user, body }) => context.prepareLandingUpload(user, body) }),
+  GET: action({ summary: "Lo cambiado en las páginas de categoría (ADM-05)", execute: ({ context, user }) => context.listLandingContent(user) }),
+  POST: action({ summary: "Preparar la subida de un archivo: devuelve una URL firmada del almacén", schema: UploadSchema, status: 201, execute: ({ context, user, body }) => context.prepareLandingUpload(user, body) }),
   PATCH: action({
+    summary: "Cambiar la cabecera, el vídeo o imagen, la canción o la frase de una página",
     schema: UpdateSchema,
     execute: ({ context, user, body: { phrases, ...body } }) => context.updateLandingContent(user, { ...body, ...(phrases ? { phrases: Object.fromEntries(Object.entries(phrases).filter((entry): entry is [string, string] => entry[1] !== undefined)) } : {}) }),
   }),

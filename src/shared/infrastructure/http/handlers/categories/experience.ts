@@ -10,5 +10,5 @@ const SetExperienceSchema = z.object({
 /** Controlador HTTP — RF-41: sustituye las opciones de "¿Qué te ayuda?" de una categoría del usuario. */
 export default sessionHandler({
   route: "/api/categories/experience",
-  POST: action({ schema: SetExperienceSchema, execute: ({ context, user, body }) => context.setCategoryExperience({ userId: user.id, ...body }) }),
+  POST: action({ summary: "Guardar las opciones de «¿Qué te ayuda?» de una categoría (RF-41)", schema: SetExperienceSchema, execute: ({ context, user, body }) => context.setCategoryExperience({ userId: user.id, ...body }) }),
 });

@@ -202,3 +202,20 @@ Durante esta misma conversación surgió una idea relacionada pero distinta: niv
 **Agentes autónomos:** un agente (bucle planificar → actuar/usar herramienta → observar → repetir, con mínima intervención humana entre pasos) es cualitativamente distinto de todo lo demás en este documento. RF-36 y RF-37 son pipelines de un solo paso, con una persona aprobando el resultado final — nunca un bucle autónomo. Esto no es una omisión: es coherente con una decisión ya tomada. RES-09 existe precisamente para que el sistema no tome acciones o juicios autónomos en un dominio sensible (bienestar personal) sin una persona en el bucle. Un agente que decidiera de forma autónoma, por ejemplo, enviar un mensaje a un usuario conectado o actuar sobre un patrón de puntuación baja sin aprobación explícita, no sería solo más caro — contradiría directamente RN-04 y RES-09. El coste en tokens de un bucle agente (cada paso reenvía contexto y añade idas y vueltas de herramientas) es real pero secundario: la razón principal para descartarlo es que ningún requisito pide autonomía, y construirla iría en contra de una restricción de seguridad ya documentada.
 
 **Model Context Protocol (MCP):** es un estándar para que una aplicación de IA descubra y llame herramientas/fuentes de datos externas de forma uniforme (una analogía habitual: "USB-C para aplicaciones de IA") — no es exclusivo de agentes (sirve igual para una llamada de un solo paso) ni implica autonomía por sí mismo. Su valor crece con el número de herramientas heterogéneas a integrar. RF-36 solo necesita una fuente de datos (las `Evaluación`/`Recomendación` propias del usuario en MongoDB) — es el mismo argumento de "innecesario a esta escala" ya aplicado a LangChain en apartado 3. Idea genuinamente interesante pero fuera de alcance: si en el futuro se quisiera que un asistente de IA externo (el Claude o ChatGPT personal del usuario) consultara los propios datos de MyLifeMirror, exponer MyLifeMirror como servidor MCP sería la forma estándar de hacerlo — no se persigue ahora, queda solo nombrada.
+
+### 7.1 Excepción acotada: herramientas de desarrollo locales (23 dic. 2026)
+
+Decidido por el autor. Se permiten un **agente que audita el catálogo curado** (tool use, con un bucle propio) y un **servidor MCP de solo lectura**, con estas condiciones:
+
+- Se ejecutan solo en el ordenador del autor (un script y stdio), nunca en `api/` ni en producción.
+- Solo leen el catálogo curado y la cuenta ficticia de `demoAccount.json`: nunca Supabase ni datos de usuarios, ni texto libre, ni categorías sensibles.
+- No escriben nada: el agente propone en un informe y los cambios los hace el autor a mano.
+- El agente tiene tope de iteraciones y de gasto, registra cada paso y su informe lo revisa una persona; sin `--real` explícito, usa un cliente simulado.
+
+**Ampliación (23 dic. 2026, decisión del autor): RAG sobre fuentes externas para proponer ideas.** Una tercera herramienta local busca en guías públicas elegidas por el autor y propone ideas nuevas para el catálogo, cada una con la cita que la respalda. Es ayuda de redacción para el autor, como la de RF-40a, no texto generado para los usuarios (RD-09 intacto). Condiciones, además de las anteriores:
+
+- Fuentes sobre hábitos y bienestar cotidiano, nunca consejo clínico, médico ni financiero; su texto no se sube a Git (solo un manifiesto con enlace y licencia).
+- Toda propuesta lleva una cita que el código comprueba en la fuente y pasa el filtro determinista en los dos idiomas; si no, se descarta.
+- Nada entra en el catálogo sin que el autor lo redacte y lo añada a mano.
+
+La decisión de fondo de este apartado no cambia: nada de autonomía en el producto (RES-09, RN-04). Plan y fases: [docs/plans/ia-agentes-mcp.md](../plans/ia-agentes-mcp.md).

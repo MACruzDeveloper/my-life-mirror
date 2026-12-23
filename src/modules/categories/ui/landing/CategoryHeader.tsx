@@ -2,6 +2,7 @@ import { type ReactNode, useId, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { alpha } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
@@ -67,9 +68,25 @@ export function CategoryHeader({ catalogId, title, description, hero, song }: Ca
         <Typography variant="h4" component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4rem" }, lineHeight: 1, mb: 1 }}>
           {title}
         </Typography>
-        <Typography variant="body1" sx={{ maxWidth: 640, fontSize: { md: "1.125rem" } }}>
-          {description}
-        </Typography>
+        {/*
+          La descripción y, en la misma línea a la derecha, volver a Categorías: su borde derecho coincide con
+          el de las tarjetas de abajo (mismo ancho máximo y margen). Las migas se quitaron porque no se leían
+          sobre la imagen: este va sobre una pastilla oscura translúcida, que se lee con cualquier foto.
+        */}
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
+          <Typography variant="body1" sx={{ maxWidth: 640, fontSize: { md: "1.125rem" } }}>
+            {description}
+          </Typography>
+          <Button
+            component={RouterLink}
+            to="/categorias"
+            size="small"
+            startIcon={<ArrowBackIcon fontSize="small" />}
+            sx={{ flexShrink: 0, color: "common.white", bgcolor: alpha(PALETTE.richBlack, 0.55), borderRadius: 999, px: 1.5, "&:hover": { bgcolor: alpha(PALETTE.richBlack, 0.75) } }}
+          >
+            {t("paginasCategoria.volverACategorias")}
+          </Button>
+        </Box>
       </Box>
       {/* La canción, en el centro de la imagen: entre la cabecera de la app y el título, que nunca toca. */}
       {song && <Box sx={{ position: "absolute", top: { xs: 208, md: 290 }, left: 0, right: 0, px: 2, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>{song}</Box>}
@@ -77,6 +94,18 @@ export function CategoryHeader({ catalogId, title, description, hero, song }: Ca
         <LatestScore catalogId={catalogId} categoryName={title} />
         <DiaryEntries catalogId={catalogId} />
       </Box>
+    </Box>
+  );
+}
+
+/** Al acabar de leer una página de categoría, el camino de vuelta. */
+export function AllCategoriesButton() {
+  const { t } = useTranslation();
+  return (
+    <Box sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: SECTION_SPACING, display: "flex", justifyContent: "center" }}>
+      <Button component={RouterLink} to="/categorias" variant="outlined" color="secondary" startIcon={<ArrowBackIcon />}>
+        {t("paginasCategoria.verTodas")}
+      </Button>
     </Box>
   );
 }

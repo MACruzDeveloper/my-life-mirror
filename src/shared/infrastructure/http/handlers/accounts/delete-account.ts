@@ -16,6 +16,7 @@ const DeleteAccountSchema = z.object({ password: z.string().max(MAX_PASSWORD_INP
 export default sessionHandler({
   route: "/api/accounts/delete-account",
   POST: action({
+    summary: "Borrar la cuenta y todos sus datos, confirmando con la contraseña (RF-05)",
     schema: DeleteAccountSchema,
     execute: async ({ context, user, body }) => {
       const result = await context.deleteAccount({ userId: user.id, email: user.email, password: body.password });

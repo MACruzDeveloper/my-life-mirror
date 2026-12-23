@@ -5,6 +5,8 @@ import type { IdeaCandidate } from "./IdeaWriter.js";
 export interface IdeaTexts {
   /** Ideas del catálogo de una categoría estándar, en ese idioma; vacío si no tiene propias. */
   candidatesFor(categoryKey: string, locale: Locale): IdeaCandidate[];
+  /** DEV-01: los textos de esas ideas del catálogo, en ese idioma; las claves sin texto se descartan. */
+  templateTexts(keys: readonly string[], locale: Locale): IdeaCandidate[];
   /** Textos de las opciones de RF-41, en ese idioma; las desconocidas se descartan. */
   experienceLabels(tags: readonly string[], locale: Locale): string[];
   /** RF-46: textos de la profesión y las aficiones del perfil, en ese idioma; lo desconocido se descarta. */

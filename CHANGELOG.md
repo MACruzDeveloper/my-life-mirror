@@ -14,6 +14,65 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Eliminar una categoría creada desde el panel** (ADM-02), solo si nadie más la usa. Si la usa alguien, el panel dice cuántas personas y solo se puede retirar.
 - **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql`, `0062_eliminar_categoria.sql` y `0063_eliminar_categoria_videos.sql`.
 
+### Añadido (navegación)
+
+- **Volver a Categorías desde una categoría**: un enlace «← Categorías» junto a la descripción, alineado a la derecha con las tarjetas, sobre una pastilla oscura translúcida que se lee con cualquier imagen, y «Ver todas las categorías» al final de la página.
+- **La portada, también con sesión**: el menú de la cuenta tiene «Sobre MyLifeMirror», y la portada ofrece entonces «Ir a mi inicio» en vez de crear cuenta o entrar. El logo de la cabecera también lleva a la portada.
+
+### Corregido (navegación)
+
+- Las páginas se abrían a la altura de la anterior: ahora empiezan arriba. Con «atrás» se vuelve a donde se estaba, y cambiar de pestaña en Mi perfil no mueve la página.
+
+### Añadido (IA: skill del catálogo, pasada del agente y RAG de ideas)
+
+- **RAG local para proponer ideas** (DEV-02): `npm run rag:fetch` descarga el texto de las fuentes elegidas por el autor (`rag/sources.json`, con licencia y fecha; el texto queda fuera de Git) y `npm run agent:ideas -- --category <clave>` busca los fragmentos más relevantes (BM25 local, sin embeddings ni dependencias), pide a Claude ideas con su cita y descarta las que citan algo que no está en la fuente o no pasan el filtro. Simulado por defecto. Piloto: Deporte, con páginas de actividad física del Ministerio de Sanidad: 4 propuestas con cita verificada por 0,0016 USD.
+- `AnthropicStructuredModel` admite un `maxTokens` propio (la app sigue con 2000; el RAG usa 4000, porque su respuesta es más larga).
+- **Skill `catalogo-de-ideas`** para Claude Code (`.claude/skills/`): reglas editoriales del catálogo, dónde está cada cosa, cómo consultarlo (con el servidor MCP o los archivos), cómo auditarlo con el agente y cómo añadir una idea sin romper los tests de integridad.
+- Primera pasada real del agente revisor por todo el catálogo (14 ejecuciones, 0,0089 USD): 3 hallazgos, anotados en el plan de IA (apartado 5.4) y corregidos (ver «Cambiado»).
+
+### Cambiado (catálogo de ideas)
+
+- Dos ideas corregidas tras la revisión del agente: `vidaSocial.4` en inglés ya no supone que la persona ha ido aplazando el mensaje ("that pending message"), e `inversiones.5` ya no remite a un profesional ("anótalas antes de decidir nada").
+- **Deporte tiene nueve ideas nuevas** (`deporte.6` a `deporte.14`: escaleras, descansos activos, bajar una parada antes, caminar en compañía, sentadillas mientras te lavas los dientes, aparcar más lejos, caminar en el sitio durante la tele, estirar después y un vídeo corto de ejercicios), propuestas por el RAG desde las guías de Sanidad y de *Move Your Way* y revisadas por el autor, con sus situaciones de RF-42. Los tests piden ahora al menos cinco ideas por categoría, no exactamente cinco.
+- RAG: ocho fuentes más (historias de *Move Your Way*, Departamento de Salud de EE. UU., dominio público) y `htmlToText` falla si falta una marca de recorte, en vez de meter la página entera.
+- Cuatro ideas de Deporte pulidas tras una revisión con la skill del catálogo: `deporte.4` en español (concordancia: "al que sueles ir en coche"), y `deporte.1`, `deporte.3` y `deporte.5` en inglés (más naturales; la 5 dice ahora "nature", como el español).
+
+### Añadido (IA: servidor MCP local)
+
+- **Servidor MCP de solo lectura** (`scripts/mcp-server.mjs`, por stdio) para Claude Code y Claude Desktop: las categorías, las ideas curadas, el filtro de textos y las puntuaciones de la cuenta de prueba ficticia, con el mismo criterio que lo que se manda a la IA (sin categorías sensibles ni texto libre). Sin `.env`, base de datos ni gasto. Cómo conectarlo: README, "Usar el servidor MCP en local". Historia DEV-01.
+- `@modelcontextprotocol/server` 2.6.0 como dependencia de desarrollo (solo depende de zod y de la API de OpenTelemetry).
+- Plan de IA, fase 6: RAG local sobre fuentes externas para proponer ideas al catálogo, con cita verificada; ADR-05, apartado 7.1, ampliado.
+
+### Añadido (IA: agente revisor del catálogo, local)
+
+- **`npm run agent:catalog -- --category <clave>`**: un agente lee las ideas curadas de una categoría en español e inglés con dos herramientas de solo lectura, comprueba lo que duda con el filtro determinista y devuelve un informe validado con zod: incumplimientos de las reglas de contenido y traducciones que cambian la acción. No cambia nada; descarta los hallazgos sobre ideas que no ha leído. Simulado por defecto; con `--real` usa la API (tope de 8 iteraciones y 0,05 USD) y avisa antes. Cada paso, con tokens y coste, en la consola y en `test-results/agent-runs/`. Historia DEV-01.
+- Bucle de agente propio (`src/devtools/agentLoop.ts`): herramientas descritas con zod, entradas validadas antes de ejecutarlas (un error vuelve al modelo como `is_error`) y caché de prompt en cada iteración.
+- `src/devtools/` es solo para el ordenador del autor: una regla de ESLint impide importarlo desde `api/`, `ui/` y las capas de los módulos.
+- `CatalogQueries` (recomendaciones): consultas de solo lectura sobre el catálogo, para el agente y el futuro servidor MCP local; `checkCuratedText` aplica el filtro a un texto suelto.
+
+### Añadido (IA: coste en los logs y salida más estricta)
+
+- **Cada llamada real a Claude deja una línea en el log** («Uso de IA»): tokens de entrada, de salida y de caché, modelo, para qué era (`writer`, `reviewer`, `suggester`) y coste estimado en USD. Nunca el id de la persona. El precio vive en un solo sitio (`ANTHROPIC_PRICES`), que usa también `npm run eval:ai`.
+- **La respuesta del modelo se valida otra vez con zod**, con topes en los esquemas de salida (texto, motivos del revisor y sugerencias), y una respuesta cortada por `max_tokens` falla con su motivo. En los tres casos se ve el texto curado, como antes.
+- ADR-05, apartado 7.1: excepción acotada para un agente y un servidor MCP **solo locales**, de solo lectura y sin datos de usuarios. Plan: `docs/plans/ia-agentes-mcp.md`.
+
+### Añadido (documentación de la API, fase 2)
+
+- **Swagger UI en local:** `npm run dev:local` sirve la documentación en http://localhost:5175/api-docs/, con el documento generado al momento (siempre al día). Se puede probar cada endpoint («Try it out») contra el Supabase de Docker, iniciando sesión ahí mismo. Sin función nueva y fuera del build; con la política de contenido de producción y sin ninguna petición externa.
+- `swagger-ui-dist` como dependencia de desarrollo, con las estadísticas de Scarf (su dependencia) desactivadas (`scarfSettings`).
+- ADR-03, apartado 3.4.1: cómo está hecha la API.
+
+### Añadido (documentación de la API, fase 1)
+
+- **`npm run docs:api`** genera `docs/api/openapi.json` (OpenAPI 3.1) desde los mismos esquemas zod que validan cada controlador: las plantillas (`sessionHandler`, `publicHandler`, `createRouter`) se describen solas, y cada operación lleva una línea de resumen. 60 rutas y 105 operaciones; no se sube a Git.
+- Un test falla si un endpoint queda sin documentar (un controlador escrito a mano sin descripción) o si su ruta no coincide con su archivo.
+- De paso: el trabajo soñado de Trabajo se valida con una lista cerrada (antes, `.refine`), y `register` y `assessments` declaran su 201.
+
+### Seguridad
+
+- **Cerrar sesión, solo desde la propia app:** `logout` pasa a la plantilla `publicHandler`, que comprueba el origen. Antes, otra web podía cerrarte la sesión con un formulario.
+- `session` solo responde a GET (405 a lo demás).
+
 ### Añadido (RF-49: Trabajo, fase 2)
 
 - **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.

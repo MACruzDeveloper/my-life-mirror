@@ -15,6 +15,6 @@ const ProfileSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/volunteering",
-  GET: action({ execute: ({ context, user }) => context.getVolunteerProfile(user.id) }),
-  POST: action({ schema: ProfileSchema, execute: ({ context, user, body }) => context.saveVolunteerProfile({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Cómo quieres ayudar» (o null)", execute: ({ context, user }) => context.getVolunteerProfile(user.id) }),
+  POST: action({ summary: "Guardar «Cómo quieres ayudar»", schema: ProfileSchema, execute: ({ context, user, body }) => context.saveVolunteerProfile({ userId: user.id, ...body }) }),
 });

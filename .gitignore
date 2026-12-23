@@ -19,6 +19,8 @@ dist-ssr
 
 # Copias de seguridad de la base de datos (npm run backup:db): datos personales, nunca a Git
 /backups/
+# Documentación OpenAPI generada (`npm run docs:api`): se genera cuando se quiere leer, no se sube.
+/docs/api/
 
 # Vercel
 .vercel
@@ -46,3 +48,6 @@ dist-ssr
 # Candidatas de avatares sin revisar (scripts/avatars/generate_avatars.py): solo lo publicado va a Git
 /scripts/avatars/out/
 /scripts/avatars/.venv/
+
+# DEV-02: texto de las fuentes externas del RAG (se cita y se parafrasea, no se redistribuye)
+/rag/sources/

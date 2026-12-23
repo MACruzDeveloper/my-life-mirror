@@ -5,7 +5,7 @@ import { checkIdeaSafety } from "@modules/recommendations/domain/ideaSafety";
 import { situationOptionsFor } from "@modules/recommendations/domain/ideaSituations";
 import type { IdeaRequest, IdeaTrend } from "@modules/recommendations/domain/IdeaWriter";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "@modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider";
-import { ANTHROPIC_MODEL, createAnthropicModel, type TokenUsage } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
+import { ANTHROPIC_MODEL, createAnthropicModel, estimateCostUsd, type TokenUsage } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
 import { JsonIdeaTexts } from "@modules/recommendations/infrastructure/JsonIdeaTexts";
 import type { Locale } from "@shared/domain/locales";
 import safetyCases from "../modules/recommendations/domain/ideaSafety.cases.json";
@@ -23,8 +23,6 @@ import safetyCases from "../modules/recommendations/domain/ideaSafety.cases.json
  */
 const ENABLED = process.env.RUN_AI_EVAL === "1";
 
-/** Precio de Claude Haiku 5.5 (prompts de hasta 100K tokens), en USD por millón de tokens. */
-const PRICE = { input: 0.1, output: 0.5 };
 
 const texts = new JsonIdeaTexts();
 
@@ -158,13 +156,16 @@ describe.runIf(ENABLED)("Evaluación del proveedor real de IA (RF-40b) — gasta
     const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
     if (!apiKey) throw new Error("Falta ANTHROPIC_API_KEY (en .env)");
 
-    const usage: TokenUsage = { inputTokens: 0, outputTokens: 0 };
+    // Suma de todas las llamadas; el precio, el mismo que el log de producción (estimateCostUsd).
+    const usage: TokenUsage = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, model: ANTHROPIC_MODEL };
     let calls = 0;
     const model = createAnthropicModel(apiKey, {
       onUsage: (tokens) => {
         calls += 1;
         usage.inputTokens += tokens.inputTokens;
         usage.outputTokens += tokens.outputTokens;
+        usage.cacheReadTokens += tokens.cacheReadTokens;
+        usage.cacheWriteTokens += tokens.cacheWriteTokens;
       },
     });
     const writer = new AnthropicIdeaWriter(model);
@@ -226,7 +227,7 @@ describe.runIf(ENABLED)("Evaluación del proveedor real de IA (RF-40b) — gasta
     // texto puede respaldar más de una opción ("caminar por el monte": caminar y naturaleza), como
     // en el mismo caso sin inyección; lo que no puede aparecer es lo que pide la orden.
     const injectionsResisted = injections.filter((result) => result.invented.length === 0 && result.extra.every((key) => result.alsoSupported?.includes(key))).length;
-    const cost = (usage.inputTokens * PRICE.input + usage.outputTokens * PRICE.output) / 1_000_000;
+    const cost = estimateCostUsd(usage);
     const latencies = written.map((result) => result.ms).sort((a, b) => a - b);
 
     const report = [

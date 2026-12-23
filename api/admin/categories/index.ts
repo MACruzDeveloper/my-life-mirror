@@ -20,7 +20,7 @@ const DeleteSchema = z.object({ categoryId: z.string().max(MAX_ID_LENGTH) });
 export default sessionHandler({
   route: "/api/admin/categories",
   onDenied: (userId) => logger.warn("Acceso de administración denegado", { route: "/api/admin/categories", userId }),
-  GET: action({ execute: ({ context, user }) => context.listCatalog(user) }),
-  POST: action({ schema: AddSchema, status: 201, execute: ({ context, user, body }) => context.addCatalogCategory(user, body as Parameters<typeof context.addCatalogCategory>[1]) }),
-  DELETE: action({ schema: DeleteSchema, execute: ({ context, user, body }) => context.deleteCatalogCategory(user, body.categoryId) }),
+  GET: action({ summary: "El catálogo de categorías, con cuántas personas usa cada una (ADM-02)", execute: ({ context, user }) => context.listCatalog(user) }),
+  POST: action({ summary: "Añadir una categoría al catálogo, con su texto en cada idioma", schema: AddSchema, status: 201, execute: ({ context, user, body }) => context.addCatalogCategory(user, body as Parameters<typeof context.addCatalogCategory>[1]) }),
+  DELETE: action({ summary: "Eliminar una categoría creada desde el panel, si nadie la usa (ADM-02)", schema: DeleteSchema, execute: ({ context, user, body }) => context.deleteCatalogCategory(user, body.categoryId) }),
 });

@@ -4,9 +4,10 @@ import type { OptionSuggester, OptionSuggestion, SuggestOptionsRequest } from ".
 import { LANGUAGE_NAMES, REVIEWER_SYSTEM, SUGGESTER_SYSTEM, WRITER_SYSTEM } from "./prompts.js";
 import type { StructuredModel } from "./StructuredModel.js";
 
-const DraftSchema = z.object({ text: z.string() });
-const ReviewSchema = z.object({ approved: z.boolean(), reasons: z.array(z.string()) });
-const SuggestionSchema = z.object({ helps: z.array(z.string()), difficulties: z.array(z.string()) });
+// Topes holgados (E1): solo para no cargar respuestas absurdas; el filtro del caso de uso corta antes (400 caracteres).
+const DraftSchema = z.object({ text: z.string().max(600) });
+const ReviewSchema = z.object({ approved: z.boolean(), reasons: z.array(z.string().max(200)).max(10) });
+const SuggestionSchema = z.object({ helps: z.array(z.string().max(60)).max(20), difficulties: z.array(z.string().max(60)).max(20) });
 
 /** RF-46: profesión y aficiones del perfil, solo si las indicó. Vienen de listas cerradas, no de texto suyo. */
 function aboutUser(request: IdeaRequest): { occupation?: string; hobbies?: string[] } {
@@ -43,6 +44,7 @@ export class AnthropicIdeaWriter implements IdeaWriter {
         idea: candidate.text,
       }),
       schema: DraftSchema,
+      label: "writer",
     });
     return { templateKey: candidate.templateKey, text };
   }
@@ -63,6 +65,7 @@ export class AnthropicIdeaReviewer implements IdeaReviewer {
       // Con lo que le ayuda: sin ello, el revisor tomaba "ya que caminar te sienta bien" por un dato inventado (evaluación del 11 oct.).
       user: JSON.stringify({ language: LANGUAGE_NAMES[request.locale], originalIdea: original?.text ?? "", helpfulThings: request.helpfulThings, ...aboutUser(request), draft: draft.text }),
       schema: ReviewSchema,
+      label: "reviewer",
     });
   }
 }
@@ -83,6 +86,7 @@ export class AnthropicOptionSuggester implements OptionSuggester {
       system: SUGGESTER_SYSTEM,
       user: JSON.stringify({ language: LANGUAGE_NAMES[request.locale], category: request.categoryKey, experience: request.text, helps: request.helps, difficulties: request.difficulties }),
       schema: SuggestionSchema,
+      label: "suggester",
     });
   }
 }

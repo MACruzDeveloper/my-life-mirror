@@ -27,10 +27,11 @@ const UpdateFinanceEntrySchema = FinanceEntrySchema.extend({ id: z.string().max(
  */
 export default sessionHandler({
   route: "/api/agenda/finances",
-  GET: action({ execute: ({ context, user }) => context.listFinanceEntries(user.id) }),
-  POST: action({ schema: FinanceEntrySchema, status: 201, execute: ({ context, user, body }) => context.addFinanceEntry({ userId: user.id, ...body }) }),
-  PATCH: action({ schema: UpdateFinanceEntrySchema, execute: ({ context, user, body }) => context.updateFinanceEntry({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Las filas de «Tu dinero»", execute: ({ context, user }) => context.listFinanceEntries(user.id) }),
+  POST: action({ summary: "Añadir una fila", schema: FinanceEntrySchema, status: 201, execute: ({ context, user, body }) => context.addFinanceEntry({ userId: user.id, ...body }) }),
+  PATCH: action({ summary: "Editar una fila", schema: UpdateFinanceEntrySchema, execute: ({ context, user, body }) => context.updateFinanceEntry({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar una fila (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteFinanceEntry({ userId: user.id, id: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

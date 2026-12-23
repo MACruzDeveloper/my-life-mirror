@@ -14,6 +14,6 @@ const HealthHabitsSchema = z.object({ doing: HabitList, changing: HabitList });
  */
 export default sessionHandler({
   route: "/api/agenda/health",
-  GET: action({ execute: ({ context, user }) => context.getHealthHabits(user.id) }),
-  POST: action({ schema: HealthHabitsSchema, execute: ({ context, user, body }) => context.saveHealthHabits({ userId: user.id, ...body }) }),
+  GET: action({ summary: "«Tus hábitos» de Salud (o null)", execute: ({ context, user }) => context.getHealthHabits(user.id) }),
+  POST: action({ summary: "Guardar «Tus hábitos» (solo con Salud activa)", schema: HealthHabitsSchema, execute: ({ context, user, body }) => context.saveHealthHabits({ userId: user.id, ...body }) }),
 });

@@ -16,9 +16,10 @@ const AddTripSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/trips",
-  GET: action({ execute: ({ context, user }) => context.listTrips(user.id) }),
-  POST: action({ schema: AddTripSchema, status: 201, execute: ({ context, user, body }) => context.addTrip({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Los viajes", execute: ({ context, user }) => context.listTrips(user.id) }),
+  POST: action({ summary: "Añadir un viaje", schema: AddTripSchema, status: 201, execute: ({ context, user, body }) => context.addTrip({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar un viaje (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteTrip({ userId: user.id, tripId: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
 import type { Locale } from "@shared/domain/locales";
 import { useCategoryLabel } from "./categoryLabels";
-import { CategoryHeader } from "./landing/CategoryHeader";
+import { AllCategoriesButton, CategoryHeader } from "./landing/CategoryHeader";
 import { CommunitySection } from "./landing/CommunitySection";
 import { EvolutionSection } from "./landing/EvolutionSection";
 import { HelpSection } from "./landing/HelpSection";
@@ -41,6 +41,7 @@ export function CreatedCategoryPage({ entry }: { entry: CatalogLabelDto }) {
           <CommunitySection categoryId={ownCategory?.id} />
         </Box>
       )}
+      <AllCategoriesButton />
       <ScrollToTopButton side="right" />
     </>
   );

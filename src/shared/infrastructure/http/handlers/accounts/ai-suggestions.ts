@@ -7,6 +7,7 @@ const AiSuggestionsSchema = z.object({ enabled: z.boolean() });
 export default sessionHandler({
   route: "/api/accounts/ai-suggestions",
   POST: action({
+    summary: "Activar o desactivar las sugerencias de la IA a partir de las experiencias (RF-45)",
     schema: AiSuggestionsSchema,
     execute: async ({ context, user, body }) => {
       // Activar algo que no existe en este despliegue no tiene sentido; desactivar siempre se permite.
