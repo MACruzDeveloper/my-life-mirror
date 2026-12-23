@@ -17,6 +17,17 @@ describe("Landing (RF-39)", () => {
     expect(screen.getByRole("link", { name: /iniciar sesión/i })).toHaveAttribute("href", "/login");
   });
 
+  it("viniendo de la app (con sesión), ofrece volver a Inicio en lugar de crear cuenta o entrar", () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: "/", state: { fromApp: true } }]}>
+        <Landing />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: /ir a mi inicio/i })).toHaveAttribute("href", "/inicio");
+    expect(screen.queryByRole("link", { name: /crear cuenta/i })).not.toBeInTheDocument();
+  });
+
   it("UX-08: el título, la descripción, el audio y los botones van sobre la imagen, que dice estar generada con IA y no se anuncia", () => {
     render(
       <MemoryRouter>

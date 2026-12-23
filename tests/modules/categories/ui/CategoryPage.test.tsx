@@ -161,6 +161,15 @@ describe("CategoryPage: Aventura (RF-49)", () => {
     expect(fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE")![0]).toBe("/api/agenda/trips?id=t1");
   });
 
+  it("se vuelve a Categorías desde arriba (sobre la imagen) y desde el final de la página", async () => {
+    stubApi();
+    renderPage("aventura");
+
+    const hero = await screen.findByTestId("category-hero");
+    expect(within(hero).getByRole("link", { name: /categorías/i })).toHaveAttribute("href", "/categorias");
+    expect(screen.getByRole("link", { name: /ver todas las categorías/i })).toHaveAttribute("href", "/categorias");
+  });
+
   it("una categoría sin página lo dice y enlaza a Categorías", async () => {
     stubApi();
     renderPage("no-existe");

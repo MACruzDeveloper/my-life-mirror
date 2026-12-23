@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { alpha } from "@mui/material/styles";
 import { PALE_TINT, PALETTE } from "@shared/ui/theme";
 import { useTranslation } from "react-i18next";
@@ -206,9 +207,25 @@ export function CategoryPage() {
         <Typography variant="h4" component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4rem" }, lineHeight: 1, mb: 1 }}>
           {label.name}
         </Typography>
-        <Typography variant="body1" sx={{ maxWidth: 640, fontSize: { md: "1.125rem" } }}>
-          {label.description}
-        </Typography>
+        {/*
+          La descripción y, en la misma línea a la derecha, volver a Categorías: su borde derecho coincide con
+          el de las tarjetas de abajo (mismo ancho máximo y margen). Las migas se quitaron porque no se leían
+          sobre la imagen: este va sobre una pastilla oscura translúcida, que se lee con cualquier foto.
+        */}
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
+          <Typography variant="body1" sx={{ maxWidth: 640, fontSize: { md: "1.125rem" } }}>
+            {label.description}
+          </Typography>
+          <Button
+            component={RouterLink}
+            to="/categorias"
+            size="small"
+            startIcon={<ArrowBackIcon fontSize="small" />}
+            sx={{ flexShrink: 0, color: "common.white", bgcolor: alpha(PALETTE.richBlack, 0.55), borderRadius: 999, px: 1.5, "&:hover": { bgcolor: alpha(PALETTE.richBlack, 0.75) } }}
+          >
+            {t("paginasCategoria.volverACategorias")}
+          </Button>
+        </Box>
       </Box>
       {/* La canción, en el centro de la imagen: entre la cabecera de la app y el título, que nunca toca. */}
       {song && (
@@ -353,6 +370,12 @@ export function CategoryPage() {
         <CommunitySection categoryId={ownCategoryId} />
       </Box>
     )}
+    {/* Al acabar de leer, el camino de vuelta. */}
+    <Box sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: SECTION_SPACING, display: "flex", justifyContent: "center" }}>
+      <Button component={RouterLink} to="/categorias" variant="outlined" color="secondary" startIcon={<ArrowBackIcon />}>
+        {t("paginasCategoria.verTodas")}
+      </Button>
+    </Box>
     {hero.resemblesBrands && (
       // Al pie: la imagen (generada con IA) tiene elementos que recuerdan a marcas reales, sin relación con la app.
       <Box component="aside" aria-labelledby="aviso-marcas" sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: 2 }}>
