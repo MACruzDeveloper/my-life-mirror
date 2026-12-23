@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (IA: servidor MCP local)
+
+- **Servidor MCP de solo lectura** (`scripts/mcp-server.mjs`, por stdio) para Claude Code y Claude Desktop: las categorías, las ideas curadas, el filtro de textos y las puntuaciones de la cuenta de prueba ficticia, con el mismo criterio que lo que se manda a la IA (sin categorías sensibles ni texto libre). Sin `.env`, base de datos ni gasto. Cómo conectarlo: README, "Usar el servidor MCP en local". Historia DEV-01.
+- `@modelcontextprotocol/server` 2.6.0 como dependencia de desarrollo (solo depende de zod y de la API de OpenTelemetry).
+- Plan de IA, fase 6: RAG local sobre fuentes externas para proponer ideas al catálogo, con cita verificada; ADR-05, apartado 7.1, ampliado.
+
 ### Añadido (IA: agente revisor del catálogo, local)
 
 - **`npm run agent:catalog -- --category <clave>`**: un agente lee las ideas curadas de una categoría en español e inglés con dos herramientas de solo lectura, comprueba lo que duda con el filtro determinista y devuelve un informe validado con zod: incumplimientos de las reglas de contenido y traducciones que cambian la acción. No cambia nada; descarta los hallazgos sobre ideas que no ha leído. Simulado por defecto; con `--real` usa la API (tope de 8 iteraciones y 0,05 USD) y avisa antes. Cada paso, con tokens y coste, en la consola y en `test-results/agent-runs/`. Historia DEV-01.

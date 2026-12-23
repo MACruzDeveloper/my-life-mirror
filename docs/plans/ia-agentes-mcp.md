@@ -1,6 +1,6 @@
 # Plan: de recomendaciones con IA a agentes, tool use y MCP
 
-> Generado el 23 dic. 2026 y revisado el mismo día con el autor. Estado: **fases 0 y 1 hechas** (23 dic., sin gasto); siguen las 3 a 5. No añade RF, RD ni RN. **Decisión del autor (fase 2, 23 dic.): sí** a la excepción acotada para un agente y un servidor MCP solo locales (fases 3 a 5).
+> Generado el 23 dic. 2026 y revisado el mismo día con el autor. Estado: **fases 0, 1, 3 y 4 hechas** (23 dic.; gasto real 0,00058 USD); siguen la 5 (skill) y la 6 (RAG sobre fuentes externas, añadida el 23 dic.). No añade RF, RD ni RN. **Decisión del autor (fase 2, 23 dic.): sí** a la excepción acotada para un agente y un servidor MCP solo locales (fases 3 a 5).
 
 Precios, modelos y APIs comprobados el 23 dic. 2026 en la documentación oficial (fuentes al final de cada apartado). Lo que no se ha podido comprobar va marcado **Por confirmar**.
 
@@ -51,15 +51,15 @@ Cifras medidas (ADR-05, apartado 4.3.4): de 20 peticiones reales llegan al usuar
 | Evaluar y medir un sistema con IA | `npm run eval:ai`, con cifras en ADR-05, apartado 4.3.4 | Hecho |
 | Seguridad de IA (inyección, minimización) | SEC-04, `redactPersonalData`, exclusión de categorías sensibles | Hecho |
 | Control de coste | Tope diario por usuario, prepago, Haiku 5.5; registro de tokens en producción | Hecho en parte; registro en fase 0 |
-| Tool use / function calling | Agente revisor del catálogo con dos herramientas de solo lectura | Plan (fase 3) |
-| Agentes sobre Claude | Bucle mínimo con tope de iteraciones y de gasto, y registro de cada paso | Plan (fase 3) |
-| MCP: conectar Claude con los sistemas de la empresa | Servidor MCP local (stdio), solo lectura, catálogo y datos ficticios | Plan (fase 4) |
+| Tool use / function calling | Agente revisor del catálogo con dos herramientas de solo lectura | Hecho (fase 3) |
+| Agentes sobre Claude | Bucle mínimo con tope de iteraciones y de gasto, y registro de cada paso | Hecho (fase 3) |
+| MCP: conectar Claude con los sistemas de la empresa | Servidor MCP local (stdio), solo lectura, catálogo y datos ficticios | Hecho (fase 4) |
 | Skills | `imagenes-con-ia` (existe) + `catalogo-de-ideas` (nueva) | Hecho en parte; plan (fase 5) |
-| Automatizar informes | Informe de auditoría del catálogo en JSON validado | Plan (fase 3) |
+| Automatizar informes | Informe de auditoría del catálogo en JSON validado | Hecho (fase 3) |
 | RGPD y AI Act desde el diseño | Apartado 3 | Hecho en parte (consentimiento, minimización); lo nuevo, en este plan |
 | Formar a usuarios | Skill + instrucciones de uso del MCP en el README | Plan (fases 4 y 5) |
 | Make | No encaja sin forzar (apartado 4) | Fuera de alcance |
-| RAG | No tiene sentido con este contenido (apartado 4) | Fuera de alcance |
+| RAG | Sobre fuentes externas, para proponer ideas al catálogo con su cita verificada (apartado 4.4) | Plan (fase 6) |
 | Usuarios en producción | No hay usuarios reales a escala | Fuera de alcance |
 
 ## 3. Privacidad y cumplimiento (RGPD, AI Act)
@@ -104,11 +104,12 @@ Comprobado en `domain/IdeaWriter.ts` y `infrastructure/anthropic/AnthropicIdeaPr
 | 1 | Salida estructurada | **Ya hecha**; solo endurecer | `AnthropicStructuredModel.ts`, `AnthropicIdeaProvider.ts` | 0 $ | Baja | Salida validada con esquema |
 | 2 | Tool use en el flujo del usuario (RF-40) | **No** | — | — | — | — |
 | 2b | Tool use en un agente revisor del catálogo | Sí, con matices (fase 2) | Ver fase 3 | ~0,002 $ por categoría; ~0,03 $ todo el catálogo | Media | Tool use, informes automáticos |
-| 3 | Bucle de agente mínimo | Sí, con matices (fase 2) | `src/shared/infrastructure/ai/agentLoop.ts` | El de 2b; tope de 0,05 $ por ejecución | Media | Agentes, límites de coste |
+| 3 | Bucle de agente mínimo | Sí, con matices (fase 2) | `src/devtools/agentLoop.ts` | El de 2b; tope de 0,05 $ por ejecución | Media | Agentes, límites de coste |
 | 4 | Servidor MCP local | Sí, con matices (fase 2) | `src/devtools/mcp/`, `scripts/mcp-server.mjs` | 0 $ de API | Media | MCP, conectar con sistemas |
 | 5 | Skill propia | Sí | `.claude/skills/catalogo-de-ideas/SKILL.md` | 0 $ de API | Baja | Skills, formación de usuarios |
 | 6 | Make | No | — | — | — | — |
-| 7 | RAG ligero | No | — | — | — | — |
+| 7 | RAG sobre el propio catálogo o la documentación del proyecto | No | — | — | — | — |
+| 7b | RAG sobre fuentes externas para proponer ideas | Sí (decisión del autor, 23 dic.) | Ver fase 6 | ~0,001 $ por categoría; tope de 0,10 $ en la fase | Media | RAG, generación con fuentes verificadas |
 
 ### 4.1 Por qué no hay tool use en el flujo del usuario
 
@@ -124,7 +125,9 @@ Un informe periódico con Make necesitaría un endpoint nuevo (no caben más fun
 
 ### 4.4 RAG
 
-No hay dónde buscar: el contenido es un catálogo pequeño con claves estables, y se filtra por categoría y situación de forma exacta (`allowedTemplateKeys`). Cabe entero en contexto, y la búsqueda por clave es más barata, exacta y auditable que unos embeddings. El único caso documentado es RF-36 (preguntas sobre el propio historial, ADR-05, apartado 3), que trabaja con datos personales y notas libres: fuera de alcance.
+**Sobre el catálogo o sobre la documentación del proyecto, no**: el catálogo es pequeño, con claves estables, y se filtra por categoría y situación de forma exacta (`allowedTemplateKeys`). Cabe entero en contexto, y la búsqueda por clave es más barata, exacta y auditable que unos embeddings. RF-36 (preguntas sobre el propio historial, ADR-05, apartado 3) trabaja con datos personales y notas libres: fuera de alcance.
+
+**Sobre fuentes externas, sí** (decisión del autor, 23 dic.): ahí sí hay un corpus que no está en el código ni cabe sin elegir, y el problema es real: escribir ideas nuevas para el catálogo apoyadas en algo más que la intuición. Es una herramienta de redacción para el autor, como la ayuda de IA con que se escribieron las ideas actuales (RF-40a): nada llega a la app sin que el autor lo pase a mano. Detalle en la fase 6.
 
 ## 5. Fases de implementación
 
@@ -287,8 +290,8 @@ Criterio de aceptación: tests en verde con cobertura de `application/` dentro d
 
 Pasos:
 
-- [ ] Tests de `demoReadModel` y de los manejadores (sin cliente MCP: son funciones).
-- [ ] Implementar la fábrica y el script.
+- [x] Tests de `demoReadModel` y de los manejadores (sin cliente MCP: son funciones).
+- [x] Implementar la fábrica y el script. Las herramientas tienen la forma de las del agente (`AgentTool`, en `mcpTools.ts`), con `readOnlyHint`. El script cierra Vite cuando el cliente cierra stdin (si no, el proceso seguía vivo).
 - [ ] Comprobar con el Inspector en las dos versiones del protocolo:
   - `npx @modelcontextprotocol/inspector --cli node scripts/mcp-server.mjs --protocol-era modern --method tools/list`
   - `npx @modelcontextprotocol/inspector --cli node scripts/mcp-server.mjs --protocol-era legacy --method tools/list`
@@ -300,7 +303,7 @@ Pasos:
   ```
 
 - [ ] Prueba de uso: "¿Qué ideas de deporte en inglés tienen más de 300 caracteres?" y "Con los datos de la cuenta de prueba, ¿en qué categorías va a peor?". Deben verse las llamadas a herramientas.
-- [ ] `grep -rn "SUPABASE\|loadEnvFile" src/devtools scripts/mcp-server.mjs` no devuelve nada.
+- [x] `grep -rn "SUPABASE\|loadEnvFile" src/devtools scripts/mcp-server.mjs` no devuelve nada.
 
 Presupuesto de tokens de API: **0** (Claude Code y Claude Desktop usan la suscripción del autor, no `ANTHROPIC_API_KEY`).
 
@@ -326,6 +329,41 @@ Criterio de aceptación: el Inspector lista 4 herramientas en las dos versiones;
 
 Presupuesto de tokens de API: **0**. Criterio de aceptación: la skill se activa con esa petición y su respuesta respeta las reglas.
 
+### 5.7 Fase 6: RAG sobre fuentes externas para proponer ideas al catálogo
+
+**Objetivo**: para una categoría, buscar en un puñado de guías públicas elegidas por el autor los fragmentos relevantes y que Claude proponga ideas nuevas, cada una con la cita exacta que la respalda. El código comprueba que la cita existe en la fuente; el filtro determinista y el agente revisor (fase 3) pasan sobre cada propuesta; el autor decide. Sin dependencias nuevas.
+
+**Condiciones** (ADR-05, apartado 7.1):
+
+- **Fuentes**: guías públicas sobre hábitos y bienestar cotidiano, no consejo clínico, médico ni financiero (las reglas de `CONTENT_RULES` valen también para lo que se propone). El autor las elige y anota su licencia.
+- **Derechos de autor**: los textos de las fuentes **no se suben a Git** (carpeta ignorada); en Git solo un manifiesto con título, enlace, licencia y fecha de descarga. Las ideas se parafrasean con palabras propias; la cita es para que el autor compruebe, no para copiarla en la app.
+- **Nada llega a la app solo**: el informe es una propuesta; el autor redacta la idea definitiva, añade la clave a `ideas.json` y los textos a `es.json` y `en.json`, como hasta ahora. Los tests de integridad del catálogo siguen valiendo.
+- **Sin datos de usuarios**: la entrada es la clave de una categoría y los fragmentos de las fuentes.
+
+**Diseño**:
+
+1. **Corpus** (`rag/sources/`, fuera de Git; manifiesto en `rag/sources.json`, en Git, validado con zod: `id`, `title`, `url`, `license`, `locale`, `retrievedAt`). Texto plano o Markdown, pasado a mano o con un script que solo descarga lo que está en el manifiesto.
+2. **Troceado e índice** (`src/devtools/rag/`): fragmentos por párrafo (~150-300 palabras) con su `sourceId`; búsqueda léxica local (BM25 escrita a mano, sin tildes ni mayúsculas con `normalize`), con la consulta construida a partir del nombre y la descripción de la categoría y sus ideas actuales. Con pocos documentos no compensan los embeddings: Anthropic no ofrece un modelo de embeddings, y uno externo sería otra cuenta, otro gasto y otro sitio al que se envían datos. Si el corpus crece (cientos de documentos) o la búsqueda léxica se queda corta, se evalúa entonces.
+3. **Propuesta** (`src/devtools/rag/proposeIdeas.ts`): una llamada a `messages.parse` (no hace falta bucle: el contexto se recupera antes y es fijo) con los 5-8 mejores fragmentos como datos, las ideas actuales de la categoría (para no repetirlas) y `CONTENT_RULES`. Salida con zod: hasta 5 propuestas `{ textEs, textEn, sourceId, quote, why }`, con `.max()` en todo.
+4. **Verificación determinista** (como los hallazgos de la fase 3): se descarta toda propuesta cuya `quote` no aparezca literalmente (normalizada) en un fragmento de ese `sourceId` recuperado en esa ejecución, o cuyo texto no pase `checkCuratedText` en los dos idiomas. Después, opcional, el agente revisor de la fase 3 sobre lo que queda.
+5. **CLI**: `npm run agent:ideas -- --category <clave> [--real]`, simulado por defecto (cliente falso con respuestas guionizadas), aviso de gasto con `--real`, informe en `test-results/agent-runs/` con fuentes, fragmentos usados, propuestas aceptadas y descartadas (y por qué), tokens y coste.
+
+**Por confirmar**: la función de citas de la API (`citations` en bloques `document`) daría las citas sin pedirlas en el JSON, pero según la documentación no se combina con la salida estructurada. Se empieza con la cita dentro del JSON y la verificación propia, que además se puede probar sin red.
+
+Pasos:
+
+- [ ] El autor elige 3-5 fuentes (al menos una en cada idioma) y una categoría piloto; se anotan en el manifiesto.
+- [ ] Tests: troceado e índice (encuentra el fragmento esperado; sin tildes ni mayúsculas), verificación (descarta una cita inventada, una cita de otra fuente y un texto que no pasa el filtro), esquema del manifiesto.
+- [ ] Implementar índice, propuesta, verificación, cliente simulado y CLI.
+- [ ] Ejecución simulada de la categoría piloto.
+- [ ] Una ejecución real (gasta; avisando antes): anotar tokens, coste, propuestas aceptadas y descartadas.
+- [ ] El autor revisa las propuestas; si alguna entra en el catálogo, va en su propio cambio, con sus textos y su línea en el CHANGELOG.
+- [ ] La skill de la fase 5 explica también este flujo.
+
+Presupuesto de tokens: desarrollo **0**. Reales: ~5.000 de entrada y ~1.500 de salida por categoría (~0,001 $); tope de 0,05 $ por ejecución; **máximo 0,10 $ en toda la fase**.
+
+Criterio de aceptación: tests en verde; en la ejecución real, toda propuesta aceptada lleva una cita que existe en su fuente y pasa el filtro en los dos idiomas; ningún texto de las fuentes en Git; `npm run check:api` sigue con 12 funciones.
+
 ## 6. Control de coste
 
 **Precios vigentes** (platform.claude.com/docs/en/about-claude/pricing, consultado el 23 dic. 2026), en USD por millón de tokens:
@@ -340,7 +378,7 @@ Más: Batch API al 50 %; con herramientas, 286 tokens de sistema en Haiku 5.5 (`
 
 **Coste por llamada hoy**: 0,0109 USD / 74 llamadas ≈ **0,00015 USD**, y 0,016 / 83 ≈ **0,0002 USD** (evaluaciones del 11 y el 13 oct.). Una idea completa (escritor y revisor) ≈ 0,0003-0,0004 USD. Peor caso por usuario y día con el tope de 40 usos ≈ 0,016 USD. Con 5 USD de saldo caben unas 12.000 ideas completas.
 
-**Coste de cada propuesta**: fases 0, 1, 4 y 5, 0 USD; fase 3, ~0,002 USD por categoría y como mucho 0,10 USD en toda la fase. **Presupuesto total del plan: ≤ 0,25 USD (5 % del saldo).**
+**Coste de cada propuesta**: fases 0, 1, 4 y 5, 0 USD; fase 3, ~0,002 USD por categoría y como mucho 0,10 USD en toda la fase (gastado: 0,00058 USD); fase 6, ~0,001 USD por categoría y como mucho 0,10 USD. **Presupuesto total del plan: ≤ 0,25 USD (5 % del saldo).**
 
 Medidas:
 
@@ -361,28 +399,30 @@ Medidas:
 
 ## 7. Riesgos y cosas por confirmar
 
-- **Decisión del autor (fase 2)**: tomada el 23 dic. (sí). Falta escribirla en ADR-05, apartado 7.1, y en AGENTS.md antes de la fase 3.
-- **Dependencia nueva** `@modelcontextprotocol/server` 2.6.0: pasar `npm run audit` y dejar que Dependabot la vigile.
-- **Por confirmar**: el tipado de la caché automática (`cache_control` en el nivel superior) en `@anthropic-ai/sdk` 0.133.0.
-- **Por confirmar**: que `z.toJSONSchema` de Zod 4 genere `additionalProperties: false`, necesario para `strict: true`. Un test del bucle debe comprobarlo; si no, añadirlo a mano al esquema.
+- **Decisión del autor (fase 2)**: tomada el 23 dic. (sí) y escrita en ADR-05, apartado 7.1, y en AGENTS.md. Ampliada el mismo día a la fase 6.
+- **Dependencia nueva** `@modelcontextprotocol/server` 2.6.0: instalada con versión fija; `npm run audit` sin alertas nuevas; la vigila Dependabot.
+- **Comprobado**: el SDK 0.133 tipa `cache_control` en el nivel superior, y la caché funciona en el bucle (ejecución real de la fase 3).
+- **Decidido**: las herramientas del agente no usan `strict: true` (el modo estricto no admite `.max()`); la entrada se valida con zod en el bucle (fase 3).
 - **Comprobado el 23 dic.** (sin gastar): `zodOutputFormat` pasa a la descripción lo que la API no admite (`maxLength`, `maxItems`), así que el esquema sigue siendo válido y los `.max()` no se imponen en la API; la fase 1 los impone revalidando con `schema.safeParse`.
 - **Por confirmar**: la documentación de salida estructurada remite a una página propia para "Claude 5.5 y anteriores" (Haiku 5.5 entra ahí). Hoy funciona (evaluación), pero leerla si aparece un comportamiento raro.
 - **Por confirmar**: retención real en el proveedor frente a lo que dice ADR-05, apartado 4.4 (apartado 3.2).
 - **Por confirmar**: fecha de aplicación del artículo 50 del AI Act y si RF-40 lleva una etiqueta visible de IA.
 - **Por confirmar**: los nombres de los menús de uso, coste y límites por workspace en la consola.
-- **Por confirmar**: si `registerTool` acepta `annotations.readOnlyHint` en el SDK 2.x.
-- **Riesgo técnico**: ruido en stdout del servidor MCP (Vite, `logger.info`, `npm run`). Está mitigado en la fase 4 y se comprueba con el Inspector.
+- **Comprobado**: `registerTool` acepta `annotations` (`readOnlyHint`, `openWorldHint`) en el SDK 2.6.
+- **Riesgo técnico**: ruido en stdout del servidor MCP (Vite, `logger.info`, `npm run`). Mitigado en la fase 4 y comprobado enviando el protocolo a mano por stdin.
 - **Riesgo técnico**: Claude Desktop no encuentra `node` si está instalado con nvm. Usar la ruta absoluta.
-- **Riesgo de alcance**: que `src/devtools/` acabe importado desde `api/` o `ui/`. Mitigación opcional: una regla `no-restricted-imports` en `eslint.config.js` para `api/**` y `src/**/ui/**` con el patrón `**/devtools/**`.
+- **Riesgo de alcance**: que `src/devtools/` acabe importado desde el producto. Mitigado con una regla `no-restricted-imports` en `eslint.config.js` (`api/`, `ui/`, capas de los módulos y `shared/`).
+- **Riesgo de la fase 6**: derechos de autor de las fuentes (mitigado: fuera de Git, solo paráfrasis) y propuestas que parecen consejo profesional (mitigado: fuentes de hábitos, `CONTENT_RULES`, filtro y revisión del autor).
 - **Riesgo de coste**: un bucle que no para. Mitigado con `maxIterations`, `maxCostUsd`, cliente simulado por defecto y `--real` explícito.
 
 ## 8. Checklist final
 
-- [ ] Ninguna propuesta envía más datos personales de los necesarios
-- [ ] La salida del modelo se valida con un esquema
-- [ ] Hay un límite de iteraciones y de gasto en cualquier bucle de agente
-- [ ] El uso de tokens queda registrado
-- [ ] El servidor MCP solo expone lectura y datos ficticios
-- [ ] Todo se puede demostrar en local
+- [x] Ninguna propuesta envía más datos personales de los necesarios
+- [x] La salida del modelo se valida con un esquema
+- [x] Hay un límite de iteraciones y de gasto en cualquier bucle de agente
+- [x] El uso de tokens queda registrado
+- [x] El servidor MCP solo expone lectura y datos ficticios
+- [x] Todo se puede demostrar en local
+- [ ] Fase 6: ninguna propuesta sin cita verificada, y ningún texto de las fuentes en Git
 
 Fuentes consultadas el 23 dic. 2026: precios (platform.claude.com/docs/en/about-claude/pricing), modelos (platform.claude.com/docs/en/about-claude/models/overview), salida estructurada (platform.claude.com/docs/en/build-with-claude/structured-outputs), herramientas (platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools, .../handle-tool-calls y .../tool-runner), prompt caching (platform.claude.com/docs/en/build-with-claude/prompt-caching), retención (platform.claude.com/docs/en/manage-claude/api-and-data-retention), Agent Skills (platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), MCP (modelcontextprotocol.io/docs/develop/build-server y modelcontextprotocol.io/specification/latest/basic/transports), MCP en Claude Code (code.claude.com/docs/en/mcp), y `npm view @modelcontextprotocol/server`.

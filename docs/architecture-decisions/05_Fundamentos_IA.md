@@ -212,4 +212,10 @@ Decidido por el autor. Se permiten un **agente que audita el catálogo curado** 
 - No escriben nada: el agente propone en un informe y los cambios los hace el autor a mano.
 - El agente tiene tope de iteraciones y de gasto, registra cada paso y su informe lo revisa una persona; sin `--real` explícito, usa un cliente simulado.
 
+**Ampliación (23 dic. 2026, decisión del autor): RAG sobre fuentes externas para proponer ideas.** Una tercera herramienta local busca en guías públicas elegidas por el autor y propone ideas nuevas para el catálogo, cada una con la cita que la respalda. Es ayuda de redacción para el autor, como la de RF-40a, no texto generado para los usuarios (RD-09 intacto). Condiciones, además de las anteriores:
+
+- Fuentes sobre hábitos y bienestar cotidiano, nunca consejo clínico, médico ni financiero; su texto no se sube a Git (solo un manifiesto con enlace y licencia).
+- Toda propuesta lleva una cita que el código comprueba en la fuente y pasa el filtro determinista en los dos idiomas; si no, se descarta.
+- Nada entra en el catálogo sin que el autor lo redacte y lo añada a mano.
+
 La decisión de fondo de este apartado no cambia: nada de autonomía en el producto (RES-09, RN-04). Plan y fases: [docs/plans/ia-agentes-mcp.md](../plans/ia-agentes-mcp.md).

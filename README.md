@@ -231,6 +231,20 @@ El proyecto se ha construido con un asistente de IA (Claude Code) como compañer
 - **Controles automáticos:** nada se da por bueno sin lint, tipos, tests con umbral de cobertura, build y E2E (`npm run verify`), ni sin revisión de código.
 - **IA generativa de imagen, con revisión:** los avatares salen de un modelo ejecutado en local, tras un filtro de palabras, un paso de razonamiento contra estereotipos y la revisión del autor imagen a imagen. Por el camino apareció un sesgo real del modelo (dibujaba a todos con piel clara), documentado con sus pruebas en [ADR-05](docs/architecture-decisions/05_Fundamentos_IA.md), apartado 4.1.1.
 - **Límites éticos de la IA dentro de la app:** [ADR-05](docs/architecture-decisions/05_Fundamentos_IA.md) explica dónde se usa IA, dónde no y por qué (sin detección de riesgo, sin consejo generado libremente).
+- **Herramientas de IA locales, fuera del producto** ([DEV-01](docs/user-stories/DEV-01-agente-y-mcp-locales.md)): un agente que revisa el catálogo de ideas (`npm run agent:catalog -- --category deporte`, simulado si no se añade `--real`) y un servidor MCP de solo lectura. Ninguno toca la base de datos ni datos de usuarios.
+
+### Usar el servidor MCP en local
+
+Da a Claude Code o a Claude Desktop cuatro herramientas de solo lectura: las categorías, las ideas curadas de una, el filtro de textos y las puntuaciones de la cuenta de prueba ficticia (sin categorías sensibles ni texto libre). No carga `.env` ni gasta saldo de la API. El cliente lo lanza con `node` y rutas absolutas, nunca con `npm run`, que escribe en la salida y rompe el protocolo.
+
+- **Claude Code** (solo en tu máquina): `claude mcp add --transport stdio mylifemirror -- "$(which node)" "$(pwd)/scripts/mcp-server.mjs"`, desde la raíz del repo. Se comprueba con `/mcp` dentro de Claude Code.
+- **Claude Desktop:** en `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+  ```json
+  { "mcpServers": { "mylifemirror": { "command": "/ruta/absoluta/a/node", "args": ["/ruta/absoluta/al/repo/scripts/mcp-server.mjs"] } } }
+  ```
+
+Para probarlo: «¿Qué ideas de deporte en inglés tienen más de 300 caracteres?» o «Con la cuenta de prueba, ¿qué categorías han bajado en el último año?».
 
 ---
 
