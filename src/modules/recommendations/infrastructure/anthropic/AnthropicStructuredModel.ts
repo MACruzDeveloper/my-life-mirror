@@ -52,16 +52,19 @@ export class AnthropicStructuredModel implements StructuredModel {
   readonly model = ANTHROPIC_MODEL;
   private readonly client: MessagesClient;
   private readonly onUsage?: (usage: TokenUsage) => void;
+  private readonly maxTokens: number;
 
-  constructor(client: MessagesClient, options: { onUsage?: (usage: TokenUsage) => void } = {}) {
+  /** `maxTokens`: solo para las herramientas locales (DEV-02), con respuestas más largas que las de la app. */
+  constructor(client: MessagesClient, options: { onUsage?: (usage: TokenUsage) => void; maxTokens?: number } = {}) {
     this.client = client;
     this.onUsage = options.onUsage;
+    this.maxTokens = options.maxTokens ?? MAX_TOKENS;
   }
 
   async ask<T>({ system, user, schema, label }: { system: string; user: string; schema: z.ZodType<T>; label?: string }): Promise<T> {
     const response = await this.client.messages.parse({
       model: ANTHROPIC_MODEL,
-      max_tokens: MAX_TOKENS,
+      max_tokens: this.maxTokens,
       system,
       messages: [{ role: "user", content: user }],
       output_config: { effort: "low", format: zodOutputFormat(schema) },

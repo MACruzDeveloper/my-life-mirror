@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sanidad-af-barreras",
+    "title": "Principales barreras y posibles soluciones (Actividad física, Da el paso)",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/actividad/daElPaso/barrerasSoluciones/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  },
+  {
+    "id": "sanidad-af-claves",
+    "title": "Claves para alcanzar más fácilmente las recomendaciones (Actividad física)",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/actividad/daElPaso/claves/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  },
+  {
+    "id": "sanidad-af-motivos",
+    "title": "¡Muévete más! Motivos para estar activo (Actividad física)",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/actividad/daElPaso/motivos/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  },
+  {
+    "id": "sanidad-af-tu-plan",
+    "title": "Haz tu propio plan (Actividad física)",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/actividad/daElPaso/tuPlan/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  },
+  {
+    "id": "sanidad-af-adultos",
+    "title": "Recomendaciones generales de actividad física para población adulta",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/actividad/recomendaciones/adultos/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  },
+  {
+    "id": "sanidad-sedentarismo",
+    "title": "Recomendaciones para ser una persona menos sedentaria",
+    "publisher": "Ministerio de Sanidad, Estilos de vida saludable",
+    "url": "https://estilosdevidasaludable.sanidad.gob.es/actividadFisica/sedentarismo/recomendaciones/home.htm",
+    "locale": "es",
+    "license": "Reutilización autorizada citando la fuente y la fecha de última actualización, sin desnaturalizar el contenido (aviso legal del sitio)",
+    "lastUpdated": "Sin fecha en la página (© 2020)",
+    "categories": ["deporte"],
+    "startAfter": "Descargar PDF",
+    "endBefore": "Mapa web"
+  }
+]

@@ -26,6 +26,15 @@ describe("AnthropicStructuredModel (RF-40b)", () => {
     expect(request.output_config.format).toBeDefined();
   });
 
+  it("max_tokens es 2000 salvo que se pida otro (las herramientas locales con respuestas largas)", async () => {
+    const { client, parse } = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "hola" }, usage });
+
+    await new AnthropicStructuredModel(client).ask({ system: "s", user: "u", schema: Schema });
+    await new AnthropicStructuredModel(client, { maxTokens: 4000 }).ask({ system: "s", user: "u", schema: Schema });
+
+    expect(parse.mock.calls.map(([request]) => (request as { max_tokens: number }).max_tokens)).toEqual([2000, 4000]);
+  });
+
   it("si el modelo rehúsa, falla (se verá el texto curado)", async () => {
     const { client } = fakeClient({ stop_reason: "refusal", parsed_output: null, usage });
 

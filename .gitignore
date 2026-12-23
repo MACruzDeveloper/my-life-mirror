@@ -48,3 +48,6 @@ dist-ssr
 # Candidatas de avatares sin revisar (scripts/avatars/generate_avatars.py): solo lo publicado va a Git
 /scripts/avatars/out/
 /scripts/avatars/.venv/
+
+# DEV-02: texto de las fuentes externas del RAG (se cita y se parafrasea, no se redistribuye)
+/rag/sources/

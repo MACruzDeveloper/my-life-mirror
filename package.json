@@ -14,6 +14,8 @@
     "dev:local": "node scripts/dev-local.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
     "agent:catalog": "node scripts/catalog-audit.mjs",
+    "agent:ideas": "node scripts/rag-ideas.mjs",
+    "rag:fetch": "node scripts/rag-ideas.mjs fetch",
     "mcp:server": "node scripts/mcp-server.mjs",
     "backup:db": "node scripts/backup-db.mjs",
     "audit": "npm audit --audit-level=high",

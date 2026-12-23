@@ -5,6 +5,17 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (IA: skill del catálogo, pasada del agente y RAG de ideas)
+
+- **RAG local para proponer ideas** (DEV-02): `npm run rag:fetch` descarga el texto de las fuentes elegidas por el autor (`rag/sources.json`, con licencia y fecha; el texto queda fuera de Git) y `npm run agent:ideas -- --category <clave>` busca los fragmentos más relevantes (BM25 local, sin embeddings ni dependencias), pide a Claude ideas con su cita y descarta las que citan algo que no está en la fuente o no pasan el filtro. Simulado por defecto. Piloto: Deporte, con páginas de actividad física del Ministerio de Sanidad: 4 propuestas con cita verificada por 0,0016 USD.
+- `AnthropicStructuredModel` admite un `maxTokens` propio (la app sigue con 2000; el RAG usa 4000, porque su respuesta es más larga).
+- **Skill `catalogo-de-ideas`** para Claude Code (`.claude/skills/`): reglas editoriales del catálogo, dónde está cada cosa, cómo consultarlo (con el servidor MCP o los archivos), cómo auditarlo con el agente y cómo añadir una idea sin romper los tests de integridad.
+- Primera pasada real del agente revisor por todo el catálogo (14 ejecuciones, 0,0089 USD): 3 hallazgos, anotados en el plan de IA (apartado 5.4) y corregidos (ver «Cambiado»).
+
+### Cambiado (catálogo de ideas)
+
+- Dos ideas corregidas tras la revisión del agente: `vidaSocial.4` en inglés ya no supone que la persona ha ido aplazando el mensaje ("that pending message"), e `inversiones.5` ya no remite a un profesional ("anótalas antes de decidir nada").
+
 ### Añadido (IA: servidor MCP local)
 
 - **Servidor MCP de solo lectura** (`scripts/mcp-server.mjs`, por stdio) para Claude Code y Claude Desktop: las categorías, las ideas curadas, el filtro de textos y las puntuaciones de la cuenta de prueba ficticia, con el mismo criterio que lo que se manda a la IA (sin categorías sensibles ni texto libre). Sin `.env`, base de datos ni gasto. Cómo conectarlo: README, "Usar el servidor MCP en local". Historia DEV-01.

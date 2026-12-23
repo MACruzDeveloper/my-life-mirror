@@ -689,7 +689,7 @@
         "1": "Write today to someone you haven't spoken to in a while: a short message is enough to reconnect.",
         "2": "Suggest a simple plan this week, like a coffee or a walk with someone you feel good around.",
         "3": "Bring back something you used to enjoy doing with other people, even just once this month.",
-        "4": "Calmly reply to that message you've been putting off; sometimes the first step is already taken.",
+        "4": "Calmly answer that pending message; sometimes the first step is already taken.",
         "5": "If you feel like it, look for a small, relaxed group activity around something you enjoy."
       },
       "pareja": {
@@ -732,7 +732,7 @@
         "2": "Read up from reliable sources on one basic idea, like diversification, before deciding anything.",
         "3": "Write down what you want your money for in the long run; a clear goal helps you decide calmly.",
         "4": "Before any important decision, give yourself a few days to think it over and don't let urgency carry you away.",
-        "5": "If you have doubts, consider talking to an independent professional before deciding anything."
+        "5": "If you have doubts, take a moment to write them down before deciding anything."
       },
       "general": {
         "1": "Pick one small action related to {{categoria}} that you can do this week and write it down.",

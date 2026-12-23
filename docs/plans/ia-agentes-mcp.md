@@ -1,6 +1,6 @@
 # Plan: de recomendaciones con IA a agentes, tool use y MCP
 
-> Generado el 23 dic. 2026 y revisado el mismo día con el autor. Estado: **fases 0, 1, 3 y 4 hechas** (23 dic.; gasto real 0,00058 USD); siguen la 5 (skill) y la 6 (RAG sobre fuentes externas, añadida el 23 dic.). No añade RF, RD ni RN. **Decisión del autor (fase 2, 23 dic.): sí** a la excepción acotada para un agente y un servidor MCP solo locales (fases 3 a 5).
+> Generado el 23 dic. 2026 y revisado el mismo día con el autor. Estado: **fases 0 a 5 hechas** (23 dic.; gasto real 0,0095 USD); la 6 (RAG sobre fuentes externas) hecha, con el piloto de Deporte (gasto total del plan: 0,011 USD). No añade RF, RD ni RN. **Decisión del autor (fase 2, 23 dic.): sí** a la excepción acotada para un agente y un servidor MCP solo locales (fases 3 a 5).
 
 Precios, modelos y APIs comprobados el 23 dic. 2026 en la documentación oficial (fuentes al final de cada apartado). Lo que no se ha podido comprobar va marcado **Por confirmar**.
 
@@ -256,7 +256,14 @@ Pasos:
 - [x] Ejecución simulada: `npm run agent:catalog -- --category deporte`.
 - [x] Una ejecución real (gasta): `npm run agent:catalog -- --category deporte --real`.
 - [x] Anotar iteraciones, tokens (también de caché), coste y hallazgos reales. Deporte, 23 dic.: `done` en 2 iteraciones (las dos lecturas en paralelo y el informe), 5 ideas revisadas, 0 hallazgos, **0,00058 USD**. La caché funciona: la segunda llamada leyó 1.910 tokens de caché.
-- [ ] Opcional, con el resultado a la vista: una pasada real por todas las categorías (unas 12 ejecuciones, ~0,03 $).
+- [x] Pasada real por todo el catálogo (23 dic.): 14 ejecuciones (13 categorías y `general`), todas `done` en 2 iteraciones, 68 ideas revisadas, **0,0089 USD en total** (entre 0,00054 y 0,00085 por categoría). Cada ejecución escribe ~1.910 tokens en caché en la primera llamada y los lee en la segunda; la entrada sin caché es de 2-4 tokens. 3 hallazgos, ninguno inventado (ningún descartado):
+
+  | Idea | Regla | Qué ve el agente | Valoración |
+  |---|---|---|---|
+  | `vidaSocial.4` (en) | judgement | "that message you've been putting off" supone que la persona lo ha ido aplazando; el español ("que tienes pendiente") es neutro | Acertado: es una diferencia de tono entre idiomas. Su propuesta ("you have pending") no suena natural; mejor algo como "that message still waiting for a reply" |
+  | `inversiones.5` (es y en) | professionalAdvice | "considera hablar con un profesional independiente" | Incumple la regla al pie de la letra. Inversiones está retirada desde el 18 oct. (forma parte de Finanzas), así que casi nadie la ve |
+
+  Decisión del autor (23 dic.): cambiarlos. `vidaSocial.4` (en): "Calmly answer that pending message; sometimes the first step is already taken." `inversiones.5`: "Si tienes dudas, tómate un momento para anotarlas antes de decidir nada." / "If you have doubts, take a moment to write them down before deciding anything." (la propuesta del agente). Quedan fuera de esta revisión las ideas con fecha y los temas de Explorar, que también tienen algún "putting off" y una cita con el médico: para una pasada futura del agente.
 
 Comandos: `npm run test -- tests/shared/infrastructure/ai tests/devtools tests/modules/recommendations`, `npm run verify`.
 
@@ -315,7 +322,7 @@ Criterio de aceptación: el Inspector lista 4 herramientas en las dos versiones;
 
 **Archivo nuevo**: `.claude/skills/catalogo-de-ideas/SKILL.md` (mismo estilo que `imagenes-con-ia`). Reglas del formato: `name` de hasta 64 caracteres, solo minúsculas, números y guiones, sin las palabras `anthropic` ni `claude`; `description` de hasta 1.024 caracteres que diga qué hace y cuándo usarla; el cuerpo, por debajo de ~5.000 tokens.
 
-- [ ] Frontmatter:
+- [x] Frontmatter:
 
   ```yaml
   ---
@@ -324,7 +331,7 @@ Criterio de aceptación: el Inspector lista 4 herramientas en las dos versiones;
   ---
   ```
 
-- [ ] Cuerpo: reglas que no se negocian (RD-09: la IA no inventa ideas, solo el autor las publica; `CONTENT_RULES` resumidas; cada idea en los dos idiomas con la misma acción; claves estables, nunca renombrar); cómo consultar (herramientas MCP si están conectadas; si no, los archivos); cómo auditar (`npm run agent:catalog -- --category <clave>`, simulado; `--real` solo si el autor lo pide, porque gasta); cómo comprobar un cambio (`npm run test -- tests/modules/recommendations`, que incluye los tests de integridad del catálogo); y qué no hacer (no tocar `plannedIdeas.json` sin que lo pida el autor, no commits).
+- [x] Cuerpo: reglas que no se negocian (RD-09: la IA no inventa ideas, solo el autor las publica; `CONTENT_RULES` resumidas; cada idea en los dos idiomas con la misma acción; claves estables, nunca renombrar); cómo consultar (herramientas MCP si están conectadas; si no, los archivos); cómo auditar (`npm run agent:catalog -- --category <clave>`, simulado; `--real` solo si el autor lo pide, porque gasta); cómo comprobar un cambio (`npm run test -- tests/modules/recommendations`, que incluye los tests de integridad del catálogo); y qué no hacer (no tocar `plannedIdeas.json` sin que lo pida el autor, no commits).
 - [ ] Probarlo en Claude Code: "revisa las ideas de deporte en inglés" debe cargar la skill y usar las herramientas.
 
 Presupuesto de tokens de API: **0**. Criterio de aceptación: la skill se activa con esa petición y su respuesta respeta las reglas.
@@ -342,7 +349,7 @@ Presupuesto de tokens de API: **0**. Criterio de aceptación: la skill se activa
 
 **Diseño**:
 
-1. **Corpus** (`rag/sources/`, fuera de Git; manifiesto en `rag/sources.json`, en Git, validado con zod: `id`, `title`, `url`, `license`, `locale`, `retrievedAt`). Texto plano o Markdown, pasado a mano o con un script que solo descarga lo que está en el manifiesto.
+1. **Corpus** (`rag/sources/`, fuera de Git; manifiesto en `rag/sources.json`, en Git, validado con zod: `id`, `title`, `publisher`, `url` https, `locale`, `license`, `lastUpdated`, `categories` y las marcas `startAfter`/`endBefore` que recortan menú y pie). `npm run rag:fetch` descarga solo las URL del manifiesto y las pasa a texto (`htmlToText`, sin dependencias).
 2. **Troceado e índice** (`src/devtools/rag/`): fragmentos por párrafo (~150-300 palabras) con su `sourceId`; búsqueda léxica local (BM25 escrita a mano, sin tildes ni mayúsculas con `normalize`), con la consulta construida a partir del nombre y la descripción de la categoría y sus ideas actuales. Con pocos documentos no compensan los embeddings: Anthropic no ofrece un modelo de embeddings, y uno externo sería otra cuenta, otro gasto y otro sitio al que se envían datos. Si el corpus crece (cientos de documentos) o la búsqueda léxica se queda corta, se evalúa entonces.
 3. **Propuesta** (`src/devtools/rag/proposeIdeas.ts`): una llamada a `messages.parse` (no hace falta bucle: el contexto se recupera antes y es fijo) con los 5-8 mejores fragmentos como datos, las ideas actuales de la categoría (para no repetirlas) y `CONTENT_RULES`. Salida con zod: hasta 5 propuestas `{ textEs, textEn, sourceId, quote, why }`, con `.max()` en todo.
 4. **Verificación determinista** (como los hallazgos de la fase 3): se descarta toda propuesta cuya `quote` no aparezca literalmente (normalizada) en un fragmento de ese `sourceId` recuperado en esa ejecución, o cuyo texto no pase `checkCuratedText` en los dos idiomas. Después, opcional, el agente revisor de la fase 3 sobre lo que queda.
@@ -352,13 +359,27 @@ Presupuesto de tokens de API: **0**. Criterio de aceptación: la skill se activa
 
 Pasos:
 
-- [ ] El autor elige 3-5 fuentes (al menos una en cada idioma) y una categoría piloto; se anotan en el manifiesto.
-- [ ] Tests: troceado e índice (encuentra el fragmento esperado; sin tildes ni mayúsculas), verificación (descarta una cita inventada, una cita de otra fuente y un texto que no pasa el filtro), esquema del manifiesto.
-- [ ] Implementar índice, propuesta, verificación, cliente simulado y CLI.
-- [ ] Ejecución simulada de la categoría piloto.
-- [ ] Una ejecución real (gasta; avisando antes): anotar tokens, coste, propuestas aceptadas y descartadas.
+- [x] Piloto: Deporte, con 6 páginas de actividad física del Ministerio de Sanidad (unas 2.000 palabras). Su «versión en inglés» solo traduce el menú: el contenido sigue en español, así que el inglés lo escribe el modelo. El autor busca fuentes que no sean del Gobierno.
+- [x] Fuentes propuestas por el autor y descartadas por ahora (23 dic.), por licencia o por contenido:
+  - **Consejo COLEF**: "uso personal", reproducción solo con permiso por escrito; además, no tiene una guía de recomendaciones para la población general (es institucional: noticias, formación).
+  - **Comité Paralímpico Español, Guía del Deporte para Todos**: es un buscador de actividades para personas con discapacidad, no una guía de hábitos, y su aviso legal solo permite el uso personal (incluso los enlaces piden autorización por escrito). Útil como referencia para la revisión de accesibilidad, no para el RAG.
+  - **ACSM, Physical Activity Guidelines**: bloquea los accesos automáticos (HTTP 403), así que no se pudo leer ni el contenido ni sus términos de uso.
+  - Alternativas por comprobar, en inglés: las *Physical Activity Guidelines for Americans* (Departamento de Salud de EE. UU.; las obras del Gobierno federal suelen ser de dominio público) y las directrices de la OMS de 2020 sobre actividad física (licencia por confirmar).
+- [x] Tests: troceado e índice (encuentra el fragmento esperado; sin tildes ni mayúsculas), verificación (descarta una cita inventada, una cita de otra fuente y un texto que no pasa el filtro), esquema del manifiesto.
+- [x] Implementar índice, propuesta, verificación, cliente simulado y CLI (`npm run agent:ideas`). Historia: [DEV-02](../user-stories/DEV-02-ideas-desde-fuentes.md).
+- [x] Ejecución simulada de la categoría piloto: 13 fragmentos, 8 enviados; la cita inventada del modelo simulado se descarta.
+- [x] Una ejecución real (23 dic.). El primer intento falló: la respuesta se cortó en `max_tokens` (2000; el razonamiento cuenta como salida) y el SDK no pudo leer el JSON. `AnthropicStructuredModel` acepta ahora `maxTokens` (4000 para el RAG; la app sigue con 2000). El segundo: 5.928 tokens de entrada y 2.046 de salida, **0,0016 USD**; 4 propuestas, las 4 con su cita verificada y el filtro superado:
+
+  | Propuesta (es) | Fuente y cita |
+  |---|---|
+  | Esta semana, sube por las escaleras en lugar de usar el ascensor un par de veces al día. | `sanidad-af-adultos`: "Usar las escaleras en lugar del ascensor o escaleras mecánicas." |
+  | Cada una o dos horas que pases sentado, levántate y haz unos estiramientos suaves durante un minuto. | `sanidad-af-tu-plan`: "Haz descansos activos cada 1 o 2 horas (estiramientos, breve paseo, etc.)" |
+  | Un día esta semana, baja del autobús o del metro una parada antes y completa el trayecto andando. | `sanidad-af-barreras`: "bájate una parada antes del metro o del autobús" |
+  | Invita a un amigo o a alguien cercano a caminar contigo; hacerlo acompañado puede ser más ameno. | `sanidad-af-barreras`: "Haz alguna actividad en grupo o busca acompañante" |
+
+  Para el autor: "sentado" y "un amigo" tienen género (la app evita marcarlo cuando puede: "un rato sentado o sentada", "alguien cercano"); el inglés lo ha escrito el modelo, porque la fuente solo está en español.
 - [ ] El autor revisa las propuestas; si alguna entra en el catálogo, va en su propio cambio, con sus textos y su línea en el CHANGELOG.
-- [ ] La skill de la fase 5 explica también este flujo.
+- [x] La skill de la fase 5 explica también este flujo.
 
 Presupuesto de tokens: desarrollo **0**. Reales: ~5.000 de entrada y ~1.500 de salida por categoría (~0,001 $); tope de 0,05 $ por ejecución; **máximo 0,10 $ en toda la fase**.
 
