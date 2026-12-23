@@ -5,6 +5,15 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (navegación)
+
+- **Volver a Categorías desde una categoría**: un enlace «← Categorías» junto a la descripción, alineado a la derecha con las tarjetas, sobre una pastilla oscura translúcida que se lee con cualquier imagen, y «Ver todas las categorías» al final de la página.
+- **La portada, también con sesión**: el menú de la cuenta tiene «Sobre MyLifeMirror», y la portada ofrece entonces «Ir a mi inicio» en vez de crear cuenta o entrar. El logo de la cabecera también lleva a la portada.
+
+### Corregido (navegación)
+
+- Las páginas se abrían a la altura de la anterior: ahora empiezan arriba. Con «atrás» se vuelve a donde se estaba, y cambiar de pestaña en Mi perfil no mueve la página.
+
 ### Añadido (documentación de la API, fase 2)
 
 - **Swagger UI en local:** `npm run dev:local` sirve la documentación en http://localhost:5175/api-docs/, con el documento generado al momento (siempre al día). Se puede probar cada endpoint («Try it out») contra el Supabase de Docker, iniciando sesión ahí mismo. Sin función nueva y fuera del build; con la política de contenido de producción y sin ninguna petición externa.

@@ -19,6 +19,7 @@ import { CategoryPageRoute } from '@modules/categories/ui/CategoryPage'
 import { AdminPage } from '@modules/admin/ui/AdminPage'
 import { HelpRoute } from '@modules/wellbeing/ui/HelpPage'
 import { AdminRoute } from '@modules/admin/ui/AdminRoute'
+import { ScrollToTopOnNavigate } from '@shared/ui/components/ScrollToTopOnNavigate'
 import { ProtectedLayout } from '@shared/ui/components/ProtectedLayout'
 import { PublicLayout } from '@shared/ui/components/PublicLayout'
 import { AppErrorBoundary } from '@shared/ui/components/AppErrorBoundary'
@@ -28,6 +29,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTopOnNavigate />
       {/* UX-14: si una pantalla falla al pintarse, un aviso en lugar de una pantalla en blanco. */}
       <AppErrorBoundary>
         <Routes>

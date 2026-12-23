@@ -12,7 +12,8 @@
     "seleccionaIdioma": "Select language",
     "paginas": "Pages",
     "miCuenta": "My account",
-    "cerrar": "Close"
+    "cerrar": "Close",
+    "sobreMyLifeMirror": "About MyLifeMirror"
   },
   "breadcrumbs": {
     "entrevista": "Interview",
@@ -52,7 +53,8 @@
       ],
       "posicion": "Audio position",
       "cerrar": "Close the player"
-    }
+    },
+    "irAInicio": "Go to my home"
   },
   "registro": {
     "titulo": "Create account",
@@ -1087,7 +1089,8 @@
     "avisoMarcasTitulo": "Disclaimer",
     "avisoMarcas": "The header image is AI-generated and used for illustrative purposes only in a non-profit academic project. Any colours or designs that may resemble real brands imply no affiliation with or endorsement by them.",
     "guardado": "Saved.",
-    "paraTi": "For you"
+    "paraTi": "For you",
+    "volverACategorias": "Categories"
   },
   "hitos": {
     "titulo": {

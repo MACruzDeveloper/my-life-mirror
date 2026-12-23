@@ -23,7 +23,8 @@ describe("Header", () => {
   it("muestra el logo de texto y el nombre/email de la sesión activa", () => {
     renderHeader();
 
-    expect(screen.getByText("MyLifeMirror")).toBeInTheDocument();
+    // El logo lleva a la portada (la página de presentación).
+    expect(screen.getByRole("link", { name: "MyLifeMirror" })).toHaveAttribute("href", "/");
     expect(screen.getByText("ana@ejemplo.com")).toBeInTheDocument();
   });
 
@@ -63,6 +64,7 @@ describe("Header", () => {
     fireEvent.click(screen.getByRole("button", { name: /ana@ejemplo\.com/ }));
     let menu = within(screen.getByRole("menu"));
     expect(menu.getByRole("menuitem", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
+    expect(menu.getByRole("menuitem", { name: "Sobre MyLifeMirror" })).toHaveAttribute("href", "/");
     expect(menu.queryByRole("menuitem", { name: /administración/i })).not.toBeInTheDocument();
     fireEvent.click(menu.getByRole("menuitem", { name: "Cerrar sesión" }));
     expect(onLogout).toHaveBeenCalledTimes(1);
