@@ -24,7 +24,8 @@ concurrency:
 jobs:
   e2e-api:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 120 tests: unos 18 min en el runner (dic. 2026), más 2 de preparar Supabase. Con 20 se cortaba al acabar.
+    timeout-minutes: 30
     env:
       HUSKY: "0" # los hooks de Git no pintan nada aquí
     steps:
@@ -45,7 +46,8 @@ jobs:
         run: npm run test:e2e:api -- --reporter=list,html
 
       - name: Guardar el informe de Playwright
-        if: ${{ !cancelled() }}
+        # También si se cancela (por tiempo): es cuando más falta hacen las capturas.
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: informe-playwright

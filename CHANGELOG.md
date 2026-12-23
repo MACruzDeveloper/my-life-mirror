@@ -14,6 +14,7 @@ Fase 2: páginas completas de las categorías, administración de categorías y 
 - **Una idea guardada ya no pierde su fecha** (RF-47): «Me gusta» y, al momento, «En una semana» eran dos peticiones a la vez, y si la primera llegaba al servidor después, borraba la fecha. Ahora los cambios de una misma idea se envían de uno en uno.
 - Si un administrador elimina una categoría justo cuando alguien carga las suyas, esa persona ya no ve un error: la lista sale sin la categoría eliminada.
 - Pruebas con la API: el recorrido del calendario espera a que se guarde la fecha, y el de ADM-06 tiene más tiempo, por lo largo que es.
+- Pruebas con la API en GitHub: el job tiene 30 minutos (con 120 tests se cortaba en 20 al acabar), un reintento por test (sale como «flaky», no se oculta) y el informe con capturas se guarda también si se cancela.
 
 ### Añadido (ADM-06: la página de una categoría nueva)
 

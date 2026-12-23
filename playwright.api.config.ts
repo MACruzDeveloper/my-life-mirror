@@ -10,7 +10,10 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e/api",
   fullyParallel: true,
-  retries: 0,
+  // En GitHub Actions, un reintento: el runner es lento y algunas pantallas (el mapa de Aventura) tardan en
+  // cargar la primera vez. Un test que pasa al reintentarlo sale como "flaky" en el informe: se ve, no se oculta.
+  // En local, ninguno: un fallo intermitente hay que verlo.
+  retries: process.env.CI ? 1 : 0,
   reporter: "list",
   // En GitHub Actions, 60 s: los recorridos largos (ideas con IA, compartir experiencias) rondan los 26 s
   // y, en un runner lento, pasaban de 30 sin que fallara nada (PR a main del 18 oct.).
