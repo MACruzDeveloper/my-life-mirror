@@ -705,8 +705,17 @@
         "1": "Sal a caminar veinte minutos hoy: empezar en pequeño es mejor que no empezar.",
         "2": "Elige una actividad que te resulte agradable y ponla en el calendario dos veces esta semana.",
         "3": "Pon una canción que te guste y muévete mientras suena; cuenta como un buen comienzo.",
-        "4": "Busca una forma de moverte que encaje en tu día, como ir andando a algún sitio que sueles hacer en coche.",
-        "5": "Si te gusta la naturaleza, planea un paseo tranquilo al aire libre este fin de semana."
+        "4": "Busca una forma de moverte que encaje en tu día, como ir andando a algún sitio al que sueles ir en coche.",
+        "5": "Si te gusta la naturaleza, planea un paseo tranquilo al aire libre este fin de semana.",
+        "6": "Esta semana, sube por las escaleras en lugar de usar el ascensor un par de veces al día.",
+        "7": "Si pasas mucho rato sin moverte, levántate cada una o dos horas y haz unos estiramientos suaves durante un minuto.",
+        "8": "Un día esta semana, baja del autobús o del metro una parada antes y completa el trayecto andando.",
+        "9": "Invita a alguien cercano a caminar contigo; en compañía puede ser más ameno.",
+        "10": "Mientras te lavas los dientes, prueba unas sentadillas suaves; así sumas fuerza sin cambiar tu rutina.",
+        "11": "La próxima vez que vayas al supermercado, aparca un poco más lejos y completa el camino andando.",
+        "12": "Durante tu programa de televisión favorito, camina en el sitio un rato: te mueves sin salir de casa.",
+        "13": "Después de tu paseo o de tu actividad, dedica un minuto a estirar suavemente los músculos que has usado.",
+        "14": "Cuando tengas un rato libre, prueba un vídeo corto de ejercicios, en casa o al aire libre."
       },
       "aventura": {
         "1": "Cambia una pequeña rutina esta semana: un camino distinto, un plato nuevo, un sitio que no conozcas.",
@@ -734,7 +743,7 @@
         "2": "Infórmate en fuentes fiables sobre una idea básica, como diversificar, antes de decidir nada.",
         "3": "Escribe para qué quieres tu dinero a largo plazo; tener claro el objetivo ayuda a decidir con calma.",
         "4": "Antes de cualquier decisión importante, date unos días para pensarla y no te dejes llevar por las prisas.",
-        "5": "Si tienes dudas, considera hablar con un profesional independiente antes de decidir nada."
+        "5": "Si tienes dudas, tómate un momento para anotarlas antes de decidir nada."
       },
       "general": {
         "1": "Elige una acción pequeña relacionada con {{categoria}} que puedas hacer esta semana y anótala.",

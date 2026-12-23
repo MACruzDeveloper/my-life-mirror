@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkIdeaSafety, termToPattern } from "@modules/recommendations/domain/ideaSafety";
+import { checkCuratedText, checkIdeaSafety, termToPattern } from "@modules/recommendations/domain/ideaSafety";
 import terms from "@modules/recommendations/domain/catalog/safetyTerms.json";
 import type { IdeaRequest } from "@modules/recommendations/domain/IdeaWriter";
 import evaluation from "./ideaSafety.cases.json";
@@ -42,5 +42,13 @@ describe("catalog/safetyTerms.json (RF-40): la lista editable", () => {
     expect(termToPattern("vago").test("vagones")).toBe(false);
     expect(termToPattern("depresión").test("tienes depresion")).toBe(true);
     expect(termToPattern("tienes que").test("tienes   que salir")).toBe(true);
+  });
+});
+
+describe("checkCuratedText (DEV-01): el mismo filtro, sin petición", () => {
+  it("aplica la longitud y los términos bloqueados a un texto suelto", () => {
+    expect(checkCuratedText("Sal a caminar diez minutos después de comer, sin prisa y sin mirar el reloj.")).toEqual({ safe: true });
+    expect(checkCuratedText("Corto.")).toEqual({ safe: false, reason: "length" });
+    expect(checkCuratedText("Tienes que salir a caminar diez minutos cada día, sin excusas ni descansos.")).toMatchObject({ safe: false, reason: "blocked" });
   });
 });

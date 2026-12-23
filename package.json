@@ -13,6 +13,10 @@
     "dev:full": "(sleep 2 && open http://localhost:3000) & npx -y vercel dev",
     "dev:local": "node scripts/dev-local.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
+    "agent:catalog": "node scripts/catalog-audit.mjs",
+    "agent:ideas": "node scripts/rag-ideas.mjs",
+    "rag:fetch": "node scripts/rag-ideas.mjs fetch",
+    "mcp:server": "node scripts/mcp-server.mjs",
     "backup:db": "node scripts/backup-db.mjs",
     "audit": "npm audit --audit-level=high",
     "build": "tsc -b && vite build",
@@ -52,6 +56,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/server": "2.6.0",
     "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
