@@ -5,6 +5,15 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (ADM-06: la página de una categoría nueva)
+
+- **Una categoría creada desde el panel puede tener su página:** el panel copia el prompt y abre ChatGPT, recorta la imagen a los dos tamaños, pide revisarla antes de publicar y deja elegir el icono. Al quitar la página, vuelve a «Próximamente».
+- La página lleva la nota, las experiencias, la evolución, qué ayuda, la comunidad y, si se suben, el vídeo o imagen, la canción, y vídeos y podcasts.
+- **Vídeos y podcasts, dentro de cada página** (ADM-04): el gestor pasa a la pestaña «Páginas», con la página ya elegida (en una categoría nueva, también antes de publicar su página); desaparece la pestaña «Vídeos y podcasts» y su filtro. Al eliminar una categoría se borran también sus vídeos.
+- **Recuperar una categoría retirada** (ADM-02): vuelve, sin activar, con el historial de cada persona. En el panel, las retiradas van en un apartado plegado.
+- **Eliminar una categoría creada desde el panel** (ADM-02), solo si nadie más la usa. Si la usa alguien, el panel dice cuántas personas y solo se puede retirar.
+- **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql`, `0062_eliminar_categoria.sql` y `0063_eliminar_categoria_videos.sql`.
+
 ### Añadido (navegación)
 
 - **Volver a Categorías desde una categoría**: un enlace «← Categorías» junto a la descripción, alineado a la derecha con las tarjetas, sobre una pastilla oscura translúcida que se lee con cualquier imagen, y «Ver todas las categorías» al final de la página.
@@ -13,6 +22,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 ### Corregido (navegación)
 
 - Las páginas se abrían a la altura de la anterior: ahora empiezan arriba. Con «atrás» se vuelve a donde se estaba, y cambiar de pestaña en Mi perfil no mueve la página.
+
 ### Añadido (IA: skill del catálogo, pasada del agente y RAG de ideas)
 
 - **RAG local para proponer ideas** (DEV-02): `npm run rag:fetch` descarga el texto de las fuentes elegidas por el autor (`rag/sources.json`, con licencia y fecha; el texto queda fuera de Git) y `npm run agent:ideas -- --category <clave>` busca los fragmentos más relevantes (BM25 local, sin embeddings ni dependencias), pide a Claude ideas con su cita y descarta las que citan algo que no está en la fuente o no pasan el filtro. Simulado por defecto. Piloto: Deporte, con páginas de actividad física del Ministerio de Sanidad: 4 propuestas con cita verificada por 0,0016 USD.

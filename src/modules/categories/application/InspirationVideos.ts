@@ -4,7 +4,8 @@ import { type Actor, requireAdmin } from "#shared/domain/Actor.js";
 import type { Clock } from "#shared/domain/Clock.js";
 import { ConflictError, type ForbiddenError, NotFoundError, ValidationError } from "#shared/domain/DomainError.js";
 import { isSupportedLocale } from "#shared/domain/locales.js";
-import { STANDARD_CATEGORIES } from "../domain/standardCategories.js";
+import type { CategoryCatalogRepository } from "../domain/CategoryCatalogRepository.js";
+import { isPageCategory } from "./pageCategories.js";
 import {
   type InspirationVideo,
   type InspirationVideoRepository,
@@ -38,10 +39,10 @@ function toView({ id, kind, categoryKey, locale, youtubeId, title, minutes }: In
 type VideoFields = Omit<InspirationVideo, "id" | "createdAt">;
 
 /** Las reglas de un vídeo, al añadirlo y al editarlo. `exceptId`: el que se edita no choca consigo mismo. */
-async function validate(repository: InspirationVideoRepository, input: AddInspirationVideoInput, exceptId?: string): Promise<Result<VideoFields, ValidationError | ConflictError>> {
+async function validate({ repository, catalog }: { repository: InspirationVideoRepository; catalog: CategoryCatalogRepository }, input: AddInspirationVideoInput, exceptId?: string): Promise<Result<VideoFields, ValidationError | ConflictError>> {
   const kind = MEDIA_KINDS.find((known) => known === input.kind);
   if (!kind) return err(new ValidationError("Unknown kind"));
-  if (!STANDARD_CATEGORIES.some((category) => category.key === input.categoryKey)) return err(new ValidationError("Unknown category"));
+  if (!(await isPageCategory(input.categoryKey, catalog))) return err(new ValidationError("Unknown category"));
   if (!isSupportedLocale(input.locale)) return err(new ValidationError("Unsupported language"));
   const youtubeId = parseYoutubeId(input.youtubeUrl);
   if (!youtubeId) return err(new ValidationError("Not a YouTube link"));
@@ -58,13 +59,13 @@ async function validate(repository: InspirationVideoRepository, input: AddInspir
 
 const byAddedOrder = (a: InspirationVideo, b: InspirationVideo) => a.createdAt.getTime() - b.createdAt.getTime();
 
-/** Caso de uso — ADM-04: añadir un vídeo a una categoría, en un idioma. Solo administración. */
-export function createAddInspirationVideo({ repository, clock }: { repository: InspirationVideoRepository; clock: Clock }) {
+/** Caso de uso — ADM-04: añadir un vídeo a la página de una categoría (estándar o creada, ADM-06), en un idioma. Solo administración. */
+export function createAddInspirationVideo({ repository, clock, catalog }: { repository: InspirationVideoRepository; clock: Clock; catalog: CategoryCatalogRepository }) {
   return async function addInspirationVideo(actor: Actor, input: AddInspirationVideoInput): Promise<Result<InspirationVideoView, ForbiddenError | ValidationError | ConflictError>> {
     const permission = requireAdmin(actor);
     if (!permission.ok) return permission;
 
-    const fields = await validate(repository, input);
+    const fields = await validate({ repository, catalog }, input);
     if (!fields.ok) return fields;
 
     const video: InspirationVideo = { id: randomUUID(), ...fields.value, createdAt: clock.now() };
@@ -74,13 +75,13 @@ export function createAddInspirationVideo({ repository, clock }: { repository: I
 }
 
 /** Caso de uso — ADM-04: editar un vídeo (categoría, idioma, enlace y título), con las mismas reglas. Conserva su lugar en el orden. Solo administración. */
-export function createUpdateInspirationVideo(repository: InspirationVideoRepository) {
+export function createUpdateInspirationVideo({ repository, catalog }: { repository: InspirationVideoRepository; catalog: CategoryCatalogRepository }) {
   return async function updateInspirationVideo(actor: Actor, id: string, input: AddInspirationVideoInput): Promise<Result<InspirationVideoView, ForbiddenError | ValidationError | ConflictError | NotFoundError>> {
     const permission = requireAdmin(actor);
     if (!permission.ok) return permission;
     const current = await repository.findById(id.trim());
     if (!current) return err(new NotFoundError("Video not found"));
-    const fields = await validate(repository, input, current.id);
+    const fields = await validate({ repository, catalog }, input, current.id);
     if (!fields.ok) return fields;
 
     const video: InspirationVideo = { ...current, ...fields.value };

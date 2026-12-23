@@ -14,11 +14,11 @@ Los vídeos de "Para inspirarte" vivían en un JSON del código: cambiar uno exi
 ## Alcance
 
 - **Pestaña "Vídeos"** en el panel de administración. Para añadir uno:
-  - la **categoría** (de las estándar);
+  - la **categoría**: la página elegida en la pestaña «Páginas» (una estándar o una creada desde el panel, ADM-06; desde el 22 dic., antes en su propia pestaña y solo las estándar);
   - el **idioma** (español o inglés);
   - el **enlace de YouTube** o su identificador: se aceptan los enlaces habituales (`youtube.com/watch?v=`, `youtu.be/`, `/shorts/`, `/embed/`) y se guarda solo el identificador;
   - el **título**, tal como se publicó y en su idioma, hasta 120 caracteres.
-- **La lista:** tabla con categoría, idioma, título y el enlace a YouTube (con su icono), y los iconos de **editar** y **borrar** en cada fila. Se **filtra por categoría** y se **pagina** (5, 10 o 25 por página). Editar rellena el formulario con el vídeo y guarda con las mismas reglas.
+- **La lista:** los de esa página, en una tabla con tipo, idioma, título y el enlace a YouTube (con su icono), y los iconos de **editar** y **borrar** en cada fila. Se **pagina** (5, 10 o 25 por página). Editar rellena el formulario con el vídeo y guarda con las mismas reglas.
 - **Reglas:**
   - El mismo vídeo no se repite en la misma categoría e idioma.
   - Como mucho 6 por categoría e idioma en el panel.

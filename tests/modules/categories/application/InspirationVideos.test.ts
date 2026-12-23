@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createAddInspirationVideo, createDeleteInspirationVideo, createListAllInspirationVideos, createListInspirationVideos, createUpdateInspirationVideo } from "@modules/categories/application/InspirationVideos";
 import { MAX_VIDEOS_PER_PAGE } from "@modules/categories/domain/InspirationVideo";
+import { InMemoryCategoryCatalogRepository } from "@modules/categories/infrastructure/InMemoryCategoryCatalogRepository";
 import { InMemoryInspirationVideoRepository } from "@modules/categories/infrastructure/InMemoryInspirationVideoRepository";
 
 const ADMIN = { rol: "admin" };
@@ -9,11 +10,13 @@ const video = (overrides: Record<string, string | number> = {}) => ({ kind: "vid
 
 function setup() {
   const repository = new InMemoryInspirationVideoRepository();
+  const catalog = new InMemoryCategoryCatalogRepository();
   const clock = { now: () => new Date("2026-10-17T10:00:00Z") };
   return {
-    add: createAddInspirationVideo({ repository, clock }),
+    catalog,
+    add: createAddInspirationVideo({ repository, clock, catalog }),
     remove: createDeleteInspirationVideo(repository),
-    update: createUpdateInspirationVideo(repository),
+    update: createUpdateInspirationVideo({ repository, catalog }),
     listAll: createListAllInspirationVideos(repository),
     list: createListInspirationVideos(repository),
   };
@@ -28,6 +31,17 @@ describe("vídeos de inspiración desde administración (ADM-04)", () => {
     expect(added.ok && added.value).toEqual({ id: expect.any(String), kind: "video", categoryKey: "deporte", locale: "es", youtubeId: "BHY0FxzoKZE", title: "Los beneficios del ejercicio" });
     const all = await listAll(ADMIN);
     expect(all.ok && all.value).toHaveLength(1);
+  });
+
+  it("también en la página de una categoría creada desde administración, por su id; no en una retirada (ADM-06)", async () => {
+    const { add, list, catalog } = setup();
+    const created = "11111111-1111-4111-8111-111111111111";
+    await catalog.save({ id: created, translations: { es: { name: "Cocina", description: "d" } }, isSensitiveData: false });
+
+    expect((await add(ADMIN, video({ categoryKey: created }))).ok).toBe(true);
+    expect((await list({ categoryKey: created, locale: "es" })).ok && (await list({ categoryKey: created, locale: "es" }))).toMatchObject({ value: [{ categoryKey: created }] });
+    await catalog.save({ id: created, translations: { es: { name: "Cocina", description: "d" } }, isSensitiveData: false, retiredAt: new Date() });
+    expect((await add(ADMIN, video({ categoryKey: created, youtubeUrl: "AAAAAAAAAAA" }))).ok).toBe(false);
   });
 
   it("solo administración puede listar, añadir o quitar", async () => {
@@ -117,7 +131,7 @@ describe("vídeos de inspiración desde administración (ADM-04)", () => {
     const repository = new InMemoryInspirationVideoRepository();
     let minute = 0;
     const clock = { now: () => new Date(Date.UTC(2026, 9, 18, 10, minute++)) };
-    const add = createAddInspirationVideo({ repository, clock });
+    const add = createAddInspirationVideo({ repository, clock, catalog: new InMemoryCategoryCatalogRepository() });
     const list = createListInspirationVideos(repository);
     for (const [index, id] of ["AAAAAAAAAAA", "BBBBBBBBBBB", "CCCCCCCCCCC", "DDDDDDDDDDD"].entries()) await add(ADMIN, video({ youtubeUrl: id, title: `Vídeo ${index + 1}` }));
 

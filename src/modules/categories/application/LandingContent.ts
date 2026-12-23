@@ -3,42 +3,48 @@ import { type Actor, requireAdmin } from "#shared/domain/Actor.js";
 import { type ForbiddenError, ValidationError } from "#shared/domain/DomainError.js";
 import { type Locale, isSupportedLocale } from "#shared/domain/locales.js";
 import { type Result, err, ok } from "#shared/domain/Result.js";
-import { LANDING_FILE_TYPES, type LandingContent, type LandingContentRepository, type LandingFileStorage, MAX_LANDING_PHRASE_LENGTH, landingFileKind } from "../domain/LandingContent.js";
+import type { CategoryCatalogRepository } from "../domain/CategoryCatalogRepository.js";
+import { isPageCategory as isCategory } from "./pageCategories.js";
+import { LANDING_FILE_TYPES, type LandingContent, type LandingContentRepository, type LandingFileStorage, type LandingPage, MAX_LANDING_PHRASE_LENGTH, landingFileKind, landingFilesOf } from "../domain/LandingContent.js";
+import { type LandingIcon, isLandingIcon } from "../domain/landingIcons.js";
 import { STANDARD_CATEGORIES } from "../domain/standardCategories.js";
 
 interface Dependencies {
   repository: LandingContentRepository;
   storage: LandingFileStorage;
+  catalog: CategoryCatalogRepository;
 }
 
 /** Lo que ve la página: direcciones, no rutas. Lo que falta es lo que trae la app. */
 export interface LandingContentView {
   readonly categoryKey: string;
+  readonly page?: { readonly hero: { readonly desktop: string; readonly mobile: string }; readonly icon: LandingIcon };
   readonly media?: { readonly kind: "video" | "image"; readonly url: string };
   readonly songUrl?: string;
   readonly phrases: Partial<Record<Locale, string>>;
 }
 
-function toView({ categoryKey, mediaPath, songPath, phrases }: LandingContent, storage: LandingFileStorage): LandingContentView {
+function toView({ categoryKey, page, mediaPath, songPath, phrases }: LandingContent, storage: LandingFileStorage): LandingContentView {
   return {
     categoryKey,
+    ...(page ? { page: { hero: { desktop: storage.publicUrl(page.heroPath), mobile: storage.publicUrl(page.heroMobilePath) }, icon: page.icon } } : {}),
     ...(mediaPath ? { media: { kind: landingFileKind(categoryKey, mediaPath) === "video" ? "video" : "image", url: storage.publicUrl(mediaPath) } } : {}),
     ...(songPath ? { songUrl: storage.publicUrl(songPath) } : {}),
     phrases,
   };
 }
 
-const isCategory = (key: string) => STANDARD_CATEGORIES.some((category) => category.key === key);
+const isStandard = (key: string) => STANDARD_CATEGORIES.some((category) => category.key === key);
 
 /** Caso de uso — RF-49 / ADM-05: lo que administración ha cambiado en la página de una categoría. */
-export function createGetLandingContent({ repository, storage }: Dependencies) {
+export function createGetLandingContent({ repository, storage }: Omit<Dependencies, "catalog">) {
   return async function getLandingContent(categoryKey: string): Promise<Result<LandingContentView, never>> {
     return ok(toView((await repository.findByCategory(categoryKey)) ?? { categoryKey, phrases: {} }, storage));
   };
 }
 
 /** Caso de uso — ADM-05: las páginas con algún cambio. Solo administración. */
-export function createListLandingContent({ repository, storage }: Dependencies) {
+export function createListLandingContent({ repository, storage }: Omit<Dependencies, "catalog">) {
   return async function listLandingContent(actor: Actor): Promise<Result<LandingContentView[], ForbiddenError>> {
     const permission = requireAdmin(actor);
     if (!permission.ok) return permission;
@@ -47,11 +53,11 @@ export function createListLandingContent({ repository, storage }: Dependencies) 
 }
 
 /** Caso de uso — ADM-05: permiso para subir un archivo. Con la ruta que devuelve se guarda después. Solo administración. */
-export function createPrepareLandingUpload(storage: LandingFileStorage) {
+export function createPrepareLandingUpload({ storage, catalog }: Omit<Dependencies, "repository">) {
   return async function prepareLandingUpload(actor: Actor, input: { categoryKey: string; contentType: string }): Promise<Result<{ path: string; uploadUrl: string }, ForbiddenError | ValidationError>> {
     const permission = requireAdmin(actor);
     if (!permission.ok) return permission;
-    if (!isCategory(input.categoryKey)) return err(new ValidationError("Unknown category"));
+    if (!(await isCategory(input.categoryKey, catalog))) return err(new ValidationError("Unknown category"));
     const type = Object.entries(LANDING_FILE_TYPES).find(([contentType]) => contentType === input.contentType)?.[1];
     if (!type) return err(new ValidationError("Unsupported file type"));
 
@@ -62,6 +68,8 @@ export function createPrepareLandingUpload(storage: LandingFileStorage) {
 
 export interface UpdateLandingContentInput {
   categoryKey: string;
+  /** ADM-06: publicar la página de una categoría creada, o cambiarla (sin rutas, solo el icono); `null`, quitarla; sin él, no cambia. */
+  page?: { heroPath?: string; heroMobilePath?: string; icon: string } | null;
   /** La ruta de un archivo ya subido; `null`, volver al de la app; sin él, no cambia. */
   mediaPath?: string | null;
   songPath?: string | null;
@@ -69,13 +77,21 @@ export interface UpdateLandingContentInput {
   phrases?: Record<string, string>;
 }
 
-/** Caso de uso — ADM-05: cambiar el vídeo o la imagen, la canción o la frase de una página. Solo administración. */
-export function createUpdateLandingContent({ repository, storage }: Dependencies) {
+/** La página que queda, o `undefined` si le falta algo o algo no vale. */
+function nextPage(categoryKey: string, input: NonNullable<UpdateLandingContentInput["page"]>, current: LandingPage | undefined): LandingPage | undefined {
+  const { heroPath, heroMobilePath, icon } = { ...current, ...input };
+  if (isStandard(categoryKey) || !heroPath || !heroMobilePath || !isLandingIcon(icon)) return undefined;
+  if ([heroPath, heroMobilePath].some((path) => landingFileKind(categoryKey, path) !== "image")) return undefined;
+  return { heroPath, heroMobilePath, icon };
+}
+
+/** Caso de uso — ADM-05 y ADM-06: cambiar la cabecera, el vídeo o la imagen, la canción o la frase de una página. Solo administración. */
+export function createUpdateLandingContent({ repository, storage, catalog }: Dependencies) {
   return async function updateLandingContent(actor: Actor, input: UpdateLandingContentInput): Promise<Result<LandingContentView, ForbiddenError | ValidationError>> {
     const permission = requireAdmin(actor);
     if (!permission.ok) return permission;
     const { categoryKey, mediaPath, songPath } = input;
-    if (!isCategory(categoryKey)) return err(new ValidationError("Unknown category"));
+    if (!(await isCategory(categoryKey, catalog))) return err(new ValidationError("Unknown category"));
     const mediaKind = mediaPath ? landingFileKind(categoryKey, mediaPath) : "image";
     if (mediaKind !== "video" && mediaKind !== "image") return err(new ValidationError("Not a video or image of this page"));
     if (songPath && landingFileKind(categoryKey, songPath) !== "song") return err(new ValidationError("Not a song of this page"));
@@ -88,16 +104,19 @@ export function createUpdateLandingContent({ repository, storage }: Dependencies
     }
 
     const current: LandingContent = (await repository.findByCategory(categoryKey)) ?? { categoryKey, phrases: {} };
+    const page = input.page ? nextPage(categoryKey, input.page, current.page) : undefined;
+    if (input.page && !page) return err(new ValidationError("Page: a created category, both images and an icon from the list"));
     const updated: LandingContent = {
       categoryKey,
+      page: input.page === undefined ? current.page : page,
       mediaPath: mediaPath === undefined ? current.mediaPath : (mediaPath ?? undefined),
       songPath: songPath === undefined ? current.songPath : (songPath ?? undefined),
       phrases: input.phrases ? phrases : current.phrases,
     };
     await repository.save(updated);
     // Después de guardar: si falla, queda un archivo suelto, nunca una página que apunta a uno borrado.
-    if (current.mediaPath && current.mediaPath !== updated.mediaPath) await storage.delete(current.mediaPath);
-    if (current.songPath && current.songPath !== updated.songPath) await storage.delete(current.songPath);
+    const inUse = landingFilesOf(updated);
+    for (const path of landingFilesOf(current)) if (!inUse.includes(path)) await storage.delete(path);
     return ok(toView(updated, storage));
   };
 }
