@@ -100,4 +100,34 @@ describe("ListCategories (RF-06)", () => {
 
     expect(result.ok && result.value).toHaveLength(STANDARD_CATEGORIES.length);
   });
+
+  // ADM-02: un administrador elimina una categoría (sin nadie que la use) justo cuando alguien carga las suyas.
+  // La base de datos rechaza la copia (clave foránea): no debe acabar en un error 500, sino sin esa categoría.
+  it("si una categoría del catálogo se elimina mientras se crean las copias, se listan las demás", async () => {
+    const catalog = new InMemoryCategoryCatalogRepository();
+    await catalog.save({ id: "efimera", translations: { es: { name: "Efímera", description: "." }, en: { name: "Ephemeral", description: "." } }, isSensitiveData: false });
+    const live = new Set((await catalog.findAll()).map((entry) => entry.id));
+    const findAll = catalog.findAll.bind(catalog);
+    catalog.findAll = async () => (await findAll()).filter((entry) => live.has(entry.id));
+    const repo = new InMemoryCategoryRepository();
+    const saveMany = repo.saveMany.bind(repo);
+    repo.saveMany = async (categories) => {
+      live.delete("efimera");
+      if (categories.some((category) => !live.has(category.catalogId ?? ""))) throw new Error("violates foreign key constraint");
+      await saveMany(categories);
+    };
+
+    const result = await createListCategories(repo, catalog)("u1");
+
+    expect(result.ok && result.value.map((category) => category.name)).toHaveLength(STANDARD_CATEGORIES.length);
+  });
+
+  it("un fallo de la base de datos que no es una categoría eliminada sigue siendo un error", async () => {
+    const repo = new InMemoryCategoryRepository();
+    repo.saveMany = async () => {
+      throw new Error("connection lost");
+    };
+
+    await expect(createListCategories(repo, new InMemoryCategoryCatalogRepository())("u1")).rejects.toThrow("connection lost");
+  });
 });

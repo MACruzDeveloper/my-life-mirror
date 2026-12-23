@@ -44,13 +44,26 @@ export function useSetIdeaReaction() {
     const next: IdeaReactionDto | undefined = reaction ? { categoryId, templateKey, reaction, reactedAt: stillSaved?.reactedAt ?? new Date().toISOString(), ...(date ? { plannedFor: date } : {}) } : undefined;
     // Una ya guardada se queda en su sitio (solo cambia su fecha); una nueva, arriba.
     queryClient.setQueryData<IdeaReactionDto[]>(IDEA_REACTIONS_KEY, stillSaved && next ? list.map((item) => (isSame(item) ? next : item)) : [...(next ? [next] : []), ...list.filter((item) => !isSame(item))]);
-    try {
-      const response = await fetch("/api/recommendations/reactions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ categoryId, templateKey, reaction, ...(plannedFor !== undefined ? { plannedFor } : {}) }) });
-      if (response.ok) return true;
-    } catch {
-      // Se trata abajo, igual que una respuesta de error.
-    }
+    const send = async (): Promise<boolean> => {
+      try {
+        const response = await fetch("/api/recommendations/reactions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ categoryId, templateKey, reaction, ...(plannedFor !== undefined ? { plannedFor } : {}) }) });
+        return response.ok;
+      } catch {
+        return false;
+      }
+    };
+    // Los cambios de una misma idea salen de uno en uno: «Me gusta» y, al momento, «En una semana» son dos
+    // peticiones, y el servidor lee la idea antes de escribirla; si la primera llegaba después, borraba la fecha.
+    const key = `${categoryId}/${templateKey}`;
+    const sent = (inFlight.get(key) ?? Promise.resolve(true)).then(send);
+    inFlight.set(key, sent);
+    const saved = await sent;
+    if (inFlight.get(key) === sent) inFlight.delete(key);
+    if (saved) return true;
     queryClient.setQueryData<IdeaReactionDto[] | undefined>(IDEA_REACTIONS_KEY, previous);
     return false;
   };
 }
+
+/** La última petición en curso de cada idea (`categoryId/templateKey`): la siguiente espera a que termine. */
+const inFlight = new Map<string, Promise<boolean>>();

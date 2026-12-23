@@ -5,6 +5,16 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.5.0] - 2026-12-23
+
+Fase 2: páginas completas de las categorías, administración de categorías y de sus páginas, navegación, documentación de la API en local y herramientas de IA locales para el catálogo de ideas (agente revisor, servidor MCP y RAG). Cerrar sesión ya solo se puede desde la propia app.
+
+### Corregido
+
+- **Una idea guardada ya no pierde su fecha** (RF-47): «Me gusta» y, al momento, «En una semana» eran dos peticiones a la vez, y si la primera llegaba al servidor después, borraba la fecha. Ahora los cambios de una misma idea se envían de uno en uno.
+- Si un administrador elimina una categoría justo cuando alguien carga las suyas, esa persona ya no ve un error: la lista sale sin la categoría eliminada.
+- Pruebas con la API: el recorrido del calendario espera a que se guarde la fecha, y el de ADM-06 tiene más tiempo, por lo largo que es.
+
 ### Añadido (ADM-06: la página de una categoría nueva)
 
 - **Una categoría creada desde el panel puede tener su página:** el panel copia el prompt y abre ChatGPT, recorta la imagen a los dos tamaños, pide revisarla antes de publicar y deja elegir el icono. Al quitar la página, vuelve a «Próximamente».
