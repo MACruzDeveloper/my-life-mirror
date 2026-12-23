@@ -70,7 +70,7 @@ Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-
 
 - [Historial de prompts](Historial_Prompts.md): las peticiones que fijaron una decisión durante el TFM. Cerrado el 30 nov. 2026.
 - [Diseño de la interfaz](design.md): reglas visuales de las páginas (color, botones de opciones, tarjetas, bloques e imágenes).
-- [Plan de la documentación de la API](plans/openapi-swagger.md): OpenAPI 3.1 generado desde los esquemas zod de los controladores (`npm run docs:api`) y Swagger UI en local; decisiones y fases (22 dic. 2026).
+- [Plan de la documentación de la API](plans/openapi-swagger.md): OpenAPI 3.1 generado desde los esquemas zod de los controladores (`npm run docs:api`) y Swagger UI en local (`npm run dev:local`, `/api-docs/`); decisiones y fases (22 dic. 2026). Resumen en ADR-03, apartado 3.4.1.
 - [Informe SEO](informe-seo.md): estado del SEO (20 dic. 2026), tareas propuestas, decisiones por tomar y cómo sacar a público la parte general de las páginas de categoría.
 - [CHANGELOG](../CHANGELOG.md): qué cambió en cada versión.
 - [Presentación del TFM](https://claude.ai/artifact/HiVp8AhXmQk9i75Dt2Z15B): 19 diapositivas con notas del orador, con dos diagramas del análisis de septiembre.

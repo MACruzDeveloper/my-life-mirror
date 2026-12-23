@@ -74,6 +74,7 @@ La primera vez descarga las imágenes de Supabase (unos minutos). Después se ab
 | Dirección | Para qué |
 |---|---|
 | http://localhost:5175 | La app. Entra con una de las dos cuentas que enseña el script (una con datos y otra de administración) o crea la tuya. |
+| http://localhost:5175/api-docs/ | La documentación de la API (Swagger UI): cada endpoint con lo que acepta y lo que puede responder, y «Try it out» para probarlo. Para lo que pide sesión, inicia sesión ahí mismo con `POST /api/accounts/login`. Ver ADR-03, apartado 3.4.1. |
 | http://127.0.0.1:54323 | Supabase Studio local: ver las tablas y los usuarios que vas creando. |
 | http://127.0.0.1:54324 | Buzón local: aquí llegan los correos de "¿Olvidaste tu contraseña?". |
 

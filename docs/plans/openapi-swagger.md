@@ -1,6 +1,6 @@
 # Plan: documentación OpenAPI (Swagger) de la API
 
-> Generado el 22 dic. 2026 y revisado el mismo día con el autor. Estado: **D0 y D1 hechos** (22 dic.; 60 rutas, 105 operaciones, válido con `@redocly/cli lint`); falta D2 (fases 5 a 7).
+> Generado el 22 dic. 2026 y revisado el mismo día con el autor. Estado: **D0, D1 y D2 hechos** (22 y 23 dic.; 60 rutas, 105 operaciones, válido con `@redocly/cli lint`; la página comprobada con Playwright: sin peticiones externas ni avisos de la política de contenido). Queda «Más adelante»: la fase 2b y publicarla.
 > Tres PR a `develop`, en este orden: **D0** (seguridad de `logout` y `session`, rama `fix/handwritten-auth-handlers`), **D1** (fases 1 a 4: generar la documentación, rama `feature/openapi-docs`) y **D2** (fases 5 a 7: la página y los documentos, rama `feature/api-docs-page`). Un commit por fase. La fase 2b va aparte, más adelante.
 
 ## Cambios tras la revisión (22 dic.)

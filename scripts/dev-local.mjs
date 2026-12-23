@@ -11,6 +11,7 @@ import { ensureLocalSupabase } from "./local-supabase.mjs";
 const { studioUrl, mailUrl, ...env } = ensureLocalSupabase({ appUrl: "http://localhost:5175" });
 await ensureLocalAccounts(env);
 console.log(`\nApp:                 http://localhost:5175`);
+console.log(`API (documentación): http://localhost:5175/api-docs/`);
 console.log(`Datos (Studio):      ${studioUrl}`);
 console.log(`Correos (reset de contraseña): ${mailUrl}\n`);
 

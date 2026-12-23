@@ -57,6 +57,14 @@ Cada historia de usuario del Ciclo 1 (formato Nivel 2 Spec Anchored, [10_Enfoque
 - **Patrón Outbox** para publicar eventos de forma fiable: el adaptador persiste el evento en una tabla/colección de salida dentro de la misma transacción que el cambio de estado; un proceso aparte (dispatcher) se encarga de publicarlo después, evitando la fragilidad de publicar directamente a un bus de mensajes a mitad de transacción. Esto también da soporte natural al registro de auditoría de RNF-11 (ver [04_Almacenamiento_Datos.md](04_Almacenamiento_Datos.md) apartado 4).
 - Comportamiento por entorno: **desarrollo** (adaptador en memoria + logging verboso, para iterar rápido), **test** (base de datos efímera, reseteada entre ejecuciones), **producción** (MongoDB Atlas + outbox + telemetría).
 
+### 3.4.1 Cómo está hecha la API
+
+- **Una función de Vercel por capacidad** (`api/<capacidad>/[action].ts`), con `createRouter`, que despacha por el último segmento de la URL; ver el apartado 6.1 sobre el límite de 12.
+- **Cada acción es un controlador hecho con una plantilla:** `sessionHandler` (con sesión: método, origen, sesión, tamaño, cuerpo con zod, caso de uso y una sola tabla de errores) o `publicHandler` (sin sesión: lo mismo, más el tope de intentos). Solo `accounts/session.ts` está escrito a mano (GET con la sesión opcional).
+- **El esquema zod que valida la entrada es también la documentación.** Las plantillas guardan su ruta, sus métodos, su esquema, su estado de éxito y un resumen (`summary`). `npm run docs:api` genera con ellas `docs/api/openapi.json` (OpenAPI 3.1, fuera de Git; `z.toJSONSchema` pasa los esquemas a JSON Schema). Un test (`apiCoverage.test.ts`) falla si un endpoint queda sin documentar o su ruta no coincide con su archivo.
+- **Para verla y probarla:** `npm run dev:local` y `http://localhost:5175/api-docs/` (Swagger UI, solo en local, contra el Supabase de Docker; para lo que pide sesión, se inicia sesión ahí mismo con `POST /api/accounts/login`). La página cumple la misma política de contenido que producción y no hace ninguna petición fuera de localhost.
+- Decisiones, alternativas y lo que falta para publicarla: [plan de la documentación de la API](../plans/openapi-swagger.md).
+
 ### 3.5 Estructura de carpetas — empezar mínima, escalar cuando duela
 
 Para el Ciclo 1, cada módulo usa la **estructura mínima** (`domain/`, `application/`, `infrastructure/`), sin la granularidad completa (infraestructura desglosada en persistencia/mensajería/observabilidad/controladores por separado) hasta que un Ciclo posterior la necesite de verdad. Se practica la disciplina completa desde el primer commit, sin pagar todavía su coste estructural máximo.
@@ -100,7 +108,7 @@ Esto es más aparato del que un MVP en solitario necesitaría por pura eficienci
 
 Restricciones del entorno gratuito (Vercel Hobby, Supabase Free) que condicionan el diseño; no son fallos, son límites asumidos.
 
-- **Máximo 12 funciones serverless por despliegue (Vercel Hobby).** Cada archivo `.ts` de `api/` es una función; un despliegue con más falla al construir ("No more than 12 Serverless Functions…"). Estado a 20 sept. 2026: **10 de 12** usadas (las de `accounts`, `admin`, `assessments`, `categories`, `consent` y `recommendations`).
+- **Máximo 12 funciones serverless por despliegue (Vercel Hobby).** Cada archivo `.ts` de `api/` es una función; un despliegue con más falla al construir ("No more than 12 Serverless Functions…"). Desde RF-48: **12 de 12** usadas (límite alcanzado): una capacidad nueva comparte función con otra.
   - *Regla:* una función por capacidad, no por acción. Las acciones nuevas de una capacidad existente se añaden a su `[action].ts` (`createRouter`), no como archivo nuevo en `api/`.
   - *Aviso:* `npm run check:api` falla si hay más de 12.
   - *Plan si se acerca al límite (~11):* una sola función con la tabla de rutas completa (`api/[...path].ts` o `api/index.ts` + reescritura en `vercel.json`). Coste bajo (todas las funciones ya importan el mismo contenedor) pero hay que verificar en un Preview cómo llega `req.url`, y se pierde el aislamiento de logs/tiempos por endpoint. Ventaja añadida: una sola función se mantiene "caliente" con más frecuencia (menos arranques en frío).
