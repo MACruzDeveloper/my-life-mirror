@@ -15,6 +15,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 ### Cambiado (catálogo de ideas)
 
 - Dos ideas corregidas tras la revisión del agente: `vidaSocial.4` en inglés ya no supone que la persona ha ido aplazando el mensaje ("that pending message"), e `inversiones.5` ya no remite a un profesional ("anótalas antes de decidir nada").
+- Cuatro ideas de Deporte pulidas tras una revisión con la skill del catálogo: `deporte.4` en español (concordancia: "al que sueles ir en coche"), y `deporte.1`, `deporte.3` y `deporte.5` en inglés (más naturales; la 5 dice ahora "nature", como el español).
 
 ### Añadido (IA: servidor MCP local)
 
