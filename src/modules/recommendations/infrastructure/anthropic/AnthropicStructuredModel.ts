@@ -11,9 +11,32 @@ const MAX_TOKENS = 2000;
 /** Por debajo del límite del caso de uso (8 s), para que la petición no siga viva (ni facturando) cuando ya nadie la espera. */
 const TIMEOUT_MS = 7000;
 
+/**
+ * Precio de Claude Haiku 5.5, en USD por millón de tokens (prompts de hasta 100.000 tokens;
+ * consultado el 23 dic. 2026). Un solo sitio: lo usan el log de producción y la evaluación.
+ */
+export const ANTHROPIC_PRICES = { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 } as const;
+
+/** El consumo de una llamada. Sin nada de la persona: va tal cual al log. */
 export interface TokenUsage {
   inputTokens: number;
   outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  model: string;
+  /** Para qué era la llamada (`writer`, `reviewer`, `suggester`). */
+  label?: string;
+}
+
+/** Coste estimado de una llamada, en USD. */
+export function estimateCostUsd(usage: TokenUsage): number {
+  const { input, output, cacheWrite, cacheRead } = ANTHROPIC_PRICES;
+  return (usage.inputTokens * input + usage.outputTokens * output + usage.cacheWriteTokens * cacheWrite + usage.cacheReadTokens * cacheRead) / 1_000_000;
+}
+
+/** E0: la línea del log de cada llamada real ("Uso de IA"): tokens, modelo, para qué y coste. Nunca el id de la persona. */
+export function usageLogFields(usage: TokenUsage) {
+  return { ...usage, costUsd: Number(estimateCostUsd(usage).toFixed(6)) };
 }
 
 type MessagesClient = { messages: Pick<Anthropic["messages"], "parse"> };
@@ -35,7 +58,7 @@ export class AnthropicStructuredModel implements StructuredModel {
     this.onUsage = options.onUsage;
   }
 
-  async ask<T>({ system, user, schema }: { system: string; user: string; schema: z.ZodType<T> }): Promise<T> {
+  async ask<T>({ system, user, schema, label }: { system: string; user: string; schema: z.ZodType<T>; label?: string }): Promise<T> {
     const response = await this.client.messages.parse({
       model: ANTHROPIC_MODEL,
       max_tokens: MAX_TOKENS,
@@ -43,10 +66,20 @@ export class AnthropicStructuredModel implements StructuredModel {
       messages: [{ role: "user", content: user }],
       output_config: { effort: "low", format: zodOutputFormat(schema) },
     });
-    this.onUsage?.({ inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens });
+    this.onUsage?.({
+      inputTokens: response.usage.input_tokens,
+      outputTokens: response.usage.output_tokens,
+      cacheReadTokens: response.usage.cache_read_input_tokens ?? 0,
+      cacheWriteTokens: response.usage.cache_creation_input_tokens ?? 0,
+      model: ANTHROPIC_MODEL,
+      ...(label ? { label } : {}),
+    });
     if (response.stop_reason === "refusal") throw new Error("El modelo ha rehusado la petición");
-    if (response.parsed_output === null || response.parsed_output === undefined) throw new Error("La respuesta del modelo no encaja con el esquema");
-    return response.parsed_output as T;
+    if (response.stop_reason === "max_tokens") throw new Error("Respuesta cortada por max_tokens");
+    // Se valida otra vez con zod: la API no impone las longitudes (`.max()`) de la salida estructurada.
+    const parsed = schema.safeParse(response.parsed_output);
+    if (!parsed.success) throw new Error("La respuesta del modelo no encaja con el esquema");
+    return parsed.data;
   }
 }
 

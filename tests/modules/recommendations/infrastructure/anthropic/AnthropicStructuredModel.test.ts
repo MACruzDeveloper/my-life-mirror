@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { ANTHROPIC_MODEL, AnthropicStructuredModel } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
+import { ANTHROPIC_MODEL, AnthropicStructuredModel, estimateCostUsd, usageLogFields } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
 
 const Schema = z.object({ text: z.string() });
 
@@ -38,12 +38,27 @@ describe("AnthropicStructuredModel (RF-40b)", () => {
     await expect(new AnthropicStructuredModel(client).ask({ system: "s", user: "u", schema: Schema })).rejects.toThrow(/esquema/);
   });
 
-  it("avisa del consumo de cada llamada (para medir el coste en la evaluación)", async () => {
-    const { client } = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "hola" }, usage });
+  it("si la respuesta se corta por max_tokens, o no cumple el esquema (también sus límites), falla diciendo por qué", async () => {
+    const cut = fakeClient({ stop_reason: "max_tokens", parsed_output: { text: "a medias" }, usage });
+    const tooLong = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "demasiado largo" }, usage });
+
+    await expect(new AnthropicStructuredModel(cut.client).ask({ system: "s", user: "u", schema: Schema })).rejects.toThrow(/max_tokens/);
+    await expect(new AnthropicStructuredModel(tooLong.client).ask({ system: "s", user: "u", schema: z.object({ text: z.string().max(5) }) })).rejects.toThrow(/esquema/);
+  });
+
+  it("avisa del consumo de cada llamada, con la caché, el modelo y para qué era (E0: coste en los logs)", async () => {
+    const { client } = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "hola" }, usage: { ...usage, cache_read_input_tokens: 1000 } });
     const seen: unknown[] = [];
 
-    await new AnthropicStructuredModel(client, { onUsage: (tokens) => seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema });
+    await new AnthropicStructuredModel(client, { onUsage: (tokens) => seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema, label: "writer" });
 
-    expect(seen).toEqual([{ inputTokens: 120, outputTokens: 40 }]);
+    expect(seen).toEqual([{ inputTokens: 120, outputTokens: 40, cacheReadTokens: 1000, cacheWriteTokens: 0, model: "claude-haiku-5-5", label: "writer" }]);
+  });
+
+  it("el coste sale de un solo precio, y la línea del log no lleva nada de la persona", () => {
+    const tokens = { inputTokens: 1_000_000, outputTokens: 1_000_000, cacheReadTokens: 1_000_000, cacheWriteTokens: 1_000_000, model: ANTHROPIC_MODEL, label: "reviewer" };
+
+    expect(estimateCostUsd(tokens)).toBeCloseTo(0.1 + 0.5 + 0.01 + 0.125);
+    expect(Object.keys(usageLogFields(tokens)).sort()).toEqual(["cacheReadTokens", "cacheWriteTokens", "costUsd", "inputTokens", "label", "model", "outputTokens"]);
   });
 });

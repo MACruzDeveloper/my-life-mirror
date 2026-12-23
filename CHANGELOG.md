@@ -5,6 +5,12 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (IA: coste en los logs y salida más estricta)
+
+- **Cada llamada real a Claude deja una línea en el log** («Uso de IA»): tokens de entrada, de salida y de caché, modelo, para qué era (`writer`, `reviewer`, `suggester`) y coste estimado en USD. Nunca el id de la persona. El precio vive en un solo sitio (`ANTHROPIC_PRICES`), que usa también `npm run eval:ai`.
+- **La respuesta del modelo se valida otra vez con zod**, con topes en los esquemas de salida (texto, motivos del revisor y sugerencias), y una respuesta cortada por `max_tokens` falla con su motivo. En los tres casos se ve el texto curado, como antes.
+- ADR-05, apartado 7.1: excepción acotada para un agente y un servidor MCP **solo locales**, de solo lectura y sin datos de usuarios. Plan: `docs/plans/ia-agentes-mcp.md`.
+
 ### Añadido (documentación de la API, fase 2)
 
 - **Swagger UI en local:** `npm run dev:local` sirve la documentación en http://localhost:5175/api-docs/, con el documento generado al momento (siempre al día). Se puede probar cada endpoint («Try it out») contra el Supabase de Docker, iniciando sesión ahí mismo. Sin función nueva y fuera del build; con la política de contenido de producción y sin ninguna petición externa.
