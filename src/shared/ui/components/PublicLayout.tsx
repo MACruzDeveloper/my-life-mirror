@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router";
 import { HelpFooter } from "./HelpLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { PageLoader } from "./PageLoader";
 
 /**
  * Envoltura de las páginas públicas (portada, registro, login, recuperar
@@ -24,7 +25,8 @@ export function PublicLayout({ children, overlay = false }: { children?: ReactNo
       >
         <LanguageSwitcher variant={overlay ? "text" : "flags"} />
       </Box>
-      {children ?? <Outlet />}
+      {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, el selector de idioma se queda. */}
+      <Suspense fallback={<PageLoader />}>{children ?? <Outlet />}</Suspense>
       {overlay ? null : <HelpFooter />}
     </>
   );

@@ -5,6 +5,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Cambiado (rendimiento)
+
+- **Cada pantalla, en su propio archivo** (plan de la portada, fase 1): solo la portada va en el JavaScript inicial; las demás se descargan al entrar. Pasa de 733 a 357 kB con gzip (el mapa de viajes y los gráficos ya iban aparte). Mientras llega una pantalla, la cabecera, las migas y el menú de «Mi perfil» se quedan y en el hueco sale `PageLoader`. Tras un despliegue, una pestaña abierta que pide un archivo que ya no existe recarga una vez sola, sin bucle.
+
 ### Añadido (documentación)
 
 - Informe de animaciones v2, centrado en la portada (`docs/animations-v2.md`), y el plan de rendimiento y portada con Three.js (`docs/plans/portada-threejs.md`): Three.js solo en la portada y en diferido, con su presupuesto y sus fases.

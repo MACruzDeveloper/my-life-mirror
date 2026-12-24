@@ -7,8 +7,13 @@ import './index.css'
 import '@shared/ui/css/skin.css'
 import '@shared/ui/i18n'
 import App from './App.tsx'
+import { reloadOnStaleChunk } from '@shared/ui/reloadOnStaleChunk'
 
 const queryClient = createQueryClient()
+
+window.addEventListener('vite:preloadError', (event) =>
+  reloadOnStaleChunk(event, { storage: sessionStorage, reload: () => window.location.reload(), now: Date.now }),
+)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

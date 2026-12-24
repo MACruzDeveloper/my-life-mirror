@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { useNavigate } from "react-router";
 import { Breadcrumbs, type BreadcrumbItem, PAGE_MAX_WIDTH, WIDE_PAGE_MAX_WIDTH } from "./Breadcrumbs";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
+import { PageLoader } from "./PageLoader";
 import { useSession } from "../context/SessionContext";
 
 export interface ProtectedLayoutProps {
@@ -47,7 +48,8 @@ export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = fal
         {/* name (RF-03) tiene prioridad sobre el email en cuanto existe — ver api/sesion.ts. */}
         <Header displayName={name ?? email} avatarKey={avatarKey} onLogout={handleLogout} isAdmin={rol === "admin"} overlay={overlayHeader} />
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} align="start" maxWidth={wide ? WIDE_PAGE_MAX_WIDTH : PAGE_MAX_WIDTH} /> : null}
-        {children}
+        {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera y las migas se quedan. */}
+        <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </Box>
       {/* RF-30: en toda pantalla protegida, igual para todo el mundo. */}
       <HelpFooter />

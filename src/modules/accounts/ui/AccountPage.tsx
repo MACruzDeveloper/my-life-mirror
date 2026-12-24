@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import { Suspense, useState, type ComponentType } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Drawer from "@mui/material/Drawer";
@@ -18,6 +18,7 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink, Outlet, useLocation } from "react-router";
 import { Breadcrumbs, type BreadcrumbItem, WIDE_PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
+import { PageLoader } from "@shared/ui/components/PageLoader";
 
 const MENU_WIDTH = 220;
 const COLLAPSED_WIDTH = 64;
@@ -151,7 +152,10 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
         >
           {t(currentSection.labelKey)}
         </Button>
-        <Outlet />
+        {/* Cada pestaña llega en su propio archivo (App.tsx): el menú lateral no desaparece al cambiar. */}
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
         </Box>
       </Box>
     </Box>

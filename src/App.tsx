@@ -1,28 +1,42 @@
+import { lazy, Suspense, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Landing } from '@pages/Landing'
-import { PrivacyPolicyPage } from '@pages/PrivacyPolicyPage'
-import { RegisterForm } from '@modules/accounts/ui/RegisterForm'
-import { LoginForm } from '@modules/accounts/ui/LoginForm'
-import { RequestPasswordResetForm } from '@modules/accounts/ui/RequestPasswordResetForm'
-import { ResetPasswordForm } from '@modules/accounts/ui/ResetPasswordForm'
-import { DataPrivacyPage } from '@modules/accounts/ui/DataPrivacyPage'
-import { ProfileForm } from '@modules/accounts/ui/ProfileForm'
-import { AccountPage } from '@modules/accounts/ui/AccountPage'
 import { ProtectedRoute } from '@modules/accounts/ui/ProtectedRoute'
-import { Home } from '@modules/panel/ui/home/Home'
-import { InterviewPage } from '@modules/assessments/ui/InterviewPage'
-import { ResultsPage } from '@modules/assessments/ui/ResultsPage'
-import { CalendarPage } from '@modules/agenda/ui/CalendarPage'
-import { CategoriesPage } from '@modules/categories/ui/CategoriesPage'
-import { CategoryPageRoute } from '@modules/categories/ui/CategoryPage'
-import { AdminPage } from '@modules/admin/ui/AdminPage'
-import { HelpRoute } from '@modules/wellbeing/ui/HelpPage'
 import { AdminRoute } from '@modules/admin/ui/AdminRoute'
 import { ScrollToTopOnNavigate } from '@shared/ui/components/ScrollToTopOnNavigate'
 import { ProtectedLayout } from '@shared/ui/components/ProtectedLayout'
 import { PublicLayout } from '@shared/ui/components/PublicLayout'
 import { AppErrorBoundary } from '@shared/ui/components/AppErrorBoundary'
+import { PageLoader } from '@shared/ui/components/PageLoader'
+
+/**
+ * Cada pantalla, en su propio archivo: se descarga al entrar en ella, no con la portada
+ * (animations-v2.md, apartado 5; plan portada-threejs.md, fase 1). Solo la portada va en el
+ * archivo inicial, porque es la primera que se pinta. Las pantallas exportan con nombre;
+ * `lazy()` pide un `default`.
+ */
+function lazyNamed<K extends string, P extends object>(load: () => Promise<Record<K, ComponentType<P>>>, name: K) {
+  return lazy(async () => ({ default: (await load())[name] }))
+}
+
+const PrivacyPolicyPage = lazyNamed(() => import('@pages/PrivacyPolicyPage'), 'PrivacyPolicyPage')
+const RegisterForm = lazyNamed(() => import('@modules/accounts/ui/RegisterForm'), 'RegisterForm')
+const LoginForm = lazyNamed(() => import('@modules/accounts/ui/LoginForm'), 'LoginForm')
+const RequestPasswordResetForm = lazyNamed(() => import('@modules/accounts/ui/RequestPasswordResetForm'), 'RequestPasswordResetForm')
+const ResetPasswordForm = lazyNamed(() => import('@modules/accounts/ui/ResetPasswordForm'), 'ResetPasswordForm')
+const DataPrivacyPage = lazyNamed(() => import('@modules/accounts/ui/DataPrivacyPage'), 'DataPrivacyPage')
+const ProfileForm = lazyNamed(() => import('@modules/accounts/ui/ProfileForm'), 'ProfileForm')
+// Con su propio `lazy()`: su parámetro opcional (`= {}`) no deja inferir las props a `lazyNamed`.
+const AccountPage = lazy(() => import('@modules/accounts/ui/AccountPage').then((m) => ({ default: m.AccountPage })))
+const Home = lazyNamed(() => import('@modules/panel/ui/home/Home'), 'Home')
+const InterviewPage = lazyNamed(() => import('@modules/assessments/ui/InterviewPage'), 'InterviewPage')
+const ResultsPage = lazyNamed(() => import('@modules/assessments/ui/ResultsPage'), 'ResultsPage')
+const CalendarPage = lazyNamed(() => import('@modules/agenda/ui/CalendarPage'), 'CalendarPage')
+const CategoriesPage = lazyNamed(() => import('@modules/categories/ui/CategoriesPage'), 'CategoriesPage')
+const CategoryPageRoute = lazyNamed(() => import('@modules/categories/ui/CategoryPage'), 'CategoryPageRoute')
+const AdminPage = lazyNamed(() => import('@modules/admin/ui/AdminPage'), 'AdminPage')
+const HelpRoute = lazyNamed(() => import('@modules/wellbeing/ui/HelpPage'), 'HelpRoute')
 
 function App() {
   const { t } = useTranslation()
@@ -32,6 +46,8 @@ function App() {
       <ScrollToTopOnNavigate />
       {/* UX-14: si una pantalla falla al pintarse, un aviso en lugar de una pantalla en blanco. */}
       <AppErrorBoundary>
+        {/* Para las rutas sin layout (ayuda, página de categoría); las demás esperan dentro del suyo. */}
+        <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Páginas públicas: selector de idioma disponible antes de tener cuenta (RNF-10). */}
           {/* UX-08: la portada ocupa toda la pantalla; el selector de idioma va sobre la imagen. */}
@@ -98,6 +114,7 @@ function App() {
             />
           </Route>
         </Routes>
+        </Suspense>
       </AppErrorBoundary>
     </BrowserRouter>
   )

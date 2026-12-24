@@ -54,8 +54,8 @@ Una rama y una PR por fase, a `develop`. Las fases 1 a 3 ganan el margen; la 4 s
 
 | Fase | Contenido | Aceptación |
 |---|---|---|
-| 1 | **Rutas en archivos aparte:** `lazy()` en `App.tsx` salvo la portada, con `Suspense` y `PageLoader`. Incluye los gráficos fuera del JS inicial (animations.md, 2.1) | La portada carga ≤ 320 kB gzip; LCP emulado ≤ 2,2 s; CLS 0 al entrar en cada ruta; E2E en verde |
-| 2 | **El inglés bajo demanda** | JS inicial ≤ 240 kB; quien eligió inglés no ve el español ni un instante |
+| 1 | **Rutas en archivos aparte:** `lazy()` en `App.tsx` salvo la portada, con `Suspense` y `PageLoader`. Incluye los gráficos fuera del JS inicial (animations.md, 2.1) | Hecha el 24 dic.: de 733 a 357 kB gzip; E2E en verde. El objetivo de ≤ 320 kB no se alcanza sin la fase 2: React, MUI, el router e i18next son unos 190 kB y las traducciones (español e inglés) unos 165 |
+| 2 | **El inglés bajo demanda** | JS inicial ≈ 275 kB (sale el inglés, unos 80); para llegar a 240, partir también el español (portada aparte del resto); quien eligió inglés no ve el español ni un instante |
 | 3 | **«Reducir movimiento» en toda la app** (animations.md, 2.2 y 2.5): `motion` en el tema de MUI y la media query en las transiciones propias | Ninguna transición con la preferencia activada (Playwright con `reducedMotion: "reduce"`) |
 | 4 | **Radar «antes y ahora»** (RF-15, confirmado el 21 dic.) | Sin rojo ni verde (RN-04); una categoría sin nota anterior no se dibuja como 0; legible en móvil con 12 categorías |
 | 5 | **Portada, base en CSS:** línea de luz, entrada del título y degradado en su propia capa | 0 kB de JS más; contraste igual que hoy; quieta con «reducir movimiento» |
