@@ -1,0 +1,93 @@
+# Plan: rendimiento de la app y portada con Three.js
+
+24 dic. 2026. Parte de [animations-v2.md](../animations-v2.md), que recomienda un shader en WebGL2 escrito a mano y deja Three.js fuera por peso. **Decisión del autor (24 dic.):** la portada hace de portfolio del proyecto, así que se acepta Three.js en ella como excepción, para practicarlo en un caso real. Lo demás de animations-v2 se mantiene: primero ganar margen en toda la app, el LCP siempre en HTML, nada de movimiento con «reducir movimiento» y RN-04 (nada que parezca un premio).
+
+## 1. La excepción, acotada
+
+- **Solo en la portada** (`/`). Dentro de la app no entra Three.js: CSS y MUI siguen bastando (animations.md, apartado 5).
+- **Siempre en diferido**: ni la portada ni ninguna otra ruta lo descargan para pintar. Se pide después del evento `load`, con el navegador libre, y nunca con «reducir movimiento», `saveData` o sin WebGL2.
+- **Three.js sin envoltorio**, no React Three Fiber: la escena es un solo objeto y R3F añadiría unos 40 kB más [Estimado] y un segundo reconciliador. Si más adelante hay una escena con varias piezas, se reconsidera.
+- **Sin Lenis**: choca con la cortina actual y con el desplazamiento sin barra (decisión del autor), y cambia cómo se baja con teclado y lector de pantalla.
+- **Presupuesto** (amplía el de animations-v2, apartado 5.1):
+
+| Concepto | Objetivo |
+|---|---|
+| JS inicial de la portada | ≤ 240 kB gzip (tras las fases 1 y 2) |
+| JS diferido de la portada | ≤ 200 kB gzip: Three.js (unos 130-150 kB [Medido en v2: 130 para un plano]) más GSAP con ScrollTrigger y SplitText (unos 47 kB [Medido en v2]) |
+| LCP en móvil emulado | ≤ 2,2 s, igual con y sin la escena |
+| CLS | 0 |
+| Lighthouse móvil, las cuatro | ≥ 90 |
+| Un fotograma | ≤ 8 ms en un móvil medio; 30 fps si nadie toca |
+
+El riesgo del presupuesto es el **tiempo bloqueado**: interpretar 130-150 kB de Three.js en un móvil lento puede dar una tarea larga, y Lighthouse la cuenta si cae antes de que la página quede quieta. Se mide en la fase 5. Si pasa de 150 ms: cargar la escena al primer gesto (mover el ratón, tocar o bajar) en vez de al quedar libre.
+
+## 2. Concepto: «Cruzar el espejo»
+
+Parte de lo que ya funciona: la imagen de las dos figuras que juntan la mano a través de la línea de luz, en el centro exacto de la pantalla.
+
+- **Al cargar** (sin JS diferido): la portada de hoy. La línea de luz crece desde el centro y el título sube y aparece, en CSS (concepto ligero de animations-v2, apartado 4.1). La descripción, que es el LCP, no se anima.
+- **Cuando llega la escena:** con un fundido, encima de la imagen aparece una **lámina de cristal en 3D**, de pie justo sobre la línea de luz. Es un `MeshPhysicalMaterial` con transmisión y refracción. La imagen de la portada, como fondo de la escena, se ve deformada a través del cristal, y su canto brilla con la luz.
+- **Al mover el ratón o tocar:** la lámina se inclina un poco hacia el punto y la luz la sigue: el reflejo responde a ti. En móvil, al tocar; sin giroscopio, que en iOS pide permiso.
+- **Al bajar** (GSAP ScrollTrigger, sin *pin* largo): la lámina gira hasta ponerse de frente y se ensancha hasta ocupar la pantalla. Al cruzarla aparece la segunda imagen: «cruzar el espejo». Esta transición sustituye a la cortina de CSS. Después, el título de «Cómo funciona» se revela por líneas (SplitText), con el texto completo para los lectores de pantalla.
+- **Con «reducir movimiento»** (o sin WebGL2, o con `saveData`): ni Three.js ni GSAP se descargan. Queda la portada de hoy con la línea encendida y quieta, y la segunda imagen aparece con el desplazamiento normal.
+
+Por qué este y no el ambicioso de animations-v2 (apartado 4.3): aquel enseñaba notas de ejemplo en 3D, que se leen como un premio (RN-04) y deforman los valores, y quitaba la imagen. Este usa el 3D para lo que no hace el 2D (refracción y profundidad reales), mantiene el mensaje y no enseña datos.
+
+## 3. Piezas
+
+| Archivo | Qué hace |
+|---|---|
+| `src/pages/landing/MirrorSeam.tsx` | La línea de luz y la entrada del título, en CSS (`mlm-seam`, `mlm-rise` en `skin.css`) |
+| `src/pages/landing/useMirrorAllowed.ts` | Decide si se carga la escena: movimiento, `saveData`, WebGL2 y navegador libre |
+| `src/pages/landing/MirrorScene.tsx` | Se importa con `lazy()`. Monta el `<canvas aria-hidden>` y llama a la escena |
+| `src/pages/landing/mirrorScene.ts` | Three.js: renderer (`devicePixelRatio` máximo 1,5 en móvil y 2 en escritorio), cámara, fondo con el mismo encuadre que `cover`, lámina, luz, bucle, pausa y liberación (`dispose` y `WEBGL_lose_context`) |
+| `src/pages/landing/mirrorScroll.ts` | GSAP: ScrollTrigger para cruzar el espejo y SplitText para «Cómo funciona», dentro de `gsap.matchMedia()` |
+| `src/shared/ui/components/FixedBackdrop.tsx` | El degradado pasa a su propia capa, encima de la imagen y del canvas, para que el texto no pierda contraste |
+
+- **Contraste:** la lámina va en la mitad de arriba, sobre las figuras. Nunca por encima del degradado ni detrás del texto. Se mide en la zona más clara (la ropa blanca).
+- **Política de contenido:** sin cambios. Three.js y GSAP se sirven desde el propio dominio, la textura es una imagen propia y no hay workers ni `blob:` [Leído en v2, apartado 6.1; comprobar al montar el renderer].
+- **Dependencias nuevas:** `three` (MIT) y `gsap` (licencia Standard, gratis también para uso comercial, con SplitText [Leído en v2]). Las dos, solo en los archivos diferidos.
+
+## 4. Fases
+
+Una rama y una PR por fase, a `develop`. Las fases 1 a 3 ganan el margen; la 4 se puede hacer en cualquier momento.
+
+| Fase | Contenido | Aceptación |
+|---|---|---|
+| 1 | **Rutas en archivos aparte:** `lazy()` en `App.tsx` salvo la portada, con `Suspense` y `PageLoader`. Incluye los gráficos fuera del JS inicial (animations.md, 2.1) | La portada carga ≤ 320 kB gzip; LCP emulado ≤ 2,2 s; CLS 0 al entrar en cada ruta; E2E en verde |
+| 2 | **El inglés bajo demanda** | JS inicial ≤ 240 kB; quien eligió inglés no ve el español ni un instante |
+| 3 | **«Reducir movimiento» en toda la app** (animations.md, 2.2 y 2.5): `motion` en el tema de MUI y la media query en las transiciones propias | Ninguna transición con la preferencia activada (Playwright con `reducedMotion: "reduce"`) |
+| 4 | **Radar «antes y ahora»** (RF-15, confirmado el 21 dic.) | Sin rojo ni verde (RN-04); una categoría sin nota anterior no se dibuja como 0; legible en móvil con 12 categorías |
+| 5 | **Portada, base en CSS:** línea de luz, entrada del título y degradado en su propia capa | 0 kB de JS más; contraste igual que hoy; quieta con «reducir movimiento» |
+| 6 | **La lámina de cristal en Three.js**, sin GSAP: aparece, responde al ratón y al tacto, y se para fuera de pantalla | Presupuesto del apartado 1; no se descarga con «reducir movimiento» (Playwright); a mano en un iPhone y un Android |
+| 7 | **Cruzar el espejo al bajar** (ScrollTrigger) y «Cómo funciona» con SplitText | Teclado y lector de pantalla intactos; sin destellos (WCAG 2.3.1); Lighthouse ≥ 90 con todo |
+| 8 | **Transición de la portada a «Crear cuenta»** con View Transitions (animations.md, 3.3) | Sin animación con «reducir movimiento» |
+
+Después, lo que queda de animations.md: respiración guiada (3.1) y mapa de viajes (3.4).
+
+## 5. Pruebas
+
+- **Vitest:** la función que encaja la imagen en la escena igual que `cover` (vertical, horizontal y cuadrada), para que el canvas no «salte» sobre la imagen al aparecer; y `useMirrorAllowed`. El resto es visual: se prueba a mano.
+- **Playwright** (amplía el E2E de la portada, sin recorrido nuevo): con `reducedMotion: "reduce"` no se piden los archivos de la escena ni hay `canvas`; sin la preferencia, el canvas tiene `aria-hidden="true"`; el orden del foco con Tab es el de hoy.
+- **CLS:** el `PerformanceObserver` de ADR-07, apartado 8, en carga en frío y con la escena: 0.
+- **Lighthouse móvil** con el comando de animations-v2, apartado 5.1, al cerrar las fases 1, 2, 6 y 7.
+- **A mano:** iPhone y Android, 2 minutos con la portada abierta (batería y temperatura), modo de bajo consumo de iOS y la vuelta desde otra app (contexto WebGL perdido: debe quedar la imagen).
+
+## 6. Riesgos
+
+- **Transmisión en móvil:** el cristal con refracción pinta la escena dos veces. Si un móvil medio pasa de 8 ms por fotograma, en móvil se usa un material sin transmisión (un reflejo con la imagen como mapa de entorno) o el shader de animations-v2, apartado 4.2.
+- **Tiempo bloqueado** al interpretar Three.js (apartado 1).
+- **iOS:** canvas fijo dentro de `clip-path`, 30 fps en bajo consumo y contexto perdido al cambiar de app (animations-v2, apartado 9).
+- **StrictMode:** en desarrollo el componente se monta dos veces; la escena se libera al desmontarse.
+- **jsdom no tiene WebGL:** `MirrorScene` no pinta nada sin contexto, y los tests actuales no cambian.
+
+## 7. Por decidir antes de las fases 5 a 8
+
+El concepto vale, pero la portada depende de decisiones de diseño que aún no están tomadas. Se cierran antes de la fase 5, y este plan se ajusta con lo que salga.
+
+- **Arquitectura de diseño y estilos (el rediseño):** tipografía, escala de espaciado, colores y cómo se reparte entre el tema de MUI y `skin.css`. Montar la portada antes del rediseño obligaría a rehacerla.
+- **Páginas públicas de categoría** (informe SEO, 20 dic.): si lo general de cada página (qué es, ideas de ejemplo, vídeos) pasa a ser público, la portada deja de ser una página suelta y necesita **menú**: enlaces a las categorías, «Entrar» y «Crear cuenta», también en móvil. Nunca nada privado.
+- **La doble portada con la cortina:** hoy son dos pantallas y la segunda tapa a la primera al bajar. Con «cruzar el espejo» la cortina se sustituye; falta decidir qué hay después (cómo funciona, las categorías, la privacidad) y cuántas secciones.
+- **El resto de elementos:** qué cuenta cada sección, llamadas a la acción, pie de página, y qué se anima y qué no (como regla, solo la escena y las entradas de texto).
+- **Prompt para el agente `creative-dev`:** cuando lo anterior esté decidido, uno acotado por fase (qué archivo, qué presupuesto, qué no tocar), no uno para toda la portada.
+

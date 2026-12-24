@@ -74,6 +74,8 @@ Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-
 - [Plan de la IA: coste, agente, MCP y skill](plans/ia-agentes-mcp.md): registrar el gasto de la API, endurecer la salida estructurada, y un agente y un servidor MCP solo locales (ADR-05, apartado 7.1); 23 dic. 2026.
 - [Informe SEO](informe-seo.md): estado del SEO (20 dic. 2026), tareas propuestas, decisiones por tomar y cómo sacar a público la parte general de las páginas de categoría.
 - [Animaciones](animations.md): análisis del movimiento en la interfaz (21 dic. 2026), arreglos y mejoras propuestos por PR, y qué se descarta.
+- [Animaciones v2: la portada](animations-v2.md): revisión con el diseño primero (24 dic. 2026). La portada en su propio archivo (LCP de 4,0 a 2,0 s), un espejo en WebGL2 sin dependencias, por qué Three.js sigue fuera y el plan por PR.
+- [Plan: rendimiento y portada con Three.js](plans/portada-threejs.md): la excepción de Three.js en la portada (24 dic. 2026), el concepto «Cruzar el espejo», su presupuesto y las fases, empezando por separar las rutas y el inglés bajo demanda.
 - [CHANGELOG](../CHANGELOG.md): qué cambió en cada versión.
 - [Presentación del TFM](https://claude.ai/artifact/HiVp8AhXmQk9i75Dt2Z15B): 19 diapositivas con notas del orador, con dos diagramas del análisis de septiembre.
 - [Vídeo del TFM](https://youtu.be/jByPmsKAlOI): la explicación del proyecto, con la app en directo.

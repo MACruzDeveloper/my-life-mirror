@@ -5,6 +5,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido (documentación)
+
+- Informe de animaciones v2, centrado en la portada (`docs/animations-v2.md`), y el plan de rendimiento y portada con Three.js (`docs/plans/portada-threejs.md`): Three.js solo en la portada y en diferido, con su presupuesto y sus fases.
+
 ### Corregido
 
 - **Los errores salen siempre en el idioma de la app** (RNF-10): varias pantallas (entrevista, perfil, privacidad, registro y contraseña, administración de categorías) enseñaban el texto del servidor, a veces en inglés. Ahora cada una traduce por el código del error (`apiErrorMessage`), con mensajes propios para el nombre repetido de una categoría y la contraseña incorrecta al borrar la cuenta. Una regla de ESLint impide volver a enseñar el texto del servidor.
