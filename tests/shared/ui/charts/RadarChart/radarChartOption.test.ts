@@ -36,11 +36,5 @@ describe("buildRadarChartOption (plantilla de radar)", () => {
     expect(buildRadarChartOption({ ...base, reducedMotion: true }).animation).toBe(false);
   });
 
-  it("en modo compacto (móvil) el radar es más pequeño y las etiquetas más cortas de fuente, para que quepan los nombres largos", () => {
-    const normal = buildRadarChartOption(base).radar as { radius: string; axisName: { fontSize: number } };
-    const compact = buildRadarChartOption({ ...base, compact: true }).radar as { radius: string; axisName: { fontSize: number } };
-    expect(parseFloat(compact.radius)).toBeLessThan(parseFloat(normal.radius));
-    expect(compact.axisName.fontSize).toBeLessThan(normal.axisName.fontSize);
-  });
 });
 

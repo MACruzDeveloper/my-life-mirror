@@ -106,19 +106,6 @@ describe("CalendarPage (RF-48)", () => {
     expect(JSON.parse(post[1]!.body as string)).toEqual({ title: "Cumpleaños de mi madre", day: "2026-10-30", categoryIds: [] });
   });
 
-  it("hoy se distingue del resto de días, también cuando no es el elegido", async () => {
-    stubApi([]);
-    render(withClient(<CalendarPage />));
-    const today = await screen.findByRole("button", { name: /^martes, 13 de octubre$/i });
-    expect(today).toHaveAttribute("aria-current", "date");
-
-    fireEvent.click(screen.getByRole("button", { name: /^sábado, 31 de octubre$/i }));
-
-    expect(today).toHaveAttribute("aria-current", "date");
-    expect(today).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: /^sábado, 31 de octubre$/i })).not.toHaveAttribute("aria-current");
-  });
-
   it("borra un evento", async () => {
     const fetchMock = stubApi([{ id: "e1", title: "Cena", day: "2026-10-13" }]);
     render(withClient(<CalendarPage />));

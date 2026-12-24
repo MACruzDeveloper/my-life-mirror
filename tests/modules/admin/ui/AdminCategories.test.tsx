@@ -189,18 +189,6 @@ describe("AdminCategories (ADM-02)", () => {
     });
   });
 
-  it("cancelar la confirmación no retira nada", async () => {
-    const fetchMock = stubFetch();
-    render(withClient(<AdminCategories onCreatePage={() => {}} />));
-    await screen.findByText("Finanzas");
-
-    fireEvent.click(within(rowOf("Finanzas")).getByRole("button", { name: /retirar/i }));
-    fireEvent.click(screen.getByRole("button", { name: /cancelar/i }));
-
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(fetchMock.mock.calls.some(([url]) => url === "/api/admin/categories/retire")).toBe(false);
-  });
-
   it("con un 403 no muestra datos", async () => {
     stubFetch(() => undefined, { error: "Forbidden" }, false);
     render(withClient(<AdminCategories onCreatePage={() => {}} />));

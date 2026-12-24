@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BAND_COLORS, scoreBand } from "@modules/assessments/ui/scoreBand";
+import { scoreBand } from "@modules/assessments/ui/scoreBand";
 
 describe("scoreBand", () => {
   it.each([
@@ -15,8 +15,4 @@ describe("scoreBand", () => {
     expect(scoreBand(score)).toBe(band);
   });
 
-  it("cada banda tiene colores propios y distintos", () => {
-    const backgrounds = Object.values(BAND_COLORS).map((c) => c.bg);
-    expect(new Set(backgrounds).size).toBe(4);
-  });
 });

@@ -142,21 +142,6 @@ describe("Home (RF-39 / RF-14)", () => {
     expect(screen.getByRole("link", { name: /ver el detalle en resultados/i })).toHaveAttribute("href", "/perfil/resultados");
   });
 
-  it("el panel empieza por el equilibrio (RF-15) y sigue con la evolución (RF-16)", async () => {
-    stub(
-      [
-        { categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas", score: 7, recordedAt: "2026-09-18T10:00:00.000Z" },
-        { categoryId: "c2", catalogId: "k-deporte", categoryName: "Deporte", score: 3, recordedAt: "2026-09-18T10:00:00.000Z" },
-        { categoryId: "c3", catalogId: "k-aventura", categoryName: "Aventura", score: 9, recordedAt: "2026-09-18T10:00:00.000Z" },
-      ],
-    );
-    renderHome();
-
-    const balance = await screen.findByRole("heading", { name: /tu equilibrio/i });
-    const evolution = screen.getByRole("heading", { name: /tu evolución/i });
-    expect(balance.compareDocumentPosition(evolution) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
   it("en inglés, el panel nombra cada categoría por su id: tarjetas, radar y la idea de mejora (RNF-10)", async () => {
     const i18n = (await import("@shared/ui/i18n")).default;
     await i18n.changeLanguage("en");
@@ -212,17 +197,6 @@ describe("Home (RF-39 / RF-14)", () => {
 
   describe("guía del panel (UX-01)", () => {
     const SCORED = [{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas", score: 7, recordedAt: "2026-09-19T10:00:00.000Z" }];
-
-    it("explica cada parte del panel, nombrando los botones con su texto real", async () => {
-      stub(SCORED);
-      renderHome();
-
-      const guide = await screen.findByRole("region", { name: /cómo leer esta página/i });
-      expect(guide).toHaveTextContent(/tu equilibrio/i);
-      expect(guide).toHaveTextContent(/tu evolución/i);
-      expect(guide).toHaveTextContent(/una idea para ti/i);
-      expect(guide).toHaveTextContent(/actualizar mis respuestas/i);
-    });
 
     it("'Entendido' la cierra, no vuelve al volver a Inicio y se puede abrir otra vez", async () => {
       stub(SCORED);

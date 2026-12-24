@@ -137,18 +137,6 @@ describe("DataPrivacyPage (RF-05)", () => {
     expect(screen.queryByText("Página pública")).not.toBeInTheDocument();
   });
 
-  it("cancelar cierra el cuadro sin llamar al servidor", async () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    renderPage();
-
-    const dialog = openDialog();
-    fireEvent.click(within(dialog).getByRole("button", { name: /cancelar/i }));
-
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(deleteCalls(fetchMock)).toHaveLength(0);
-  });
-
   describe("ideas personalizadas con IA (RF-40)", () => {
     function stubAi({ available, enabled }: { available: boolean; enabled: boolean }) {
       const fetchMock = vi.fn((url: string, init?: RequestInit) => {

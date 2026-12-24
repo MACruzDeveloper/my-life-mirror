@@ -133,14 +133,6 @@ describe("ResultsPage", () => {
     expect(screen.queryByText(/no sustituyen el asesoramiento/i)).not.toBeInTheDocument();
   });
 
-  it("con puntuaciones guardadas ofrece actualizar las respuestas, no hacer otra entrevista", async () => {
-    stub(true, [{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas", score: 6, recordedAt: "2026-09-19T10:00:00.000Z" }]);
-    renderPage();
-
-    expect(await screen.findByRole("link", { name: /actualizar mis respuestas/i })).toHaveAttribute("href", "/perfil/entrevista");
-    expect(screen.queryByRole("link", { name: /hacer una entrevista/i })).not.toBeInTheDocument();
-  });
-
   it("en inglés, el gráfico usa el nombre traducido", async () => {
     const i18n = (await import("@shared/ui/i18n")).default;
     await i18n.changeLanguage("en");

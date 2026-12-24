@@ -48,16 +48,6 @@ describe("Landing (RF-39)", () => {
     expect(within(hero).queryByRole("img")).not.toBeInTheDocument();
   });
 
-  it("explica cómo funciona antes de tener cuenta (UX-01)", () => {
-    render(
-      <MemoryRouter>
-        <Landing />
-      </MemoryRouter>,
-    );
-
-    expect(screen.getByRole("region", { name: /cómo funciona/i })).toBeInTheDocument();
-  });
-
   describe("enlace de recuperación que llega a la portada (RF-38)", () => {
     afterEach(() => {
       window.location.hash = "";

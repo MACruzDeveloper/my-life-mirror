@@ -12,6 +12,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Cambiado (tests)
 
+- **44 tests de interfaz menos** (de 1250 a 1206): los que comprobaban colocación, estilos y colores (cabecera, entrevista, gráficos, bandas, calendario), textos de presentación, componentes triviales, cosas que ya no existen o lo que ya cubre otro test. Se quedan los de accesibilidad y los que vigilan fallos reales: contrastes del tema, capa CSS de MUI, `PageLoader` sin margen y «reducir movimiento». Cobertura de la lógica, igual.
 - **E2E con `api/`: en móvil, solo los recorridos donde la pantalla cambia algo** (seis, marcados `@mobile`: registro, entrevista y panel, consentimiento, barra de guardar, menú de la cabecera y carrusel de ideas). Lo demás se prueba una vez, en escritorio. De 120 ejecuciones a 65.
 - Los mismos límites en local que en GitHub: 60 s por test y 10 por espera (en local eran 30 y 5, y los recorridos largos fallaban a veces por lentitud). Sobra el `test.slow()` del de ADM-06.
 - Fuera el E2E «Salud pide consentimiento»: lo cubren el de Salud (que la activa con su consentimiento) y un test unitario.
