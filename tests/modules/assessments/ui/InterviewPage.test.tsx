@@ -1477,6 +1477,32 @@ describe("InterviewPage (RF-10)", () => {
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /pareja/i })).toBeChecked());
   });
 
+  // La activación se pinta al instante, pero el servidor solo deja puntuar una categoría activa: si la nota
+  // salía antes que la activación, la rechazaba ("Only active categories can be scored", E2E del 24 dic.).
+  it("guardar la nota de una categoría recién activada espera a que el servidor confirme la activación", async () => {
+    let resolveActivation: (value: unknown) => void = () => {};
+    const fetchMock = stubFetch();
+    const defaultImplementation = fetchMock.getMockImplementation() as (url: string, init?: RequestInit) => Promise<unknown>;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+      url === "/api/categories/activate"
+        ? new Promise((resolve) => {
+            resolveActivation = resolve;
+          })
+        : defaultImplementation(url, init),
+    );
+    renderPage();
+    await waitUntilLoaded();
+
+    toggleCategory("pareja");
+    chooseScore("pareja", 7);
+    fireEvent.click(saveButton("Pareja"));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(postCalls(fetchMock, "/api/assessments")).toHaveLength(0);
+
+    resolveActivation({ ok: true, json: async () => ({ ...CATEGORIES[2], status: "active" }) });
+    await waitFor(() => expect(postCalls(fetchMock, "/api/assessments")).toHaveLength(1));
+  });
+
   it("si el servidor rechaza el cambio optimista, se deshace y se avisa", async () => {
     const fetchMock = stubFetch();
     const defaultImplementation = fetchMock.getMockImplementation() as (url: string, init?: RequestInit) => Promise<unknown>;

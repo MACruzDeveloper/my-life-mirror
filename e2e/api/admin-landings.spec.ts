@@ -4,8 +4,7 @@ import { AccountPages } from "./pages/AccountPages";
 import { newUser } from "./pages/users";
 
 // ADM-05: subir un archivo de verdad al almacén (Supabase Storage local, migración 0037).
-test("administración cambia el vídeo de una página por una imagen y la canción; otra persona lo ve, y no puede cambiarlo", async ({ page, browser }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "datos globales: se prueba una vez");
+test("administración cambia el vídeo de una página por una imagen y la canción; otra persona lo ve, y no puede cambiarlo", async ({ page, browser }) => {
   await new AccountPages(page).login(await createAdmin());
   await page.waitForURL(/\/(inicio|perfil)/);
   await page.goto("/admin");
@@ -32,10 +31,7 @@ test("administración cambia el vídeo de una página por una imagen y la canci�
 });
 
 // ADM-06: el recorte se hace de verdad en el navegador, y los dos archivos van al almacén local.
-test("administración crea una categoría y publica su página; otra persona entra en ella, al quitarla vuelve a «Próximamente», y solo se elimina si nadie la usa", async ({ page, browser }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "datos globales: se prueba una vez");
-  // Un recorrido largo (dos personas, crear, publicar, quitar y eliminar): unos 20 s solo, más con toda la suite.
-  test.slow();
+test("administración crea una categoría y publica su página; otra persona entra en ella, al quitarla vuelve a «Próximamente», y solo se elimina si nadie la usa", async ({ page, browser }) => {
   await new AccountPages(page).login(await createAdmin());
   await page.waitForURL(/\/(inicio|perfil)/);
   await page.goto("/admin");

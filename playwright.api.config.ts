@@ -15,9 +15,11 @@ export default defineConfig({
   // En local, ninguno: un fallo intermitente hay que verlo.
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
-  // En GitHub Actions, 60 s: los recorridos largos (ideas con IA, compartir experiencias) rondan los 26 s
-  // y, en un runner lento, pasaban de 30 sin que fallara nada (PR a main del 18 oct.).
-  timeout: process.env.CI ? 60_000 : 30_000,
+  // 60 s por test y 10 por espera, en GitHub y en local: los recorridos largos (compartir experiencias,
+  // administración) rondan los 30-40 s, y con 4 procesos, Docker y Vite a la vez el servidor local va lento.
+  // Con 30 y 5 fallaban a veces sin que fallara nada (PR a main del 18 oct.; en local, 24 dic.).
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
   use: {
     baseURL: "http://localhost:5174",
     trace: "retain-on-failure",
@@ -28,7 +30,10 @@ export default defineConfig({
     video: process.env.E2E_VIDEO ? "on" : "off",
   },
   projects: [
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    // En móvil, solo los recorridos donde la pantalla cambia algo (menú de la cabecera, entrevista y panel,
+    // diálogos, la barra de guardar, el carrusel): los marcados con `{ tag: "@mobile" }`. Lo demás (reglas
+    // del servidor, "sigue tras recargar") no depende del tamaño y basta con probarlo una vez, en escritorio.
+    { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@mobile/ },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: {

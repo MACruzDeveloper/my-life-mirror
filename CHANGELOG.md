@@ -5,6 +5,16 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Corregido
+
+- **Puntuar una categoría recién activada ya no falla a veces** («Only active categories can be scored»): se veía activa al momento, pero si la nota llegaba al servidor antes que la activación, la rechazaba. Ahora guardar espera a que termine la activación.
+
+### Cambiado (tests)
+
+- **E2E con `api/`: en móvil, solo los recorridos donde la pantalla cambia algo** (seis, marcados `@mobile`: registro, entrevista y panel, consentimiento, barra de guardar, menú de la cabecera y carrusel de ideas). Lo demás se prueba una vez, en escritorio. De 120 ejecuciones a 65.
+- Los mismos límites en local que en GitHub: 60 s por test y 10 por espera (en local eran 30 y 5, y los recorridos largos fallaban a veces por lentitud). Sobra el `test.slow()` del de ADM-06.
+- Fuera el E2E «Salud pide consentimiento»: lo cubren el de Salud (que la activa con su consentimiento) y un test unitario.
+
 ## [1.5.0] - 2026-12-23
 
 Fase 2: páginas completas de las categorías, administración de categorías y de sus páginas, navegación, documentación de la API en local y herramientas de IA locales para el catálogo de ideas (agente revisor, servidor MCP y RAG). Cerrar sesión ya solo se puede desde la propia app.

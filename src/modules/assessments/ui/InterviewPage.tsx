@@ -137,6 +137,8 @@ export function InterviewPage() {
   const [firstInterview, setFirstInterview] = useState<boolean | null>(null);
   const [step, setStep] = useState<InterviewStep>("intro");
   // Última puntuación de las categorías desactivadas en esta visita, para devolverla al reactivarlas.
+  /** Las activaciones en curso, por categoría: guardar su nota espera a que terminen. */
+  const activationsRef = useRef(new Map<string, Promise<boolean>>());
   const deactivatedScoresRef = useRef(new Map<string, LatestScoreDto>());
   const [saveStatuses, setSaveStatuses] = useState<Record<string, CategorySaveStatus>>({});
   // UX-05: la idea nueva que ha abierto el último guardado (abre "Cambios guardados").
@@ -360,8 +362,14 @@ export function InterviewPage() {
    * funciona). Las sensibles no pueden ser optimistas — el servidor puede
    * pedir consentimiento (RF-04) — y muestran un indicador mientras tanto.
    */
-  async function activateCategory(category: CategoryDto) {
-    if (pendingCategoryIds.has(category.id)) return;
+  function activateCategory(category: CategoryDto) {
+    if (pendingCategoryIds.has(category.id)) return activationsRef.current.get(category.id);
+    const activation = runActivation(category).finally(() => activationsRef.current.delete(category.id));
+    activationsRef.current.set(category.id, activation);
+    return activation;
+  }
+
+  async function runActivation(category: CategoryDto) {
     markPending(category.id, true);
     const isOptimistic = !category.isSensitiveData;
     if (isOptimistic) {
@@ -528,6 +536,9 @@ export function InterviewPage() {
     if (entries.length === 0) return false;
     const savedIds = entries.map((entry) => entry.categoryId);
     for (const categoryId of savedIds) setSaveStatus(categoryId, { kind: "saving" });
+    // Una categoría recién marcada se ve activa al momento, pero el servidor solo deja puntuar las activas:
+    // la nota espera a que termine su activación (si no, a veces llegaba antes y se rechazaba).
+    await Promise.all(savedIds.map((categoryId) => activationsRef.current.get(categoryId)));
     const openBefore = new Set((queryClient.getQueryData<RecommendationDto[]>(RECOMMENDATIONS_KEY) ?? []).filter(isOpenRecommendation).map((recommendation) => recommendation.id));
     // RF-50: ¿estaba ya todo en verde antes de guardar? Solo se avisa cuando se llega, no cada vez.
     const balancedBefore = isBalanced(activeCategories.map((category) => savedScores[category.id]));
