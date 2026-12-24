@@ -89,14 +89,14 @@ describe("ProfileForm (RF-03)", () => {
     });
   });
 
-  it("muestra el error que devuelve el servidor al guardar", async () => {
+  it("si el servidor no lo guarda, lo dice con un texto traducido, no con el suyo (RNF-10)", async () => {
     let fails = false;
     const fetchMock = vi.fn((url: string) => {
       if (url === "/api/accounts/session") {
         return Promise.resolve({ json: async () => ({ autenticado: true, email: "ana@ejemplo.com" }) });
       }
       if (fails) {
-        return Promise.resolve({ ok: false, json: async () => ({ error: "La fecha no es válida" }) });
+        return Promise.resolve({ ok: false, json: async () => ({ error: "Name cannot be empty", code: "VALIDATION_ERROR" }) });
       }
       return Promise.resolve({ ok: true, json: async () => ({ name: "Ana" }) });
     });
@@ -108,7 +108,8 @@ describe("ProfileForm (RF-03)", () => {
     fails = true;
     fireEvent.click(screen.getByRole("button", { name: /guardar/i }));
 
-    await waitFor(() => expect(screen.getByText(/la fecha no es válida/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("No se pudo guardar el perfil")).toBeInTheDocument());
+    expect(screen.queryByText(/cannot be empty/i)).not.toBeInTheDocument();
   });
 
   it("al volver a la pantalla no repite la llamada, y lo guardado queda en la caché", async () => {

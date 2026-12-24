@@ -11,6 +11,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import { useNavigate } from "react-router";
 import { deleteAllOwnSongs } from "@modules/categories/ui/ownSongStore";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
@@ -73,9 +74,9 @@ export function DataPrivacyPage() {
       });
       if (!response.ok) {
         const data = await response.json();
-        // 409 = es el único administrador: siempre debe existir uno (mensaje propio, traducido).
-        // TFM-01: la cuenta de demostración de la entrega está protegida.
-        setDeleteError(data.code === "DEMO_ACCOUNT" ? t("datos.errorCuentaDemo") : response.status === 409 ? t("datos.errorUltimoAdmin") : (data.error ?? t("datos.errorEliminar")));
+        // CONFLICT = es el único administrador: siempre debe existir uno. TFM-01: la cuenta de demostración
+        // de la entrega está protegida. Siempre un texto traducido, nunca el del servidor (RNF-10).
+        setDeleteError(apiErrorMessage(t, data, t("datos.errorEliminar"), { DEMO_ACCOUNT: t("datos.errorCuentaDemo"), CONFLICT: t("datos.errorUltimoAdmin"), AUTHENTICATION_ERROR: t("datos.errorContrasena") }));
         return;
       }
       // La cuenta ya no existe: nada de sus datos debe quedar en memoria.

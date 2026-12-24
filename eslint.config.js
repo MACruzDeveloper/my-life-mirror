@@ -26,4 +26,11 @@ export default defineConfig([
       'no-restricted-imports': ['error', { patterns: [{ regex: '(^|/)devtools(/|$)', message: 'src/devtools/ es solo para el ordenador del autor (DEV-01).' }] }],
     },
   },
+  {
+    // RNF-10: la interfaz nunca enseña el texto de error del servidor (va en un idioma fijo), siempre uno traducido.
+    files: ['src/**/ui/**/*.{ts,tsx}', 'src/pages/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': ['error', { selector: "LogicalExpression[operator=/^(\\?\\?|\\|\\|)$/] > MemberExpression.left[property.name='error']", message: 'No enseñes el texto del servidor: usa apiErrorMessage (shared/ui/api), que lo traduce por su code (RNF-10).' }],
+    },
+  },
 ])

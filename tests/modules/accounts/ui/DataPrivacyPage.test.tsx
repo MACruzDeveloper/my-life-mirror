@@ -100,14 +100,14 @@ describe("DataPrivacyPage (RF-05)", () => {
   });
 
   it("con una contraseña incorrecta lo dice, sigue en la pantalla y deja reintentar", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: "Contraseña incorrecta" }) }));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: "Contraseña incorrecta", code: "AUTHENTICATION_ERROR" }) }));
     renderPage();
 
     const dialog = openDialog();
     fireEvent.change(within(dialog).getByLabelText(/contraseña/i), { target: { value: "mal" } });
     fireEvent.click(within(dialog).getByRole("button", { name: /eliminar definitivamente/i }));
 
-    expect(await within(dialog).findByText(/contraseña incorrecta/i)).toBeInTheDocument();
+    expect(await within(dialog).findByText("La contraseña no es correcta.")).toBeInTheDocument();
     expect(screen.queryByText("Página pública")).not.toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: /eliminar definitivamente/i })).toBeEnabled();
   });

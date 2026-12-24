@@ -154,10 +154,10 @@ describe("AdminCategories (ADM-02)", () => {
     expect(addButton).toBeEnabled();
   });
 
-  it("muestra el error del servidor al añadir (p. ej. nombre duplicado)", async () => {
+  it("un nombre repetido lo dice traducido, no con el texto del servidor (RNF-10)", async () => {
     stubFetch((url, init) =>
       url === "/api/admin/categories" && init?.method === "POST"
-        ? { ok: false, status: 409, json: async () => ({ error: "A category with that name already exists" }) }
+        ? { ok: false, status: 409, json: async () => ({ error: "A category with that name already exists", code: "CONFLICT" }) }
         : undefined,
     );
     render(withClient(<AdminCategories onCreatePage={() => {}} />));
@@ -166,7 +166,8 @@ describe("AdminCategories (ADM-02)", () => {
     fillForm({ esName: "Finanzas", esDescription: "x", enName: "Money", enDescription: "x" });
     fireEvent.click(screen.getByRole("button", { name: /añadir categoría/i }));
 
-    expect(await screen.findByText(/already exists/i)).toBeInTheDocument();
+    expect(await screen.findByText("Ya existe una categoría con ese nombre.")).toBeInTheDocument();
+    expect(screen.queryByText(/already exists/i)).not.toBeInTheDocument();
   });
 
   it("retirar pide confirmación y solo entonces llama a la API", async () => {

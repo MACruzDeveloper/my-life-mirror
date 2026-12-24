@@ -675,7 +675,8 @@
     "recuperar": "Recuperar",
     "recuperarCategoria": "Recuperar «{{nombre}}»",
     "verRetiradas": "Ver las retiradas ({{count}})",
-    "ocultarRetiradas": "Ocultar las retiradas ({{count}})"
+    "ocultarRetiradas": "Ocultar las retiradas ({{count}})",
+    "errorNombreRepetido": "Ya existe una categoría con ese nombre."
   },
   "datos": {
     "titulo": "Privacidad y datos",
@@ -709,7 +710,8 @@
     "compartidasTitulo": "Experiencias compartidas",
     "compartidasTexto": "Las experiencias de tu diario que has compartido de forma anónima para ayudar a otras personas. Solo ven el texto: ni tu nombre, ni la fecha, ni tu puntuación.",
     "compartidasNinguna": "No tienes ninguna experiencia compartida.",
-    "errorCuentaDemo": "Esta es la cuenta de demostración del proyecto y no se puede eliminar. Si quieres probar el borrado, crea una cuenta propia: se elimina de verdad, con todos sus datos."
+    "errorCuentaDemo": "Esta es la cuenta de demostración del proyecto y no se puede eliminar. Si quieres probar el borrado, crea una cuenta propia: se elimina de verdad, con todos sus datos.",
+    "errorContrasena": "La contraseña no es correcta."
   },
   "recomendaciones": {
     "ocio": {

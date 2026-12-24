@@ -435,13 +435,13 @@ describe("InterviewPage (RF-10)", () => {
     });
 
     it("si falla, el error sale en esa categoría y lo cambiado se conserva", async () => {
-      stubFetch({ saveResponse: () => Promise.resolve({ ok: false, json: async () => ({ error: "Only active categories can be scored" }) }) });
+      stubFetch({ saveResponse: () => Promise.resolve({ ok: false, json: async () => ({ error: "Only active categories can be scored", code: "VALIDATION_ERROR" }) }) });
       renderPage();
       await waitUntilLoaded();
       chooseScore("finanzas", 4);
       fireEvent.click(saveButton("Finanzas"));
 
-      expect(await within(question("c1")).findByText(/only active categories/i)).toBeInTheDocument();
+      expect(await within(question("c1")).findByText("No se pudo guardar la entrevista")).toBeInTheDocument();
       expect(saveButton("Finanzas")).toBeEnabled();
       expect(within(screen.getByRole("group", { name: /puntuación de finanzas/i })).getByRole("button", { name: "4" })).toHaveAttribute("aria-pressed", "true");
     });

@@ -28,6 +28,10 @@ Los nombres y descripciones de las categorías no están en `es.json`/`en.json` 
 - Solo las páginas traducen; los componentes hoja (tarjetas, gráficos, botón de recomendación) reciben el texto ya resuelto.
 - La lista de idiomas vive en un único sitio, `src/shared/domain/locales.ts` (`SUPPORTED_LOCALES`, `DEFAULT_LOCALE`), que usan el caso de uso de alta (exige todos los idiomas), el formulario y la tabla del admin. Añadir un idioma = añadirlo ahí, a los `.json` y a las categorías estándar; ni el esquema ni los DTO cambian.
 
+### 2.2 Errores de la API: por código, nunca su texto
+
+El campo `error` de una respuesta de la API es para quien lee los logs, no para la persona: va en un idioma fijo (los mensajes del dominio, en inglés; algunos de cuentas, en español). La interfaz nunca lo enseña. `apiErrorMessage` (`shared/ui/api/`) elige un texto traducido por el `code` (`CONFLICT`, `AUTHENTICATION_ERROR`, `RATE_LIMITED`…): cada pantalla pasa los códigos que tienen texto propio allí y su mensaje genérico para el resto. Una regla de ESLint impide escribir `data.error ?? …` en los componentes. Visto el 24 dic. 2026: la entrevista enseñaba «Only active categories can be scored».
+
 ## 3. Testing
 
 - Un test de configuración (`tests/shared/ui/i18n.test.ts`) verifica: idioma inicial `es`, **paridad de claves** entre `es.json` y `en.json` (evita que una traducción quede a medias sin que ningún test lo note), y que `changeLanguage` traduce correctamente.

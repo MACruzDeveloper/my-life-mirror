@@ -7,6 +7,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Corregido
 
+- **Los errores salen siempre en el idioma de la app** (RNF-10): varias pantallas (entrevista, perfil, privacidad, registro y contraseña, administración de categorías) enseñaban el texto del servidor, a veces en inglés. Ahora cada una traduce por el código del error (`apiErrorMessage`), con mensajes propios para el nombre repetido de una categoría y la contraseña incorrecta al borrar la cuenta. Una regla de ESLint impide volver a enseñar el texto del servidor.
 - **Puntuar una categoría recién activada ya no falla a veces** («Only active categories can be scored»): se veía activa al momento, pero si la nota llegaba al servidor antes que la activación, la rechazaba. Ahora guardar espera a que termine la activación.
 
 ### Cambiado (tests)

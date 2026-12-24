@@ -22,6 +22,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import interviewerAvatar from "../../../assets/avatars/interviewer.webp";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { CATEGORIES_KEY, useCategories, type CategoryDto } from "@modules/categories/ui/queries";
@@ -390,7 +391,7 @@ export function InterviewPage() {
         if (data.code === "CONSENT_REQUIRED") {
           setCategoryAwaitingConsent(category);
         } else {
-          setPageError(data.error ?? t("entrevista.errorActivar"));
+          setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         }
         return false;
       }
@@ -429,7 +430,7 @@ export function InterviewPage() {
       if (!response.ok) {
         const data = await response.json();
         setCategoryStatus(category.id, "active");
-        setPageError(data.error ?? t("entrevista.errorActivar"));
+        setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         return;
       }
       refreshResults();
@@ -455,7 +456,7 @@ export function InterviewPage() {
       const response = await fetch("/api/consent/grant", categoryRequest(category.id));
       if (!response.ok) {
         const data = await response.json();
-        setPageError(data.error ?? t("entrevista.errorActivar"));
+        setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         return;
       }
       await activateCategory(category);
@@ -559,7 +560,7 @@ export function InterviewPage() {
         body: JSON.stringify({ entries }),
       });
       const data = await response.json();
-      if (!response.ok) return fail(onError ? t("entrevista.errorGuardarTodo") : (data.error ?? t("entrevista.errorGenerico")));
+      if (!response.ok) return fail(onError ? t("entrevista.errorGuardarTodo") : apiErrorMessage(t, data, t("entrevista.errorGenerico")));
 
       // PERF-01: el servidor devuelve las últimas puntuaciones y las recomendaciones; van directas a la
       // caché y solo se vuelve a pedir el historial. Sin ellas (un servidor anterior), como antes.
