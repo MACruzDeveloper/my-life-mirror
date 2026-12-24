@@ -8,6 +8,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 ### Cambiado (rendimiento)
 
 - **Cada pantalla, en su propio archivo** (plan de la portada, fase 1): solo la portada va en el JavaScript inicial; las demás se descargan al entrar. Pasa de 733 a 357 kB con gzip (el mapa de viajes y los gráficos ya iban aparte). Mientras llega una pantalla, la cabecera, las migas y el menú de «Mi perfil» se quedan y en el hueco sale `PageLoader`. Tras un despliegue, una pestaña abierta que pide un archivo que ya no existe recarga una vez sola, sin bucle.
+- **El inglés se descarga solo al elegirlo** (fase 2): el JavaScript inicial pasa de 357 a 279 kB con gzip (el inglés, 78 kB aparte). Quien lo tiene guardado espera a su archivo antes de ver la página, sin un instante en español.
 
 ### Añadido (documentación)
 

@@ -20,6 +20,13 @@ describe("i18n (RNF-10)", () => {
     expect(flatKeys(es).sort()).toEqual(flatKeys(en).sort());
   });
 
+  it("el inglés no viene con el arranque: se carga al pedirlo", async () => {
+    expect(i18n.hasResourceBundle("en", "translation")).toBe(false);
+    await i18n.changeLanguage("en");
+    expect(i18n.hasResourceBundle("en", "translation")).toBe(true);
+    await i18n.changeLanguage("es");
+  });
+
   it("permite cambiar de idioma y traduce con el nuevo", async () => {
     await i18n.changeLanguage("en");
     expect(i18n.t("panel.cerrarSesion")).toBe("Log out");

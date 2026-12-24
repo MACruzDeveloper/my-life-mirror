@@ -5,7 +5,7 @@ import { StyleProviders } from '@shared/ui/StyleProviders'
 import { createQueryClient } from '@shared/ui/api/queryClient'
 import './index.css'
 import '@shared/ui/css/skin.css'
-import '@shared/ui/i18n'
+import { i18nReady } from '@shared/ui/i18n'
 import App from './App.tsx'
 import { reloadOnStaleChunk } from '@shared/ui/reloadOnStaleChunk'
 
@@ -15,12 +15,17 @@ window.addEventListener('vite:preloadError', (event) =>
   reloadOnStaleChunk(event, { storage: sessionStorage, reload: () => window.location.reload(), now: Date.now }),
 )
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <StyleProviders>
-        <App />
-      </StyleProviders>
-    </QueryClientProvider>
-  </StrictMode>,
-)
+// Quien eligió inglés espera a su archivo de textos (unos ms) en vez de ver el español un instante.
+// Con `.then()` y no con `await` de primer nivel: con este, el empaquetador sacaba lo compartido del
+// archivo de entrada a 50 archivos sueltos que comprimen peor (30 kB más).
+void i18nReady.then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <StyleProviders>
+          <App />
+        </StyleProviders>
+      </QueryClientProvider>
+    </StrictMode>,
+  )
+})
