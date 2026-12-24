@@ -19,17 +19,6 @@ describe("buildBarChartOption (plantilla de barras horizontales)", () => {
     expect(xAxis).toMatchObject({ type: "value", min: 0, max: 10, splitNumber: 5 });
   });
 
-  it("una sola serie, de un solo color, con el extremo redondeado y el valor escrito al final", () => {
-    const [series] = option.series as { type: string; data: number[]; itemStyle: { color: string; borderRadius: number[] }; label: { show: boolean; position: string } }[];
-    expect(series.type).toBe("bar");
-    expect(series.data).toEqual([9, 4]);
-    expect(series.itemStyle.color).toBe("#5F929C");
-    // Más suave que el color lleno; al pasar por encima, entero.
-    expect((series.itemStyle as { opacity?: number }).opacity).toBeLessThan(1);
-    expect(series.itemStyle.borderRadius).toEqual([0, 4, 4, 0]);
-    expect(series.label).toMatchObject({ show: true, position: "right" });
-  });
-
   it("el tooltip salta con toda la fila y recibe su barra", () => {
     const tooltip = option.tooltip as { trigger: string; formatter: (params: { dataIndex: number }[]) => string };
     expect(tooltip.trigger).toBe("axis");

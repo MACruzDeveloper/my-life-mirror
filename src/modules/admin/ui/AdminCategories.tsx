@@ -29,6 +29,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX, ADMIN_TABLE_HEAD_SX } from "./adminStyles";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import { getJson, HttpError } from "@shared/ui/api/getJson";
 import { DEFAULT_LOCALE, isSupportedLocale, SUPPORTED_LOCALES, type Locale } from "@shared/domain/locales";
 import { CATEGORIES_KEY, useCategoryLabelsQuery } from "@modules/categories/ui/queries";
@@ -119,7 +120,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
       const response = await fetch("/api/admin/categories", sendJson("POST", form));
       if (!response.ok) {
         const data = await response.json();
-        setActionError(data.error ?? t("admin.errorGuardar"));
+        setActionError(apiErrorMessage(t, data, t("admin.errorGuardar"), { CONFLICT: t("admin.errorNombreRepetido"), VALIDATION_ERROR: t("admin.errorDatos") }));
         return;
       }
       const { id } = (await response.json()) as { id: string };
@@ -142,7 +143,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
       const response = await fetch("/api/admin/categories/retire", sendJson("POST", { categoryId: category.id }));
       if (!response.ok) {
         const data = await response.json();
-        setActionError(data.error ?? t("admin.errorGuardar"));
+        setActionError(apiErrorMessage(t, data, t("admin.errorGuardar")));
         return;
       }
       await refresh();

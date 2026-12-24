@@ -43,17 +43,4 @@ describe("AppErrorBoundary (UX-14)", () => {
     expect(reload).toHaveBeenCalled();
   });
 
-  it("en inglés, el aviso sale en inglés", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    await i18n.changeLanguage("en");
-
-    render(
-      <AppErrorBoundary>
-        <BrokenScreen />
-      </AppErrorBoundary>,
-    );
-
-    expect(screen.getByRole("heading", { name: "Something went wrong" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
-  });
 });

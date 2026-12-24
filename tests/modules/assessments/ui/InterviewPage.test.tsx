@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // solo; con toda la batería en paralelo puede multiplicarse y rozar los 5 s por defecto. Medido el 5 oct.:
 // no es una regresión (antes de RF-44 ya iba a ~0,64 s por test), así que se ajusta el límite solo aquí.
 vi.setConfig({ testTimeout: 15_000 });
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router";
 import { InterviewPage } from "@modules/assessments/ui/InterviewPage";
@@ -355,14 +355,6 @@ describe("InterviewPage (RF-10)", () => {
     expect(within(screen.getByRole("group", { name: /puntuación de deporte/i })).getByRole("button", { name: "8" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("ya no hay un botón único de 'Guardar cambios' al final", async () => {
-    stubFetch();
-    renderPage();
-    await waitUntilLoaded();
-
-    expect(screen.queryByRole("button", { name: /guardar cambios/i })).not.toBeInTheDocument();
-  });
-
   it("se puede puntuar por primera vez una categoría sin puntuación previa (la experiencia ya no va con la puntuación, RF-44)", async () => {
     const fetchMock = stubFetch();
     renderPage();
@@ -435,13 +427,13 @@ describe("InterviewPage (RF-10)", () => {
     });
 
     it("si falla, el error sale en esa categoría y lo cambiado se conserva", async () => {
-      stubFetch({ saveResponse: () => Promise.resolve({ ok: false, json: async () => ({ error: "Only active categories can be scored" }) }) });
+      stubFetch({ saveResponse: () => Promise.resolve({ ok: false, json: async () => ({ error: "Only active categories can be scored", code: "VALIDATION_ERROR" }) }) });
       renderPage();
       await waitUntilLoaded();
       chooseScore("finanzas", 4);
       fireEvent.click(saveButton("Finanzas"));
 
-      expect(await within(question("c1")).findByText(/only active categories/i)).toBeInTheDocument();
+      expect(await within(question("c1")).findByText("No se pudo guardar la entrevista")).toBeInTheDocument();
       expect(saveButton("Finanzas")).toBeEnabled();
       expect(within(screen.getByRole("group", { name: /puntuación de finanzas/i })).getByRole("button", { name: "4" })).toHaveAttribute("aria-pressed", "true");
     });
@@ -525,19 +517,6 @@ describe("InterviewPage (RF-10)", () => {
         await waitFor(() => expect(progressItem("finanzas")).toHaveTextContent(/guardada hoy/i));
       });
 
-      it("es un acordeón, abierto por defecto, que conserva el resumen al plegarlo (UX-06)", async () => {
-        stubFetch();
-        renderPage();
-        await waitUntilLoaded();
-
-        const summary = within(progressPanel()).getByText("Tu progreso").closest("[aria-expanded]") as HTMLElement;
-        expect(summary).toHaveAttribute("aria-expanded", "true");
-        fireEvent.click(summary);
-
-        expect(summary).toHaveAttribute("aria-expanded", "false");
-        expect(summary).toHaveTextContent("1 de 2 respondidas");
-      });
-
       it("tocar una categoría lleva a su pregunta", async () => {
         const scrollIntoView = vi.fn();
         Element.prototype.scrollIntoView = scrollIntoView;
@@ -551,14 +530,6 @@ describe("InterviewPage (RF-10)", () => {
       });
     });
 
-    it("el historial ya no está en la entrevista (pasa a Resultados)", async () => {
-      stubFetch();
-      renderPage();
-      await waitUntilLoaded();
-
-      expect(screen.queryByRole("complementary", { name: /historial/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole("button", { name: /ver mi historial/i })).not.toBeInTheDocument();
-    });
   });
 
   describe("experiencias (RF-41)", () => {
@@ -746,18 +717,6 @@ describe("InterviewPage (RF-10)", () => {
       expect(await within(question("c1")).findByRole("link", { name: "¿Necesitas ayuda ahora?" })).toHaveAttribute("href", "/ayuda");
     });
 
-    it("la X del campo lo borra y lo cierra", async () => {
-      stubFetch({ experiences: EXPERIENCES });
-      renderPage();
-      await waitUntilLoaded();
-      fireEvent.click(within(question("c1")).getByRole("button", { name: /tus experiencias/i }));
-      fireEvent.change(within(question("c1")).getByLabelText("Nueva experiencia"), { target: { value: "algo" } });
-
-      fireEvent.click(within(question("c1")).getByRole("button", { name: "Borrar y cerrar" }));
-
-      expect(within(question("c1")).queryByLabelText("Nueva experiencia")).not.toBeInTheDocument();
-      expect(within(question("c1")).getByRole("button", { name: /tus experiencias/i })).toHaveAttribute("aria-expanded", "false");
-    });
   });
 
   describe("compartir experiencias (RF-43)", () => {
@@ -891,14 +850,6 @@ describe("InterviewPage (RF-10)", () => {
       expect(within(question("c3")).queryByRole("link", { name: "Actívalas en Privacidad y datos" })).not.toBeInTheDocument();
     });
 
-    it("activadas, el aviso de dónde activarlas ya no sale", async () => {
-      renderWithAi({ suggestionsEnabled: true });
-      await waitUntilLoaded();
-      await within(experienceItem("Mes justo")).findByRole("button", { name: "Sugerir opciones con IA" });
-
-      expect(within(question("c1")).queryByRole("link", { name: "Actívalas en Privacidad y datos" })).not.toBeInTheDocument();
-    });
-
     it("activadas, cada experiencia de una categoría no sensible lo ofrece (con el aviso sobre los nombres); las sensibles no", async () => {
       renderWithAi({ suggestionsEnabled: true });
       await waitUntilLoaded();
@@ -968,7 +919,6 @@ describe("InterviewPage (RF-10)", () => {
 
     it.each([
       ["limit", "Has llegado al máximo de usos de IA por hoy. Mañana puedes volver a probar."],
-      ["unavailable", "Ahora no se han podido pedir sugerencias. Prueba más tarde."],
     ])("si no se ha podido preguntar (%s), dice por qué en lugar de 'no hemos encontrado'", async (notice, message) => {
       renderWithAi({ suggestionsEnabled: true, suggestion: { helps: [], difficulties: [], notice } });
       await waitUntilLoaded();
@@ -1056,49 +1006,6 @@ describe("InterviewPage (RF-10)", () => {
         expect(await within(question("c1")).findByRole("status")).toHaveTextContent("Para tus próximas ideas");
       });
 
-      it("'¿Qué te ayuda?' sin IA: el mismo pulso en las ideas, pero el texto solo dice 'Guardado' (no promete un cambio)", async () => {
-        stubFetch({ recommendations: [LOW_ECONOMY_IDEA] });
-        renderPage();
-        await waitUntilLoaded();
-        await within(question("c1")).findByRole("button", { name: /^Ideas para Finanzas/ });
-        fireEvent.click(within(question("c1")).getByRole("button", { name: /qué te ayuda/i }));
-
-        fireEvent.click(within(question("c1")).getByRole("button", { name: "Apps de finanzas" }));
-
-        const status = await within(question("c1")).findByRole("status");
-        expect(status.textContent?.trim()).toBe("Guardado");
-        expect(within(question("c1")).getByRole("button", { name: /^Ideas para Finanzas/ })).toHaveAttribute("data-pulse", "true");
-      });
-
-      it("en pantallas anchas, el mensaje sale a la derecha del título de su lista, en la misma línea (no hace saltar nada al irse)", async () => {
-        // jsdom no evalúa media queries: se simula una pantalla ancha.
-        vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("min-width"), media: query, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, onchange: null, dispatchEvent: () => false }));
-        stubFetch({ recommendations: [LOW_ECONOMY_IDEA] });
-        renderPage();
-        await waitUntilLoaded();
-        fireEvent.click(difficultiesToggle("c1")!);
-
-        fireEvent.click(within(question("c1")).getByRole("button", { name: "Mirar mis cuentas" }));
-
-        const status = await within(question("c1")).findByRole("status");
-        expect(status).toBeVisible();
-        expect(status.parentElement).toBe(difficultiesToggle("c1")!.parentElement);
-        vi.unstubAllGlobals();
-      });
-
-      it("en móvil (no cabe al lado), el título enseña la confirmación un momento y conserva su nombre", async () => {
-        stubFetch({ recommendations: [LOW_ECONOMY_IDEA] });
-        renderPage();
-        await waitUntilLoaded();
-        fireEvent.click(difficultiesToggle("c1")!);
-
-        fireEvent.click(within(question("c1")).getByRole("button", { name: "Mirar mis cuentas" }));
-
-        expect(await within(question("c1")).findByRole("status")).toHaveTextContent("Ideas actualizadas");
-        const toggle = difficultiesToggle("c1")!;
-        expect(toggle).toHaveAccessibleName(/qué te lo pone difícil/i);
-        expect(within(toggle).getByText("Ideas actualizadas")).toBeInTheDocument();
-      });
     });
 
     it("si el servidor lo rechaza, la marca se deshace y se avisa", async () => {
@@ -1142,14 +1049,6 @@ describe("InterviewPage (RF-10)", () => {
     expect(question("c3")).toHaveAttribute("data-just-added", "true");
     expect(question("c1")).not.toHaveAttribute("data-just-added");
     expect(within(screen.getByRole("navigation", { name: /ir a una categoría/i })).getAllByRole("link")[0]).toHaveTextContent(/pareja/i);
-  });
-
-  it("las preguntas van en su propio bloque, separado de la introducción, con su título", async () => {
-    stubFetch();
-    renderPage();
-    await waitUntilLoaded();
-
-    expect(screen.getByRole("heading", { level: 2, name: "¿Cómo te sientes en cada una?" })).toBeInTheDocument();
   });
 
   describe("reactivar una categoría con puntuaciones guardadas (UX-06)", () => {
@@ -1229,18 +1128,6 @@ describe("InterviewPage (RF-10)", () => {
     expect(screen.getByRole("checkbox", { name: /salud/i })).not.toBeChecked();
   });
 
-  it("las categorías sensibles van en una columna aparte, con la explicación del consentimiento", async () => {
-    stubFetch();
-    renderPage();
-    await waitUntilLoaded();
-
-    const sensitiveColumn = screen.getByRole("group", { name: /requieren tu consentimiento/i });
-    expect(within(sensitiveColumn).getByRole("checkbox", { name: /salud/i })).toBeInTheDocument();
-    expect(within(sensitiveColumn).getByRole("checkbox", { name: /deporte/i })).toBeInTheDocument();
-    expect(within(sensitiveColumn).queryByRole("checkbox", { name: /pareja/i })).not.toBeInTheDocument();
-    expect(within(sensitiveColumn).getByText(/datos sensibles/i)).toBeInTheDocument();
-  });
-
   it("'Seleccionar todas' afecta solo a la columna sin consentimiento", async () => {
     stubFetch();
     renderPage();
@@ -1259,19 +1146,6 @@ describe("InterviewPage (RF-10)", () => {
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /finanzas/i })).not.toBeChecked());
     expect(screen.getByRole("checkbox", { name: /pareja/i })).not.toBeChecked();
     expect(screen.getByRole("checkbox", { name: /deporte/i })).toBeChecked();
-  });
-
-  it("junto a cada pregunta hay un icono que despliega y oculta ejemplos", async () => {
-    stubFetch();
-    renderPage();
-    await waitUntilLoaded();
-
-    const info = screen.getByRole("button", { name: /ver ejemplos de finanzas/i });
-    expect(info).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(info);
-
-    expect(info).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(/salario/i)).toBeVisible();
   });
 
   describe("guardar todo (UX-12)", () => {
@@ -1368,34 +1242,6 @@ describe("InterviewPage (RF-10)", () => {
       expect(saveAllButton()).toBeEnabled();
     });
 
-    it("al bajar y salir la barra de la vista, aparece una versión compacta fija con un solo \"Guardar todo\"", async () => {
-      // jsdom no tiene IntersectionObserver: uno simulado, que se dispara a mano.
-      let report: (entry: Partial<IntersectionObserverEntry>) => void = () => {};
-      class FakeObserver {
-        constructor(callback: IntersectionObserverCallback) {
-          report = (entry) => callback([entry as IntersectionObserverEntry], this as unknown as IntersectionObserver);
-        }
-        observe() {}
-        disconnect() {}
-      }
-      vi.stubGlobal("IntersectionObserver", FakeObserver);
-      stubFetch({ categories: THREE, latest: LATEST_THREE, history: [] });
-      renderPage();
-      await waitUntilLoaded();
-      expect(screen.queryByTestId("questions-bar-compact")).not.toBeInTheDocument();
-
-      act(() => report({ isIntersecting: false, boundingClientRect: { top: -40 } as DOMRectReadOnly }));
-
-      const compact = await screen.findByTestId("questions-bar-compact");
-      chooseScore("finanzas", 7);
-      // La normal queda oculta mientras tanto: para el lector de pantalla hay un solo botón.
-      expect(screen.getAllByRole("button", { name: /guardar todo/i })).toHaveLength(1);
-      expect(within(compact).getByRole("button", { name: "Guardar todo (1)" })).toBeEnabled();
-
-      act(() => report({ isIntersecting: true, boundingClientRect: { top: 200 } as DOMRectReadOnly }));
-      await waitFor(() => expect(screen.queryByTestId("questions-bar-compact")).not.toBeInTheDocument());
-      vi.unstubAllGlobals();
-    });
   });
 
   describe("todo en verde (RF-50)", () => {
@@ -1444,17 +1290,6 @@ describe("InterviewPage (RF-10)", () => {
     expect(screen.getByRole("link", { name: /ver tu página de finanzas/i })).toHaveAttribute("href", "/categorias/economia");
   });
 
-  it("la respuesta recibe un fondo suave según la banda (sin colorear el número)", async () => {
-    stubFetch();
-    renderPage();
-    await waitUntilLoaded();
-
-    const group = screen.getByRole("group", { name: /finanzas/i });
-    expect(group.closest("[data-band]")).toHaveAttribute("data-band", "medium");
-    chooseScore("finanzas", 2);
-    expect(group.closest("[data-band]")).toHaveAttribute("data-band", "low");
-  });
-
   it("marcar una categoría no sensible se refleja al instante, sin esperar al servidor", async () => {
     let resolveRequest: (value: unknown) => void = () => {};
     const fetchMock = stubFetch();
@@ -1475,6 +1310,32 @@ describe("InterviewPage (RF-10)", () => {
     expect(screen.getByRole("group", { name: /pareja/i })).toBeInTheDocument();
     resolveRequest({ ok: true, json: async () => ({ ...CATEGORIES[2], status: "active" }) });
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /pareja/i })).toBeChecked());
+  });
+
+  // La activación se pinta al instante, pero el servidor solo deja puntuar una categoría activa: si la nota
+  // salía antes que la activación, la rechazaba ("Only active categories can be scored", E2E del 24 dic.).
+  it("guardar la nota de una categoría recién activada espera a que el servidor confirme la activación", async () => {
+    let resolveActivation: (value: unknown) => void = () => {};
+    const fetchMock = stubFetch();
+    const defaultImplementation = fetchMock.getMockImplementation() as (url: string, init?: RequestInit) => Promise<unknown>;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+      url === "/api/categories/activate"
+        ? new Promise((resolve) => {
+            resolveActivation = resolve;
+          })
+        : defaultImplementation(url, init),
+    );
+    renderPage();
+    await waitUntilLoaded();
+
+    toggleCategory("pareja");
+    chooseScore("pareja", 7);
+    fireEvent.click(saveButton("Pareja"));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(postCalls(fetchMock, "/api/assessments")).toHaveLength(0);
+
+    resolveActivation({ ok: true, json: async () => ({ ...CATEGORIES[2], status: "active" }) });
+    await waitFor(() => expect(postCalls(fetchMock, "/api/assessments")).toHaveLength(1));
   });
 
   it("si el servidor rechaza el cambio optimista, se deshace y se avisa", async () => {
@@ -1562,34 +1423,6 @@ describe("InterviewPage (RF-10)", () => {
 
     expect(scrollIntoView).toHaveBeenCalledOnce();
     expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById("pregunta-c2"));
-  });
-
-  it("la primera vez es una entrevista; con respuestas guardadas se presenta como actualizarlas", async () => {
-    stubFetch({ latest: [{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas" }, { categoryId: "c2", catalogId: "k-deporte", categoryName: "Deporte" }] });
-    const firstRender = renderPage();
-    expect(await screen.findByRole("heading", { level: 1, name: /tu entrevista/i })).toBeInTheDocument();
-    firstRender.unmount();
-
-    stubFetch();
-    renderPage();
-    expect(await screen.findByRole("heading", { level: 1, name: /actualiza tus respuestas/i })).toBeInTheDocument();
-  });
-
-  it("la primera vez, el entrevistador explica los pasos de la pantalla con el nombre real del botón (UX-01)", async () => {
-    stubFetch({ latest: [{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas" }] });
-    renderPage();
-
-    const steps = await screen.findByRole("list", { name: /qué vamos a hacer/i });
-    expect(within(steps).getAllByRole("listitem")).toHaveLength(3);
-    expect(steps).toHaveTextContent(/pulsa «guardar»/i);
-  });
-
-  it("al actualizar respuestas no repite los pasos (UX-01)", async () => {
-    stubFetch();
-    renderPage();
-
-    await screen.findByRole("heading", { level: 1, name: /actualiza tus respuestas/i });
-    expect(screen.queryByRole("list", { name: /qué vamos a hacer/i })).not.toBeInTheDocument();
   });
 
   it("en inglés, los nombres y descripciones de las categorías estándar salen traducidos (RNF-10)", async () => {

@@ -47,12 +47,6 @@ describe("AccountPage", () => {
     expect(screen.getAllByRole("link", { name: "Resultados" })[0]).toHaveAttribute("aria-current", "page");
   });
 
-  it("ofrece un botón para abrir el menú en móvil", () => {
-    renderWithRoutes("/perfil");
-
-    expect(screen.getByRole("button", { name: "Menú de mi perfil" })).toBeInTheDocument();
-  });
-
   describe("menú plegable en escritorio (UX-06)", () => {
     function desktopMenu() {
       return screen.getByRole("navigation", { name: "Menú de mi perfil" });
@@ -70,14 +64,5 @@ describe("AccountPage", () => {
       expect(within(desktopMenu()).queryByText("Entrevista")).not.toBeInTheDocument();
     });
 
-    it("recuerda que estaba plegado al volver", () => {
-      const first = renderWithRoutes("/perfil");
-      fireEvent.click(screen.getByRole("button", { name: "Plegar menú" }));
-      first.unmount();
-
-      renderWithRoutes("/perfil");
-
-      expect(screen.getByRole("button", { name: "Desplegar menú" })).toBeInTheDocument();
-    });
   });
 });

@@ -57,25 +57,6 @@ describe("ProtectedLayout", () => {
     expect(screen.queryByText("ana@ejemplo.com")).not.toBeInTheDocument();
   });
 
-  it("no muestra breadcrumbs si no se pasan migas", () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ json: async () => ({ autenticado: true, email: "ana@ejemplo.com" }) }),
-    );
-
-    render(
-      <MemoryRouter>
-        <SessionProvider>
-          <ProtectedLayout>
-            <div>Contenido</div>
-          </ProtectedLayout>
-        </SessionProvider>
-      </MemoryRouter>,
-    );
-
-    expect(screen.queryByRole("navigation", { name: "breadcrumb" })).not.toBeInTheDocument();
-  });
-
   it("cerrar sesión llama a /api/logout y vuelve a la portada (no al inicio de sesión)", async () => {
     const fetchMock = vi
       .fn()

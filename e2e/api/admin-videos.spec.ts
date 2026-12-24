@@ -5,9 +5,8 @@ import { AccountPages } from "./pages/AccountPages";
 import { newUser } from "./pages/users";
 
 // ADM-04: los vídeos de inspiración se gestionan desde el panel, por categoría e idioma.
-test("administración añade un vídeo en español a Deporte, se ve en su página y, al quitarlo, desaparece", async ({ page }, testInfo) => {
-  // Toca datos globales (los vídeos de Deporte): una sola vez, no a la vez en móvil y en escritorio.
-  test.skip(testInfo.project.name === "mobile", "datos globales: se prueba una vez");
+test("administración añade un vídeo en español a Deporte, se ve en su página y, al quitarlo, desaparece", async ({ page }) => {
+  // Toca datos globales (los vídeos de Deporte): solo en escritorio (no lleva la etiqueta @mobile).
   const youtubeId = randomUUID().replaceAll("-", "").slice(0, 11);
   // Un título propio: Deporte ya tiene sus vídeos (0041), y así no se confunde con ninguno.
   const title = `Lo que el ejercicio hace por tu cerebro ${youtubeId}`;

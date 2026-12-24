@@ -9,6 +9,7 @@ import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import type { Gender } from "@modules/accounts/domain/Profile";
 import { HOBBIES, MAX_HOBBIES, OCCUPATIONS } from "@modules/accounts/domain/profileInterests";
 import { PERSONALIZED_IDEAS_KEY } from "@modules/recommendations/ui/queries";
@@ -92,7 +93,7 @@ function ProfileFields({ initial: inicial, loadError: errorCarga, avatarKeys }: 
       const data = await response.json();
 
       if (!response.ok) {
-        setFormState({ kind: "error", message: data.error ?? t("perfil.errorGenerico") });
+        setFormState({ kind: "error", message: apiErrorMessage(t, data, t("perfil.errorGenerico")) });
         return;
       }
 

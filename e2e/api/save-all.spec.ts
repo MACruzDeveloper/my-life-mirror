@@ -5,7 +5,7 @@ import { InterviewPage } from "./pages/InterviewPage";
 import { newUser } from "./pages/users";
 
 // UX-12: "Guardar todo" en la barra fija de la entrevista: varias categorías de una vez.
-test("dos notas cambiadas se guardan de una vez, siguen tras recargar, y la barra queda a la vista al bajar", async ({ page }) => {
+test("dos notas cambiadas se guardan de una vez, siguen tras recargar, y la barra queda a la vista al bajar", { tag: "@mobile" }, async ({ page }) => {
   await new AccountPages(page).register(newUser());
   await new HomePage(page).startInterviewLink().click();
   const interview = new InterviewPage(page);

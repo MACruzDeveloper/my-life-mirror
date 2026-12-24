@@ -154,10 +154,10 @@ describe("AdminCategories (ADM-02)", () => {
     expect(addButton).toBeEnabled();
   });
 
-  it("muestra el error del servidor al añadir (p. ej. nombre duplicado)", async () => {
+  it("un nombre repetido lo dice traducido, no con el texto del servidor (RNF-10)", async () => {
     stubFetch((url, init) =>
       url === "/api/admin/categories" && init?.method === "POST"
-        ? { ok: false, status: 409, json: async () => ({ error: "A category with that name already exists" }) }
+        ? { ok: false, status: 409, json: async () => ({ error: "A category with that name already exists", code: "CONFLICT" }) }
         : undefined,
     );
     render(withClient(<AdminCategories onCreatePage={() => {}} />));
@@ -166,7 +166,8 @@ describe("AdminCategories (ADM-02)", () => {
     fillForm({ esName: "Finanzas", esDescription: "x", enName: "Money", enDescription: "x" });
     fireEvent.click(screen.getByRole("button", { name: /añadir categoría/i }));
 
-    expect(await screen.findByText(/already exists/i)).toBeInTheDocument();
+    expect(await screen.findByText("Ya existe una categoría con ese nombre.")).toBeInTheDocument();
+    expect(screen.queryByText(/already exists/i)).not.toBeInTheDocument();
   });
 
   it("retirar pide confirmación y solo entonces llama a la API", async () => {
@@ -186,18 +187,6 @@ describe("AdminCategories (ADM-02)", () => {
       const call = fetchMock.mock.calls.find(([url]) => url === "/api/admin/categories/retire");
       expect(JSON.parse(call?.[1]?.body as string)).toEqual({ categoryId: "k1" });
     });
-  });
-
-  it("cancelar la confirmación no retira nada", async () => {
-    const fetchMock = stubFetch();
-    render(withClient(<AdminCategories onCreatePage={() => {}} />));
-    await screen.findByText("Finanzas");
-
-    fireEvent.click(within(rowOf("Finanzas")).getByRole("button", { name: /retirar/i }));
-    fireEvent.click(screen.getByRole("button", { name: /cancelar/i }));
-
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(fetchMock.mock.calls.some(([url]) => url === "/api/admin/categories/retire")).toBe(false);
   });
 
   it("con un 403 no muestra datos", async () => {

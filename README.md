@@ -171,7 +171,7 @@ El detalle está en [ADR-03](docs/architecture-decisions/03_Arquitectura_Softwar
 | `npm run test` | Tests unitarios y de componentes (Vitest). |
 | `npm run test:coverage` | Lo mismo con cobertura; falla si la lógica de negocio baja del umbral. |
 | `npm run test:e2e` | Playwright sobre las páginas públicas (sin base de datos). |
-| `npm run test:e2e:api` | Playwright de extremo a extremo con `api/` contra el Supabase local (Docker): registro, entrevista, consentimiento, panel, exportar y eliminar la cuenta, en móvil y escritorio. Vacía la base local en cada ejecución. |
+| `npm run test:e2e:api` | Playwright de extremo a extremo con `api/` contra el Supabase local (Docker): registro, entrevista, consentimiento, panel, exportar y eliminar la cuenta, en escritorio (y en móvil los marcados `@mobile`). Vacía la base local en cada ejecución. |
 | `npm run verify` | El *quality gate* completo que se ejecuta antes de cada `git push` (Husky): lint, tests con cobertura, build, comprobación de `api/` y e2e. |
 
 Para **ver** los tests E2E funcionando:
