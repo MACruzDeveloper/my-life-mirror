@@ -12,6 +12,7 @@ const Schema = z.object({ email: z.string().max(MAX_EMAIL_LENGTH) });
  */
 export default publicHandler({
   route: "/api/accounts/request-password-reset",
+  summary: "Pedir el enlace para cambiar la contraseña (la misma respuesta exista o no el email)",
   schema: Schema,
   limit: { name: "request-password-reset", ...AUTH_LIMITS.requestPasswordReset, identity: (body) => body.email },
   execute: async ({ context, body }) => {

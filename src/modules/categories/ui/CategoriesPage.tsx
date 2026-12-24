@@ -12,15 +12,14 @@ import { prefetchTrips } from "@modules/agenda/ui/tripQueries";
 import { preloadTripsMap } from "@modules/agenda/ui/trips/preloadTripsMap";
 import { Link as RouterLink } from "react-router";
 import { resolveCategoryLabel } from "./categoryLabels";
-import { hasCategoryPage } from "./categoryPages";
 import { categoryIcon } from "./categoryIcons";
 import { useCategoryLabelsQuery } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 
 /**
- * RF-49: todas las categorías del catálogo en tarjetas. Cada una llevará a su
- * página, con lo que la persona ha vivido en ella; por ahora solo Aventura la
- * tiene, y el resto se ve desactivado ("Próximamente"). Mobile-first: una
+ * RF-49: todas las categorías del catálogo en tarjetas. Cada una lleva a su
+ * página, con lo que la persona ha vivido en ella; las creadas desde el panel, solo
+ * si administración la ha publicado (ADM-06): si no, desactivadas ("Próximamente"). Mobile-first: una
  * columna en móvil, dos desde `sm` y tres desde `md`.
  */
 export function CategoriesPage() {
@@ -40,7 +39,7 @@ export function CategoriesPage() {
   }
 
   // Las retiradas no se ofrecen (sus textos siguen llegando para nombrarlas en el historial).
-  const entries = (Array.isArray(labels.data) ? labels.data : []).filter((entry) => !entry.retired).map((entry) => ({ catalogId: entry.catalogId, key: entry.key, ...resolveCategoryLabel(new Map([[entry.catalogId, entry]]), entry.catalogId, i18n.language) }));
+  const entries = (Array.isArray(labels.data) ? labels.data : []).filter((entry) => !entry.retired).map((entry) => ({ catalogId: entry.catalogId, icon: entry.page?.icon, ...resolveCategoryLabel(new Map([[entry.catalogId, entry]]), entry.catalogId, i18n.language) }));
 
   return (
     <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2 }}>
@@ -57,7 +56,7 @@ export function CategoriesPage() {
       )}
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2 }}>
         {entries.map((entry) => {
-          const Icon = categoryIcon(entry.key);
+          const Icon = categoryIcon(entry.key, entry.icon);
           const content = (
             <CardContent sx={{ display: "flex", flexDirection: "column", gap: 1, height: "100%" }}>
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
@@ -68,7 +67,7 @@ export function CategoriesPage() {
                     {entry.name}
                   </Typography>
                 </Box>
-                {hasCategoryPage(entry.key) ? <ArrowForwardIcon color="secondary" aria-hidden /> : <Chip size="small" label={t("paginasCategoria.proximamente")} />}
+                {entry.pageKey ? <ArrowForwardIcon color="secondary" aria-hidden /> : <Chip size="small" label={t("paginasCategoria.proximamente")} />}
               </Box>
               <Typography variant="body2" color="text.secondary">
                 {entry.description}
@@ -77,9 +76,9 @@ export function CategoriesPage() {
           );
           return (
             <Box component="li" key={entry.catalogId}>
-              {hasCategoryPage(entry.key) ? (
+              {entry.pageKey ? (
                 <Card variant="outlined" sx={{ height: "100%", borderColor: "primary.main" }}>
-                  <CardActionArea component={RouterLink} to={`/categorias/${entry.key}`} sx={{ height: "100%" }}>
+                  <CardActionArea component={RouterLink} to={`/categorias/${entry.pageKey}`} sx={{ height: "100%" }}>
                     {content}
                   </CardActionArea>
                 </Card>

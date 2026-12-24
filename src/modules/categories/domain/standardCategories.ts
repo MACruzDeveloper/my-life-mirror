@@ -6,7 +6,7 @@ import type { CategoryText } from "./CatalogCategory.js";
  * (`category_catalog` + `category_translations`, migraciones 0005 y 0009, que
  * repiten estos textos); esta lista alimenta el fake en memoria de los tests y
  * documenta la semilla. Sensibles (RNF-04/RES-04, categoría especial RGPD
- * Art. 9 — sexo/orientación, religión, salud): sexo, espiritualidad y salud. Deporte lo fue
+ * Art. 9 — vida sexual, religión, salud): pareja (desde el 18 dic. 2026, incluye la intimidad), espiritualidad y salud. Deporte lo fue
  * hasta el 6 oct. 2026 (migración 0018): habla de actividad física, no pide datos
  * de salud, y cualquier área puede tocar algo personal (decisión del autor).
  *
@@ -36,25 +36,19 @@ export const STANDARD_CATEGORIES: readonly StandardCategoryTemplate[] = [
     key: "vidaSocial",
     isSensitiveData: false,
     translations: {
-      es: { name: "Vida social", description: "Amistades y tiempo con otras personas." },
-      en: { name: "Social life", description: "Friendships and time with other people." },
+      es: { name: "Vida social", description: "Amistades, tiempo con otras personas y tus aficiones." },
+      en: { name: "Social life", description: "Friendships, time with other people and your hobbies." },
     },
   },
   {
+    // Sensible desde el 18 dic. 2026 (migración 0043): incluye la intimidad, que tiene su bloque en la
+    // página (Sexo, como categoría aparte, se retiró y se borró). También para quien no tiene pareja.
     key: "pareja",
-    isSensitiveData: false,
+    isSensitiveData: true,
     aiExcluded: true,
     translations: {
-      es: { name: "Pareja", description: "Tu relación de pareja, si la tienes." },
-      en: { name: "Relationship", description: "Your relationship with your partner, if you have one." },
-    },
-  },
-  {
-    key: "sexo",
-    isSensitiveData: true,
-    translations: {
-      es: { name: "Sexo", description: "Tu vida sexual." },
-      en: { name: "Sex", description: "Your sex life." },
+      es: { name: "Pareja", description: "Tu relación de pareja, si la tienes, o cómo vives el amor y la intimidad sin ella." },
+      en: { name: "Relationship", description: "Your relationship if you have one, or how you experience love and intimacy without one." },
     },
   },
   {
@@ -126,6 +120,16 @@ export const STANDARD_CATEGORIES: readonly StandardCategoryTemplate[] = [
     translations: {
       es: { name: "Voluntariado", description: "El tiempo que dedicas a ayudar a otras personas, a los animales o a tu entorno." },
       en: { name: "Volunteering", description: "The time you give to help other people, animals or your surroundings." },
+    },
+  },
+  {
+    // Añadida el 18 dic. 2026, pedida por el autor, en el sitio de Sexo. No sensible. Para cualquier
+    // ocupación: un empleo, los estudios, los cuidados, la búsqueda de trabajo o la jubilación.
+    key: "trabajo",
+    isSensitiveData: false,
+    translations: {
+      es: { name: "Trabajo", description: "Tu trabajo u ocupación principal: cómo te sientes en lo que haces cada día." },
+      en: { name: "Work", description: "Your job or main occupation: how you feel about what you do each day." },
     },
   },
 ];

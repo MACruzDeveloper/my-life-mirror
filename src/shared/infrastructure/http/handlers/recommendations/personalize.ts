@@ -16,5 +16,5 @@ const PersonalizeSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/recommendations/personalize",
-  POST: action({ schema: PersonalizeSchema, execute: ({ context, user, body }) => context.personalizeRecommendation({ userId: user.id, ...body }) }),
+  POST: action({ summary: "La idea de una recomendación, personalizada con IA si procede (si falla, el texto curado)", schema: PersonalizeSchema, execute: ({ context, user, body }) => context.personalizeRecommendation({ userId: user.id, ...body }) }),
 });

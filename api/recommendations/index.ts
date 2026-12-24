@@ -8,5 +8,5 @@ import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandl
  */
 export default sessionHandler({
   route: "/api/recommendations",
-  GET: action({ execute: ({ context, user }) => context.listRecommendations(user.id) }),
+  GET: action({ summary: "Las ideas abiertas de las categorías con nota baja (RF-18)", execute: ({ context, user }) => context.listRecommendations(user.id) }),
 });

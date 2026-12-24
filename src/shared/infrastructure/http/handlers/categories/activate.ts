@@ -17,6 +17,7 @@ const ActivateCategorySchema = z.object({
 export default sessionHandler({
   route: "/api/categories/activate",
   POST: action({
+    summary: "Activar una categoría (409 `CONSENT_REQUIRED` si es sensible y falta el consentimiento)",
     schema: ActivateCategorySchema,
     execute: ({ context, user, body }) => context.activateCategory({ userId: user.id, categoryId: body.categoryId, policyVersion: CURRENT_POLICY_VERSION }),
   }),

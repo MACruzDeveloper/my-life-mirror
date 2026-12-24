@@ -15,6 +15,21 @@ import { InMemoryConsentRepository } from "@modules/consent/infrastructure/InMem
 import { InMemoryEventRepository } from "@modules/agenda/infrastructure/InMemoryEventRepository";
 import { InMemoryTripRepository } from "@modules/agenda/infrastructure/InMemoryTripRepository";
 import { InMemoryMilestoneRepository } from "@modules/agenda/infrastructure/InMemoryMilestoneRepository";
+import { InMemoryFavoriteRepository } from "@modules/agenda/infrastructure/InMemoryFavoriteRepository";
+import { InMemoryFinanceRepository } from "@modules/finances/infrastructure/InMemoryFinanceRepository";
+import { InMemoryLearningGoalRepository } from "@modules/learning/infrastructure/InMemoryLearningGoalRepository";
+import { InMemorySportProfileRepository } from "@modules/sport/infrastructure/InMemorySportProfileRepository";
+import { InMemoryAdventureWishRepository } from "@modules/adventure/infrastructure/InMemoryAdventureWishRepository";
+import { InMemoryHobbyMarkRepository } from "@modules/hobbies/infrastructure/InMemoryHobbyMarkRepository";
+import { InMemoryRelationshipProfileRepository } from "@modules/relationship/infrastructure/InMemoryRelationshipProfileRepository";
+import { InMemoryFamilyProfileRepository } from "@modules/family/infrastructure/InMemoryFamilyProfileRepository";
+import { InMemoryImportantDateRepository } from "@modules/family/infrastructure/InMemoryImportantDateRepository";
+import { InMemoryVolunteerProfileRepository } from "@modules/volunteering/infrastructure/InMemoryVolunteerProfileRepository";
+import { InMemoryFootprintRepository } from "@modules/volunteering/infrastructure/InMemoryFootprintRepository";
+import { InMemoryHealthHabitsRepository } from "@modules/health/infrastructure/InMemoryHealthHabitsRepository";
+import { InMemorySleepRitualRepository } from "@modules/health/infrastructure/InMemorySleepRitualRepository";
+import { InMemoryHabitCounterRepository } from "@modules/health/infrastructure/InMemoryHabitCounterRepository";
+import { InMemoryWorkProfileRepository } from "@modules/work/infrastructure/InMemoryWorkProfileRepository";
 import { InMemoryIdeaReactionRepository } from "@modules/recommendations/infrastructure/InMemoryIdeaReactionRepository";
 import { InMemoryPersonalizedIdeaRepository } from "@modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository";
 import { InMemoryRecommendationRepository } from "@modules/recommendations/infrastructure/InMemoryRecommendationRepository";
@@ -36,7 +51,22 @@ async function setup() {
   const eventRepository = new InMemoryEventRepository();
   const tripRepository = new InMemoryTripRepository();
   const milestoneRepository = new InMemoryMilestoneRepository();
-  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository };
+  const favoriteRepository = new InMemoryFavoriteRepository();
+  const financeRepository = new InMemoryFinanceRepository();
+  const learningGoalRepository = new InMemoryLearningGoalRepository();
+  const sportProfileRepository = new InMemorySportProfileRepository();
+  const adventureWishRepository = new InMemoryAdventureWishRepository();
+  const hobbyMarkRepository = new InMemoryHobbyMarkRepository();
+  const relationshipProfileRepository = new InMemoryRelationshipProfileRepository();
+  const familyProfileRepository = new InMemoryFamilyProfileRepository();
+  const importantDateRepository = new InMemoryImportantDateRepository();
+  const volunteerProfileRepository = new InMemoryVolunteerProfileRepository();
+  const footprintRepository = new InMemoryFootprintRepository();
+  const healthHabitsRepository = new InMemoryHealthHabitsRepository();
+  const sleepRitualRepository = new InMemorySleepRitualRepository();
+  const habitCounterRepository = new InMemoryHabitCounterRepository();
+  const workProfileRepository = new InMemoryWorkProfileRepository();
+  const ports = { authProvider, profileRepository, categoryRepository, consentRepository: consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository };
 
   const ana = await authProvider.register("ana@ejemplo.com", "Bici-Azul-Lluvia-47");
   const luis = await authProvider.register("luis@ejemplo.com", "abcdefgh");
@@ -49,11 +79,11 @@ async function setup() {
   const categoriesAna = (await listCategories(ana.id)).ok ? await categoryRepository.findByUserId(ana.id) : [];
   const categoriesLuis = (await listCategories(luis.id)).ok ? await categoryRepository.findByUserId(luis.id) : [];
   const financesAna = categoriesAna.find((c) => c.name === "Finanzas")!;
-  const sexAna = categoriesAna.find((c) => c.name === "Sexo")!;
+  const healthAna = categoriesAna.find((c) => c.name === "Salud")!;
   await categoryRepository.save({ ...financesAna, status: "active", experienceTags: ["economia.presupuesto"], difficultyTags: ["mirarMisCuentas"] });
-  await categoryRepository.save({ ...sexAna, status: "active" });
+  await categoryRepository.save({ ...healthAna, status: "active" });
   await categoryRepository.save({ ...categoriesLuis[0], status: "active" });
-  await recordAssessments({ userId: ana.id, entries: [{ categoryId: financesAna.id, score: 6, note: "mes justo" }, { categoryId: sexAna.id, score: 8 }] });
+  await recordAssessments({ userId: ana.id, entries: [{ categoryId: financesAna.id, score: 6, note: "mes justo" }, { categoryId: healthAna.id, score: 8 }] });
   await recordAssessments({ userId: luis.id, entries: [{ categoryId: categoriesLuis[0].id, score: 3 }] });
   await recommendationRepository.saveMany([
     { id: "r-ana", userId: ana.id, categoryId: financesAna.id, templateKey: "economia.1", threshold: 5, status: "pending", createdAt: clock.now() },
@@ -65,12 +95,47 @@ async function setup() {
   await tripRepository.save({ id: "t-ana", userId: ana.id, countryCode: "PT", year: 2015, month: 6, createdAt: new Date("2026-10-14T10:00:00Z") });
   await tripRepository.save({ id: "t-luis", userId: luis.id, countryCode: "FR", year: 2020, createdAt: new Date("2026-10-14T10:00:00Z") });
   await milestoneRepository.save({ id: "m-ana", userId: ana.id, categoryKey: "deporte", title: "Primer 10K", year: 2019, month: 4, createdAt: new Date("2026-10-16T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-ana", userId: ana.id, kind: "person", categoryKey: "vidaSocial", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01", createdAt: new Date("2026-10-16T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-ana-2", userId: ana.id, kind: "place", categoryKey: "espiritualidad", name: "El café", createdAt: new Date("2026-10-15T10:00:00Z") });
+  await financeRepository.save({ id: "fi-ana", userId: ana.id, kind: "debt", name: "Hipoteca", amountCents: 9_000_000, monthlyPaymentCents: 50_000, createdAt: new Date("2026-12-15T10:00:00Z") });
+  await financeRepository.save({ id: "fi-ana-2", userId: ana.id, kind: "goal", name: "Viaje", amountCents: 300_000, savedCents: 50_000, dueOn: "2027-08-01", createdAt: new Date("2026-12-14T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-ana", userId: ana.id, kind: "license", title: "Carné de moto", status: "achieved", achievedOn: "2026-12-10", createdAt: new Date("2026-12-16T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-ana-2", userId: ana.id, kind: "language", title: "Advanced de inglés", status: "inProgress", dueOn: "2027-03-15", createdAt: new Date("2026-12-01T10:00:00Z") });
+  await sportProfileRepository.save({ userId: ana.id, current: "none", daysPerWeek: 2, company: "any", intensity: "gentle", updatedAt: new Date("2026-12-16T10:00:00Z") });
+  await sportProfileRepository.save({ userId: luis.id, current: "routine", daysPerWeek: 3, company: "group", intensity: "intense", updatedAt: new Date("2026-12-16T10:00:00Z") });
+  await adventureWishRepository.add({ userId: ana.id, activityKey: "rafting", createdAt: new Date("2026-12-17T10:00:00Z") });
+  await adventureWishRepository.add({ userId: ana.id, activityKey: "hotAirBalloon", createdAt: new Date("2026-12-17T11:00:00Z") });
+  await adventureWishRepository.add({ userId: luis.id, activityKey: "skydiving", createdAt: new Date("2026-12-17T10:00:00Z") });
+  await hobbyMarkRepository.save({ userId: ana.id, hobbyKey: "choir", mark: "wantsToTry", createdAt: new Date("2026-12-18T11:00:00Z") });
+  await hobbyMarkRepository.save({ userId: ana.id, hobbyKey: "reading", mark: "likes", createdAt: new Date("2026-12-18T10:00:00Z") });
+  await hobbyMarkRepository.save({ userId: luis.id, hobbyKey: "choir", mark: "wantsToTry", createdAt: new Date("2026-12-18T10:00:00Z") });
+  await relationshipProfileRepository.save({ userId: ana.id, status: "partnered", sinceYear: 2010, updatedAt: new Date("2026-12-18T10:00:00Z") });
+  await relationshipProfileRepository.save({ userId: luis.id, status: "single", updatedAt: new Date("2026-12-18T10:00:00Z") });
+  await familyProfileRepository.save({ userId: ana.id, children: "yes", childAges: ["child"], pets: ["dog"], updatedAt: new Date("2026-12-18T10:00:00Z") });
+  await familyProfileRepository.save({ userId: luis.id, childAges: [], pets: ["cat"], updatedAt: new Date("2026-12-18T10:00:00Z") });
+  await importantDateRepository.save({ id: "d1", userId: ana.id, title: "Abuela", kind: "birthday", month: 3, day: 12, createdAt: new Date("2026-12-18T10:00:00Z") });
+  await volunteerProfileRepository.save({ userId: ana.id, causes: ["animals", "nature"], way: "time", updatedAt: new Date("2026-12-19T10:00:00Z") });
+  await footprintRepository.save({ userId: ana.id, doing: ["publicTransport"], wanted: ["solarPanels"], homeRating: "G", carLabel: "b", updatedAt: new Date("2026-12-19T10:00:00Z") });
+  await footprintRepository.save({ userId: luis.id, doing: [], wanted: [], updatedAt: new Date("2026-12-19T10:00:00Z") });
+  await healthHabitsRepository.save({ userId: ana.id, doing: ["walk"], changing: ["tobacco"], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await healthHabitsRepository.save({ userId: luis.id, doing: [], changing: [], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await sleepRitualRepository.save({ userId: ana.id, steps: [{ time: "23:00", label: "Leer" }], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await sleepRitualRepository.save({ userId: luis.id, steps: [], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await habitCounterRepository.save({ userId: ana.id, habitKey: "tobacco", startedOn: "2026-12-01", dailyCostCents: 500, slips: ["2026-12-10"], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await habitCounterRepository.save({ userId: luis.id, habitKey: "alcohol", startedOn: "2026-12-01", slips: [], updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await workProfileRepository.save({ userId: ana.id, status: "employed", future: { five: { direction: "grow", note: "Llevar un equipo" } }, dreamJob: "diplomat", updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await workProfileRepository.save({ userId: luis.id, future: {}, updatedAt: new Date("2026-12-20T10:00:00Z") });
+  await volunteerProfileRepository.save({ userId: luis.id, causes: ["elderly"], updatedAt: new Date("2026-12-19T10:00:00Z") });
+  await importantDateRepository.save({ id: "d2", userId: luis.id, title: "Toby", kind: "pet", month: 6, day: 1, createdAt: new Date("2026-12-18T10:00:00Z") });
+  await learningGoalRepository.save({ id: "lg-luis", userId: luis.id, kind: "book", title: "Sapiens", status: "pending", createdAt: new Date("2026-12-16T10:00:00Z") });
+  await financeRepository.save({ id: "fi-luis", userId: luis.id, kind: "income", name: "Salario", amountCents: 200_000, period: "monthly", createdAt: new Date("2026-12-15T10:00:00Z") });
+  await favoriteRepository.save({ id: "f-luis", userId: luis.id, kind: "plan", categoryKey: "vidaSocial", name: "Cine", createdAt: new Date("2026-10-16T10:00:00Z") });
   await milestoneRepository.save({ id: "m-luis", userId: luis.id, categoryKey: "aventura", title: "Kilimanjaro", year: 2020, createdAt: new Date("2026-10-16T10:00:00Z") });
   await eventRepository.save({ id: "ev-luis", userId: luis.id, title: "Cena", day: "2026-10-25", categoryIds: [], createdAt: new Date("2026-10-13T10:00:00Z") });
   await ideaReactionRepository.save({ userId: luis.id, categoryId: categoriesLuis[0].id, templateKey: "general.1", reaction: "discarded", reactedAt: new Date("2026-10-12T10:00:00Z") });
   await experienceRepository.save({ id: "e-ana", userId: ana.id, categoryId: financesAna.id, text: "Este mes he ahorrado un poco", createdAt: new Date("2026-09-21T10:00:00.000Z") });
   await profileRepository.save({ ...(await profileRepository.findByUserId(ana.id))!, aiIdeasEnabled: true, aiIdeasEnabledAt: "2026-09-20T10:00:00.000Z", aiSuggestionsEnabled: true, aiSuggestionsEnabledAt: "2026-10-05T10:00:00.000Z" });
-  await createGrantConsent(consentRepository, clock)({ userId: ana.id, categoryId: sexAna.id, policyVersion: "2026-09" });
+  await createGrantConsent(consentRepository, clock)({ userId: ana.id, categoryId: healthAna.id, policyVersion: "2026-09" });
 
   return {
     ...ports,
@@ -98,11 +163,11 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     expect(data.assessments).toEqual(
       expect.arrayContaining([
         { category: "Finanzas", score: 6, note: "mes justo", recordedAt: "2026-09-20T10:00:00.000Z" },
-        { category: "Sexo", score: 8, recordedAt: "2026-09-20T10:00:00.000Z" },
+        { category: "Salud", score: 8, recordedAt: "2026-09-20T10:00:00.000Z" },
       ]),
     );
     expect(data.recommendations).toEqual([{ category: "Finanzas", templateKey: "economia.1", status: "pending", createdAt: "2026-09-20T10:00:00.000Z" }]);
-    expect(data.consents).toEqual([{ category: "Sexo", policyVersion: "2026-09", grantedAt: "2026-09-20T10:00:00.000Z" }]);
+    expect(data.consents).toEqual([{ category: "Salud", policyVersion: "2026-09", grantedAt: "2026-09-20T10:00:00.000Z" }]);
     // RF-40: la elección y las ideas personalizadas también son datos suyos.
     expect(data.aiIdeas).toEqual({ enabled: true, enabledAt: "2026-09-20T10:00:00.000Z" });
     expect(data.aiSuggestions).toEqual({ enabled: true, enabledAt: "2026-10-05T10:00:00.000Z" });
@@ -113,6 +178,25 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
     // RF-48: sus eventos, con el nombre de sus categorías (las que sigan existiendo); no los de otra persona.
     // RF-49: sus viajes.
     expect(data.trips).toEqual([{ country: "PT", year: 2015, month: 6 }]);
+    expect(data.favorites).toEqual([{ category: "espiritualidad", kind: "place", name: "El café" }, { category: "vidaSocial", kind: "person", name: "Marta", everyDays: 30, lastMetOn: "2026-10-01" }]);
+    // RF-49 (Finanzas): sus filas de Tu dinero, con los campos de su tipo.
+    expect(data.sportProfile).toEqual({ current: "none", daysPerWeek: 2, company: "any", intensity: "gentle" });
+    expect(data.adventureWishes).toEqual(["rafting", "hotAirBalloon"]);
+    expect(data.relationship).toEqual({ status: "partnered", sinceYear: 2010 });
+    expect(data.family).toEqual({ children: "yes", childAges: ["child"], pets: ["dog"] });
+    expect(data.importantDates).toEqual([{ title: "Abuela", kind: "birthday", month: 3, day: 12 }]);
+    expect(data.volunteering).toEqual({ causes: ["animals", "nature"], way: "time" });
+    expect(data.footprint).toEqual({ doing: ["publicTransport"], wanted: ["solarPanels"], homeRating: "G", carLabel: "b" });
+    expect(data.health).toEqual({ doing: ["walk"], changing: ["tobacco"] });
+    expect(data.sleepRitual).toEqual({ steps: [{ time: "23:00", label: "Leer" }] });
+    expect(data.work).toEqual({ status: "employed", future: { five: { direction: "grow", note: "Llevar un equipo" } }, dreamJob: "diplomat" });
+    expect(data.habitCounters).toEqual([{ habitKey: "tobacco", startedOn: "2026-12-01", dailyCostCents: 500, slips: ["2026-12-10"] }]);
+    expect(data.hobbyMarks).toEqual([{ hobbyKey: "reading", mark: "likes" }, { hobbyKey: "choir", mark: "wantsToTry" }]);
+    expect(data.learningGoals).toEqual([
+      { kind: "language", title: "Advanced de inglés", status: "inProgress", dueOn: "2027-03-15" },
+      { kind: "license", title: "Carné de moto", status: "achieved", achievedOn: "2026-12-10" },
+    ]);
+    expect(data.finances).toEqual([{ kind: "goal", name: "Viaje", amountCents: 300_000, savedCents: 50_000, dueOn: "2027-08-01" }, { kind: "debt", name: "Hipoteca", amountCents: 9_000_000, monthlyPaymentCents: 50_000 }]);
     expect(data.milestones).toEqual([{ category: "deporte", title: "Primer 10K", year: 2019, month: 4 }]);
     expect(data.events).toEqual([{ title: "Boda de Marta", day: "2026-10-24", categories: ["Finanzas"] }]);
   });
@@ -176,7 +260,7 @@ describe("ExportUserData (RF-05 / RNF-12)", () => {
 
 describe("DeleteAccount (RF-05, derecho al olvido)", () => {
   it("con la contraseña correcta borra evaluaciones, categorías, consentimientos, perfil y la cuenta de acceso", async () => {
-    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, luis } = await setup();
+    const { deleteAccount, ana, authProvider, assessmentRepository, categoryRepository, consentRepository, profileRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, luis } = await setup();
 
     const result = await deleteAccount({ userId: ana.id, email: ana.email, password: "Bici-Azul-Lluvia-47" });
 
@@ -193,6 +277,36 @@ describe("DeleteAccount (RF-05, derecho al olvido)", () => {
     expect(await tripRepository.findByUserId(luis.id)).toHaveLength(1);
     expect(await milestoneRepository.findByUserId(ana.id)).toEqual([]);
     expect(await milestoneRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await favoriteRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await favoriteRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await financeRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await financeRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await learningGoalRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await learningGoalRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await sportProfileRepository.findByUserId(ana.id)).toBeNull();
+    expect(await sportProfileRepository.findByUserId(luis.id)).not.toBeNull();
+    expect(await adventureWishRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await adventureWishRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await hobbyMarkRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await hobbyMarkRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await relationshipProfileRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await relationshipProfileRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await familyProfileRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await familyProfileRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await importantDateRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await importantDateRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await volunteerProfileRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await volunteerProfileRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await footprintRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await footprintRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await healthHabitsRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await healthHabitsRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await sleepRitualRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await sleepRitualRepository.findByUserId(luis.id)).toBeDefined();
+    expect(await habitCounterRepository.findByUserId(ana.id)).toEqual([]);
+    expect(await habitCounterRepository.findByUserId(luis.id)).toHaveLength(1);
+    expect(await workProfileRepository.findByUserId(ana.id)).toBeUndefined();
+    expect(await workProfileRepository.findByUserId(luis.id)).toBeDefined();
     expect(await experienceRepository.findByUserId(ana.id)).toEqual([]);
     expect(await assessmentRepository.findByUserId(ana.id)).toEqual([]);
     expect(await categoryRepository.findByUserId(ana.id)).toEqual([]);

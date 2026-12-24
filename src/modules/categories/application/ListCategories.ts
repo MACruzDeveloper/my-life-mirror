@@ -19,7 +19,7 @@ export function createListCategories(repository: CategoryRepository, catalog: Ca
     const id = userId.trim();
     if (id.length === 0) return err(new ValidationError("User is required"));
 
-    const current = (await catalog.findAll()).filter((entry) => !entry.retiredAt);
+    let current = (await catalog.findAll()).filter((entry) => !entry.retiredAt);
     const existing = await repository.findByUserId(id);
     const linkedCatalogIds = new Set(existing.map((category) => category.catalogId));
 
@@ -39,7 +39,20 @@ export function createListCategories(repository: CategoryRepository, catalog: Ca
         };
       });
 
-    const all = created.length > 0 ? (await repository.saveMany(created), await repository.findByUserId(id)) : existing;
+    if (created.length > 0) {
+      try {
+        await repository.saveMany(created);
+      } catch (error) {
+        // ADM-02: una categoría del catálogo eliminada mientras tanto (la base de datos rechaza su copia).
+        // Se vuelve a leer el catálogo y se reintenta sin ella; si no falta ninguna, el error era otro.
+        current = (await catalog.findAll()).filter((entry) => !entry.retiredAt);
+        const stillThere = new Set(current.map((entry) => entry.id));
+        const remaining = created.filter((category) => category.catalogId !== undefined && stillThere.has(category.catalogId));
+        if (remaining.length === created.length) throw error;
+        if (remaining.length > 0) await repository.saveMany(remaining);
+      }
+    }
+    const all = created.length > 0 ? await repository.findByUserId(id) : existing;
 
     const currentIds = new Set(current.map((entry) => entry.id));
     return ok(all.filter((category) => category.catalogId !== undefined && currentIds.has(category.catalogId)));

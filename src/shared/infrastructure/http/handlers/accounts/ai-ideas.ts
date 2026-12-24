@@ -7,6 +7,7 @@ const AiIdeasSchema = z.object({ enabled: z.boolean() });
 export default sessionHandler({
   route: "/api/accounts/ai-ideas",
   POST: action({
+    summary: "Activar o desactivar las ideas personalizadas con IA (RF-40)",
     schema: AiIdeasSchema,
     execute: async ({ context, user, body }) => {
       // Activar algo que no existe en este despliegue no tiene sentido; desactivar siempre se permite.

@@ -5,6 +5,267 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.5.0] - 2026-12-23
+
+Fase 2: páginas completas de las categorías, administración de categorías y de sus páginas, navegación, documentación de la API en local y herramientas de IA locales para el catálogo de ideas (agente revisor, servidor MCP y RAG). Cerrar sesión ya solo se puede desde la propia app.
+
+### Corregido
+
+- **Una idea guardada ya no pierde su fecha** (RF-47): «Me gusta» y, al momento, «En una semana» eran dos peticiones a la vez, y si la primera llegaba al servidor después, borraba la fecha. Ahora los cambios de una misma idea se envían de uno en uno.
+- Si un administrador elimina una categoría justo cuando alguien carga las suyas, esa persona ya no ve un error: la lista sale sin la categoría eliminada.
+- Pruebas con la API: el recorrido del calendario espera a que se guarde la fecha, y el de ADM-06 tiene más tiempo, por lo largo que es.
+- Pruebas con la API en GitHub: el job tiene 30 minutos (con 120 tests se cortaba en 20 al acabar), un reintento por test (sale como «flaky», no se oculta) y el informe con capturas se guarda también si se cancela.
+
+### Añadido (ADM-06: la página de una categoría nueva)
+
+- **Una categoría creada desde el panel puede tener su página:** el panel copia el prompt y abre ChatGPT, recorta la imagen a los dos tamaños, pide revisarla antes de publicar y deja elegir el icono. Al quitar la página, vuelve a «Próximamente».
+- La página lleva la nota, las experiencias, la evolución, qué ayuda, la comunidad y, si se suben, el vídeo o imagen, la canción, y vídeos y podcasts.
+- **Vídeos y podcasts, dentro de cada página** (ADM-04): el gestor pasa a la pestaña «Páginas», con la página ya elegida (en una categoría nueva, también antes de publicar su página); desaparece la pestaña «Vídeos y podcasts» y su filtro. Al eliminar una categoría se borran también sus vídeos.
+- **Recuperar una categoría retirada** (ADM-02): vuelve, sin activar, con el historial de cada persona. En el panel, las retiradas van en un apartado plegado.
+- **Eliminar una categoría creada desde el panel** (ADM-02), solo si nadie más la usa. Si la usa alguien, el panel dice cuántas personas y solo se puede retirar.
+- **Antes de desplegar:** ejecutar las migraciones `0061_pagina_categoria_nueva.sql`, `0062_eliminar_categoria.sql` y `0063_eliminar_categoria_videos.sql`.
+
+### Añadido (navegación)
+
+- **Volver a Categorías desde una categoría**: un enlace «← Categorías» junto a la descripción, alineado a la derecha con las tarjetas, sobre una pastilla oscura translúcida que se lee con cualquier imagen, y «Ver todas las categorías» al final de la página.
+- **La portada, también con sesión**: el menú de la cuenta tiene «Sobre MyLifeMirror», y la portada ofrece entonces «Ir a mi inicio» en vez de crear cuenta o entrar. El logo de la cabecera también lleva a la portada.
+
+### Corregido (navegación)
+
+- Las páginas se abrían a la altura de la anterior: ahora empiezan arriba. Con «atrás» se vuelve a donde se estaba, y cambiar de pestaña en Mi perfil no mueve la página.
+
+### Añadido (IA: skill del catálogo, pasada del agente y RAG de ideas)
+
+- **RAG local para proponer ideas** (DEV-02): `npm run rag:fetch` descarga el texto de las fuentes elegidas por el autor (`rag/sources.json`, con licencia y fecha; el texto queda fuera de Git) y `npm run agent:ideas -- --category <clave>` busca los fragmentos más relevantes (BM25 local, sin embeddings ni dependencias), pide a Claude ideas con su cita y descarta las que citan algo que no está en la fuente o no pasan el filtro. Simulado por defecto. Piloto: Deporte, con páginas de actividad física del Ministerio de Sanidad: 4 propuestas con cita verificada por 0,0016 USD.
+- `AnthropicStructuredModel` admite un `maxTokens` propio (la app sigue con 2000; el RAG usa 4000, porque su respuesta es más larga).
+- **Skill `catalogo-de-ideas`** para Claude Code (`.claude/skills/`): reglas editoriales del catálogo, dónde está cada cosa, cómo consultarlo (con el servidor MCP o los archivos), cómo auditarlo con el agente y cómo añadir una idea sin romper los tests de integridad.
+- Primera pasada real del agente revisor por todo el catálogo (14 ejecuciones, 0,0089 USD): 3 hallazgos, anotados en el plan de IA (apartado 5.4) y corregidos (ver «Cambiado»).
+
+### Cambiado (catálogo de ideas)
+
+- Dos ideas corregidas tras la revisión del agente: `vidaSocial.4` en inglés ya no supone que la persona ha ido aplazando el mensaje ("that pending message"), e `inversiones.5` ya no remite a un profesional ("anótalas antes de decidir nada").
+- **Deporte tiene nueve ideas nuevas** (`deporte.6` a `deporte.14`: escaleras, descansos activos, bajar una parada antes, caminar en compañía, sentadillas mientras te lavas los dientes, aparcar más lejos, caminar en el sitio durante la tele, estirar después y un vídeo corto de ejercicios), propuestas por el RAG desde las guías de Sanidad y de *Move Your Way* y revisadas por el autor, con sus situaciones de RF-42. Los tests piden ahora al menos cinco ideas por categoría, no exactamente cinco.
+- RAG: ocho fuentes más (historias de *Move Your Way*, Departamento de Salud de EE. UU., dominio público) y `htmlToText` falla si falta una marca de recorte, en vez de meter la página entera.
+- Cuatro ideas de Deporte pulidas tras una revisión con la skill del catálogo: `deporte.4` en español (concordancia: "al que sueles ir en coche"), y `deporte.1`, `deporte.3` y `deporte.5` en inglés (más naturales; la 5 dice ahora "nature", como el español).
+
+### Añadido (IA: servidor MCP local)
+
+- **Servidor MCP de solo lectura** (`scripts/mcp-server.mjs`, por stdio) para Claude Code y Claude Desktop: las categorías, las ideas curadas, el filtro de textos y las puntuaciones de la cuenta de prueba ficticia, con el mismo criterio que lo que se manda a la IA (sin categorías sensibles ni texto libre). Sin `.env`, base de datos ni gasto. Cómo conectarlo: README, "Usar el servidor MCP en local". Historia DEV-01.
+- `@modelcontextprotocol/server` 2.6.0 como dependencia de desarrollo (solo depende de zod y de la API de OpenTelemetry).
+- Plan de IA, fase 6: RAG local sobre fuentes externas para proponer ideas al catálogo, con cita verificada; ADR-05, apartado 7.1, ampliado.
+
+### Añadido (IA: agente revisor del catálogo, local)
+
+- **`npm run agent:catalog -- --category <clave>`**: un agente lee las ideas curadas de una categoría en español e inglés con dos herramientas de solo lectura, comprueba lo que duda con el filtro determinista y devuelve un informe validado con zod: incumplimientos de las reglas de contenido y traducciones que cambian la acción. No cambia nada; descarta los hallazgos sobre ideas que no ha leído. Simulado por defecto; con `--real` usa la API (tope de 8 iteraciones y 0,05 USD) y avisa antes. Cada paso, con tokens y coste, en la consola y en `test-results/agent-runs/`. Historia DEV-01.
+- Bucle de agente propio (`src/devtools/agentLoop.ts`): herramientas descritas con zod, entradas validadas antes de ejecutarlas (un error vuelve al modelo como `is_error`) y caché de prompt en cada iteración.
+- `src/devtools/` es solo para el ordenador del autor: una regla de ESLint impide importarlo desde `api/`, `ui/` y las capas de los módulos.
+- `CatalogQueries` (recomendaciones): consultas de solo lectura sobre el catálogo, para el agente y el futuro servidor MCP local; `checkCuratedText` aplica el filtro a un texto suelto.
+
+### Añadido (IA: coste en los logs y salida más estricta)
+
+- **Cada llamada real a Claude deja una línea en el log** («Uso de IA»): tokens de entrada, de salida y de caché, modelo, para qué era (`writer`, `reviewer`, `suggester`) y coste estimado en USD. Nunca el id de la persona. El precio vive en un solo sitio (`ANTHROPIC_PRICES`), que usa también `npm run eval:ai`.
+- **La respuesta del modelo se valida otra vez con zod**, con topes en los esquemas de salida (texto, motivos del revisor y sugerencias), y una respuesta cortada por `max_tokens` falla con su motivo. En los tres casos se ve el texto curado, como antes.
+- ADR-05, apartado 7.1: excepción acotada para un agente y un servidor MCP **solo locales**, de solo lectura y sin datos de usuarios. Plan: `docs/plans/ia-agentes-mcp.md`.
+
+### Añadido (documentación de la API, fase 2)
+
+- **Swagger UI en local:** `npm run dev:local` sirve la documentación en http://localhost:5175/api-docs/, con el documento generado al momento (siempre al día). Se puede probar cada endpoint («Try it out») contra el Supabase de Docker, iniciando sesión ahí mismo. Sin función nueva y fuera del build; con la política de contenido de producción y sin ninguna petición externa.
+- `swagger-ui-dist` como dependencia de desarrollo, con las estadísticas de Scarf (su dependencia) desactivadas (`scarfSettings`).
+- ADR-03, apartado 3.4.1: cómo está hecha la API.
+
+### Añadido (documentación de la API, fase 1)
+
+- **`npm run docs:api`** genera `docs/api/openapi.json` (OpenAPI 3.1) desde los mismos esquemas zod que validan cada controlador: las plantillas (`sessionHandler`, `publicHandler`, `createRouter`) se describen solas, y cada operación lleva una línea de resumen. 60 rutas y 105 operaciones; no se sube a Git.
+- Un test falla si un endpoint queda sin documentar (un controlador escrito a mano sin descripción) o si su ruta no coincide con su archivo.
+- De paso: el trabajo soñado de Trabajo se valida con una lista cerrada (antes, `.refine`), y `register` y `assessments` declaran su 201.
+
+### Seguridad
+
+- **Cerrar sesión, solo desde la propia app:** `logout` pasa a la plantilla `publicHandler`, que comprueba el origen. Antes, otra web podía cerrarte la sesión con un formulario.
+- `session` solo responde a GET (405 a lo demás).
+
+### Añadido (RF-49: Trabajo, fase 2)
+
+- **Crecer o cambiar:** la formación que paga la empresa (FUNDAE), tiempo para estudiar, acreditar tu experiencia, probar antes de saltar, emprender con ayuda, capitalizar el paro y alguien que te oriente, según tengas trabajo o no.
+- Página completa: 12 ideas, frase, vídeo de una persona que cierra el portátil junto a un río y canción «One Step Closer» (Rafael Krux, dominio público), y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar la migración `0060_trabajo_videos.sql`.
+
+### Añadido (RF-49: Trabajo, fase 1)
+
+- **Tu situación:** con trabajo, autónomo/a, buscando, estudiando, cuidando o jubilado/a. Ordena los bloques y cambia su contenido según tengas trabajo o no.
+- **Buscar trabajo** (o «¿Pensando en cambiar?»), **Equilibrio y desconexión** (o «Cuidarte en esta etapa») y **Tus derechos**, con el SEPE, la Inspección de Trabajo y la Seguridad Social.
+- **¿Dónde te ves?** a 5, 10 y 20 años, con un consejo para cada dirección, y **Tu trabajo soñado**, con tres pasos pequeños para acercarte, cada uno en otra página.
+- No es sensible: se guarda sin activar la categoría; nunca la empresa ni el sueldo. Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0059_trabajo.sql`.
+
+### Añadido (RF-49: Salud, fase 2, y «Conectado con»)
+
+- **Días sin:** un contador por cada hábito que quieres dejar, con lo que te ahorras. Una recaída resta su día, pero no vuelve a cero.
+- **Respira** (el círculo de «Medita ahora», de 1 a 3 minutos), **La naturaleza es salud**, **Otras terapias, con evidencia** (sin pseudoterapias) y **Salud a tu manera**.
+- Página completa: 12 ideas, frase, vídeo de una persona respirando hondo en un bosque y canción «Adding the Sun» (Kevin MacLeod, dominio público), y 3 vídeos y 3 podcasts por idioma.
+- **Conectado con,** en todas las páginas: 2 o 3 páginas relacionadas, cada una con su motivo.
+- **Antes de desplegar:** ejecutar las migraciones `0057_salud_dias_sin.sql` y `0058_salud_videos.sql`.
+
+### Añadido (RF-49: Salud, fase 1)
+
+- **Tus hábitos:** lo que ya haces bien y lo que te gustaría cambiar, de una lista y sin puntuación; para cada cosa que cambiar, cómo empezar, quién ayuda y enlaces oficiales.
+- **Tu ritual para dormir:** pasos con su hora, con un ejemplo, consejos de sueño y cuándo consultar.
+- **Lo básico** (OMS y Ministerio de Sanidad) y **Quién te puede ayudar**, con las líneas de ayuda.
+- Solo se guarda con Salud activa (sensible, con consentimiento); privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0056_salud.sql`.
+
+### Cambiado (diseño de los botones de opciones)
+
+- Los botones que eligen una respuesta (chips y grupos de botones) tienen fondo suave en vez de transparente y, marcados, van rellenos de acento. Las reglas de diseño, en `docs/design.md`.
+
+### Añadido (RF-49: Tecnología, fase 2)
+
+- **Tu móvil y tu ordenador:** que te sirva, que esté seguro (con el 017 de INCIBE) y que esté en orden.
+- **Tu casa conectada** y **Robots y lo que viene**, con búsquedas en Maps de clubes de robótica y espacios maker.
+- Página completa: 12 ideas para hoy, el fin de semana y las vacaciones, evolución, próximos planes y «¿Qué te ayuda?». Vídeo de unos niños con una mano robótica de cartón, sin canción, y 3 vídeos y 3 podcasts por idioma, más uno de robots bailando.
+- **Antes de desplegar:** ejecutar la migración `0055_tecnologia_videos.sql`.
+
+### Añadido (RF-49: Tecnología, fase 1: la IA)
+
+- **La IA, para ti:** una pestaña por cada área de la vida, con usos, un prompt para copiar y lo que no conviene pedirle; en las delicadas, que una IA no es un profesional y las líneas de ayuda. Si tu perfil tiene profesión, primero «La IA en tu trabajo». Todo escrito por una persona: la página no llama a ninguna IA.
+- **Lo que nunca le das a una IA** y **Cómo usa la IA MyLifeMirror.**
+- En las demás páginas, una línea que lleva a su pestaña.
+
+### Cambiado (RF-49: las preguntas de las páginas responden)
+
+- Al responder «Tu situación» (Pareja), «Tu familia», «Cómo quieres ayudar» (Voluntariado) o «Tu punto de partida» (Deporte), la página dice qué ha cambiado y lleva al bloque, que se resalta un momento. Las ideas y planes que suben por la respuesta llevan «Para ti».
+
+### Añadido (RF-49: Voluntariado, fase 2)
+
+- **Tu huella:** 18 hábitos sostenibles en cinco áreas, cada uno «Ya lo hago» o «Quiero empezar», sin puntuación.
+- **Tu casa y tu coche:** la letra del certificado energético y la etiqueta ambiental, cada una con su consejo y enlaces oficiales (IDAE, DGT).
+- **Lo que te puede afectar:** la directiva europea de edificios, las zonas de bajas emisiones y la devolución de envases, revisado a mano en diciembre de 2026.
+- Privado, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0054_voluntariado_huella.sql`.
+
+### Añadido (RF-49: Voluntariado, fase 1)
+
+- **Cómo quieres ayudar:** las causas que te mueven y si prefieres ayudar con tiempo o con dinero, para ordenar la página. Privado, en la exportación y el borrado de datos; nunca a qué organizaciones perteneces. La política de privacidad lo explica.
+- **Ideas para ayudar** (18, con búsqueda en Maps y filtros; en Navidad, «Estas fiestas»), dónde encontrar voluntariados (con Worldpackers), antes de ayudar, cómo elegir una ONG y cómo donar.
+- Vídeo de una limpieza en un río, canción «Rain» y 3 vídeos y 3 podcasts por idioma.
+- **Antes de desplegar:** ejecutar las migraciones `0052_voluntariado.sql` y `0053_voluntariado_videos.sql`.
+
+### Añadido (RF-49: Familia, fase 2)
+
+- **Fechas importantes:** cumpleaños, aniversarios, días para recordar a alguien o el de una mascota (solo día y mes). La campana avisa una semana antes y el mismo día, cada año. Privadas, en la exportación y el borrado de datos; la política de privacidad lo explica.
+- Canción para todo el año y otra navideña del 1 de diciembre al 6 de enero.
+- 3 vídeos y 3 podcasts por idioma.
+- **Imagen según «Tu familia»:** una mesa vista desde arriba, solo manos y sin caras. Con hijos, con manos pequeñas y un juego de mesa; sin hijos pero con mascotas, con un perro; si no, solo adultos. Cambia en cuanto se responde. Generadas con IA por el autor, y la página lo dice.
+- **Antes de desplegar:** ejecutar las migraciones `0050_familia_fechas.sql` y `0051_familia_videos.sql`.
+
+### Añadido (RF-49: Familia, fase 1)
+
+- **Tu familia:** si tienes hijos (y sus edades por tramos) y si hay mascotas en casa, para ordenar los planes y las ideas. Privado, en la exportación y el borrado de datos; nunca nombres ni fechas de nacimiento. La política de privacidad lo explica.
+- **Planes en familia**, con filtros (con peques, entre adultos, en casa, fuera, a distancia), y **planes compartidos entre categorías**: la sala de escape de Aventura sale también en Vida social y en Familia, con la misma marca.
+- Familias de muchas formas (con mediación, terapia familiar y el teléfono de ANAR), los momentos del año en familia y un bloque de mascotas.
+- **Antes de desplegar:** ejecutar la migración `0049_familia.sql`.
+
+### Añadido (RF-49: Formación, aprender a tocar)
+
+- **Aprender a tocar:** 12 instrumentos y la voz, con lo que cuesta empezar, si se puede practicar en casa sin molestar y lo que hay que gastar. Filtros, «Apuntar como reto» (un tipo de reto nuevo: instrumento musical), clases cerca en Google Maps y consejos para empezar.
+- **Antes de desplegar:** ejecutar la migración `0048_formacion_instrumentos.sql`.
+
+### Añadido (RF-49: Pareja, fase 2)
+
+- **Intimidad**, para todo el mundo: deseo, comunicación, consentimiento, salud sexual y dónde buscar sexología o un centro de salud sexual. Solo informa: no pregunta ni guarda nada.
+- Vídeo de un pícnic al atardecer, canción y 3 vídeos y 3 podcasts por idioma (con pareja, sin pareja y después de una ruptura).
+- Las recomendaciones de Pareja sirven también sin pareja.
+- En «Tu situación», la etapa lleva a sus planes.
+- **Antes de desplegar:** ejecutar la migración `0047_pareja_videos.sql`.
+
+### Añadido (RF-49: Pareja, fase 1)
+
+- **Tu situación:** sin pareja, con pareja o prefiero no decirlo y, con pareja, los años juntos. Solo se guarda con Pareja activa (con su consentimiento); privado, en la exportación y el borrado de datos; nunca el género de la pareja ni la orientación. La política de privacidad lo explica.
+- Según la situación, la página enseña sus bloques y sus ideas: con pareja, planes para vuestra etapa, cuidar la relación y terapia de pareja (con el aviso de que, si hay violencia, no es el camino, y el 016); sin pareja, conocer gente (apps de citas, citas rápidas, viajes, aficiones) con una guía de seguridad, estar bien sin pareja y después de una ruptura.
+- «Qué te ayuda» de Pareja: tres opciones nuevas que sirven también sin pareja, en lugar de dos que se solapaban.
+- **Antes de desplegar:** ejecutar la migración `0046_pareja_situacion.sql`.
+
+### Añadido (RF-49: el ocio en Vida social)
+
+- **Tus aficiones:** 24 aficiones, de leer y los juegos de mesa al coro o el karaoke, con filtros. Cada una se marca con «Me gusta» o «Quiero probar» (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y busca un grupo cerca en Google Maps.
+- La descripción de Vida social incluye las aficiones, y tres ideas y una opción de «Qué te ayuda» son de ocio.
+- Inspiración: dos vídeos y un podcast de ocio en lugar de dos que ya encajaban en otras páginas (Aventura y Trabajo) y otro podcast.
+- **Antes de desplegar:** ejecutar las migraciones `0044_vida_social_aficiones.sql` y `0045_vida_social_videos_ocio.sql`.
+
+### Cambiado (categorías, 18 dic.)
+
+- **Pareja pasa a ser sensible:** incluye la intimidad (tendrá su bloque en la página) y también a quien no tiene pareja. Pide consentimiento al activarla; quien la tenía activa la verá desactivada, con sus notas, hasta que la vuelva a activar.
+- **Sexo se retira** como categoría aparte, y **entra Trabajo**: tu trabajo u ocupación principal, cómo te sientes en lo que haces cada día.
+- La política de privacidad y los avisos de la IA lo reflejan.
+- **Antes de desplegar:** ejecutar la migración `0043_pareja_trabajo_sin_sexo.sql`. **Borra todo lo de cada usuario en Sexo** (notas, recomendaciones y experiencias): versión MAJOR.
+
+### Añadido (RF-49: Aventura, la página completa)
+
+- Aventura tiene los bloques comunes, con sus 12 ideas, su frase, su canción y su vídeo, y tres vídeos y tres podcasts por idioma, además del mapa de viajes, los retos superados y un bloque nuevo:
+  - **Experiencias para probar:** 36 actividades, del paseo en globo al paracaidismo, en un masonry con filtros. Cada una abre una ventana con qué necesitas, qué mirar antes de reservar y una búsqueda en Google Maps. «Quiero probarlo» las guarda (privado, en la exportación y el borrado de datos; la política de privacidad lo explica) y «Lo he hecho» las apunta en Retos superados.
+- **Antes de desplegar:** ejecutar la migración `0042_aventura.sql`.
+
+### Añadido (RF-49: Deporte, la página completa)
+
+- Deporte tiene los bloques comunes, con sus 12 ideas, su frase, y tres vídeos y tres podcasts por idioma (con testimonios de gente que empezó tarde), además de sus hitos y un bloque nuevo:
+  - **Encuentra tu deporte:** tu punto de partida (si haces deporte, cuántos días, en grupo o por tu cuenta y qué buscas) y 35 deportes ordenados por tus respuestas y tu edad, sin quitar ninguno, con filtros y deporte adaptado. Son preferencias, nunca datos de salud; privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Antes de desplegar:** ejecutar la migración `0041_deporte.sql`.
+
+### Añadido (RF-49: Formación, la página completa)
+
+- Formación tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tus retos de aprendizaje:** idiomas, cursos, carreras, FP, oposiciones, certificados, carnés y libros, con fecha límite y estado; lo conseguido queda como logro. Privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Ideas para formarte:** según la profesión del perfil y para cualquiera; cada una se apunta como reto.
+  - **Caminos para formarte:** de la carrera y las vías para mayores de 25, 40 y 45 a las becas.
+- **Antes de desplegar:** ejecutar la migración `0040_formacion.sql`.
+
+### Añadido (RF-49: Finanzas, la página completa)
+
+- Finanzas tiene los bloques comunes, con sus 12 ideas, su imagen y su frase, y tres vídeos y tres podcasts por idioma, y tres propios:
+  - **Tu dinero:** ingresos, gastos, lo que tienes, lo que debes y objetivos de ahorro, con el resumen de cada mes y el patrimonio neto. Solo nombres y cantidades, privado, en la exportación y el borrado de datos. La política de privacidad lo explica.
+  - **Calculadora:** «Si invierto» y «Si dejo de pagar», con rendimientos de referencia y su aviso.
+  - **Inversiones: qué ofrece el mercado:** de los depósitos a las criptomonedas, con riesgo, liquidez y coste. "Para explorar" tiene ahora una introducción por página.
+- **Antes de desplegar:** ejecutar la migración `0039_finanzas.sql`.
+
+### Añadido (RF-49: Espiritualidad, la página completa)
+
+- Espiritualidad tiene los mismos bloques que Vida social, con sus 12 ideas, su imagen y su frase, su canción, tres vídeos y tres podcasts por idioma, y tres bloques propios:
+  - **Medita ahora:** 3, 5, 10 o 20 minutos, con música o en silencio, con una campana al empezar y al terminar.
+  - **Tus momentos de calma:** lo que sienta bien, cada cuánto, y "Hecho hoy". Sin recordatorios ni rachas.
+  - **Para explorar:** qué son la meditación, el yoga, el kundalini, los templos budistas, los retiros, el reiki y las constelaciones familiares, con sus avisos.
+- "Tus sitios y planes favoritos" es ahora de cada página. En una categoría sensible solo se guarda con ella activa (con consentimiento); lo comprueba el servidor. La política de privacidad lo explica y la exportación dice de qué categoría es cada uno.
+- Nunca suenan dos audios a la vez en la misma página.
+- **Antes de desplegar:** ejecutar la migración `0038_espiritualidad.sql`.
+
+### Añadido (RF-49: Vida social, la página completa)
+
+- La página de Vida social enseña la evolución de la categoría, una idea para hoy, el fin de semana o las vacaciones (con las que le cuestan a la persona, fuera) que se puede apuntar en el calendario, los próximos planes y lo que ayuda o lo pone difícil. Es el modelo para las demás categorías (`completePages.ts`).
+- **Contactos:** cada cuánto apetece verse, "Hemos quedado" (con deshacer) y "Poner fecha", que crea el plan en el calendario. Si se acerca el tiempo elegido y no hay plan, lo recuerda la campana.
+- **Sitios y planes favoritos**, dentro de "Lo que te ayuda y lo que te cuesta". Como los contactos, privados, fuera de la IA, y en la exportación y el borrado de datos. La política de privacidad lo explica.
+- **Una canción** en el centro de la imagen de cabecera, que suena al pulsarla, con la misma barra de la portada. Cada persona puede poner un archivo suyo, que se queda en su navegador.
+- **Administración → Páginas (ADM-05):** cambiar el vídeo por otro o por una imagen, su frase y la canción de cada página de categoría. Los archivos van a Supabase Storage.
+- Un vídeo corto a todo lo ancho, sin sonido, que se reproduce al llegar a él, con botón de pausa. Y, en todas las páginas de categoría, "Volver arriba" abajo a la derecha.
+- **Antes de desplegar:** ejecutar las migraciones `0036_favorites.sql` y `0037_landing_content.sql`.
+
+### Cambiado (desarrollo en local)
+
+- `npm run dev:local` crea, si faltan, una cuenta de prueba con datos y otra de administración, y enseña cómo entrar.
+
+### Añadido (RF-49: páginas de todas las categorías)
+
+- Finanzas, Vida social, Pareja, Sexo, Familia, Salud, Tecnología y Formación tienen página propia, con la plantilla común. Cada una con su imagen de cabecera, generada con IA y revisada a mano (sin logotipos ni texto).
+
+### Añadido (RF-49 / ADM-04: podcasts)
+
+- Las páginas de categoría tienen un bloque de **Podcasts**, debajo de los vídeos, con su duración. Se gestionan en la misma pestaña del panel, eligiendo el tipo.
+- Vida social estrena tres vídeos y tres podcasts en cada idioma: amistad, trabajo, comunidad y todas las edades.
+- **Antes de desplegar:** ejecutar la migración `0035_podcasts.sql`.
+
+### Corregido (RF-49)
+
+- "De la comunidad" tampoco sale en las categorías excluidas de la IA (Pareja), donde no se puede compartir.
+- "De la comunidad" ya no aparece un instante en una categoría sensible mientras cargan los datos de la persona.
+
 ## [1.4.3] - 2026-12-01
 
 Mantenimiento tras la corrección del TFM: dependencias al día y sin avisos de seguridad, tests que ya no dependen de la fecha y la cuenta de prueba sin rol de administración. Sin migraciones ni variables nuevas.

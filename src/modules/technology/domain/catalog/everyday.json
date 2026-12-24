@@ -1,0 +1,19 @@
+{
+  "screens": [
+    {"key": "wellbeing", "tips": ["usage", "notifications", "grayscale", "bedroom"]},
+    {"key": "security", "tips": ["twoSteps", "passwordManager", "updates", "scams"], "links": ["incibe", "breaches"]},
+    {"key": "order", "tips": ["backup", "rule321", "cleanup", "legacy"]}
+  ],
+  "links": [
+    {"key": "incibe", "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad"},
+    {"key": "breaches", "url": "https://haveibeenpwned.com/"}
+  ],
+  "smartHome": {
+    "worthIt": ["energyPlugs", "thermostat", "leakSensors", "olderPeople"],
+    "thinkFirst": ["camerasMics", "defaultPassword", "matter", "offline"]
+  },
+  "robots": {
+    "today": ["home", "hospitals", "warehouses", "fields"],
+    "start": ["kits", "online", "clubs", "competitions"]
+  }
+}

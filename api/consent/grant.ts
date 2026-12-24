@@ -16,6 +16,7 @@ const GrantConsentSchema = z.object({
 export default sessionHandler({
   route: "/api/consent/grant",
   POST: action({
+    summary: "Dar el consentimiento para una categoría con datos sensibles (RF-04)",
     schema: GrantConsentSchema,
     execute: async ({ context, user, body }) => {
       const result = await context.grantConsent({ userId: user.id, categoryId: body.categoryId, policyVersion: CURRENT_POLICY_VERSION });

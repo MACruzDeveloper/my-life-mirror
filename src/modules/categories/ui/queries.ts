@@ -1,3 +1,5 @@
+import type { MediaKind } from "@modules/categories/domain/InspirationVideo";
+import type { LandingIcon } from "@modules/categories/domain/landingIcons";
 import { useQuery } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { Locale } from "@shared/domain/locales";
@@ -24,6 +26,8 @@ export interface CatalogLabelDto {
   aiExcluded?: boolean;
   /** Retirada del catálogo (ADM-02): no se ofrece, pero el historial la nombra. */
   retired?: boolean;
+  /** ADM-06: creada desde administración y con su página publicada. */
+  page?: { icon: LandingIcon };
   translations: Partial<Record<Locale, { name: string; description: string }>>;
 }
 
@@ -41,19 +45,38 @@ export function useCategoryLabelsQuery() {
   return useQuery({ queryKey: CATEGORY_LABELS_KEY, queryFn: ({ signal }) => getJson<CatalogLabelDto[]>("/api/categories/translations", signal) });
 }
 
-/** RF-49 / ADM-04: un vídeo de inspiración, como lo ve la pantalla. */
+/** RF-49 / ADM-04: un vídeo o podcast de inspiración, como lo ve la pantalla. */
 export interface InspirationVideoDto {
   id: string;
+  kind: MediaKind;
   categoryKey: string;
   locale: string;
   youtubeId: string;
   title: string;
+  minutes?: number;
+}
+
+/** RF-49 / ADM-05: lo que administración ha cambiado en una página; lo que falta es lo que trae la app. */
+export interface LandingContentDto {
+  categoryKey: string;
+  /** ADM-06: solo en las creadas desde administración, con su página publicada. */
+  page?: { hero: { desktop: string; mobile: string }; icon: LandingIcon };
+  media?: { kind: "video" | "image"; url: string };
+  songUrl?: string;
+  phrases: Partial<Record<Locale, string>>;
+}
+
+/** Bajo `["categories"]`; administración la invalida al cambiar una página. */
+export const LANDING_CONTENT_KEY = ["categories", "landing"] as const;
+
+export function useLandingContent(categoryKey: string, { enabled = true } = {}) {
+  return useQuery({ queryKey: [...LANDING_CONTENT_KEY, categoryKey], queryFn: ({ signal }) => getJson<LandingContentDto>(`/api/categories/landing?category=${encodeURIComponent(categoryKey)}`, signal), enabled });
 }
 
 /** Bajo `["categories"]`; administración la invalida al añadir o quitar un vídeo. */
 export const INSPIRATION_VIDEOS_KEY = ["categories", "videos"] as const;
 
-/** Los vídeos de la página de una categoría, en el idioma de la interfaz (o en otro, si no hay en ese). */
+/** Los vídeos y podcasts de la página de una categoría, en el idioma de la interfaz (o en otro, si no hay en ese). */
 export function useInspirationVideos(categoryKey: string, locale: string) {
   return useQuery({
     queryKey: [...INSPIRATION_VIDEOS_KEY, categoryKey, locale],

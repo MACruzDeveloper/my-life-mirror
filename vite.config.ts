@@ -33,7 +33,7 @@ export default defineConfig({
         // debía salir (contraseñas, sesión, consentimiento, exportar y borrar datos, filtros de la IA y
         // de lo que se comparte, líneas de ayuda). Ninguna línea ni función sin ejecutar; las ramas que
         // quedan son valores por defecto defensivos (`?? []`), que no se fuerzan con tests artificiales.
-        '{src/modules/accounts/domain/{Password,passwordPolicy,UserRole}.ts,src/modules/accounts/application/{ResumeSession,ResetPassword,RequestPasswordReset,DeleteAccount,EraseUser,ExportUserData,AdminUserActions}.ts,src/modules/consent/{domain,application}/*.ts,src/modules/recommendations/domain/{ideaSafety,offensiveTerms,shareableText,redactPersonalData}.ts,src/modules/wellbeing/{domain,application}/*.ts,src/shared/domain/AttemptLimiter.ts}':
+        '{src/modules/accounts/domain/{Password,passwordPolicy,UserRole}.ts,src/modules/accounts/application/{ResumeSession,ResetPassword,RequestPasswordReset,DeleteAccount,EraseUser,ExportUserData,AdminUserActions}.ts,src/modules/consent/{domain,application}/*.ts,src/modules/recommendations/domain/{ideaSafety,offensiveTerms,shareableText,redactPersonalData}.ts,src/modules/wellbeing/{domain,application}/*.ts,src/shared/domain/AttemptLimiter.ts,src/modules/agenda/application/Favorites.ts,src/modules/categories/application/checkStorable.ts,src/modules/relationship/application/RelationshipProfile.ts}':
           { functions: 100, lines: 100 },
       },
     },

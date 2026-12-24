@@ -60,7 +60,7 @@ test.describe("RF-19: guardar, hacer o descartar una idea", () => {
   });
 });
 
-// La categoría Salud, añadida tras la segunda prueba con una usuaria: sensible, como Sexo y Espiritualidad.
+// La categoría Salud, añadida tras la segunda prueba con una usuaria: sensible, como Pareja y Espiritualidad.
 test.describe("Salud: categoría sensible", () => {
   test("está en el catálogo y pide consentimiento al activarla", async ({ page }) => {
     await new AccountPages(page).register(newUser());

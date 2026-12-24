@@ -1,0 +1,14 @@
+[
+  {"category": "economia", "uses": ["sortExpenses", "explainDocument", "compareOffers"]},
+  {"category": "trabajo", "uses": ["improveCv", "prepareInterview", "writeEmail"]},
+  {"category": "formacion", "uses": ["studyPlan", "explainSimply", "quizMe"]},
+  {"category": "salud", "uses": ["prepareAppointment", "understandTerms", "restRoutine"], "careful": true},
+  {"category": "deporte", "uses": ["trainingPlan", "explainSport", "progressLog"]},
+  {"category": "familia", "uses": ["familyPlans", "mealPlan", "explainToKids"]},
+  {"category": "pareja", "uses": ["planDate", "prepareTalk", "giftIdeas"], "careful": true},
+  {"category": "vidaSocial", "uses": ["groupPlans", "reconnectMessage", "findGroups"]},
+  {"category": "aventura", "uses": ["tripItinerary", "packingList", "localPhrases"]},
+  {"category": "espiritualidad", "uses": ["guidedPause", "explainTraditions", "journalQuestions"], "careful": true},
+  {"category": "voluntariado", "uses": ["findCauses", "offerHelp", "organizeEvent"]},
+  {"category": "tecnologia", "uses": ["learnTool", "automateTask", "fixProblem"]}
+]

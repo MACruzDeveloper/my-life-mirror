@@ -9,7 +9,7 @@ const text = (name: string, description = "d") => ({ name, description });
 
 const CATALOG = [
   { id: "k1", key: "economia", translations: { es: text("Finanzas", "Tus finanzas."), en: text("Finances", "Your finances.") }, isSensitiveData: false },
-  { id: "k2", key: "sexo", translations: { es: text("Sexo", "Tu vida sexual."), en: text("Sex", "Your sex life.") }, isSensitiveData: true },
+  { id: "k2", key: "salud", translations: { es: text("Salud", "Cómo te encuentras."), en: text("Health", "How you feel.") }, isSensitiveData: true },
   { id: "k3", translations: { es: text("Antigua", "Ya no se usa.") }, isSensitiveData: false, retiredAt: "2026-09-01T10:00:00.000Z" },
 ];
 
@@ -47,14 +47,17 @@ afterEach(() => vi.unstubAllGlobals());
 describe("AdminCategories (ADM-02)", () => {
   it("lista el catálogo con una columna de nombre por idioma, marcando las sensibles y las retiradas", async () => {
     stubFetch();
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
 
     await screen.findByText("Finanzas");
     const finances = rowOf("Finanzas");
     expect(within(finances).getByText("Finances")).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Nombre (español)" })).toBeInTheDocument();
     expect(screen.getByRole("columnheader", { name: "Nombre (inglés)" })).toBeInTheDocument();
-    expect(within(rowOf("Sexo")).getByText(/sensible/i)).toBeInTheDocument();
+    expect(within(rowOf("Salud")).getByText(/sensible/i)).toBeInTheDocument();
+    // Las retiradas, plegadas aparte.
+    expect(screen.queryByText("Antigua")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ver las retiradas (1)" }));
     const retired = rowOf("Antigua");
     expect(within(retired).getByText(/retirada/i)).toBeInTheDocument();
     // Sin traducción en ese idioma: se indica, no se inventa.
@@ -66,7 +69,7 @@ describe("AdminCategories (ADM-02)", () => {
     const fetchMock = stubFetch((url, init) =>
       url === "/api/admin/categories" && init?.method === "POST" ? { ok: true, status: 201, json: async () => ({}) } : undefined,
     );
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
     await screen.findByText("Finanzas");
 
     fillForm({ esName: "Creatividad", esDescription: "Arte y hobbies.", enName: "Creativity", enDescription: "Art and hobbies." });
@@ -83,9 +86,64 @@ describe("AdminCategories (ADM-02)", () => {
     await waitFor(() => expect(fetchMock.mock.calls.filter(([url, init]) => url === "/api/admin/categories" && !init?.method).length).toBe(2));
   });
 
+  it("al añadirla, ofrece crear su página (ADM-06)", async () => {
+    stubFetch((url, init) => (url === "/api/admin/categories" && init?.method === "POST" ? { ok: true, status: 201, json: async () => ({ id: "k-new" }) } : undefined));
+    const onCreatePage = vi.fn();
+    render(withClient(<AdminCategories onCreatePage={onCreatePage} />));
+    await screen.findByText("Finanzas");
+
+    fillForm({ esName: "Creatividad", esDescription: "Arte.", enName: "Creativity", enDescription: "Art." });
+    fireEvent.click(screen.getByRole("button", { name: /añadir categoría/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /^crear página$/i }));
+
+    expect(onCreatePage).toHaveBeenCalledWith("k-new");
+  });
+
+  it("cada categoría creada y vigente lleva siempre a su página, también tras recargar; las estándar y las retiradas, no (ADM-06)", async () => {
+    stubFetch((url) => (url === "/api/categories/translations" ? { ok: true, status: 200, json: async () => [{ catalogId: "k6", page: { icon: "star" }, translations: {} }] } : undefined), [...CATALOG, { id: "k4", translations: { es: text("Creatividad") }, isSensitiveData: false }, { id: "k6", translations: { es: text("Cocina") }, isSensitiveData: false }]);
+    const onCreatePage = vi.fn();
+    render(withClient(<AdminCategories onCreatePage={onCreatePage} />));
+    await screen.findByText("Creatividad");
+
+    expect(await screen.findByRole("button", { name: "Editar página de «Cocina»" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /página de/i })).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Crear página de «Creatividad»" }));
+    expect(onCreatePage).toHaveBeenCalledWith("k4");
+  });
+
+  it("solo se puede eliminar una creada que no use nadie; al confirmar se borra, y de la que está en uso dice cuántas personas la usan (ADM-02)", async () => {
+    const fetchMock = stubFetch(undefined, [...CATALOG, { id: "k4", translations: { es: text("Prueba") }, isSensitiveData: false, users: 0 }, { id: "k5", translations: { es: text("Cocina") }, isSensitiveData: false, users: 2 }].filter((entry) => entry.id !== "k3"));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
+    await screen.findByText("Prueba");
+
+    expect(screen.getAllByRole("button", { name: /^eliminar/i })).toHaveLength(1);
+    expect(within(rowOf("Cocina")).getByText("La usan 2 personas")).toBeInTheDocument();
+    fireEvent.click(within(rowOf("Prueba")).getByRole("button", { name: "Eliminar «Prueba»" }));
+    fireEvent.click(screen.getByRole("button", { name: "Eliminar para siempre" }));
+
+    await waitFor(() => {
+      const call = fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE");
+      expect([call?.[0], JSON.parse(call?.[1]?.body as string)]).toEqual(["/api/admin/categories", { categoryId: "k4" }]);
+    });
+  });
+
+  it("una retirada se recupera desde su apartado (ADM-02)", async () => {
+    const fetchMock = stubFetch();
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
+    await screen.findByText("Finanzas");
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver las retiradas (1)" }));
+    fireEvent.click(within(rowOf("Antigua")).getByRole("button", { name: "Recuperar «Antigua»" }));
+
+    await waitFor(() => {
+      const call = fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE");
+      expect([call?.[0], JSON.parse(call?.[1]?.body as string)]).toEqual(["/api/admin/categories/retire", { categoryId: "k3" }]);
+    });
+  });
+
   it("el botón de añadir sigue desactivado hasta que están el nombre y la descripción en todos los idiomas", async () => {
     stubFetch();
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
     await screen.findByText("Finanzas");
     const addButton = screen.getByRole("button", { name: /añadir categoría/i });
 
@@ -102,7 +160,7 @@ describe("AdminCategories (ADM-02)", () => {
         ? { ok: false, status: 409, json: async () => ({ error: "A category with that name already exists" }) }
         : undefined,
     );
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
     await screen.findByText("Finanzas");
 
     fillForm({ esName: "Finanzas", esDescription: "x", enName: "Money", enDescription: "x" });
@@ -113,7 +171,7 @@ describe("AdminCategories (ADM-02)", () => {
 
   it("retirar pide confirmación y solo entonces llama a la API", async () => {
     const fetchMock = stubFetch();
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
     await screen.findByText("Finanzas");
 
     fireEvent.click(within(rowOf("Finanzas")).getByRole("button", { name: /retirar/i }));
@@ -132,7 +190,7 @@ describe("AdminCategories (ADM-02)", () => {
 
   it("cancelar la confirmación no retira nada", async () => {
     const fetchMock = stubFetch();
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
     await screen.findByText("Finanzas");
 
     fireEvent.click(within(rowOf("Finanzas")).getByRole("button", { name: /retirar/i }));
@@ -144,7 +202,7 @@ describe("AdminCategories (ADM-02)", () => {
 
   it("con un 403 no muestra datos", async () => {
     stubFetch(() => undefined, { error: "Forbidden" }, false);
-    render(withClient(<AdminCategories />));
+    render(withClient(<AdminCategories onCreatePage={() => {}} />));
 
     expect(await screen.findByText(/no tienes permiso/i)).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();

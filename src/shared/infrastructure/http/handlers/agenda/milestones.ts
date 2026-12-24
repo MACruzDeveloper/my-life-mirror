@@ -18,9 +18,10 @@ const AddMilestoneSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/milestones",
-  GET: action({ execute: ({ context, user, query }) => context.listMilestones({ userId: user.id, categoryKey: query.get("category") ?? "" }) }),
-  POST: action({ schema: AddMilestoneSchema, status: 201, execute: ({ context, user, body }) => context.addMilestone({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Los hitos de una página (`?category=`)", execute: ({ context, user, query }) => context.listMilestones({ userId: user.id, categoryKey: query.get("category") ?? "" }) }),
+  POST: action({ summary: "Añadir un hito", schema: AddMilestoneSchema, status: 201, execute: ({ context, user, body }) => context.addMilestone({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar un hito (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteMilestone({ userId: user.id, milestoneId: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

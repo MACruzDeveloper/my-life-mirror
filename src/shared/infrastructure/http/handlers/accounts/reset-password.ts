@@ -8,6 +8,7 @@ const Schema = z.object({ token: z.string().max(MAX_TOKEN_LENGTH), password: z.s
 /** RF-38. La contraseña nueva pasa la misma política que la del registro (SEC-01). */
 export default publicHandler({
   route: "/api/accounts/reset-password",
+  summary: "Poner una contraseña nueva con el enlace del correo",
   schema: Schema,
   limit: { name: "reset-password", ...AUTH_LIMITS.resetPassword },
   execute: async ({ context, body }) => {

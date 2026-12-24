@@ -7,6 +7,10 @@ import { reply } from "#shared/infrastructure/http/sessionHandler.js";
 const LoginSchema = z.object({
   email: z.string().max(MAX_EMAIL_LENGTH),
   password: z.string().max(MAX_PASSWORD_INPUT_LENGTH),
+}).meta({
+  // Ejemplo inventado, para la documentación de la API: nunca una cuenta real ni la de demostración.
+  description: "Email y contraseña. La respuesta nunca dice cuál de los dos falla (SEC-01).",
+  examples: [{ email: "persona@example.org", password: "Ejemplo-inventado-2026" }],
 });
 
 /**
@@ -20,6 +24,7 @@ const LoginSchema = z.object({
  */
 export default publicHandler({
   route: "/api/accounts/login",
+  summary: "Iniciar sesión: pone la cookie de sesión; nunca dice por qué falla (SEC-01)",
   schema: LoginSchema,
   limit: { name: "login", ...AUTH_LIMITS.login, identity: (body) => body.email },
   execute: async ({ context, body }) => {

@@ -159,7 +159,7 @@ RF-XX — <resumen>
 **Ejemplos ya redactados, para las tres áreas de mayor riesgo:**
 
 > **RF-04** (consentimiento en categorías sensibles)
-> Given un usuario que activa por primera vez la categoría "sexo"
+> Given un usuario que activa por primera vez la categoría "pareja"
 > When confirma la activación
 > Then el sistema debe solicitar y registrar un consentimiento explícito y diferenciado (RD-05) antes de permitir el primer check-in en esa categoría.
 

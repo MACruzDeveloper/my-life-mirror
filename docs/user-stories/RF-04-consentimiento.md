@@ -3,7 +3,7 @@
 **Nivel:** 2 — Spec Anchored ([10_Enfoque_SDD.md](../requirements-analysis/10_Enfoque_SDD.md))
 **Referencias:** RF-04, RD-02 (`esDatoSensible`), RD-05, [08_Diagrama_Secuencia_Consentimiento.md](../requirements-analysis/08_Diagrama_Secuencia_Consentimiento.md)
 
-Como usuario que activa una categoría marcada como dato sensible (sexo, espiritualidad/religión)
+Como usuario que activa una categoría marcada como dato sensible (pareja, que incluye la intimidad; espiritualidad/religión; salud)
 Quiero que el sistema registre mi consentimiento explícito antes de activarla
 Para que mis datos sensibles solo se traten con mi autorización informada (RGPD)
 

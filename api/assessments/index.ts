@@ -14,6 +14,10 @@ const RecordAssessmentsSchema = z.object({
   // Una entrevista tiene, como mucho, una entrada por categoría. Toda lista de entrada lleva
   // tope: zod anota un error por cada elemento que no encaja, sin límite (CVE-2023-54404).
   ).max(MAX_LIST_LENGTH),
+}).meta({
+  // Ejemplo inventado, para la documentación de la API: el id es el de una categoría propia (GET /api/categories).
+  description: "Una nota de 0 a 10 por categoría activa, con una nota de texto opcional. Se guardan todas o ninguna.",
+  examples: [{ entries: [{ categoryId: "00000000-0000-4000-8000-000000000001", score: 7, note: "Esta semana he salido a andar tres días." }] }],
 });
 
 /**
@@ -24,9 +28,11 @@ const RecordAssessmentsSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/assessments",
-  GET: action({ execute: ({ context, user }) => context.getLatestScores(user.id) }),
+  GET: action({ summary: "La última nota de cada categoría activa (pantalla Resultados)", execute: ({ context, user }) => context.getLatestScores(user.id) }),
   POST: action({
+    summary: "Guardar una entrevista (todas las notas o ninguna); responde también con las últimas notas y las ideas abiertas",
     schema: RecordAssessmentsSchema,
+    status: 201,
     execute: async ({ context, user, body }) => {
       const result = await context.recordAssessments({ userId: user.id, entries: body.entries });
       if (!result.ok) return result;

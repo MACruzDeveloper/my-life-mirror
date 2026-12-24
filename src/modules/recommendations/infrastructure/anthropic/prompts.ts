@@ -8,7 +8,7 @@ export const LANGUAGE_NAMES: Record<Locale, string> = { es: "Spanish", en: "Engl
  * El filtro determinista (`checkIdeaSafety`) comprueba después lo que se puede
  * comprobar con una lista; el resto solo lo puede cuidar el modelo.
  */
-const CONTENT_RULES = `Hard rules for any text shown to the user:
+export const CONTENT_RULES = `Hard rules for any text shown to the user:
 - No diagnoses or clinical language (depression, anxiety disorder, trauma, symptoms, and the like).
 - No professional advice: nothing about medication, therapy, diets, treatments or seeing a professional.
 - No financial products or investment advice (loans, crypto, funds, specific products).

@@ -19,7 +19,7 @@ const CATEGORIES = [
   { id: "c1", catalogId: "k-economia", name: "Finanzas", description: "...", status: "active", isSensitiveData: false, experienceTags: ["economia.presupuesto"] },
   { id: "c2", catalogId: "k-deporte", name: "Deporte", description: "...", status: "active", isSensitiveData: true },
   { id: "c3", catalogId: "k-pareja", name: "Pareja", description: "...", status: "inactive", isSensitiveData: false },
-  { id: "c4", catalogId: "k-sexo", name: "Sexo", description: "...", status: "inactive", isSensitiveData: true },
+  { id: "c4", catalogId: "k-salud", name: "Salud", description: "...", status: "inactive", isSensitiveData: true },
 ];
 
 const LATEST = [
@@ -256,7 +256,7 @@ describe("InterviewPage (RF-10)", () => {
       await openFirstTime();
       fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
 
-      fireEvent.click(categoryButton("sexo"));
+      fireEvent.click(categoryButton("salud"));
 
       expect(await screen.findByText(/se necesita tu consentimiento/i)).toBeInTheDocument();
     });
@@ -1206,13 +1206,13 @@ describe("InterviewPage (RF-10)", () => {
     renderPage();
     await waitUntilLoaded();
 
-    toggleCategory("sexo");
+    toggleCategory("salud");
 
     await waitFor(() => expect(screen.getByText(/se necesita tu consentimiento/i)).toBeInTheDocument());
     expect(screen.getByRole("link", { name: /leer la política de privacidad/i })).toHaveAttribute("href", "/politica-privacidad");
     fireEvent.click(screen.getByRole("button", { name: /aceptar y activar/i }));
 
-    await waitFor(() => expect(screen.getByRole("checkbox", { name: /sexo/i })).toBeChecked());
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /salud/i })).toBeChecked());
     expect(screen.queryByText(/se necesita tu consentimiento/i)).not.toBeInTheDocument();
   });
 
@@ -1221,12 +1221,12 @@ describe("InterviewPage (RF-10)", () => {
     renderPage();
     await waitUntilLoaded();
 
-    toggleCategory("sexo");
+    toggleCategory("salud");
     await waitFor(() => expect(screen.getByText(/se necesita tu consentimiento/i)).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /cancelar/i }));
 
     await waitFor(() => expect(screen.queryByText(/se necesita tu consentimiento/i)).not.toBeInTheDocument());
-    expect(screen.getByRole("checkbox", { name: /sexo/i })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /salud/i })).not.toBeChecked();
   });
 
   it("las categorías sensibles van en una columna aparte, con la explicación del consentimiento", async () => {
@@ -1235,7 +1235,7 @@ describe("InterviewPage (RF-10)", () => {
     await waitUntilLoaded();
 
     const sensitiveColumn = screen.getByRole("group", { name: /requieren tu consentimiento/i });
-    expect(within(sensitiveColumn).getByRole("checkbox", { name: /sexo/i })).toBeInTheDocument();
+    expect(within(sensitiveColumn).getByRole("checkbox", { name: /salud/i })).toBeInTheDocument();
     expect(within(sensitiveColumn).getByRole("checkbox", { name: /deporte/i })).toBeInTheDocument();
     expect(within(sensitiveColumn).queryByRole("checkbox", { name: /pareja/i })).not.toBeInTheDocument();
     expect(within(sensitiveColumn).getByText(/datos sensibles/i)).toBeInTheDocument();
@@ -1252,7 +1252,7 @@ describe("InterviewPage (RF-10)", () => {
 
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /pareja/i })).toBeChecked());
     expect(selectAll).toBeChecked();
-    expect(screen.getByRole("checkbox", { name: /sexo/i })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /salud/i })).not.toBeChecked();
     expect(screen.queryByText(/se necesita tu consentimiento/i)).not.toBeInTheDocument();
 
     fireEvent.click(selectAll);
@@ -1435,13 +1435,13 @@ describe("InterviewPage (RF-10)", () => {
     });
   });
 
-  it("RF-49: la pregunta de una categoría con página (Aventura) enlaza a ella; las demás, no", async () => {
+  it("RF-49: la pregunta de una categoría con página enlaza a ella", async () => {
     stubFetch({ categories: [...CATEGORIES, { id: "c5", catalogId: "k-aventura", name: "Aventura", description: "...", status: "active", isSensitiveData: false }] });
     renderPage();
     await waitUntilLoaded();
 
     expect(await screen.findByRole("link", { name: "Ver tu página de Aventura" })).toHaveAttribute("href", "/categorias/aventura");
-    expect(screen.queryByRole("link", { name: /ver tu página de finanzas/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ver tu página de finanzas/i })).toHaveAttribute("href", "/categorias/economia");
   });
 
   it("la respuesta recibe un fondo suave según la banda (sin colorear el número)", async () => {
@@ -1509,11 +1509,11 @@ describe("InterviewPage (RF-10)", () => {
     renderPage();
     await waitUntilLoaded();
 
-    toggleCategory("sexo");
+    toggleCategory("salud");
 
-    expect(screen.getByRole("progressbar", { name: /sexo/i })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: /salud/i })).toBeInTheDocument();
     resolveRequest({ ok: true, json: async () => ({ ...CATEGORIES[3], status: "active" }) });
-    await waitFor(() => expect(screen.queryByRole("progressbar", { name: /sexo/i })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("progressbar", { name: /salud/i })).not.toBeInTheDocument());
   });
 
   it("al volver a la pantalla usa la caché: no repite las llamadas de lectura", async () => {

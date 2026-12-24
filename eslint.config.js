@@ -19,4 +19,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // DEV-01: las herramientas de desarrollo (agente, MCP) no entran en el producto.
+    files: ['api/**/*.ts', 'src/**/ui/**/*.{ts,tsx}', 'src/modules/*/{domain,application,infrastructure}/**/*.ts', 'src/shared/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [{ regex: '(^|/)devtools(/|$)', message: 'src/devtools/ es solo para el ordenador del autor (DEV-01).' }] }],
+    },
+  },
 ])

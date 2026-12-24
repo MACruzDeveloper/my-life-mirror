@@ -1,0 +1,3 @@
+{
+  "neverShare": ["passwords", "idNumbers", "healthRecords", "otherPeople", "workSecrets", "whereYouAre"]
+}

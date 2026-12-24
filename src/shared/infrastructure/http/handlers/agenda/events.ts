@@ -18,9 +18,10 @@ const AddEventSchema = z.object({
  */
 export default sessionHandler({
   route: "/api/agenda/events",
-  GET: action({ execute: ({ context, user }) => context.listEvents(user.id) }),
-  POST: action({ schema: AddEventSchema, status: 201, execute: ({ context, user, body }) => context.addEvent({ userId: user.id, ...body }) }),
+  GET: action({ summary: "Los eventos propios (RF-48)", execute: ({ context, user }) => context.listEvents(user.id) }),
+  POST: action({ summary: "Añadir un evento", schema: AddEventSchema, status: 201, execute: ({ context, user, body }) => context.addEvent({ userId: user.id, ...body }) }),
   DELETE: action({
+    summary: "Borrar un evento (`?id=`)",
     execute: async ({ context, user, query }) => {
       const result = await context.deleteEvent({ userId: user.id, eventId: query.get("id") ?? "" });
       return result.ok ? ok({ deleted: true }) : result;

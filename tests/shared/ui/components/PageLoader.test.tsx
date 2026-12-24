@@ -18,6 +18,6 @@ describe("PageLoader", () => {
 
     const box = screen.getByRole("progressbar").parentElement!;
     expect(getComputedStyle(box).paddingTop).toBe("64px");
-    expect(["", "0px"]).toContain(getComputedStyle(box).marginTop);
+    expect(["", "0", "0px"]).toContain(getComputedStyle(box).marginTop);
   });
 });

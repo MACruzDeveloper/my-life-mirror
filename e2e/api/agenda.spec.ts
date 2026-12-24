@@ -41,7 +41,11 @@ test.describe("RF-47 y RF-48: fecha para una idea, eventos y calendario", () => 
     const dialog = interview.savedIdeaDialog();
     await dialog.getByRole("button", { name: "Me gusta", exact: true }).click();
     await expect(dialog.getByText("¿Cuándo te apetece probarla?")).toBeVisible();
+    // La fecha se ve al momento (optimista): se espera a que el servidor la guarde antes de cambiar de página,
+    // o la recarga puede cortar la petición (fallaba a veces con toda la suite en marcha).
+    const planSaved = page.waitForResponse((response) => response.url().endsWith("/api/recommendations/reactions") && (response.request().postData() ?? "").includes("plannedFor"));
     await dialog.getByRole("button", { name: "En una semana" }).click();
+    expect((await planSaved).ok()).toBe(true);
     await expect(dialog.getByText(/^Para el /)).toBeVisible();
 
     await page.goto("/perfil/calendario");

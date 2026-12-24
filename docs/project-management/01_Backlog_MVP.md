@@ -13,12 +13,12 @@ Cada tarea se especifica primero como historia de usuario Nivel 2 (Spec Anchored
 
 El profesor valoró la privacidad desde el diseño, la IA desactivada por defecto y limitada a ideas revisadas, la separación de la lógica de negocio, las decisiones documentadas y las pruebas automatizadas. Su propuesta de siguiente paso: *"probarla con más personas ajenas a tu entorno y contrastar las decisiones sobre bienestar con un profesional del ámbito. Observa si las preguntas y sugerencias ayudan sin generar presión, sobre todo en las áreas sensibles"*. Se trabaja por fases, de menos a más riesgo; la fase 4 es alcance nuevo y se decide antes de escribirla como requisitos.
 
-**Fase 1 — Mantenimiento (v1.4.3)** ← en curso
+**Fase 1 — Mantenimiento (v1.4.3)**: terminada
 - [x] Arreglar el test de Inicio que falla en `develop` (dos enlaces "Actualizar mis respuestas") y bloquea el `pre-push`.
 - [x] E2E de agenda (`e2e/api/agenda.spec.ts:33`): fallaba a final de mes (la idea "para dentro de una semana" caía en el mes siguiente); corregido. El fallo suelto del 2 nov. era en otro punto y no se ha reproducido.
 - [x] [TFM-01](../user-stories/TFM-01-cuenta-de-prueba.md): la cuenta de prueba vuelve a ser sin rol de administración (decisión del autor tras la evaluación).
 - [x] Dependabot, actualizaciones menores (PR #72) y `undici` 7.30.2: `npm audit` sin avisos.
-- [ ] Dependabot: las de GitHub Actions y, de una en una, las de versión mayor (`jsdom` 30 exige Node 22.22 o superior, `@types/node`, `react-router` 8, TypeScript 7).
+- [x] Dependabot: menores al día (PR #84, 21 dic.). TypeScript 7 espera a que `typescript-eslint` lo admita (PR #85, cerrada).
 - [x] Playwright 1.65.1, con Chromium 159 (aviso del 3 nov.; producción no lo usa).
 
 **Fase 2 — Robustez** (lo aprendido en noviembre)
@@ -27,10 +27,12 @@ El profesor valoró la privacidad desde el diseño, la IA desactivada por defect
 - [ ] Keep-alive que Supabase cuente como actividad: la consulta actual responde 200 cada 5 días y aun así llegan avisos de pausa.
 - [ ] La IA sin saldo: avisar o degradar mejor cuando se acabe el crédito (hoy cae a la idea curada sin decir nada).
 
-**Fase 3 — Completar**
-- [ ] [RF-49](../user-stories/RF-49-paginas-de-categoria-y-viajes.md): páginas de las ocho categorías que faltan (preparadas en una rama, a falta de sus imágenes).
+**Fase 3 — Completar** ← en curso (desde el 13 dic., todo en `develop`, sin desplegar)
+- [x] [RF-49](../user-stories/RF-49-paginas-completas.md): las doce categorías con su página completa (PR #83, 21 dic.).
+- [x] ADM-05: vídeo o imagen, frase y canción de cada página, desde el panel.
+- [x] [ADM-06](../user-stories/ADM-06-pagina-de-una-categoria-nueva.md): la página de una categoría creada desde el panel, con su imagen y su icono.
 - [ ] Cargar cada pantalla por separado (ver "Decisiones y deuda pendientes").
-- [ ] ADM-04, resto: ideas y listas editables desde el panel; historial de vídeos por categoría; icono al crear una categoría.
+- [ ] ADM-04, resto: ideas y listas editables desde el panel; historial de vídeos por categoría.
 
 **Fase 4 — Validación con personas reales** (alcance nuevo: decidir antes)
 - [ ] Antes de abrirla: servidor de correo propio, verificación del email y revisión legal de la política de privacidad.

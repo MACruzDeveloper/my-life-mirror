@@ -8,6 +8,10 @@ const RegisterSchema = z.object({
   email: z.string().max(MAX_EMAIL_LENGTH),
   password: z.string().max(MAX_PASSWORD_INPUT_LENGTH),
   name: z.string().max(MAX_NAME_LENGTH),
+}).meta({
+  // Ejemplo inventado, para la documentación de la API.
+  description: "La contraseña pasa la política de `Password.create` (SEC-01); si es débil, el 400 dice qué reglas faltan.",
+  examples: [{ email: "persona@example.org", password: "Ejemplo-inventado-2026", name: "Persona de ejemplo" }],
 });
 
 /**
@@ -22,7 +26,9 @@ const RegisterSchema = z.object({
  */
 export default publicHandler({
   route: "/api/accounts/register",
+  summary: "Crear una cuenta (e iniciar sesión, si se puede)",
   schema: RegisterSchema,
+  status: 201,
   limit: { name: "register", ...AUTH_LIMITS.register },
   execute: async ({ context, body }) => {
     const result = await context.registerUser(body);

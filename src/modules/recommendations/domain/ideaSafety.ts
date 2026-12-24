@@ -36,9 +36,14 @@ const BLOCKED_PATTERNS: readonly RegExp[] = [...Object.values(es).flat(), ...Obj
 /** RF-40: filtro determinista de lo que escribe la IA (no de lo que escribe el usuario: RES-09). */
 export function checkIdeaSafety(draft: IdeaDraft, request: IdeaRequest): IdeaSafetyResult {
   if (!request.candidates.some((candidate) => candidate.templateKey === draft.templateKey)) return { safe: false, reason: "templateKey" };
-  const length = draft.text.trim().length;
+  return checkCuratedText(draft.text);
+}
+
+/** DEV-01: la longitud y los términos bloqueados de un texto suelto (el agente revisor del catálogo lo usa como herramienta). */
+export function checkCuratedText(rawText: string): IdeaSafetyResult {
+  const length = rawText.trim().length;
   if (length < MIN_LENGTH || length > MAX_LENGTH) return { safe: false, reason: "length" };
-  const text = normalize(draft.text);
+  const text = normalize(rawText);
   const hit = BLOCKED_PATTERNS.find((pattern) => pattern.test(text));
   if (hit) return { safe: false, reason: "blocked", detail: hit.source };
   return { safe: true };

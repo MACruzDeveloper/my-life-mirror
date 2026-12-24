@@ -28,7 +28,7 @@ import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain
 import { FakeIdeaReviewer, FakeIdeaWriter } from "#modules/recommendations/infrastructure/FakeIdeaWriter.js";
 import { FakeOptionSuggester } from "#modules/recommendations/infrastructure/FakeOptionSuggester.js";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "#modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider.js";
-import { createAnthropicModel } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
+import { createAnthropicModel, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import { createAddEvent, createDeleteEvent, createListEvents } from "#modules/agenda/application/Events.js";
 import { InMemoryEventRepository } from "#modules/agenda/infrastructure/InMemoryEventRepository.js";
@@ -38,13 +38,78 @@ import { createAddTrip, createDeleteTrip, createListTrips } from "#modules/agend
 import { InMemoryTripRepository } from "#modules/agenda/infrastructure/InMemoryTripRepository.js";
 import { SupabaseTripRepository } from "#modules/agenda/infrastructure/SupabaseTripRepository.js";
 import type { InspirationVideoRepository } from "#modules/categories/domain/InspirationVideo.js";
+import type { LandingContentRepository, LandingFileStorage } from "#modules/categories/domain/LandingContent.js";
+import { createGetLandingContent, createListLandingContent, createPrepareLandingUpload, createUpdateLandingContent } from "#modules/categories/application/LandingContent.js";
+import { InMemoryLandingContentRepository } from "#modules/categories/infrastructure/InMemoryLandingContentRepository.js";
+import { SupabaseLandingContentRepository } from "#modules/categories/infrastructure/SupabaseLandingContentRepository.js";
+import { SupabaseLandingFileStorage } from "#modules/categories/infrastructure/SupabaseLandingFileStorage.js";
 import { createAddInspirationVideo, createDeleteInspirationVideo, createListAllInspirationVideos, createListInspirationVideos, createUpdateInspirationVideo } from "#modules/categories/application/InspirationVideos.js";
 import { InMemoryInspirationVideoRepository } from "#modules/categories/infrastructure/InMemoryInspirationVideoRepository.js";
 import { SupabaseInspirationVideoRepository } from "#modules/categories/infrastructure/SupabaseInspirationVideoRepository.js";
 import type { MilestoneRepository } from "#modules/agenda/domain/Milestone.js";
+import type { FavoriteRepository } from "#modules/agenda/domain/Favorite.js";
 import { createAddMilestone, createDeleteMilestone, createListMilestones } from "#modules/agenda/application/Milestones.js";
+import { createAddFavorite, createDeleteFavorite, createListFavorites, createSetLastMet } from "#modules/agenda/application/Favorites.js";
 import { InMemoryMilestoneRepository } from "#modules/agenda/infrastructure/InMemoryMilestoneRepository.js";
+import { InMemoryFavoriteRepository } from "#modules/agenda/infrastructure/InMemoryFavoriteRepository.js";
 import { SupabaseMilestoneRepository } from "#modules/agenda/infrastructure/SupabaseMilestoneRepository.js";
+import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
+import { createAddFinanceEntry, createDeleteFinanceEntry, createListFinanceEntries, createUpdateFinanceEntry } from "#modules/finances/application/Finances.js";
+import { InMemoryFinanceRepository } from "#modules/finances/infrastructure/InMemoryFinanceRepository.js";
+import { SupabaseFinanceRepository } from "#modules/finances/infrastructure/SupabaseFinanceRepository.js";
+import type { LearningGoalRepository } from "#modules/learning/domain/LearningGoal.js";
+import { createAddLearningGoal, createDeleteLearningGoal, createListLearningGoals, createUpdateLearningGoal } from "#modules/learning/application/LearningGoals.js";
+import { InMemoryLearningGoalRepository } from "#modules/learning/infrastructure/InMemoryLearningGoalRepository.js";
+import { SupabaseLearningGoalRepository } from "#modules/learning/infrastructure/SupabaseLearningGoalRepository.js";
+import type { SportProfileRepository } from "#modules/sport/domain/SportProfile.js";
+import { createGetSportProfile, createSaveSportProfile } from "#modules/sport/application/SportProfile.js";
+import { InMemorySportProfileRepository } from "#modules/sport/infrastructure/InMemorySportProfileRepository.js";
+import { SupabaseSportProfileRepository } from "#modules/sport/infrastructure/SupabaseSportProfileRepository.js";
+import type { AdventureWishRepository } from "#modules/adventure/domain/AdventureWish.js";
+import { createAddAdventureWish, createListAdventureWishes, createRemoveAdventureWish } from "#modules/adventure/application/AdventureWishes.js";
+import { InMemoryAdventureWishRepository } from "#modules/adventure/infrastructure/InMemoryAdventureWishRepository.js";
+import { SupabaseAdventureWishRepository } from "#modules/adventure/infrastructure/SupabaseAdventureWishRepository.js";
+import type { HobbyMarkRepository } from "#modules/hobbies/domain/HobbyMark.js";
+import { createListHobbyMarks, createRemoveHobbyMark, createSetHobbyMark } from "#modules/hobbies/application/HobbyMarks.js";
+import { InMemoryHobbyMarkRepository } from "#modules/hobbies/infrastructure/InMemoryHobbyMarkRepository.js";
+import { SupabaseHobbyMarkRepository } from "#modules/hobbies/infrastructure/SupabaseHobbyMarkRepository.js";
+import type { RelationshipProfileRepository } from "#modules/relationship/domain/RelationshipProfile.js";
+import { createGetRelationshipProfile, createSaveRelationshipProfile } from "#modules/relationship/application/RelationshipProfile.js";
+import { InMemoryRelationshipProfileRepository } from "#modules/relationship/infrastructure/InMemoryRelationshipProfileRepository.js";
+import { SupabaseRelationshipProfileRepository } from "#modules/relationship/infrastructure/SupabaseRelationshipProfileRepository.js";
+import type { FamilyProfileRepository } from "#modules/family/domain/FamilyProfile.js";
+import { createGetFamilyProfile, createSaveFamilyProfile } from "#modules/family/application/FamilyProfile.js";
+import { InMemoryFamilyProfileRepository } from "#modules/family/infrastructure/InMemoryFamilyProfileRepository.js";
+import { SupabaseFamilyProfileRepository } from "#modules/family/infrastructure/SupabaseFamilyProfileRepository.js";
+import type { ImportantDateRepository } from "#modules/family/domain/ImportantDate.js";
+import { createAddImportantDate, createDeleteImportantDate, createListImportantDates } from "#modules/family/application/ImportantDates.js";
+import { InMemoryImportantDateRepository } from "#modules/family/infrastructure/InMemoryImportantDateRepository.js";
+import { SupabaseImportantDateRepository } from "#modules/family/infrastructure/SupabaseImportantDateRepository.js";
+import type { VolunteerProfileRepository } from "#modules/volunteering/domain/VolunteerProfile.js";
+import { createGetVolunteerProfile, createSaveVolunteerProfile } from "#modules/volunteering/application/VolunteerProfile.js";
+import { InMemoryVolunteerProfileRepository } from "#modules/volunteering/infrastructure/InMemoryVolunteerProfileRepository.js";
+import { SupabaseVolunteerProfileRepository } from "#modules/volunteering/infrastructure/SupabaseVolunteerProfileRepository.js";
+import type { FootprintRepository } from "#modules/volunteering/domain/Footprint.js";
+import { createGetFootprint, createSaveFootprint } from "#modules/volunteering/application/Footprint.js";
+import { InMemoryFootprintRepository } from "#modules/volunteering/infrastructure/InMemoryFootprintRepository.js";
+import { SupabaseFootprintRepository } from "#modules/volunteering/infrastructure/SupabaseFootprintRepository.js";
+import type { HealthHabitsRepository } from "#modules/health/domain/HealthHabits.js";
+import type { SleepRitualRepository } from "#modules/health/domain/SleepRitual.js";
+import { createGetHealthHabits, createSaveHealthHabits } from "#modules/health/application/HealthHabits.js";
+import { createGetSleepRitual, createSaveSleepRitual } from "#modules/health/application/SleepRitual.js";
+import { InMemoryHealthHabitsRepository } from "#modules/health/infrastructure/InMemoryHealthHabitsRepository.js";
+import { InMemorySleepRitualRepository } from "#modules/health/infrastructure/InMemorySleepRitualRepository.js";
+import { SupabaseHealthHabitsRepository } from "#modules/health/infrastructure/SupabaseHealthHabitsRepository.js";
+import { SupabaseSleepRitualRepository } from "#modules/health/infrastructure/SupabaseSleepRitualRepository.js";
+import type { HabitCounterRepository } from "#modules/health/domain/HabitCounter.js";
+import { createAddCounterSlip, createDeleteHabitCounter, createListHabitCounters, createStartHabitCounter } from "#modules/health/application/HabitCounters.js";
+import { InMemoryHabitCounterRepository } from "#modules/health/infrastructure/InMemoryHabitCounterRepository.js";
+import { SupabaseHabitCounterRepository } from "#modules/health/infrastructure/SupabaseHabitCounterRepository.js";
+import type { WorkProfileRepository } from "#modules/work/domain/WorkProfile.js";
+import { createGetWorkProfile, createSaveWorkProfile } from "#modules/work/application/WorkProfile.js";
+import { InMemoryWorkProfileRepository } from "#modules/work/infrastructure/InMemoryWorkProfileRepository.js";
+import { SupabaseWorkProfileRepository } from "#modules/work/infrastructure/SupabaseWorkProfileRepository.js";
+import { SupabaseFavoriteRepository } from "#modules/agenda/infrastructure/SupabaseFavoriteRepository.js";
 import type { AttemptLimiter } from "#shared/domain/AttemptLimiter.js";
 import { InMemoryAttemptLimiter, UnlimitedAttemptLimiter } from "#shared/infrastructure/InMemoryAttemptLimiter.js";
 import { SupabaseAttemptLimiter } from "#shared/infrastructure/SupabaseAttemptLimiter.js";
@@ -96,7 +161,12 @@ import { SupabaseCategoryCatalogRepository } from "#modules/categories/infrastru
 import { createListCatalogLabels } from "#modules/categories/application/ListCatalogLabels.js";
 import { createListCatalog } from "#modules/categories/application/ListCatalog.js";
 import { createAddCatalogCategory } from "#modules/categories/application/AddCatalogCategory.js";
+import { createRestoreCatalogCategory } from "#modules/categories/application/RestoreCatalogCategory.js";
 import { createRetireCatalogCategory } from "#modules/categories/application/RetireCatalogCategory.js";
+import { createDeleteCatalogCategory } from "#modules/categories/application/DeleteCatalogCategory.js";
+import { InMemoryCatalogUsageRepository } from "#modules/categories/infrastructure/InMemoryCatalogUsageRepository.js";
+import { SupabaseCatalogUsageRepository } from "#modules/categories/infrastructure/SupabaseCatalogUsageRepository.js";
+import type { CatalogUsageRepository } from "#modules/categories/domain/CatalogUsageRepository.js";
 import { createListCategories } from "#modules/categories/application/ListCategories.js";
 import { createActivateCategory } from "#modules/categories/application/ActivateCategory.js";
 import { createDeactivateCategory } from "#modules/categories/application/DeactivateCategory.js";
@@ -194,6 +264,104 @@ function createMilestoneRepository(environment: Environment): MilestoneRepositor
   return new SupabaseMilestoneRepository(url, serviceRoleKey);
 }
 
+function createFinanceRepository(environment: Environment): FinanceRepository {
+  if (environment === "test") return new InMemoryFinanceRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseFinanceRepository(url, serviceRoleKey);
+}
+
+function createLearningGoalRepository(environment: Environment): LearningGoalRepository {
+  if (environment === "test") return new InMemoryLearningGoalRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseLearningGoalRepository(url, serviceRoleKey);
+}
+
+function createSportProfileRepository(environment: Environment): SportProfileRepository {
+  if (environment === "test") return new InMemorySportProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseSportProfileRepository(url, serviceRoleKey);
+}
+
+function createAdventureWishRepository(environment: Environment): AdventureWishRepository {
+  if (environment === "test") return new InMemoryAdventureWishRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseAdventureWishRepository(url, serviceRoleKey);
+}
+
+function createHobbyMarkRepository(environment: Environment): HobbyMarkRepository {
+  if (environment === "test") return new InMemoryHobbyMarkRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseHobbyMarkRepository(url, serviceRoleKey);
+}
+
+function createRelationshipProfileRepository(environment: Environment): RelationshipProfileRepository {
+  if (environment === "test") return new InMemoryRelationshipProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseRelationshipProfileRepository(url, serviceRoleKey);
+}
+
+function createFamilyProfileRepository(environment: Environment): FamilyProfileRepository {
+  if (environment === "test") return new InMemoryFamilyProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseFamilyProfileRepository(url, serviceRoleKey);
+}
+
+function createImportantDateRepository(environment: Environment): ImportantDateRepository {
+  if (environment === "test") return new InMemoryImportantDateRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseImportantDateRepository(url, serviceRoleKey);
+}
+
+function createVolunteerProfileRepository(environment: Environment): VolunteerProfileRepository {
+  if (environment === "test") return new InMemoryVolunteerProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseVolunteerProfileRepository(url, serviceRoleKey);
+}
+
+function createFootprintRepository(environment: Environment): FootprintRepository {
+  if (environment === "test") return new InMemoryFootprintRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseFootprintRepository(url, serviceRoleKey);
+}
+
+function createHealthHabitsRepository(environment: Environment): HealthHabitsRepository {
+  if (environment === "test") return new InMemoryHealthHabitsRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseHealthHabitsRepository(url, serviceRoleKey);
+}
+
+function createSleepRitualRepository(environment: Environment): SleepRitualRepository {
+  if (environment === "test") return new InMemorySleepRitualRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseSleepRitualRepository(url, serviceRoleKey);
+}
+
+function createHabitCounterRepository(environment: Environment): HabitCounterRepository {
+  if (environment === "test") return new InMemoryHabitCounterRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseHabitCounterRepository(url, serviceRoleKey);
+}
+
+function createWorkProfileRepository(environment: Environment): WorkProfileRepository {
+  if (environment === "test") return new InMemoryWorkProfileRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseWorkProfileRepository(url, serviceRoleKey);
+}
+
+function createFavoriteRepository(environment: Environment): FavoriteRepository {
+  if (environment === "test") return new InMemoryFavoriteRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseFavoriteRepository(url, serviceRoleKey);
+}
+
+function createLandingContentDependencies(environment: Environment): { repository: LandingContentRepository; storage: LandingFileStorage } {
+  if (environment === "test") {
+    return { repository: new InMemoryLandingContentRepository(), storage: { createUploadUrl: async (path) => `https://files.test/upload/${path}`, publicUrl: (path) => `https://files.test/${path}`, delete: async () => {} } };
+  }
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return { repository: new SupabaseLandingContentRepository(url, serviceRoleKey), storage: new SupabaseLandingFileStorage(url, serviceRoleKey) };
+}
+
 function createIdeaReactionRepository(environment: Environment): IdeaReactionRepository {
   if (environment === "test") return new InMemoryIdeaReactionRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
@@ -230,7 +398,8 @@ function createIdeaProvider(environment: Environment, clock: Clock): IdeaProvide
   if (provider === "anthropic") {
     const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
     if (apiKey) {
-      const model = createAnthropicModel(apiKey);
+      // E0: cada llamada real deja una línea con tokens y coste (sin nada de la persona), para ver el gasto en los logs de Vercel.
+      const model = createAnthropicModel(apiKey, { onUsage: (usage) => logger.info("Uso de IA", usageLogFields(usage)) });
       const limit = parseAiDailyLimit(process.env.AI_DAILY_LIMIT);
       const { url, serviceRoleKey } = environment === "test" ? { url: "", serviceRoleKey: "" } : supabaseCredentials();
       return {
@@ -283,6 +452,13 @@ function createAdminAuditRepository(environment: Environment): AdminAuditReposit
   }
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseAdminAuditRepository(url, serviceRoleKey);
+}
+
+/** ADM-02: quién usa cada categoría del catálogo, y eliminar las que no usa nadie. */
+function createCatalogUsageRepository(environment: Environment): CatalogUsageRepository {
+  if (environment === "test") return new InMemoryCatalogUsageRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseCatalogUsageRepository(url, serviceRoleKey);
 }
 
 /** Catálogo global de categorías (ADM-02, supabase/migrations/0005_category_catalog.sql). */
@@ -361,11 +537,17 @@ export interface AppContext {
   listCatalog: ReturnType<typeof createListCatalog>;
   listInspirationVideos: ReturnType<typeof createListInspirationVideos>;
   listAllInspirationVideos: ReturnType<typeof createListAllInspirationVideos>;
+  getLandingContent: ReturnType<typeof createGetLandingContent>;
+  listLandingContent: ReturnType<typeof createListLandingContent>;
+  prepareLandingUpload: ReturnType<typeof createPrepareLandingUpload>;
+  updateLandingContent: ReturnType<typeof createUpdateLandingContent>;
   addInspirationVideo: ReturnType<typeof createAddInspirationVideo>;
   deleteInspirationVideo: ReturnType<typeof createDeleteInspirationVideo>;
   updateInspirationVideo: ReturnType<typeof createUpdateInspirationVideo>;
   listCatalogLabels: ReturnType<typeof createListCatalogLabels>;
   addCatalogCategory: ReturnType<typeof createAddCatalogCategory>;
+  deleteCatalogCategory: ReturnType<typeof createDeleteCatalogCategory>;
+  restoreCatalogCategory: ReturnType<typeof createRestoreCatalogCategory>;
   retireCatalogCategory: ReturnType<typeof createRetireCatalogCategory>;
   listCategories: ReturnType<typeof createListCategories>;
   activateCategory: ReturnType<typeof createActivateCategory>;
@@ -396,6 +578,47 @@ export interface AppContext {
   addMilestone: ReturnType<typeof createAddMilestone>;
   listMilestones: ReturnType<typeof createListMilestones>;
   deleteMilestone: ReturnType<typeof createDeleteMilestone>;
+  addFinanceEntry: ReturnType<typeof createAddFinanceEntry>;
+  updateFinanceEntry: ReturnType<typeof createUpdateFinanceEntry>;
+  listFinanceEntries: ReturnType<typeof createListFinanceEntries>;
+  deleteFinanceEntry: ReturnType<typeof createDeleteFinanceEntry>;
+  addLearningGoal: ReturnType<typeof createAddLearningGoal>;
+  updateLearningGoal: ReturnType<typeof createUpdateLearningGoal>;
+  listLearningGoals: ReturnType<typeof createListLearningGoals>;
+  deleteLearningGoal: ReturnType<typeof createDeleteLearningGoal>;
+  getSportProfile: ReturnType<typeof createGetSportProfile>;
+  saveSportProfile: ReturnType<typeof createSaveSportProfile>;
+  listAdventureWishes: ReturnType<typeof createListAdventureWishes>;
+  addAdventureWish: ReturnType<typeof createAddAdventureWish>;
+  removeAdventureWish: ReturnType<typeof createRemoveAdventureWish>;
+  listHobbyMarks: ReturnType<typeof createListHobbyMarks>;
+  setHobbyMark: ReturnType<typeof createSetHobbyMark>;
+  removeHobbyMark: ReturnType<typeof createRemoveHobbyMark>;
+  getRelationshipProfile: ReturnType<typeof createGetRelationshipProfile>;
+  saveRelationshipProfile: ReturnType<typeof createSaveRelationshipProfile>;
+  getFamilyProfile: ReturnType<typeof createGetFamilyProfile>;
+  saveFamilyProfile: ReturnType<typeof createSaveFamilyProfile>;
+  listImportantDates: ReturnType<typeof createListImportantDates>;
+  addImportantDate: ReturnType<typeof createAddImportantDate>;
+  deleteImportantDate: ReturnType<typeof createDeleteImportantDate>;
+  getVolunteerProfile: ReturnType<typeof createGetVolunteerProfile>;
+  saveVolunteerProfile: ReturnType<typeof createSaveVolunteerProfile>;
+  getFootprint: ReturnType<typeof createGetFootprint>;
+  saveFootprint: ReturnType<typeof createSaveFootprint>;
+  getHealthHabits: ReturnType<typeof createGetHealthHabits>;
+  saveHealthHabits: ReturnType<typeof createSaveHealthHabits>;
+  getSleepRitual: ReturnType<typeof createGetSleepRitual>;
+  saveSleepRitual: ReturnType<typeof createSaveSleepRitual>;
+  listHabitCounters: ReturnType<typeof createListHabitCounters>;
+  startHabitCounter: ReturnType<typeof createStartHabitCounter>;
+  addCounterSlip: ReturnType<typeof createAddCounterSlip>;
+  deleteHabitCounter: ReturnType<typeof createDeleteHabitCounter>;
+  getWorkProfile: ReturnType<typeof createGetWorkProfile>;
+  saveWorkProfile: ReturnType<typeof createSaveWorkProfile>;
+  addFavorite: ReturnType<typeof createAddFavorite>;
+  listFavorites: ReturnType<typeof createListFavorites>;
+  setLastMet: ReturnType<typeof createSetLastMet>;
+  deleteFavorite: ReturnType<typeof createDeleteFavorite>;
   setIdeaReaction: ReturnType<typeof createSetIdeaReaction>;
   listIdeaReactions: ReturnType<typeof createListIdeaReactions>;
   /** RF-40: si hay un proveedor de IA configurado (la interfaz solo ofrece la opción entonces). */
@@ -415,6 +638,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const profileRepository = createProfileRepository(environment);
   const categoryRepository = createCategoryRepository(environment);
   const categoryCatalogRepository = createCategoryCatalogRepository(environment);
+  const catalogUsageRepository = createCatalogUsageRepository(environment);
   const checkConsent = createCheckConsent(consentRepository);
   const assessmentRepository = createAssessmentRepository(environment);
   const recommendationRepository = createRecommendationRepository(environment);
@@ -426,7 +650,23 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const eventRepository = createEventRepository(environment);
   const tripRepository = createTripRepository(environment);
   const inspirationVideoRepository = createInspirationVideoRepository(environment);
+  const landingContent = { ...createLandingContentDependencies(environment), catalog: categoryCatalogRepository };
   const milestoneRepository = createMilestoneRepository(environment);
+  const favoriteRepository = createFavoriteRepository(environment);
+  const financeRepository = createFinanceRepository(environment);
+  const learningGoalRepository = createLearningGoalRepository(environment);
+  const sportProfileRepository = createSportProfileRepository(environment);
+  const adventureWishRepository = createAdventureWishRepository(environment);
+  const hobbyMarkRepository = createHobbyMarkRepository(environment);
+  const relationshipProfileRepository = createRelationshipProfileRepository(environment);
+  const familyProfileRepository = createFamilyProfileRepository(environment);
+  const importantDateRepository = createImportantDateRepository(environment);
+  const volunteerProfileRepository = createVolunteerProfileRepository(environment);
+  const footprintRepository = createFootprintRepository(environment);
+  const healthHabitsRepository = createHealthHabitsRepository(environment);
+  const sleepRitualRepository = createSleepRitualRepository(environment);
+  const habitCounterRepository = createHabitCounterRepository(environment);
+  const workProfileRepository = createWorkProfileRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
   const ideaProvider = createIdeaProvider(environment, clock);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
@@ -460,15 +700,30 @@ export function createAppContext(environment: Environment = detectEnvironment())
       eventRepository,
       tripRepository,
       milestoneRepository,
+      favoriteRepository,
+      financeRepository,
+      learningGoalRepository,
+      sportProfileRepository,
+      adventureWishRepository,
+      hobbyMarkRepository,
+      relationshipProfileRepository,
+      familyProfileRepository,
+      importantDateRepository,
+      volunteerProfileRepository,
+      footprintRepository,
+      healthHabitsRepository,
+      sleepRitualRepository,
+      habitCounterRepository,
+      workProfileRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -479,14 +734,20 @@ export function createAppContext(environment: Environment = detectEnvironment())
     getProfile: createGetProfile(profileRepository),
     categoryRepository,
     categoryCatalogRepository,
-    listCatalog: createListCatalog(categoryCatalogRepository),
+    listCatalog: createListCatalog(categoryCatalogRepository, catalogUsageRepository),
     listInspirationVideos: createListInspirationVideos(inspirationVideoRepository),
     listAllInspirationVideos: createListAllInspirationVideos(inspirationVideoRepository),
-    addInspirationVideo: createAddInspirationVideo({ repository: inspirationVideoRepository, clock }),
+    getLandingContent: createGetLandingContent(landingContent),
+    listLandingContent: createListLandingContent(landingContent),
+    prepareLandingUpload: createPrepareLandingUpload(landingContent),
+    updateLandingContent: createUpdateLandingContent(landingContent),
+    addInspirationVideo: createAddInspirationVideo({ repository: inspirationVideoRepository, clock, catalog: categoryCatalogRepository }),
     deleteInspirationVideo: createDeleteInspirationVideo(inspirationVideoRepository),
-    updateInspirationVideo: createUpdateInspirationVideo(inspirationVideoRepository),
-    listCatalogLabels: createListCatalogLabels(categoryCatalogRepository),
+    updateInspirationVideo: createUpdateInspirationVideo({ repository: inspirationVideoRepository, catalog: categoryCatalogRepository }),
+    listCatalogLabels: createListCatalogLabels(categoryCatalogRepository, landingContent.repository),
     addCatalogCategory: createAddCatalogCategory(categoryCatalogRepository),
+    deleteCatalogCategory: createDeleteCatalogCategory({ catalog: categoryCatalogRepository, usage: catalogUsageRepository, landings: landingContent.repository, storage: landingContent.storage }),
+    restoreCatalogCategory: createRestoreCatalogCategory(categoryCatalogRepository),
     retireCatalogCategory: createRetireCatalogCategory(categoryCatalogRepository, categoryRepository, () => clock.now()),
     listCategories: createListCategories(categoryRepository, categoryCatalogRepository),
     // activateCategory depende de checkConsent (RF-04 extiende a RF-07 para categorías sensibles).
@@ -526,6 +787,47 @@ export function createAppContext(environment: Environment = detectEnvironment())
     addMilestone: createAddMilestone({ milestoneRepository, clock }),
     listMilestones: createListMilestones(milestoneRepository),
     deleteMilestone: createDeleteMilestone(milestoneRepository),
+    addFinanceEntry: createAddFinanceEntry({ financeRepository, clock }),
+    updateFinanceEntry: createUpdateFinanceEntry(financeRepository),
+    listFinanceEntries: createListFinanceEntries(financeRepository),
+    deleteFinanceEntry: createDeleteFinanceEntry(financeRepository),
+    addLearningGoal: createAddLearningGoal({ learningGoalRepository, clock }),
+    updateLearningGoal: createUpdateLearningGoal({ learningGoalRepository, clock }),
+    listLearningGoals: createListLearningGoals(learningGoalRepository),
+    deleteLearningGoal: createDeleteLearningGoal(learningGoalRepository),
+    getSportProfile: createGetSportProfile(sportProfileRepository),
+    saveSportProfile: createSaveSportProfile({ sportProfileRepository, clock }),
+    listAdventureWishes: createListAdventureWishes(adventureWishRepository),
+    addAdventureWish: createAddAdventureWish({ adventureWishRepository, clock }),
+    removeAdventureWish: createRemoveAdventureWish(adventureWishRepository),
+    listHobbyMarks: createListHobbyMarks(hobbyMarkRepository),
+    setHobbyMark: createSetHobbyMark({ hobbyMarkRepository, clock }),
+    removeHobbyMark: createRemoveHobbyMark(hobbyMarkRepository),
+    getRelationshipProfile: createGetRelationshipProfile(relationshipProfileRepository),
+    saveRelationshipProfile: createSaveRelationshipProfile({ relationshipProfileRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    getFamilyProfile: createGetFamilyProfile(familyProfileRepository),
+    saveFamilyProfile: createSaveFamilyProfile({ familyProfileRepository, clock }),
+    listImportantDates: createListImportantDates(importantDateRepository),
+    addImportantDate: createAddImportantDate({ importantDateRepository, clock }),
+    deleteImportantDate: createDeleteImportantDate(importantDateRepository),
+    getVolunteerProfile: createGetVolunteerProfile(volunteerProfileRepository),
+    saveVolunteerProfile: createSaveVolunteerProfile({ volunteerProfileRepository, clock }),
+    getFootprint: createGetFootprint(footprintRepository),
+    saveFootprint: createSaveFootprint({ footprintRepository, clock }),
+    getHealthHabits: createGetHealthHabits(healthHabitsRepository),
+    saveHealthHabits: createSaveHealthHabits({ healthHabitsRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    getSleepRitual: createGetSleepRitual(sleepRitualRepository),
+    saveSleepRitual: createSaveSleepRitual({ sleepRitualRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    listHabitCounters: createListHabitCounters(habitCounterRepository),
+    startHabitCounter: createStartHabitCounter({ habitCounterRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    addCounterSlip: createAddCounterSlip({ habitCounterRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    deleteHabitCounter: createDeleteHabitCounter(habitCounterRepository),
+    getWorkProfile: createGetWorkProfile(workProfileRepository),
+    saveWorkProfile: createSaveWorkProfile({ workProfileRepository, clock }),
+    addFavorite: createAddFavorite({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    listFavorites: createListFavorites(favoriteRepository),
+    setLastMet: createSetLastMet({ favoriteRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
+    deleteFavorite: createDeleteFavorite(favoriteRepository),
     setIdeaReaction: createSetIdeaReaction({ ideaReactionRepository, categoryRepository, catalog: categoryCatalogRepository, clock }),
     listIdeaReactions: createListIdeaReactions(ideaReactionRepository),
     aiIdeasAvailable: ideaProvider.writer !== undefined,

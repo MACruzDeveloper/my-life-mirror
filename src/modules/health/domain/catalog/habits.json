@@ -1,0 +1,21 @@
+[
+  {"key": "walk", "kind": "good"},
+  {"key": "moveDaily", "kind": "good"},
+  {"key": "water", "kind": "good"},
+  {"key": "fruitVeg", "kind": "good"},
+  {"key": "cookHome", "kind": "good"},
+  {"key": "sleepSameHour", "kind": "good"},
+  {"key": "meditate", "kind": "good"},
+  {"key": "nature", "kind": "good"},
+  {"key": "checkups", "kind": "good"},
+  {"key": "tobacco", "kind": "change", "money": true, "helpers": ["doctor", "pharmacy"], "links": ["sanidad"]},
+  {"key": "alcohol", "kind": "change", "money": true, "helpers": ["doctor", "addictions"], "links": ["aa"]},
+  {"key": "otherDrugs", "kind": "change", "money": true, "helpers": ["addictions", "psychologist"], "links": ["fad"]},
+  {"key": "gambling", "kind": "change", "money": true, "helpers": ["addictions", "psychologist"], "links": ["rgiaj"]},
+  {"key": "nightScreens", "kind": "change", "helpers": ["psychologist"]},
+  {"key": "snacking", "kind": "change", "helpers": ["nutritionist"]},
+  {"key": "sugar", "kind": "change", "money": true, "helpers": ["nutritionist"]},
+  {"key": "caffeine", "kind": "change", "money": true, "helpers": ["doctor"]},
+  {"key": "sitting", "kind": "change", "helpers": ["physio"], "links": ["sanidad"]},
+  {"key": "littleSleep", "kind": "change", "helpers": ["doctor", "psychologist"]}
+]
