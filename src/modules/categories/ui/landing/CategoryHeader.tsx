@@ -10,15 +10,22 @@ import { useExperiences, useLatestScores } from "@modules/assessments/ui/queries
 import { PALE_TINT, PALETTE } from "@shared/ui/theme";
 import type { CategoryHero } from "../categoryHeroes";
 import { useCategories } from "../queries";
-import { SECTION_SPACING } from "./landingLayout";
+import { HERO_HEIGHT, SECTION_SPACING } from "./landingLayout";
+import { LAYOUT } from "@shared/ui/layout";
 
 /** La altura de la imagen de cabecera (pedida por el autor: 740 px en escritorio). */
-const HERO_HEIGHT = { xs: 560, md: 740 };
 /** El alto del bloque del título, que deja abajo el sitio de las tarjetas (montadas sobre la imagen). */
 const TITLE_HEIGHT = { xs: 432, md: 516 };
 
+/** Sin sesión (UX-15) no hay tarjetas: el título baja hasta el pie de la imagen (dejando sitio a «Imagen generada con IA»), y la canción, a medio camino. */
+const PUBLIC_TITLE_HEIGHT = HERO_HEIGHT;
+const SONG_TOP = { xs: 208, md: 290 };
+const PUBLIC_SONG_TOP = { xs: 272, md: 402 };
+
 /** Velo sobre la imagen: el azul noche de la paleta, más denso donde va el texto (arriba) que donde lo tapan las tarjetas (abajo). */
 const HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.6)} 0%, ${alpha(PALETTE.midnight, 0.6)} 60%, ${alpha(PALETTE.midnight, 0.3)} 100%)`;
+/** Sin tarjetas, el texto va abajo: ahí el velo es el más denso. */
+const PUBLIC_HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.45)} 0%, ${alpha(PALETTE.midnight, 0.6)} 55%, ${alpha(PALETTE.midnight, 0.75)} 100%)`;
 
 /** Las dos tarjetas de arriba (nota y experiencias), en un gris suave de la paleta en lugar de blanco (decisión del autor). */
 const SECTION_SX = { p: 2, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: PALE_TINT };
@@ -32,6 +39,8 @@ interface CategoryHeaderProps {
   /** Sin ella (mientras llega la de una categoría creada desde administración), el azul noche de la paleta. */
   hero?: CategoryHero;
   song?: ReactNode;
+  /** Sin sesión (UX-15), sin la nota ni las experiencias: no hay de quién. */
+  personal?: boolean;
 }
 
 /**
@@ -40,10 +49,10 @@ interface CategoryHeaderProps {
  * montadas sobre la parte baja de la imagen: el bloque mide lo que la imagen o, si las tarjetas son más
  * largas, lo que ellas. Así el bloque siguiente nunca empieza encima de la imagen.
  */
-export function CategoryHeader({ catalogId, title, description, hero, song }: CategoryHeaderProps) {
+export function CategoryHeader({ catalogId, title, description, hero, song, personal = true }: CategoryHeaderProps) {
   const { t } = useTranslation();
   return (
-    <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: HERO_HEIGHT, pb: SECTION_SPACING }}>
+    <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: HERO_HEIGHT, pb: personal ? SECTION_SPACING : 0 }}>
       <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: HERO_HEIGHT, bgcolor: "primary.main" }}>
         {hero && (
           <picture>
@@ -51,21 +60,21 @@ export function CategoryHeader({ catalogId, title, description, hero, song }: Ca
             <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           </picture>
         )}
-        <Box aria-hidden sx={{ position: "absolute", inset: 0, background: HERO_VEIL }} />
+        <Box aria-hidden sx={{ position: "absolute", inset: 0, background: personal ? HERO_VEIL : PUBLIC_HERO_VEIL }} />
         {/*
           Como en la portada: la imagen está generada con IA, y se dice. Abajo a la derecha de la imagen; en
           móvil las tarjetas la tapan por abajo, así que va arriba.
         */}
         {hero && (
-          <Typography variant="caption" sx={{ position: "absolute", top: { xs: 68, md: "auto" }, bottom: { md: 8 }, right: 16, color: "common.white", opacity: 0.75 }}>
+          <Typography variant="caption" sx={{ position: "absolute", top: personal ? { xs: 68, md: "auto" } : "auto", bottom: personal ? { md: 8 } : 20, right: 16, px: 1, py: 0.25, borderRadius: "999px", color: "common.white", bgcolor: alpha(PALETTE.richBlack, 0.55) }}>
             {t("landing.imagenIA")}
             {hero.resemblesBrands && " *"}
           </Typography>
         )}
       </Box>
       {/* El título ocupa un alto fijo, abajo del todo, justo encima de las tarjetas: empiezan siempre a la misma altura. */}
-      <Box sx={{ position: "relative", boxSizing: "border-box", height: TITLE_HEIGHT, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
-        <Typography variant="h4" component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4rem" }, lineHeight: 1, mb: 1 }}>
+      <Box sx={{ position: "relative", boxSizing: "border-box", height: personal ? TITLE_HEIGHT : PUBLIC_TITLE_HEIGHT, maxWidth: LAYOUT.page, mx: "auto", px: 2, pb: personal ? { xs: 3, md: 4 } : 7.5, display: "flex", flexDirection: "column", justifyContent: "flex-end", color: "common.white" }}>
+        <Typography variant="display" component="h1" sx={{ mb: 1 }}>
           {title}
         </Typography>
         {/*
@@ -74,26 +83,29 @@ export function CategoryHeader({ catalogId, title, description, hero, song }: Ca
           sobre la imagen: este va sobre una pastilla oscura translúcida, que se lee con cualquier foto.
         */}
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
-          <Typography variant="body1" sx={{ maxWidth: 640, fontSize: { md: "1.125rem" } }}>
+          <Typography variant="body1" sx={{ maxWidth: LAYOUT.prose }}>
             {description}
           </Typography>
           <Button
             component={RouterLink}
             to="/categorias"
+            variant="onImage"
             size="small"
             startIcon={<ArrowBackIcon fontSize="small" />}
-            sx={{ flexShrink: 0, color: "common.white", bgcolor: alpha(PALETTE.richBlack, 0.55), borderRadius: 999, px: 1.5, "&:hover": { bgcolor: alpha(PALETTE.richBlack, 0.75) } }}
+            sx={{ flexShrink: 0, borderRadius: "999px", px: 1.5, border: 0 }}
           >
             {t("paginasCategoria.volverACategorias")}
           </Button>
         </Box>
       </Box>
       {/* La canción, en el centro de la imagen: entre la cabecera de la app y el título, que nunca toca. */}
-      {song && <Box sx={{ position: "absolute", top: { xs: 208, md: 290 }, left: 0, right: 0, px: 2, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>{song}</Box>}
-      <Box sx={{ position: "relative", maxWidth: 1100, mx: "auto", px: 2, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" }, gap: 2 }}>
-        <LatestScore catalogId={catalogId} categoryName={title} />
-        <DiaryEntries catalogId={catalogId} />
-      </Box>
+      {song && <Box sx={{ position: "absolute", top: personal ? SONG_TOP : PUBLIC_SONG_TOP, left: 0, right: 0, px: 2, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>{song}</Box>}
+      {personal && (
+        <Box sx={{ position: "relative", maxWidth: LAYOUT.page, mx: "auto", px: 2, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" }, gap: 2 }}>
+          <LatestScore catalogId={catalogId} categoryName={title} />
+          <DiaryEntries catalogId={catalogId} />
+        </Box>
+      )}
     </Box>
   );
 }
@@ -102,7 +114,7 @@ export function CategoryHeader({ catalogId, title, description, hero, song }: Ca
 export function AllCategoriesButton() {
   const { t } = useTranslation();
   return (
-    <Box sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: SECTION_SPACING, display: "flex", justifyContent: "center" }}>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2, pb: SECTION_SPACING, display: "flex", justifyContent: "center" }}>
       <Button component={RouterLink} to="/categorias" variant="outlined" color="secondary" startIcon={<ArrowBackIcon />}>
         {t("paginasCategoria.verTodas")}
       </Button>
@@ -117,11 +129,11 @@ function LatestScore({ catalogId, categoryName }: { catalogId: string; categoryN
     <Box component="section" aria-label={t("paginasCategoria.tuNota")} sx={SECTION_SX}>
       {/* El título y, a su derecha, la nota en grande. */}
       <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2 }}>
-        <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 700 }}>
+        <Typography variant="h3" component="h2">
           {t("paginasCategoria.tuNota")}
         </Typography>
         {latest && (
-          <Typography variant="h3" component="p" sx={{ fontWeight: 700, lineHeight: 1, color: "secondary.main" }}>
+          <Typography variant="stat" component="p" sx={{ color: "secondary.main" }}>
             {latest.score}
           </Typography>
         )}
@@ -163,7 +175,7 @@ function DiaryEntries({ catalogId }: { catalogId: string }) {
   const experiences = (useExperiences().data ?? []).filter((experience) => categoryIds.has(experience.categoryId)).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return (
     <Box component="section" aria-label={t("paginasCategoria.tusExperiencias")} sx={SECTION_SX}>
-      <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h3" component="h2">
         {t("paginasCategoria.tusExperiencias")}
       </Typography>
       {experiences.length === 0 ? (

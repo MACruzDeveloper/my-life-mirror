@@ -20,8 +20,8 @@ type RequirementState = "met" | "pending" | "missing";
 
 const STATE_COLOR: Record<RequirementState, string> = { met: "success.main", pending: "text.secondary", missing: "error.main" };
 const STATE_ICON = { met: CheckIcon, pending: FiberManualRecordIcon, missing: CloseIcon } as const;
-/** Marcas pequeñas, del tamaño del texto: lo pendiente, un punto. */
-const STATE_ICON_SIZE: Record<RequirementState, number> = { met: 14, pending: 6, missing: 14 };
+/** Marcas del tamaño del texto; lo pendiente, un punto: el mismo icono a menos de la mitad. */
+const PENDING_DOT_SX = { transform: "scale(0.45)" };
 
 interface NewPasswordFieldProps {
   label: string;
@@ -95,8 +95,8 @@ export function NewPasswordField({ label, value, onChange, context, showErrors, 
               const Icon = STATE_ICON[state];
               return (
                 <Box component="li" key={rule} data-state={state} sx={{ display: "flex", alignItems: "center", gap: 0.75, color: STATE_COLOR[state] }}>
-                  <Box component="span" sx={{ display: "inline-flex", justifyContent: "center", width: 14, flexShrink: 0 }}>
-                    <Icon titleAccess={t(`contrasena.estado.${state}`)} sx={{ fontSize: STATE_ICON_SIZE[state] }} />
+                  <Box component="span" sx={{ display: "inline-flex", justifyContent: "center", width: 14, flexShrink: 0, typography: "caption" }}>
+                    <Icon titleAccess={t(`contrasena.estado.${state}`)} fontSize="inherit" sx={state === "pending" ? PENDING_DOT_SX : undefined} />
                   </Box>
                   <Typography variant="caption" component="span" sx={{ color: state === "pending" ? "text.secondary" : "inherit" }}>
                     {t(`contrasena.reglas.${rule}`)}

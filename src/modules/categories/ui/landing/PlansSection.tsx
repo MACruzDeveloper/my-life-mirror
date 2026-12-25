@@ -89,13 +89,13 @@ function PlannedIdea({ categoryKey, category, audience }: { categoryKey: Categor
     <>
       <ToggleButtonGroup exclusive size="small" value={moment} onChange={(_, next: IdeaMoment | null) => chooseMoment(next)} aria-label={t("ideasMomento.titulo")} sx={{ flexWrap: "wrap" }}>
         {IDEA_MOMENTS.map((option) => (
-          <ToggleButton key={option} value={option} sx={{ textTransform: "none", px: 1.5 }}>
+          <ToggleButton key={option} value={option} sx={{ px: 1.5 }}>
             {t(`ideasMomento.momentos.${option}`)}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
       {/* Alto para tres líneas: al cambiar de idea, los botones no se mueven. */}
-      <Typography aria-live="polite" sx={{ my: 2, minHeight: { xs: "6.2em", sm: "4.2em" }, fontSize: { xs: "1.05rem", sm: "1.15rem" }, lineHeight: 1.4, color: "primary.main" }}>
+      <Typography aria-live="polite" sx={{ my: 2, minHeight: { xs: "6.2em", sm: "4.2em" }, typography: "quote", color: "primary.main" }}>
         {t(`ideasMomento.ideas.${idea}.texto`)}
       </Typography>
       <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5 }}>
@@ -145,7 +145,7 @@ function NextPlans({ categoryId, categoryName }: { categoryId?: string; category
 
   return (
     <Panel component="section" aria-labelledby={titleId}>
-      <Typography id={titleId} variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+      <Typography id={titleId} variant="h3">
         {t("proximosPlanes.titulo")}
       </Typography>
       {items.length === 0 ? (

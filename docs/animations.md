@@ -67,6 +67,8 @@ Los 303 kB (989 kB sin comprimir) del [tablero](project-management/01_Backlog_MV
 
 ### 3.1 Respiración guiada con texto
 
+**Hecho el 25 dic. 2026** (con 2.4).
+
 - **Qué aporta:** dice «Coge aire» y «Suelta» en cada momento. Sirve a todo el mundo y arregla 2.4.
 - **Archivos:** `BreathingCircle.tsx`, que comparten [MeditateNow.tsx](../src/modules/categories/ui/landing/MeditateNow.tsx) y [WellbeingSections.tsx](../src/modules/health/ui/WellbeingSections.tsx), y las traducciones es/en.
 - **Cambio:** dos textos superpuestos que se alternan con `@keyframes` de `opacity`, con el ciclo del círculo (4 s y 6 s) y la misma pausa. Con «reducir movimiento», el círculo sigue quieto y el texto cambia de golpe (`steps`). Reescribir `meditar.respira` y `salud.respira.intro` para que no dependan de ver el círculo.
@@ -76,7 +78,7 @@ Los 303 kB (989 kB sin comprimir) del [tablero](project-management/01_Backlog_MV
 
 ### 3.2 Radar «antes y ahora»
 
-**Alcance nuevo, pendiente de confirmar por el autor.** No empezar sin su visto bueno; si lo da, ampliar [RF-15](user-stories/RF-15-radar-equilibrio.md).
+**Hecho el 25 dic. 2026** (confirmado el 21 dic.), ampliando [RF-15](user-stories/RF-15-radar-equilibrio.md). Se compara con la primera nota de cada categoría, no con una fecha: un eje sin nota anterior se dibujaría como 0.
 
 - **Qué aporta:** ver de un vistazo qué ha cambiado en conjunto; hoy hay que comparar una tarjeta por categoría.
 - **Archivos:** [balance/](../src/modules/assessments/ui/balance), [RadarChart/](../src/shared/ui/charts/RadarChart), `Dashboard.tsx` (ya tiene el historial, no hace falta otra llamada) y las traducciones.
@@ -115,7 +117,7 @@ Una rama y una PR por tarea, siempre a `develop`, después de cerrar `feature/ad
 | 4 | Respiración guiada (3.1 y 2.4) | |
 | 5 | Transición entre páginas (3.3) | PR 2 y 3 |
 | 6 | Mapa de viajes (3.4), opcional | |
-| Sin fecha | Radar «antes y ahora» (3.2) | Confirmación del autor |
+| Hecho (25 dic.) | Radar «antes y ahora» (3.2) | — |
 
 ## 5. Descartado
 

@@ -17,7 +17,7 @@ export function InfoCardList({ children, label }: { children: ReactNode; label?:
 
 export function InfoCard({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <Box component="li" sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
       <Typography variant="subtitle2" component="h3">
         {title}
       </Typography>

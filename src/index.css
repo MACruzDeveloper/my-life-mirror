@@ -3,7 +3,20 @@
      está fijado en claro — dejar que el navegador mezcle su propio modo
      oscuro aquí es lo que causaba el conflicto visual. */
   color-scheme: light;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+  Respaldo de la fuente con sus métricas (Titillium Web, Fontsource 5.3.1, contra Arial):
+  mientras llega el archivo, el texto ocupa lo mismo y la página no salta. En Android no hay
+  Arial y se ve Roboto sin ajustar. La familia la pone el tema (shared/ui/fonts.ts).
+*/
+@font-face {
+  font-family: "Titillium Web Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 92.9%;
+  ascent-override: 122%;
+  descent-override: 41.8%;
+  line-gap-override: 0%;
 }
 
 /* Sin `* { box-sizing: border-box }`: ya lo pone el `CssBaseline` de MUI, dentro

@@ -42,7 +42,7 @@ export function IdeaPlan({ plannedFor, onChange, defaultOpen = false }: IdeaPlan
           </Typography>
         )}
         {!open && (
-          <Button size="small" onClick={() => setOpen(true)} sx={{ textTransform: "none" }}>
+          <Button size="small" onClick={() => setOpen(true)}>
             {t(plannedFor ? "planIdea.cambiar" : "planIdea.poner")}
           </Button>
         )}

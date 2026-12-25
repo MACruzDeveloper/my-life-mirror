@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@shared/ui/components/Breadcrumbs";
 import { type PasswordRule, checkPassword } from "@modules/accounts/domain/passwordPolicy";
 import { authErrorMessage } from "./authErrors";
 import { NewPasswordField } from "./NewPasswordField";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 type FormState =
   | { kind: "inicial" }
@@ -102,9 +103,10 @@ export function RegisterForm() {
 
   return (
     <>
+      <PageMeta title={t("breadcrumbs.crearCuenta")} />
       <Breadcrumbs items={breadcrumbs} />
       <PublicFormBox component="form" onSubmit={handleSubmit}>
-        <Typography variant="h5" component="h1" gutterBottom>
+        <Typography variant="h1" gutterBottom>
           {t("registro.titulo")}
         </Typography>
         {/* Solo lo imprescindible para empezar; lo demás, después y si se quiere. */}

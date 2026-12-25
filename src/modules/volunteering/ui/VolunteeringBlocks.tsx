@@ -17,7 +17,7 @@ function ExternalLink({ site, label }: { site: ExternalSite; label: string }) {
   return (
     <Link href={site.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
       {label}
-      <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+      <OpenInNewIcon fontSize="inherit" aria-hidden />
     </Link>
   );
 }
@@ -69,7 +69,7 @@ export function ChoosingCharitySection() {
           </InfoCard>
         ))}
       </InfoCardList>
-      <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mt: 3, mb: 1 }}>
+      <Typography variant="h3" sx={{ mt: 3, mb: 1 }}>
         {t("voluntariado.ong.comprobar")}
       </Typography>
       <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 1 }}>

@@ -274,10 +274,12 @@ describe("DataPrivacyPage (RF-05)", () => {
       return fetchMock;
     }
 
-    it("lista las compartidas, con su categoría, y 'Dejar de compartir' las vuelve privadas", async () => {
+    it("lista las compartidas (no las retiradas tras un reporte), con su categoría, y 'Dejar de compartir' las vuelve privadas", async () => {
       const fetchMock = stubShared([
         { id: "e1", categoryId: "c1", text: "Apunto los gastos cada domingo", createdAt: "2026-10-05T10:00:00.000Z", shared: true },
         { id: "e2", categoryId: "c1", text: "Esta es privada", createdAt: "2026-10-04T10:00:00.000Z", shared: false },
+        // El servidor conserva `shared` en las reportadas (RF-43): ya nadie las ve, así que no cuentan como compartidas.
+        { id: "e3", categoryId: "c1", text: "Esta la retiraron", createdAt: "2026-10-03T10:00:00.000Z", shared: true, reported: true },
       ]);
       renderPage();
 
@@ -285,6 +287,7 @@ describe("DataPrivacyPage (RF-05)", () => {
       const item = (await within(section).findByText("Apunto los gastos cada domingo")).closest("li") as HTMLElement;
       expect(await within(item).findByText("Finanzas")).toBeInTheDocument();
       expect(within(section).queryByText("Esta es privada")).not.toBeInTheDocument();
+      expect(within(section).queryByText("Esta la retiraron")).not.toBeInTheDocument();
 
       fireEvent.click(within(item).getByRole("button", { name: "Dejar de compartir" }));
 

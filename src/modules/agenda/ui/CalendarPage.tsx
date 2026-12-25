@@ -76,7 +76,7 @@ export function CalendarPage() {
 
   return (
     <Box sx={{ mt: 2 }}>
-      <Typography variant="h5" component="h1" gutterBottom>
+      <Typography variant="h1" gutterBottom>
         {t("calendario.titulo")}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -93,7 +93,7 @@ export function CalendarPage() {
             <IconButton size="small" aria-label={t("calendario.mesAnterior")} onClick={() => setVisibleMonth(shiftMonth(visibleMonth, -1))} sx={ARROW_SX}>
               <ChevronLeftIcon />
             </IconButton>
-            <Typography variant="h6" component="h2" sx={{ flex: 1, textAlign: "center", "&::first-letter": { textTransform: "uppercase" } }}>
+            <Typography variant="h2" sx={{ flex: 1, textAlign: "center", "&::first-letter": { textTransform: "uppercase" } }}>
               {monthTitle}
             </Typography>
             <IconButton size="small" aria-label={t("calendario.mesSiguiente")} onClick={() => setVisibleMonth(shiftMonth(visibleMonth, 1))} sx={ARROW_SX}>
@@ -132,7 +132,6 @@ export function CalendarPage() {
                       p: 0,
                       font: "inherit",
                       cursor: "pointer",
-                      borderRadius: 2,
                       border: 1,
                       // Tres señales que no se pisan: hoy, en naranja; un día con algo anotado, en azul marino;
                       // y el día elegido, con un contorno (sin relleno, para no tapar a las otras dos).
@@ -157,7 +156,7 @@ export function CalendarPage() {
           </Box>
         </Box>
         <Box component="section" aria-labelledby={dayTitleId} sx={{ flex: { md: "1 1 0" }, minWidth: 0, p: 2.5, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
-          <Typography id={dayTitleId} variant="subtitle1" component="h2" sx={{ fontWeight: 600, "&::first-letter": { textTransform: "uppercase" } }}>
+          <Typography id={dayTitleId} variant="h3" component="h2" sx={{ "&::first-letter": { textTransform: "uppercase" } }}>
             {fullDate(selectedDay)}
           </Typography>
           <DayItems items={items.filter((item) => item.day === selectedDay)} categoryName={categoryName} onDelete={(id) => void deleteEvent(id).then((deleted) => setFailed(!deleted))} />

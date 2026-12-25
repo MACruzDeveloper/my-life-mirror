@@ -20,9 +20,10 @@ import useScrollTrigger from "@mui/material/useScrollTrigger";
 import { ThemeProvider, alpha, useTheme, type Theme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink, useLocation } from "react-router";
-import { CHART_ACCENT, headerTheme } from "../theme";
+import { PALETTE, headerTheme } from "../theme";
 import { useHeaderExtras } from "../context/HeaderExtrasContext";
 import { UserAvatar } from "./UserAvatar";
+import { NO_TRANSITION_IF_REDUCED } from "../motion";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export interface HeaderProps {
@@ -30,7 +31,10 @@ export interface HeaderProps {
   displayName?: string;
   /** RF-26: el avatar elegido, junto al nombre. */
   avatarKey?: string;
-  onLogout: () => void;
+  /** Con sesión. Sin él, la cabecera pública (UX-15): Categorías, Cómo funciona, Iniciar sesión y Crear cuenta. */
+  onLogout?: () => void;
+  /** Mientras se sabe si hay sesión: sin botones de cuenta, para no ofrecer entrar a quien ya está dentro. */
+  pending?: boolean;
   /** Solo muestra el enlace: la protección real de /admin está en el servidor (ADM-01). */
   isAdmin?: boolean;
   /**
@@ -48,8 +52,14 @@ const PAGES = [
   { path: "/perfil/entrevista", labelKey: "breadcrumbs.entrevista" },
 ] as const;
 
+/** UX-15: sin sesión, lo que se puede ver antes de crear una cuenta. */
+const PUBLIC_PAGES = [
+  { path: "/categorias", labelKey: "breadcrumbs.categorias" },
+  { path: "/como-funciona", labelKey: "guia.comoFunciona" },
+] as const;
+
 /** Separación entre grupos: una línea fina clara sobre el fondo oscuro. */
-const GROUP_BORDER = "rgba(242, 242, 242, 0.28)";
+const GROUP_BORDER = alpha(PALETTE.antiFlash, 0.28);
 
 /**
  * Elementos de la cabecera que ocupan toda su altura y sin esquinas
@@ -70,7 +80,9 @@ function separatorSx(transparent: boolean, sides: ("left" | "right")[]) {
 }
 
 /**
- * Cabecera de las páginas protegidas (RF-39). En escritorio, cuatro grupos:
+ * La cabecera de toda la app (RF-39; pública desde UX-15). Sin sesión: logo,
+ * Categorías, Cómo funciona, idioma, Iniciar sesión y Crear cuenta. Con sesión,
+ * en escritorio, cuatro grupos:
  * páginas (Inicio, Categorías y Entrevista), la cuenta (avatar y nombre, que
  * abren un menú con Mi perfil, Administración si es admin y Cerrar sesión),
  * el idioma (ES | EN, como en la portada) y, a la derecha del todo, los
@@ -78,18 +90,23 @@ function separatorSx(transparent: boolean, sides: ("left" | "right")[]) {
  * apartado 6, UX-03): en móvil, logo, idioma, avisos y un menú con todo lo
  * demás. UX-06: oscura y fija arriba; al bajar se compacta.
  */
-export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = false }: HeaderProps) {
+export function Header({ displayName, avatarKey, onLogout, pending = false, isAdmin, overlay = false }: HeaderProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const { notifications } = useHeaderExtras();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"), { noSsr: true });
+  // Hasta `md`: entre 600 y 899 px la de escritorio no cabe y la campana queda fuera de la pantalla.
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"), { noSsr: true });
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const closeMenu = () => setMenuAnchor(null);
   const isCompact = useScrollTrigger({ disableHysteresis: true, threshold: 16 });
   const { pathname } = useLocation();
   // Activa también dentro de la página (una categoría, dentro de Categorías).
   const isCurrent = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
-  const transparent = overlay && !isCompact;
+  // En la portada, sin fondo también al bajar: va siempre sobre sus imágenes.
+  const onLanding = pathname === "/";
+  const transparent = overlay && (!isCompact || onLanding);
+  const signedIn = onLogout !== undefined;
+  const pages = signedIn ? PAGES : PUBLIC_PAGES;
 
   // Lo común a los dos menús (móvil y cuenta): Mi perfil, Administración y Cerrar sesión.
   const accountItems = [
@@ -109,25 +126,35 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
           </MenuItem>,
         ]
       : []),
-    // La portada (RF-39), también con sesión: la marca hace que ofrezca volver a Inicio en vez de registrarse.
-    <MenuItem key="about" component={RouterLink} to="/" state={{ fromApp: true }} onClick={closeMenu}>
+    // Cómo funciona (UX-15), también con sesión.
+    <MenuItem key="about" component={RouterLink} to="/como-funciona" onClick={closeMenu}>
       <ListItemIcon>
         <InfoOutlinedIcon fontSize="small" />
       </ListItemIcon>
-      {t("comun.sobreMyLifeMirror")}
+      {t("guia.comoFunciona")}
     </MenuItem>,
     <Divider key="divider" />,
     <MenuItem
       key="logout"
       onClick={() => {
         closeMenu();
-        onLogout();
+        onLogout?.();
       }}
     >
       <ListItemIcon>
         <LogoutIcon fontSize="small" />
       </ListItemIcon>
       {t("panel.cerrarSesion")}
+    </MenuItem>,
+  ];
+
+  // Sin sesión, en el menú de móvil: entrar o crear la cuenta.
+  const publicAccountItems = [
+    <MenuItem key="login" component={RouterLink} to="/login" onClick={closeMenu}>
+      {t("landing.iniciarSesion")}
+    </MenuItem>,
+    <MenuItem key="register" component={RouterLink} to="/registro" onClick={closeMenu}>
+      {t("landing.crearCuenta")}
     </MenuItem>,
   ];
 
@@ -140,27 +167,31 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
       */}
       <AppBar
         position="fixed"
-        elevation={isCompact ? 4 : 0}
+        elevation={isCompact && !transparent ? 4 : 0}
         data-compact={isCompact}
         data-transparent={transparent}
         sx={{
           bgcolor: transparent ? "transparent" : "background.default",
           color: "text.primary",
-          transition: "box-shadow 200ms, background-color 200ms, border-color 200ms",
-          borderBottom: `2px solid ${transparent ? "transparent" : CHART_ACCENT}`,
-          // Letra de los botones: más pequeña en compacto (el logo cambia aparte).
-          "& .MuiButton-root": { fontSize: isCompact ? "0.75rem" : "0.8125rem", transition: "font-size 200ms" },
+          transition: "box-shadow 200ms, background-color 200ms",
+          ...NO_TRANSITION_IF_REDUCED,
         }}
       >
-        <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease" }}>
-          {/* El logo lleva a la portada; con la marca, la portada ofrece volver a Inicio en vez de registrarse. */}
-          <Typography variant="h6" component={RouterLink} to="/" state={{ fromApp: true }} sx={{ alignSelf: "center", fontWeight: 700, fontSize: isCompact ? "1.05rem" : "1.25rem", transition: "font-size 200ms ease", color: "inherit", textDecoration: "none" }}>
-            MyLifeMirror
-          </Typography>
+        <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease", ...NO_TRANSITION_IF_REDUCED }}>
+          {/* El logo lleva a la portada; en la propia portada, no es un enlace (UX-15). */}
+          {pathname === "/" ? (
+            <Typography variant="h3" component="span" sx={{ alignSelf: "center", fontWeight: "fontWeightBold" }}>
+              MyLifeMirror
+            </Typography>
+          ) : (
+            <Typography variant="h3" component={RouterLink} to="/" sx={{ alignSelf: "center", fontWeight: "fontWeightBold", color: "inherit", textDecoration: "none" }}>
+              MyLifeMirror
+            </Typography>
+          )}
           {isMobile ? (
             <Box sx={{ display: "flex", alignItems: "stretch" }}>
               <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
-                <LanguageSwitcher variant="text" showLabel={false} />
+                <LanguageSwitcher />
               </Box>
               {notifications}
               <IconButton
@@ -179,31 +210,31 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
                   </Typography>
                 ) : null}
                 {displayName ? <Divider /> : null}
-                {PAGES.map((page) => (
+                {pages.map((page) => (
                   <MenuItem key={page.path} component={RouterLink} to={page.path} onClick={closeMenu} selected={isCurrent(page.path)} aria-current={isCurrent(page.path) ? "page" : undefined}>
                     {t(page.labelKey)}
                   </MenuItem>
                 ))}
                 <Divider />
-                {accountItems}
+                {signedIn ? accountItems : pending ? null : publicAccountItems}
               </Menu>
             </Box>
           ) : (
             <Box sx={{ display: "flex", alignItems: "stretch" }}>
               <Box component="nav" aria-label={t("comun.paginas")} sx={{ display: "flex", alignItems: "stretch" }}>
-                {PAGES.map((page) => (
+                {pages.map((page) => (
                   <Button key={page.path} component={RouterLink} to={page.path} aria-current={isCurrent(page.path) ? "page" : undefined} sx={{ ...FULL_HEIGHT_SX, ...(transparent ? CURRENT_PAGE_OVERLAY_SX : CURRENT_PAGE_SX) }}>
                     {t(page.labelKey)}
                   </Button>
                 ))}
               </Box>
-              <Box role="group" aria-label={t("comun.miCuenta")} sx={{ display: "flex", alignItems: "stretch", ml: 1, ...separatorSx(transparent, ["left", "right"]) }}>
+              {signedIn && <Box role="group" aria-label={t("comun.miCuenta")} sx={{ display: "flex", alignItems: "stretch", ml: 1, ...separatorSx(transparent, ["left", "right"]) }}>
                 <Button
                   aria-haspopup="menu"
                   aria-expanded={menuAnchor ? "true" : undefined}
                   onClick={(event) => setMenuAnchor(event.currentTarget)}
                   endIcon={<ExpandMoreIcon />}
-                  sx={{ ...FULL_HEIGHT_SX, gap: 1, textTransform: "none", color: "text.secondary" }}
+                  sx={{ ...FULL_HEIGHT_SX, gap: 1, color: "text.secondary" }}
                 >
                   {avatarKey ? <UserAvatar avatarKey={avatarKey} size={32} /> : null}
                   {displayName ?? ""}
@@ -211,16 +242,26 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
                 <Menu anchorEl={menuAnchor} open={menuAnchor !== null} onClose={closeMenu} anchorOrigin={{ vertical: "bottom", horizontal: "right" }} transformOrigin={{ vertical: "top", horizontal: "right" }}>
                   {accountItems}
                 </Menu>
+              </Box>}
+              <Box sx={{ display: "flex", alignItems: "center", px: 2, ...(signedIn ? {} : separatorSx(transparent, ["left"])) }}>
+                <LanguageSwitcher />
               </Box>
-              <Box sx={{ display: "flex", alignItems: "center", px: 2 }}>
-                <LanguageSwitcher variant="text" showLabel={false} />
-              </Box>
+              {!signedIn && !pending && (
+                <Box sx={{ display: "flex", alignItems: "stretch", ...separatorSx(transparent, ["left"]) }}>
+                  <Button component={RouterLink} to="/login" sx={FULL_HEIGHT_SX}>
+                    {t("landing.iniciarSesion")}
+                  </Button>
+                  <Button component={RouterLink} to="/registro" variant="contained" color="secondary" sx={{ alignSelf: "center", mx: 2 }}>
+                    {t("landing.crearCuenta")}
+                  </Button>
+                </Box>
+              )}
               {notifications ? <Box sx={{ display: "flex", alignItems: "stretch", ...separatorSx(transparent, ["left"]) }}>{notifications}</Box> : null}
             </Box>
           )}
         </Toolbar>
       </AppBar>
-      {!overlay && <Box aria-hidden data-testid="header-spacer" sx={{ height: { xs: 58, sm: 66 }, flexShrink: 0 }} />}
+      {!overlay && <Box aria-hidden data-testid="header-spacer" sx={{ height: { xs: 56, sm: 64 }, flexShrink: 0 }} />}
     </ThemeProvider>
   );
 }

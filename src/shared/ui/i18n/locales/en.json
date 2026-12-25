@@ -9,11 +9,9 @@
     "abrirMenu": "Open menu",
     "cargando": "Loading…",
     "demasiadosIntentos": "Too many attempts. Wait a few minutes and try again.",
-    "seleccionaIdioma": "Select language",
     "paginas": "Pages",
     "miCuenta": "My account",
-    "cerrar": "Close",
-    "sobreMyLifeMirror": "About MyLifeMirror"
+    "cerrar": "Close"
   },
   "breadcrumbs": {
     "entrevista": "Interview",
@@ -32,7 +30,7 @@
   },
   "landing": {
     "titulo": "MyLifeMirror",
-    "descripcion": "Assess how your life is going by category, at your own pace, and get concrete suggestions for whatever you choose to improve — no judgment, no comparisons with anyone. An honest mirror, not an exam.",
+    "descripcion": "Assess how your life is going by category, at your own pace, and get concrete suggestions for whatever you choose to improve — no judgment, no comparisons with anyone.",
     "crearCuenta": "Create account",
     "iniciarSesion": "Log in",
     "imagenIA": "AI-generated image",
@@ -54,7 +52,11 @@
       "posicion": "Audio position",
       "cerrar": "Close the player"
     },
-    "irAInicio": "Go to my home"
+    "irAInicio": "Go to my home",
+    "lema": "An <em>honest</em> mirror,<br/>not an <em>exam</em>.",
+    "subtitulo": "See how your life is going, area by area, at your own pace, and take the next step.",
+    "seguir": "Continue",
+    "verCategorias": "See the categories"
   },
   "registro": {
     "titulo": "Create account",
@@ -897,7 +899,14 @@
     "pocasCategorias": "Your balance appears once three categories are scored.",
     "faltan": "Not scored yet: {{lista}}",
     "categoria": "Category",
-    "tabla": "Latest score by category"
+    "tabla": "Latest score by category",
+    "comparar": "Compare with the start",
+    "alEmpezar": "At the start",
+    "resumenInicio": "At the start: {{lista}}",
+    "tooltipInicio": "at the start",
+    "ahora": "Now",
+    "leyendaTitulo": "Chart key",
+    "compararAyuda": "Press ‘Compare with the start’ to see, next to your current score, the first one you gave in each category."
   },
   "idiomas": {
     "es": "Spanish",
@@ -2050,14 +2059,16 @@
     "conMusica": "With music",
     "empezar": "Start",
     "queda": "Time left",
-    "respira": "If it helps, follow the circle: breathe in as it grows and let the air out slowly as it shrinks.",
+    "respira": "If it helps, follow the rhythm: breathe in for about 4 seconds and out slowly for about 6. The circle tells you when.",
     "pausar": "Pause",
     "seguir": "Continue",
     "dejarlo": "Stop",
     "terminado": "{{minutos}} minutes for you. Stay a moment longer if you like.",
     "apuntar": "Add it to your moments of calm",
     "apuntado": "Added.",
-    "otraVez": "Start again"
+    "otraVez": "Start again",
+    "cogeAire": "Breathe in",
+    "suelta": "Breathe out"
   },
   "momentosCalma": {
     "titulo": "Your moments of calm",
@@ -4835,7 +4846,7 @@
     },
     "respira": {
       "titulo": "Breathe",
-      "intro": "One, two or three minutes to release tension, anywhere. Breathe in as the circle grows and out slowly as it shrinks.",
+      "intro": "One, two or three minutes to release tension, anywhere. Breathe in for about 4 seconds and out slowly for about 6: the circle guides you.",
       "cuanto": "How many minutes?",
       "empezar": "Start breathing",
       "terminado": "Done. Notice how you feel now."
@@ -5369,5 +5380,139 @@
         }
       }
     }
+  },
+  "comoFunciona": {
+    "privacidadTitulo": "Your data is yours",
+    "privacidad": "What you write is private, and you can download or delete it whenever you like. MyLifeMirror doesn't replace any professional: it's a space to pause, look at yourself calmly and take the next step.",
+    "preguntasTitulo": "Frequently asked questions",
+    "preguntas": [
+      {
+        "pregunta": "How much does it cost?",
+        "respuesta": "Nothing: it's free, and your data is never used for advertising."
+      },
+      {
+        "pregunta": "Do I need an account?",
+        "respuesta": "Not to see the categories and what each one offers. To score your areas, save ideas and plans and see how you change over time, yes: an email and a password are all it takes."
+      },
+      {
+        "pregunta": "Who sees what I write?",
+        "respuesta": "Only you. The only thing other people can read is an experience you choose to share, anonymously and without your name, in a category that's going well for you; never from the sensitive categories."
+      },
+      {
+        "pregunta": "Can I download or delete my data?",
+        "respuesta": "Yes, whenever you like, from your profile: you can download it or delete it along with your account."
+      },
+      {
+        "pregunta": "Does it use artificial intelligence?",
+        "respuesta": "Only if you switch it on: it's off by default. It adapts the app's ideas to you without making up new advice, and it never receives your name, your email or anything from the sensitive categories."
+      },
+      {
+        "pregunta": "Does it replace a professional?",
+        "respuesta": "No. It's a space to pause, look at yourself calmly and take the next step. If you're going through a hard time, Help lists free, confidential phone lines available at any hour."
+      },
+      {
+        "pregunta": "Which languages is it in?",
+        "respuesta": "Spanish and English. You can change the language in the header."
+      }
+    ]
+  },
+  "paginasPublicas": {
+    "titulo": "What you can do here",
+    "comunes": "And, as on every page, see how your score changes over time, save ideas and plans, and read what works for other people.",
+    "categoriasIntro": "Every area of life has its own page, with ideas, tools, videos and podcasts. Open any of them to see what it offers.",
+    "ctaTitulo": "Start whenever you like",
+    "ctaTexto": "With an account, this page fills up with what's yours: your score, your ideas and your plans. It's free, and your data is yours.",
+    "posibilidades": {
+      "economia": [
+        "See at a glance how your money is doing.",
+        "Run the numbers with the calculator: savings, interest and terms.",
+        "Find concrete ideas to improve your finances."
+      ],
+      "vidaSocial": [
+        "Keep the people who matter to you close at hand.",
+        "Discover hobbies to share with others.",
+        "Find plans and ideas to look after your relationships."
+      ],
+      "pareja": [
+        "See ideas for your situation: with a partner or without one.",
+        "Find plans for the stage you're going through together.",
+        "Think about what helps you and what you find hard."
+      ],
+      "deporte": [
+        "Find the sport that suits you.",
+        "Log your races and personal bests.",
+        "Get ideas to move more, at your own pace."
+      ],
+      "aventura": [
+        "Mark on a map the trips you've made and the ones you dream of.",
+        "Discover experiences to try.",
+        "Log the challenges you complete."
+      ],
+      "espiritualidad": [
+        "Meditate for a few minutes with guided breathing.",
+        "Keep your moments of calm.",
+        "Explore practices to get to know yourself better."
+      ],
+      "familia": [
+        "See plans for your family, with or without children.",
+        "Keep important dates in mind.",
+        "Read about families of many shapes and about pets."
+      ],
+      "salud": [
+        "Choose the habits you want to change and count the days.",
+        "Build a bedtime ritual and breathe calmly.",
+        "Know who to turn to and which therapies have evidence."
+      ],
+      "tecnologia": [
+        "Learn to use AI in your daily life, safely.",
+        "Know what you should never give an AI.",
+        "Look after your relationship with your phone, your connected home and what's coming."
+      ],
+      "formacion": [
+        "Set yourself learning challenges.",
+        "Find ideas to keep learning, including learning to play an instrument.",
+        "Get suggestions that suit you."
+      ],
+      "voluntariado": [
+        "Find the way of helping that suits you.",
+        "Know where to look for volunteering and how to choose a charity.",
+        "Learn about your footprint and how to reduce it at home and on the road."
+      ],
+      "trabajo": [
+        "See ideas for your work situation.",
+        "Know your rights.",
+        "Think about where you see yourself and how to grow or change."
+      ]
+    }
+  },
+  "seo": {
+    "portada": "MyLifeMirror · An honest mirror, not an exam",
+    "descripcion": "Assess how your life is going, area by area, at your own pace, and get concrete ideas for whatever you choose to improve. No judgement, no comparisons.",
+    "categorias": "The areas of your life, one by one: ideas, tools, videos and podcasts for each, from health to finances or volunteering.",
+    "comoFunciona": "Choose the areas of your life you want to look at, score them from 1 to 10 and get ideas for whatever you want to improve. Your data is yours.",
+    "ayuda": "Free, confidential phone lines and services to get help now, in Spain and other countries.",
+    "privacidad": "What data MyLifeMirror keeps, why, for how long, and how to download or delete it whenever you like.",
+    "sobreProyecto": "Who makes MyLifeMirror, how its content is written and reviewed, what the AI does and doesn't do, and what the app isn't."
+  },
+  "noEncontrada": {
+    "titulo": "This page doesn't exist",
+    "texto": "The address may be mistyped, or the page may have moved.",
+    "irPortada": "Go to the home page"
+  },
+  "sobreProyecto": {
+    "titulo": "About the project",
+    "queEsTitulo": "What it is",
+    "queEs": "MyLifeMirror is a free app for looking at how your life is going, area by area, from health to finances or volunteering: you score them from 1 to 10, at your own pace, and get specific ideas for whatever you want to improve. It began in 2026 as the master's thesis for BIG School's Master's in Development with AI, and it is still maintained.",
+    "quienTitulo": "Who makes it",
+    "quien": "It is designed, built and written by one person, {{autor}}.",
+    "perfil": "{{autor}}'s GitHub profile",
+    "contenidoTitulo": "How the content is written",
+    "contenido": "The ideas, the text for each category and the options you can tick make up a closed catalogue, written and reviewed one by one by the author. The help lines are real and are checked regularly.",
+    "iaTitulo": "What the AI does, and what it doesn't",
+    "ia": "The AI is optional and off by default. If you switch it on, it adapts the catalogue's ideas to you without going beyond them: an automatic check reviews every answer and, if anything doesn't fit, you see the original idea. In your journal, if you switch on the other option, it can suggest what to tick in “What helps you?”: you accept or dismiss each suggestion. It doesn't write new advice of its own and never receives data from the sensitive categories. The header images and the voice of the introduction are also made with AI, and this is stated in each case.",
+    "limitesTitulo": "What it isn't",
+    "limites": "MyLifeMirror is not a professional or emergency service, and it doesn't replace anyone who can help you: not your doctor, a psychologist or an adviser. Nor does it assess how you are or detect risks.",
+    "ayuda": "If you're going through a hard time, Help lists free, confidential phone lines available at any hour.",
+    "revisado": "Content last reviewed: {{fecha}}."
   }
 }

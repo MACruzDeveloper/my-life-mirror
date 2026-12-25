@@ -1,6 +1,5 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { alpha } from "@mui/material/styles";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
 import { useTranslation } from "react-i18next";
@@ -9,7 +8,6 @@ import { connectionsOf } from "@modules/categories/domain/categoryConnections";
 import { categoryIcon } from "@modules/categories/ui/categoryIcons";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { useCategoryLabelsQuery } from "@modules/categories/ui/queries";
-import { ACCENT } from "@shared/ui/theme";
 import { LandingSection } from "./LandingSection";
 
 /**
@@ -35,6 +33,7 @@ export function ConnectedSection({ categoryKey }: { categoryKey: string }) {
               <Box
                 component={RouterLink}
                 to={`/categorias/${key}`}
+                className="mlm-card-link"
                 sx={{
                   height: "100%",
                   boxSizing: "border-box",
@@ -46,18 +45,16 @@ export function ConnectedSection({ categoryKey }: { categoryKey: string }) {
                   borderColor: "divider",
                   borderLeft: 4,
                   borderLeftColor: "secondary.main",
-                  borderRadius: 2,
                   bgcolor: "background.paper",
                   color: "text.primary",
                   textDecoration: "none",
-                  "&:hover, &:focus-visible": { bgcolor: alpha(ACCENT, 0.07) },
                 }}
               >
                 <Icon sx={{ color: "secondary.main", mt: 0.25 }} aria-hidden />
                 <Box sx={{ flexGrow: 1 }}>
                   <Typography variant="subtitle2" component="span" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                     {name}
-                    <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden />
+                    <ArrowForwardIcon fontSize="inherit" aria-hidden />
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t(`conectado.motivos.${categoryKey}.${key}`)}

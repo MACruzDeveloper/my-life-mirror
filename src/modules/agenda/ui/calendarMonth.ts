@@ -43,11 +43,7 @@ export function monthOf(isoDay: string): YearMonth {
   return { year, month };
 }
 
-/** Un día como fecha local (para darle formato en el idioma de la interfaz). */
-export function localDate(isoDay: string): Date {
-  const [year, month, day] = isoDay.split("-").map(Number);
-  return new Date(year, month - 1, day);
-}
+export { localDate } from "@shared/domain/localDays";
 
 /** Lo que cabe en un día del calendario: un evento propio o una idea guardada con fecha (RF-47). */
 export type AgendaItem = { kind: "event"; day: string; event: EventDto } | { kind: "idea"; day: string; idea: IdeaReactionDto };

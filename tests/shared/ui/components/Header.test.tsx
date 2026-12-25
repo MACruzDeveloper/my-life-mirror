@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import i18n from "@shared/ui/i18n";
 import { Header } from "@shared/ui/components/Header";
 
-function renderHeader(props: Partial<React.ComponentProps<typeof Header>> = {}, path = "/") {
+function renderHeader(props: Partial<React.ComponentProps<typeof Header>> = {}, path = "/inicio") {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Header displayName="ana@ejemplo.com" onLogout={() => {}} {...props} />
@@ -19,12 +19,41 @@ describe("Header", () => {
     await i18n.changeLanguage("es");
   });
 
-  it("muestra el logo de texto y el nombre/email de la sesión activa", () => {
-    renderHeader();
+  it("muestra el logo de texto y el nombre/email de la sesión activa; en la propia portada, el logo no es un enlace", () => {
+    const { unmount } = renderHeader();
 
     // El logo lleva a la portada (la página de presentación).
     expect(screen.getByRole("link", { name: "MyLifeMirror" })).toHaveAttribute("href", "/");
     expect(screen.getByText("ana@ejemplo.com")).toBeInTheDocument();
+    unmount();
+
+    renderHeader({}, "/");
+    expect(screen.getByText("MyLifeMirror")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "MyLifeMirror" })).not.toBeInTheDocument();
+  });
+
+  it("UX-15: sin sesión, Categorías y Cómo funciona, con Iniciar sesión y Crear cuenta; mientras se sabe, sin botones de cuenta", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/categorias"]}>
+        <Header />
+      </MemoryRouter>,
+    );
+
+    const nav = within(screen.getByRole("navigation"));
+    expect(nav.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/categorias");
+    expect(nav.getByRole("link", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
+    expect(nav.queryByRole("link", { name: "Inicio" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
+    expect(screen.queryByRole("group", { name: "Mi cuenta" })).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={["/categorias"]}>
+        <Header pending />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole("link", { name: "Iniciar sesión" })).not.toBeInTheDocument();
   });
 
   it("la navegación lleva a Inicio, Categorías y Entrevista", () => {
@@ -43,7 +72,7 @@ describe("Header", () => {
     fireEvent.click(screen.getByRole("button", { name: /ana@ejemplo\.com/ }));
     let menu = within(screen.getByRole("menu"));
     expect(menu.getByRole("menuitem", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
-    expect(menu.getByRole("menuitem", { name: "Sobre MyLifeMirror" })).toHaveAttribute("href", "/");
+    expect(menu.getByRole("menuitem", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
     expect(menu.queryByRole("menuitem", { name: /administración/i })).not.toBeInTheDocument();
     fireEvent.click(menu.getByRole("menuitem", { name: "Cerrar sesión" }));
     expect(onLogout).toHaveBeenCalledTimes(1);

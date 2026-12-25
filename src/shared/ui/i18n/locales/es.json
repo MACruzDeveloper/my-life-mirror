@@ -9,11 +9,9 @@
     "abrirMenu": "Abrir menú",
     "cargando": "Cargando…",
     "demasiadosIntentos": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
-    "seleccionaIdioma": "Selecciona idioma",
     "paginas": "Páginas",
     "miCuenta": "Mi cuenta",
-    "cerrar": "Cerrar",
-    "sobreMyLifeMirror": "Sobre MyLifeMirror"
+    "cerrar": "Cerrar"
   },
   "breadcrumbs": {
     "entrevista": "Entrevista",
@@ -32,7 +30,7 @@
   },
   "landing": {
     "titulo": "MyLifeMirror",
-    "descripcion": "Evalúa cómo va tu vida por categorías, a tu ritmo, y recibe sugerencias concretas para lo que tú decidas mejorar — sin juicios, sin comparaciones con nadie. Un espejo honesto, no un examen.",
+    "descripcion": "Evalúa cómo va tu vida por categorías, a tu ritmo, y recibe sugerencias concretas para lo que tú decidas mejorar — sin juicios, sin comparaciones con nadie.",
     "crearCuenta": "Crear cuenta",
     "iniciarSesion": "Iniciar sesión",
     "imagenIA": "Imagen generada con IA",
@@ -54,7 +52,11 @@
       "posicion": "Posición del audio",
       "cerrar": "Cerrar el reproductor"
     },
-    "irAInicio": "Ir a mi inicio"
+    "irAInicio": "Ir a mi inicio",
+    "lema": "Un espejo <em>honesto</em>,<br/>no un <em>examen</em>.",
+    "subtitulo": "Mira cómo va tu vida por áreas, a tu ritmo, y da el siguiente paso.",
+    "seguir": "Seguir",
+    "verCategorias": "Ver las categorías"
   },
   "registro": {
     "titulo": "Crear cuenta",
@@ -897,7 +899,14 @@
     "pocasCategorias": "El equilibrio aparece a partir de la tercera categoría puntuada.",
     "faltan": "Faltan por puntuar: {{lista}}",
     "categoria": "Categoría",
-    "tabla": "Última puntuación por categoría"
+    "tabla": "Última puntuación por categoría",
+    "comparar": "Comparar con el principio",
+    "alEmpezar": "Al empezar",
+    "resumenInicio": "Al empezar: {{lista}}",
+    "tooltipInicio": "al empezar",
+    "ahora": "Ahora",
+    "leyendaTitulo": "Leyenda del gráfico",
+    "compararAyuda": "Pulsa «Comparar con el principio» para ver, junto a tu puntuación actual, la primera que diste en cada categoría."
   },
   "idiomas": {
     "es": "español",
@@ -2050,14 +2059,16 @@
     "conMusica": "Con música",
     "empezar": "Empezar",
     "queda": "Tiempo que queda",
-    "respira": "Si te ayuda, sigue el círculo: coge aire cuando crece y suéltalo despacio cuando baja.",
+    "respira": "Si te ayuda, sigue el ritmo: coge aire unos 4 segundos y suéltalo despacio, unos 6. El círculo te dice cuándo.",
     "pausar": "Pausar",
     "seguir": "Seguir",
     "dejarlo": "Dejarlo",
     "terminado": "{{minutos}} minutos para ti. Quédate un momento más, si te apetece.",
     "apuntar": "Apuntarlo en tus momentos de calma",
     "apuntado": "Apuntado.",
-    "otraVez": "Volver a empezar"
+    "otraVez": "Volver a empezar",
+    "cogeAire": "Coge aire",
+    "suelta": "Suelta"
   },
   "momentosCalma": {
     "titulo": "Tus momentos de calma",
@@ -4835,7 +4846,7 @@
     },
     "respira": {
       "titulo": "Respira",
-      "intro": "Uno, dos o tres minutos para soltar tensión, en cualquier sitio. Coge aire cuando el círculo crece y suéltalo despacio cuando baja.",
+      "intro": "Uno, dos o tres minutos para soltar tensión, en cualquier sitio. Coge aire unos 4 segundos y suéltalo despacio, unos 6: el círculo te va guiando.",
       "cuanto": "¿Cuántos minutos?",
       "empezar": "Empezar a respirar",
       "terminado": "Hecho. Nota cómo estás ahora."
@@ -5369,5 +5380,139 @@
         }
       }
     }
+  },
+  "comoFunciona": {
+    "privacidadTitulo": "Tus datos son tuyos",
+    "privacidad": "Lo que escribes es privado, y puedes descargarlo o borrarlo cuando quieras. MyLifeMirror no sustituye a ningún profesional: es un espacio para pararte, mirarte con calma y dar el siguiente paso.",
+    "preguntasTitulo": "Preguntas frecuentes",
+    "preguntas": [
+      {
+        "pregunta": "¿Cuánto cuesta?",
+        "respuesta": "Nada: es gratis, y tus datos no se usan para publicidad."
+      },
+      {
+        "pregunta": "¿Necesito una cuenta?",
+        "respuesta": "Para ver las categorías y lo que ofrece cada una, no. Para puntuar tus áreas, guardar ideas y planes y ver cómo cambias con el tiempo, sí: basta con un email y una contraseña."
+      },
+      {
+        "pregunta": "¿Quién ve lo que escribo?",
+        "respuesta": "Solo tú. Lo único que pueden leer otras personas es una experiencia que tú decidas compartir, de forma anónima y sin tu nombre, en una categoría que te va bien; nunca de las categorías sensibles."
+      },
+      {
+        "pregunta": "¿Puedo descargar o borrar mis datos?",
+        "respuesta": "Sí, cuando quieras, desde tu perfil: puedes descargarlos o borrarlos junto con tu cuenta."
+      },
+      {
+        "pregunta": "¿Usa inteligencia artificial?",
+        "respuesta": "Solo si la activas: está desactivada por defecto. Adapta a tu caso las ideas de la app, sin inventar consejos nuevos, y nunca recibe tu nombre, tu email ni nada de las categorías sensibles."
+      },
+      {
+        "pregunta": "¿Sustituye a un profesional?",
+        "respuesta": "No. Es un espacio para pararte, mirarte con calma y dar el siguiente paso. Si lo estás pasando mal, en Ayuda tienes teléfonos gratuitos y confidenciales a cualquier hora."
+      },
+      {
+        "pregunta": "¿En qué idiomas está?",
+        "respuesta": "En español y en inglés. El idioma se cambia en la cabecera."
+      }
+    ]
+  },
+  "paginasPublicas": {
+    "titulo": "Qué puedes hacer aquí",
+    "comunes": "Y, como en todas, ver cómo cambia tu nota con el tiempo, guardar ideas y planes, y leer lo que les funciona a otras personas.",
+    "categoriasIntro": "Cada área de la vida tiene su página, con ideas, herramientas, vídeos y podcasts. Entra en cualquiera para ver qué ofrece.",
+    "ctaTitulo": "Empieza cuando quieras",
+    "ctaTexto": "Con una cuenta, esta página se llena con lo tuyo: tu nota, tus ideas y tus planes. Es gratis, y tus datos son tuyos.",
+    "posibilidades": {
+      "economia": [
+        "Ver de un vistazo cómo va tu dinero.",
+        "Hacer cuentas con la calculadora: ahorro, intereses y plazos.",
+        "Encontrar ideas concretas para mejorar tu economía."
+      ],
+      "vidaSocial": [
+        "Tener a mano a la gente que te importa.",
+        "Descubrir aficiones para compartir con otras personas.",
+        "Encontrar planes e ideas para cuidar tus relaciones."
+      ],
+      "pareja": [
+        "Ver ideas según tu situación: con pareja o sin ella.",
+        "Encontrar planes para la etapa que estáis viviendo.",
+        "Pensar en lo que os ayuda y en lo que os cuesta."
+      ],
+      "deporte": [
+        "Encontrar el deporte que encaja contigo.",
+        "Apuntar tus carreras y tus marcas.",
+        "Recibir ideas para moverte más, a tu ritmo."
+      ],
+      "aventura": [
+        "Marcar en un mapa los viajes que has hecho y los que sueñas.",
+        "Descubrir experiencias para probar.",
+        "Apuntar los retos que superas."
+      ],
+      "espiritualidad": [
+        "Meditar unos minutos con una respiración guiada.",
+        "Guardar tus momentos de calma.",
+        "Explorar prácticas para conocerte mejor."
+      ],
+      "familia": [
+        "Ver planes según tu familia, con hijos o sin ellos.",
+        "Tener presentes las fechas importantes.",
+        "Leer sobre familias de muchas formas y sobre las mascotas."
+      ],
+      "salud": [
+        "Elegir los hábitos que quieres cambiar y llevar la cuenta de los días.",
+        "Preparar un ritual para dormir mejor y respirar con calma.",
+        "Saber a quién acudir y qué terapias tienen evidencia."
+      ],
+      "tecnologia": [
+        "Aprender a usar la IA en tu día a día, con seguridad.",
+        "Saber lo que nunca le das a una IA.",
+        "Cuidar tu relación con el móvil, tu casa conectada y lo que viene."
+      ],
+      "formacion": [
+        "Ponerte retos de aprendizaje.",
+        "Encontrar ideas para formarte, también para aprender a tocar un instrumento.",
+        "Recibir sugerencias a tu medida."
+      ],
+      "voluntariado": [
+        "Encontrar la forma de ayudar que va contigo.",
+        "Saber dónde buscar un voluntariado y cómo elegir una ONG.",
+        "Conocer tu huella y cómo reducirla en casa y con el coche."
+      ],
+      "trabajo": [
+        "Ver ideas según tu situación laboral.",
+        "Conocer tus derechos.",
+        "Pensar dónde te ves y cómo crecer o cambiar."
+      ]
+    }
+  },
+  "seo": {
+    "portada": "MyLifeMirror · Un espejo honesto, no un examen",
+    "descripcion": "Evalúa cómo va tu vida por áreas, a tu ritmo, y recibe ideas concretas para lo que tú decidas mejorar. Sin juicios ni comparaciones.",
+    "categorias": "Las áreas de tu vida, una a una: ideas, herramientas, vídeos y podcasts para cada una, de la salud a las finanzas o el voluntariado.",
+    "comoFunciona": "Elige las áreas de tu vida que quieres mirar, puntúalas del 1 al 10 y recibe ideas para lo que quieras mejorar. Tus datos son tuyos.",
+    "ayuda": "Teléfonos y servicios para pedir ayuda ahora, gratuitos y confidenciales, en España y en otros países.",
+    "privacidad": "Qué datos guarda MyLifeMirror, para qué, cuánto tiempo y cómo descargarlos o borrarlos cuando quieras.",
+    "sobreProyecto": "Quién hace MyLifeMirror, cómo se escribe y revisa su contenido, qué hace la IA y qué no, y lo que la app no es."
+  },
+  "noEncontrada": {
+    "titulo": "Esta página no existe",
+    "texto": "Puede que la dirección esté mal escrita o que la página se haya movido.",
+    "irPortada": "Ir a la portada"
+  },
+  "sobreProyecto": {
+    "titulo": "Sobre el proyecto",
+    "queEsTitulo": "Qué es",
+    "queEs": "MyLifeMirror es una app gratuita para mirar cómo va tu vida por áreas, de la salud a las finanzas o el voluntariado: las puntúas del 1 al 10, a tu ritmo, y recibes ideas concretas para lo que quieras mejorar. Nació en 2026 como Trabajo de Fin de Máster del Máster en Desarrollo con IA de BIG School, y se sigue manteniendo.",
+    "quienTitulo": "Quién lo hace",
+    "quien": "La diseña, la programa y escribe su contenido una sola persona, {{autor}}.",
+    "perfil": "Perfil de {{autor}} en GitHub",
+    "contenidoTitulo": "Cómo se escribe el contenido",
+    "contenido": "Las ideas, los textos de cada categoría y las opciones que puedes marcar forman un catálogo cerrado, escrito y revisado uno a uno por el autor. Los teléfonos de ayuda son reales y se comprueban periódicamente.",
+    "iaTitulo": "Qué hace la IA, y qué no",
+    "ia": "La IA es opcional y está desactivada por defecto. Si la activas, adapta a tu caso las ideas del catálogo sin salirse de ellas: una comprobación automática revisa cada respuesta y, si algo no cuadra, ves la idea original. En tu diario, si activas la otra opción, puede proponerte qué marcar en «¿Qué te ayuda?»: tú aceptas o descartas cada propuesta. No escribe consejos nuevos por su cuenta y nunca recibe datos de las categorías sensibles. Las imágenes de cabecera y la voz de la presentación también están hechas con IA, y se indica en cada caso.",
+    "limitesTitulo": "Lo que no es",
+    "limites": "MyLifeMirror no es un servicio profesional ni de emergencias, y no sustituye a nadie que te pueda ayudar: ni a tu médico, ni a un psicólogo, ni a un asesor. Tampoco valora tu estado ni detecta riesgos.",
+    "ayuda": "Si lo estás pasando mal, en Ayuda tienes teléfonos gratuitos y confidenciales a cualquier hora.",
+    "revisado": "Última revisión del contenido: {{fecha}}."
   }
 }

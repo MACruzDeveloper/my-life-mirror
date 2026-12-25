@@ -5,6 +5,7 @@ import Typography from "@mui/material/Typography";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import { useTranslation } from "react-i18next";
 import { LoadErrorBoundary } from "./LoadErrorBoundary";
+import { LAYOUT } from "../layout";
 
 /** Lo que se ve si una pantalla falla al pintarse: qué ha pasado y cómo seguir. */
 function AppErrorFallback() {
@@ -14,10 +15,10 @@ function AppErrorFallback() {
       component="main"
       sx={{ minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2, px: 2, textAlign: "center" }}
     >
-      <Typography variant="h5" component="h1">
+      <Typography variant="h1">
         {t("errorApp.titulo")}
       </Typography>
-      <Typography color="text.secondary" sx={{ maxWidth: 460 }}>
+      <Typography color="text.secondary" sx={{ maxWidth: LAYOUT.narrow }}>
         {t("errorApp.texto")}
       </Typography>
       <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.5, mt: 1 }}>

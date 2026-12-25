@@ -149,7 +149,7 @@ export function AdminLandings({ initialCategoryKey = "vidaSocial" }: { initialCa
       {(!selected.created || content?.page) && (
         <>
           <Box component="section" aria-labelledby="pagina-bloque" sx={{ ...ADMIN_PANEL_SX, p: 2 }}>
-            <Typography id="pagina-bloque" variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+            <Typography id="pagina-bloque" variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
               {t("admin.paginas.bloque")}
             </Typography>
             {media?.kind === "video" && (
@@ -181,7 +181,7 @@ export function AdminLandings({ initialCategoryKey = "vidaSocial" }: { initialCa
           </Box>
 
           <Box component="section" aria-labelledby="pagina-cancion" sx={{ ...ADMIN_PANEL_SX, p: 2 }}>
-            <Typography id="pagina-cancion" variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+            <Typography id="pagina-cancion" variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
               {t("admin.paginas.cancion")}
             </Typography>
             {song && <Box component="audio" key={song} src={song} controls preload="none" sx={{ display: "block", width: "100%", maxWidth: 480 }} />}

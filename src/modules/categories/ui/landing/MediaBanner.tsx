@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { prefersReducedMotion } from "@shared/ui/motion";
 import { PALETTE } from "@shared/ui/theme";
 import type { CategoryMedia } from "../categoryMedia";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * RF-49: un respiro a todo lo ancho, con una frase encima. El vídeo no se
@@ -61,13 +62,13 @@ export function MediaBanner({ media, text }: { media: CategoryMedia; text?: stri
       )}
       {/* Velo, más denso abajo: ahí va la frase. */}
       <Box aria-hidden sx={{ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.1)} 30%, ${alpha(PALETTE.midnight, 0.8)} 100%)` }} />
-      <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, maxWidth: 1100, mx: "auto", px: 2, pb: { xs: 5, md: 8 }, display: "flex", alignItems: "center", gap: 2 }}>
+      <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, maxWidth: LAYOUT.page, mx: "auto", px: 2, pb: { xs: 5, md: 8 }, display: "flex", alignItems: "center", gap: 2 }}>
         {media.kind === "video" && (
           <IconButton onClick={toggle} aria-label={t(playing ? "mediaCategoria.pausar" : "mediaCategoria.reproducir")} sx={{ color: "common.white", border: 1, borderColor: "common.white", "&:hover": { bgcolor: alpha(PALETTE.midnight, 0.5) } }}>
             {playing ? <PauseIcon /> : <PlayArrowIcon />}
           </IconButton>
         )}
-        <Typography component="p" sx={{ color: "common.white", fontSize: { xs: "1.25rem", md: "1.75rem" }, lineHeight: 1.25, fontWeight: 300, maxWidth: { md: "50%" }, pr: { xs: 7, md: 0 } }}>
+        <Typography variant="h2" component="p" sx={{ color: "common.white", fontWeight: "fontWeightRegular", maxWidth: { md: "50%" }, pr: { xs: 7, md: 0 } }}>
           {text}
         </Typography>
       </Box>

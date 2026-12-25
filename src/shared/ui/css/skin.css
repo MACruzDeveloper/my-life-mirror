@@ -135,3 +135,91 @@
     animation: none;
   }
 }
+
+/* Las comillas de una idea (RecommendationButton.tsx): decorativas, no se seleccionan. La de cierre va
+   detrás de la última palabra, a más del doble del texto, sin empujar el interlineado. */
+.mlm-quote-mark {
+  user-select: none;
+}
+.mlm-quote-close {
+  margin-left: 0.25em;
+  font-size: 2.4em;
+  line-height: 0;
+  vertical-align: -0.42em;
+}
+
+/* Inicio (Dashboard.tsx): rejilla «bento». En móvil, una columna (las ideas primero, como antes);
+   desde 900 px (md), el radar en 7 columnas a la izquierda y las ideas en 5 a la derecha, con la
+   misma altura. Si no hay ideas (la columna queda vacía), el radar ocupa todo el ancho. */
+.mlm-bento,
+.mlm-bento-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.mlm-bento-side:empty {
+  display: none;
+}
+@media (min-width: 900px) {
+  .mlm-bento {
+    grid-template-columns: 7fr 5fr;
+    gap: 24px;
+  }
+  .mlm-bento-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mlm-bento:has(> .mlm-bento-side:empty) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjetas que son un enlace (Categorías, «Conectado con»): al pasar el ratón o llegar con el teclado,
+   el borde pasa al acento, la tarjeta se eleva y sube 2 px, en un fundido de un segundo; al pulsarla, vuelve a su sitio. Las que solo
+   informan no se mueven. Con «reducir movimiento», el borde y la sombra cambian de golpe, sin transición. */
+.mlm-card-link:hover,
+.mlm-card-link:focus-within,
+a.mlm-card-link:focus-visible {
+  border-color: var(--mlm-accent-text);
+  box-shadow: 0 1px 2px rgba(0, 19, 18, 0.06), 0 4px 12px rgba(0, 19, 18, 0.08);
+}
+.mlm-card-link:active {
+  box-shadow: none;
+  background-color: var(--mlm-accent-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Un fundido lento, de un segundo: la tarjeta se eleva sin saltos. */
+  .mlm-card-link {
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 1s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 1s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 1s;
+  }
+  .mlm-card-link:hover,
+  .mlm-card-link:focus-within,
+  a.mlm-card-link:focus-visible {
+    transform: translateY(-2px);
+  }
+  .mlm-card-link:active {
+    transform: none;
+  }
+}
+
+/* Textos de entrada: sin una palabra sola en la última línea. */
+.mlm-pretty {
+  text-wrap: pretty;
+}
+
+/* La cabecera (Header.tsx): al bajar se compacta, y el menú pasa de 15 a 13 px. */
+.MuiAppBar-root[data-compact="true"] .MuiButton-root {
+  font-size: 0.8125rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .MuiAppBar-root .MuiButton-root {
+    transition: font-size 200ms, background-color 250ms;
+  }
+}
+
+/* UX-15: en el lema de la portada, una palabra por línea con voz propia (cursiva con serifa). */
+.mlm-serif-em {
+  font-family: var(--mlm-font-quote);
+  font-style: italic;
+  font-weight: 400;
+}

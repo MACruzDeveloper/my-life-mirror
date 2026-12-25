@@ -13,6 +13,9 @@ export interface RadarChartProps {
   ariaLabel: string;
   /** Texto (HTML) del tooltip; escapar con `escapeHtml` lo que no controle el código. */
   formatTooltip: (axes: RadarAxis[]) => string;
+  /** Una segunda forma para comparar (un valor por eje): discontinua, gris y sin relleno. */
+  comparison?: number[];
+  comparisonColor?: string;
   /** Por defecto, el color de los gráficos de la app (`CHART_ACCENT`). */
   color?: string;
   height?: number | { xs: number; sm: number };
@@ -23,17 +26,17 @@ export interface RadarChartProps {
  * misma escala. Genérica — quien la usa decide ejes, orden, escala y textos.
  * Hermana de `TimeLineChart`, con el mismo ciclo de vida (`useEChart`).
  */
-export function RadarChart({ axes, scale, ariaLabel, formatTooltip, color, height = { xs: 250, sm: 320 } }: RadarChartProps) {
+export function RadarChart({ axes, scale, ariaLabel, formatTooltip, comparison, comparisonColor, color, height = { xs: 250, sm: 320 } }: RadarChartProps) {
   const theme = useTheme();
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const compact = useMediaQuery(theme.breakpoints.down("sm"));
   const chartColor = color ?? CHART_ACCENT;
 
   const option = useMemo(
-    () => buildRadarChartOption({ axes, scale, color: chartColor, reducedMotion, compact, formatTooltip }),
+    () => buildRadarChartOption({ axes, scale, color: chartColor, reducedMotion, compact, formatTooltip, comparison, comparisonColor }),
     // `scale` y `formatTooltip` suelen llegar como literales nuevos en cada render; sus valores no cambian.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [axes, scale.min, scale.max, scale.splitNumber, chartColor, reducedMotion, compact],
+    [axes, comparison, comparisonColor, scale.min, scale.max, scale.splitNumber, chartColor, reducedMotion, compact],
   );
   const containerRef = useEChart(option);
 

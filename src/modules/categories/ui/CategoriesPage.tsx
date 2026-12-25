@@ -13,8 +13,12 @@ import { preloadTripsMap } from "@modules/agenda/ui/trips/preloadTripsMap";
 import { Link as RouterLink } from "react-router";
 import { resolveCategoryLabel } from "./categoryLabels";
 import { categoryIcon } from "./categoryIcons";
+import { CATEGORY_HEROES } from "./categoryHeroes";
+import { hasCategoryPage } from "./categoryPages";
 import { useCategoryLabelsQuery } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RF-49: todas las categorías del catálogo en tarjetas. Cada una lleva a su
@@ -22,15 +26,18 @@ import { PageLoader } from "@shared/ui/components/PageLoader";
  * si administración la ha publicado (ADM-06): si no, desactivadas ("Próximamente"). Mobile-first: una
  * columna en móvil, dos desde `sm` y tres desde `md`.
  */
-export function CategoriesPage() {
+export function CategoriesPage({ personal = true }: { /** Sin sesión (UX-15): otra introducción, y sin descargar los viajes. */ personal?: boolean }) {
   const { t, i18n } = useTranslation();
   const labels = useCategoryLabelsQuery();
   const queryClient = useQueryClient();
   // Mientras se elige, se descargan el mapa y los viajes de Aventura: al entrar ya están (sin espera ni salto).
   useEffect(() => {
+    // La página de una categoría se descarga ya: al entrar, no se espera a su código.
+    void (personal ? import("./CategoryPage") : import("./PublicCategoryPage")).catch(() => {});
+    if (!personal) return;
     void prefetchTrips(queryClient);
     void preloadTripsMap().catch(() => {});
-  }, [queryClient]);
+  }, [queryClient, personal]);
 
   if (labels.isPending) {
     return (
@@ -42,12 +49,13 @@ export function CategoriesPage() {
   const entries = (Array.isArray(labels.data) ? labels.data : []).filter((entry) => !entry.retired).map((entry) => ({ catalogId: entry.catalogId, icon: entry.page?.icon, ...resolveCategoryLabel(new Map([[entry.catalogId, entry]]), entry.catalogId, i18n.language) }));
 
   return (
-    <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2 }}>
-      <Typography variant="h5" component="h1" gutterBottom>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2 }}>
+      <PageMeta title={t("paginasCategoria.titulo")} description={t("seo.categorias")} path="/categorias" />
+      <Typography variant="h1" gutterBottom>
         {t("paginasCategoria.titulo")}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        {t("paginasCategoria.intro")}
+        {t(personal ? "paginasCategoria.intro" : "paginasPublicas.categoriasIntro")}
       </Typography>
       {labels.isError && (
         <Typography variant="body2" color="error" role="alert">
@@ -63,7 +71,7 @@ export function CategoriesPage() {
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
                   {/* Del mismo color que la flecha; decorativo, el nombre va al lado. */}
                   <Icon color="secondary" aria-hidden />
-                  <Typography variant="h6" component="h2">
+                  <Typography variant="h3" component="h2">
                     {entry.name}
                   </Typography>
                 </Box>
@@ -77,8 +85,8 @@ export function CategoriesPage() {
           return (
             <Box component="li" key={entry.catalogId}>
               {entry.pageKey ? (
-                <Card variant="outlined" sx={{ height: "100%", borderColor: "primary.main" }}>
-                  <CardActionArea component={RouterLink} to={`/categorias/${entry.pageKey}`} sx={{ height: "100%" }}>
+                <Card variant="outlined" className="mlm-card-link" sx={{ height: "100%", borderColor: "primary.main" }}>
+                  <CardActionArea component={RouterLink} to={`/categorias/${entry.pageKey}`} onPointerEnter={() => preloadHero(entry.pageKey)} onFocus={() => preloadHero(entry.pageKey)} sx={{ height: "100%" }}>
                     {content}
                   </CardActionArea>
                 </Card>
@@ -93,4 +101,16 @@ export function CategoriesPage() {
       </Box>
     </Box>
   );
+}
+
+/**
+ * La imagen de cabecera de una categoría, en el tamaño de esta pantalla, en cuanto se apunta a
+ * su tarjeta (ratón, foco o dedo: `pointerenter` llega también al tocar, antes del clic). Solo
+ * la de esa: las doce juntas son 2 MB en escritorio, demasiado para quien solo mira la lista.
+ */
+function preloadHero(pageKey: string | undefined) {
+  if (!hasCategoryPage(pageKey)) return;
+  const hero = CATEGORY_HEROES[pageKey];
+  const image = new Image();
+  image.src = window.matchMedia?.("(min-width: 600px)").matches ? hero.desktop : hero.mobile;
 }

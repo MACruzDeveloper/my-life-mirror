@@ -89,7 +89,7 @@ export function ResetPasswordForm() {
     <>
       <Breadcrumbs items={breadcrumbs} />
       <PublicFormBox component="form" onSubmit={handleSubmit}>
-        <Typography variant="h5" component="h1" gutterBottom>
+        <Typography variant="h1" gutterBottom>
           {t("restablecerPassword.titulo")}
         </Typography>
         <Stack spacing={2}>

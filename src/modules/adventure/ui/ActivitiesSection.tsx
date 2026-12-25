@@ -104,7 +104,7 @@ function ActivityCard({ activity, wished, onOpen }: { activity: AdventureActivit
         {wished && (
           // Solo la estrella, para no tapar la imagen; el texto, para quien usa un lector de pantalla.
           <span className="mlm-activity__star">
-            <StarIcon sx={{ fontSize: 18 }} aria-hidden />
+            <StarIcon fontSize="inherit" aria-hidden />
             <Box component="span" sx={VISUALLY_HIDDEN}>
               {t("aventura.marcada")}
             </Box>

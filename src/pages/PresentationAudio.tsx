@@ -28,7 +28,7 @@ export function PresentationAudio() {
   const [transcriptOpen, setTranscriptOpen] = useState(false);
 
   return (
-    <Box sx={{ mt: 2.5, display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
+    <Box sx={{ mb: { xs: 2, sm: 2.5 }, display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
       <AudioPlayer
         source={AUDIO[i18n.language] ?? AUDIO.es}
         playLabel={t("landing.audio.escuchar")}
@@ -65,7 +65,7 @@ export function PresentationAudio() {
 function StartButton({ onPlay }: { onPlay: () => void }) {
   const { t } = useTranslation();
   return (
-    <ButtonBase onClick={onPlay} sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, px: 1, py: 0.5, borderRadius: 999, color: "common.white", "&:hover .mlm-play, &:focus-visible .mlm-play": { bgcolor: "rgba(107, 158, 168, 0.25)" } }}>
+    <ButtonBase onClick={onPlay} sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, px: 1, py: 0.5, borderRadius: "999px", color: "common.white", "&:hover .mlm-play, &:focus-visible .mlm-play": { bgcolor: "rgba(107, 158, 168, 0.25)" } }}>
       <Box className="mlm-play" sx={{ ...ROUND_BUTTON_SX, display: "inline-flex", p: 0.75, borderRadius: "50%" }}>
         <PlayArrowRoundedIcon fontSize="small" />
       </Box>

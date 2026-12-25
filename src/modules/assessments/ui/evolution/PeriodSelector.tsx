@@ -33,7 +33,7 @@ export function PeriodSelector({ period, window, onPeriodChange, onPrevious, onN
         value={period}
         aria-label={t("evolucion.periodo")}
         onChange={(_event, value: Period | null) => value && onPeriodChange(value)}
-        sx={{ flex: { xs: "1 1 100%", sm: "0 0 auto" }, "& .MuiToggleButton-root": { flex: { xs: 1, sm: "0 0 auto" }, textTransform: "none", px: 1.5 } }}
+        sx={{ flex: { xs: "1 1 100%", sm: "0 0 auto" }, "& .MuiToggleButton-root": { flex: { xs: 1, sm: "0 0 auto" }, px: 1.5 } }}
       >
         <ToggleButton value="6m">{t("evolucion.periodo6")}</ToggleButton>
         <ToggleButton value="12m">{t("evolucion.periodo12")}</ToggleButton>

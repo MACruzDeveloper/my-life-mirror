@@ -20,6 +20,7 @@ import { IdeasSummary } from "./IdeasSummary";
 import { LeisureIdeas } from "./LeisureIdeas";
 import { SavedIdeas } from "./SavedIdeas";
 import { useAiIdeasActive, useProfile } from "@modules/accounts/ui/queries";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * Los gráficos (Apache ECharts) se cargan solo al llegar al panel: son la mayor
@@ -46,7 +47,8 @@ function ChartsFallback() {
 export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) {
   const { t } = useTranslation();
   // Secundarios respecto a las puntuaciones: si tardan o fallan, el panel se ve igual.
-  const recommendations = useRecommendations().data ?? [];
+  const recommendationsQuery = useRecommendations();
+  const recommendations = recommendationsQuery.data ?? [];
   const history = useAssessmentHistory();
   const personalize = useAiIdeasActive();
   // Para saludar por su nombre (y en femenino o masculino si lo ha indicado).
@@ -60,9 +62,9 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
   const categoryNames = Object.fromEntries(displayedScores.map((latestScore) => [latestScore.categoryId, latestScore.categoryName]));
 
   return (
-    <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2, display: "flex", flexDirection: "column", gap: 2 }}>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2, display: "flex", flexDirection: "column", gap: 2 }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-        <Typography variant="h5" component="h1">
+        <Typography variant="h1">
           {profile?.name ? t("panel.bienvenidaNombre", { nombre: profile.name, context: profile.gender }) : t("panel.bienvenidaSinNombre")}
         </Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
@@ -77,25 +79,39 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
       </Box>
       <DashboardGuide />
       <AgendaSummary categoryNames={categoryNames} />
-      <SavedIdeas categoryNames={categoryNames} />
       <CheckInReminder latestScores={displayedScores} />
-      {/* RF-50: con todo en verde, ideas para disfrutar en lugar de mejoras. */}
-      <LeisureIdeas scores={latestScores.map((latestScore) => latestScore.score)} />
-      <IdeasSummary
-        personalize={personalize}
-        ideas={recommendations.map((recommendation) => ({
-          id: recommendation.id,
-          categoryId: recommendation.categoryId,
-          templateKey: recommendation.templateKey,
-          categoryKey: categoryLabel(recommendation.catalogId).key,
-          categoryName: categoryLabel(recommendation.catalogId).name,
-        }))}
-      />
-      <Suspense fallback={<ChartsFallback />}>
-        <BalanceCard latestScores={displayedScores} />
-      </Suspense>
+      {/*
+        Rejilla «bento» (skin.css): en escritorio, el radar a la izquierda y las ideas a la derecha; si no hay
+        ideas, el radar ocupa todo. El radar espera a las ideas: si llegaran después, lo encogerían (CLS).
+      */}
+      <Box className="mlm-bento">
+        <Box className="mlm-bento-side">
+          <SavedIdeas categoryNames={categoryNames} />
+          {/* RF-50: con todo en verde, ideas para disfrutar en lugar de mejoras. */}
+          <LeisureIdeas scores={latestScores.map((latestScore) => latestScore.score)} />
+          <IdeasSummary
+            personalize={personalize}
+            ideas={recommendations.map((recommendation) => ({
+              id: recommendation.id,
+              categoryId: recommendation.categoryId,
+              templateKey: recommendation.templateKey,
+              categoryKey: categoryLabel(recommendation.catalogId).key,
+              categoryName: categoryLabel(recommendation.catalogId).name,
+            }))}
+          />
+        </Box>
+        <Box className="mlm-bento-main">
+          {recommendationsQuery.isPending ? (
+            <ChartsFallback />
+          ) : (
+            <Suspense fallback={<ChartsFallback />}>
+              <BalanceCard latestScores={displayedScores} sessions={history.data} />
+            </Suspense>
+          )}
+        </Box>
+      </Box>
       <Box sx={{ mt: 1 }}>
-        <Typography variant="h6" component="h2">
+        <Typography variant="h2">
           {t("evolucion.titulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">

@@ -124,7 +124,7 @@ export function HobbyCard({ hobby, icon, mark, onToggle, origin }: { hobby: Hobb
     <Box
       component="li"
       aria-label={name}
-      sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: mark ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}
+      sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: mark ? "secondary.main" : "divider", bgcolor: "background.paper" }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
         {icon}

@@ -75,7 +75,7 @@ export function VolunteerSection({ choice, onChoose }: { choice: VolunteerChoice
         sx={{ flexWrap: "wrap" }}
       >
         {HELP_WAYS.map((way) => (
-          <ToggleButton key={way} value={way} sx={{ textTransform: "none", px: 2 }}>
+          <ToggleButton key={way} value={way} sx={{ px: 2 }}>
             {t(`voluntariado.situacion.formas.${way}`)}
           </ToggleButton>
         ))}

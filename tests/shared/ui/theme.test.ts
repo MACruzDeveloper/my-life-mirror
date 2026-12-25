@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACCENT, CHART_ACCENT, PALETTE, theme } from "@shared/ui/theme";
+import { ACCENT, ACCENT_SCALE, ACCENT_TEXT, CHART_ACCENT, PALE_TINT, PALETTE, SEMANTIC, headerTheme, theme } from "@shared/ui/theme";
 
 /** Contraste WCAG entre dos colores "#RRGGBB". */
 function contrast(a: string, b: string): number {
@@ -32,5 +32,33 @@ describe("paleta de la app (Black Mirror, 14 oct.)", () => {
   it("el acento con texto blanco encima (botones de acción) llega a AA (4,5:1)", () => {
     expect(contrast(ACCENT, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(theme.palette.secondary.main).toBe(ACCENT);
+  });
+});
+
+// Revisión de diseño (24 dic.): el acento tal cual se queda en 4,1:1 sobre el fondo de página.
+describe("escala del acento y colores con significado", () => {
+  it("el acento sigue siendo el tono 600 de su escala", () => {
+    expect(ACCENT_SCALE[600]).toBe(ACCENT);
+  });
+
+  it("el acento como texto o contorno (enlaces, botones de contorno) se lee sobre los fondos claros", () => {
+    for (const background of [PALETTE.antiFlash, "#FFFFFF", PALE_TINT]) expect(contrast(ACCENT_TEXT, background)).toBeGreaterThanOrEqual(4.5);
+    expect(theme.palette.accent.text).toBe(ACCENT_TEXT);
+  });
+
+  it("el texto del amarillo de las ideas y del ámbar de «sin guardar» se lee sobre su fondo", () => {
+    expect(contrast(SEMANTIC.idea.text, SEMANTIC.idea.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(SEMANTIC.idea.text, SEMANTIC.idea.bgSoft)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(SEMANTIC.unsaved.text, SEMANTIC.unsaved.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(SEMANTIC.unsaved.text, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+// RNF de accesibilidad: en MUI 9 el valor por defecto es "never", y fundidos, despliegues y la onda
+// de los botones se animaban aunque la persona pidiera menos movimiento.
+describe("«reducir movimiento» (animations.md, 2.2)", () => {
+  it("los dos temas siguen la preferencia del sistema", () => {
+    expect(theme.motion.reducedMotion).toBe("system");
+    expect(headerTheme.motion.reducedMotion).toBe("system");
   });
 });
