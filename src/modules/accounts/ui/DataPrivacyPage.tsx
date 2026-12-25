@@ -17,6 +17,7 @@ import { deleteAllOwnSongs } from "@modules/categories/ui/ownSongStore";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { AiIdeasSection, AiSuggestionsSection } from "./AiOptInSection";
 import { SharedExperiencesSection } from "./SharedExperiencesSection";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * Vista de RF-05 (y RNF-12): descargar mis datos y eliminar mi cuenta. Ambas
@@ -92,8 +93,8 @@ export function DataPrivacyPage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 640, mt: 1, display: "flex", flexDirection: "column", gap: 4 }}>
-      <Typography variant="h5" component="h1">
+    <Box sx={{ maxWidth: LAYOUT.prose, mt: 1, display: "flex", flexDirection: "column", gap: 4 }}>
+      <Typography variant="h1">
         {t("datos.titulo")}
       </Typography>
 
@@ -101,7 +102,7 @@ export function DataPrivacyPage() {
       <AiSuggestionsSection />
       <SharedExperiencesSection />
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-        <Typography variant="subtitle1" component="h2">
+        <Typography variant="h3" component="h2">
           {t("datos.exportarTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -116,7 +117,7 @@ export function DataPrivacyPage() {
       </Box>
 
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5, p: 2, border: 1, borderColor: "error.light", borderRadius: 0 }}>
-        <Typography variant="subtitle1" component="h2">
+        <Typography variant="h3" component="h2">
           {t("datos.eliminarTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">

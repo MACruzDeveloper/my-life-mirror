@@ -9,6 +9,7 @@ import { AdminAudit } from "./AdminAudit";
 import { AdminCategories } from "./AdminCategories";
 import { AdminLandings } from "./AdminLandings";
 import { AdminUsers } from "./AdminUsers";
+import { LAYOUT } from "@shared/ui/layout";
 
 type AdminTab = "usuarios" | "categorias" | "paginas" | "auditoria";
 
@@ -30,8 +31,8 @@ export function AdminPage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2 }}>
-      <Typography variant="h5" component="h1" gutterBottom>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2 }}>
+      <Typography variant="h1" gutterBottom>
         {t("admin.titulo")}
       </Typography>
       {/* Mismo estilo que las pestañas de la ventana de ideas: subrayado de la marca y fondo suave en la elegida. */}
@@ -45,7 +46,7 @@ export function AdminPage() {
           borderBottom: 1,
           borderColor: "divider",
           "& .MuiTabs-indicator": { height: 3, bgcolor: "primary.main" },
-          "& .MuiTab-root": { minHeight: 48, px: 2.5, textTransform: "none", fontSize: "0.95rem", lineHeight: 1.3, color: "text.secondary" },
+          "& .MuiTab-root": { minHeight: 48, px: 2.5, lineHeight: 1.3, color: "text.secondary" },
           "& .MuiTab-root.Mui-selected": { color: "primary.main", bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06) },
         }}
       >

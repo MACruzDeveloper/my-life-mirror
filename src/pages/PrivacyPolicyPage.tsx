@@ -3,6 +3,7 @@ import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { CURRENT_POLICY_VERSION } from "@modules/consent/domain/CurrentPolicy";
 import { Breadcrumbs } from "@shared/ui/components/Breadcrumbs";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * RGPD (RNF-05): página pública, enlazada desde el modal de consentimiento
@@ -20,42 +21,42 @@ export function PrivacyPolicyPage() {
       <Breadcrumbs
         items={[{ label: t("breadcrumbs.inicio"), path: "/" }, { label: t("breadcrumbs.politicaPrivacidad") }]}
       />
-      <Box sx={{ maxWidth: { xs: "100%", sm: 640 }, mx: "auto", mt: 2, px: 2, pb: 6 }}>
-        <Typography variant="h4" component="h1" gutterBottom>
+      <Box sx={{ maxWidth: { xs: "100%", sm: LAYOUT.prose }, mx: "auto", mt: 2, px: 2, pb: 6 }}>
+        <Typography variant="h1" gutterBottom>
           {t("politicaPrivacidad.titulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
           {t("politicaPrivacidad.version", { version: CURRENT_POLICY_VERSION })}
         </Typography>
 
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.queDatosTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.queDatosTexto")}
         </Typography>
 
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.datosSensiblesTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.datosSensiblesTexto")}
         </Typography>
 
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.paraQueTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.paraQueTexto")}
         </Typography>
 
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.iaTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.iaTexto")}
         </Typography>
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.iaSugerenciasTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
@@ -64,26 +65,26 @@ export function PrivacyPolicyPage() {
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.iaLimiteTexto")}
         </Typography>
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.compartidasTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.compartidasTexto")}
         </Typography>
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.videosTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.videosTexto")}
         </Typography>
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.tusDerechosTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>
           {t("politicaPrivacidad.tusDerechosTexto")}
         </Typography>
 
-        <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 3 }}>
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.contactoTitulo")}
         </Typography>
         <Typography variant="body1">{t("politicaPrivacidad.contactoTexto")}</Typography>

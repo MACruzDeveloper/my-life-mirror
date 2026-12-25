@@ -109,7 +109,7 @@ function SportCard({ sport, bestFit }: { sport: Sport; bestFit: boolean }) {
         </Typography>
       </Box>
       {bestFit && (
-        <Typography variant="caption" sx={{ color: "secondary.main", fontWeight: 600 }}>
+        <Typography variant="caption" sx={{ color: "accent.text", fontWeight: 600 }}>
           {t("deporte.encaja")}
         </Typography>
       )}

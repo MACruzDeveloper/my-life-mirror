@@ -9,11 +9,9 @@
     "abrirMenu": "Open menu",
     "cargando": "Loading…",
     "demasiadosIntentos": "Too many attempts. Wait a few minutes and try again.",
-    "seleccionaIdioma": "Select language",
     "paginas": "Pages",
     "miCuenta": "My account",
-    "cerrar": "Close",
-    "sobreMyLifeMirror": "About MyLifeMirror"
+    "cerrar": "Close"
   },
   "breadcrumbs": {
     "entrevista": "Interview",
@@ -32,7 +30,7 @@
   },
   "landing": {
     "titulo": "MyLifeMirror",
-    "descripcion": "Assess how your life is going by category, at your own pace, and get concrete suggestions for whatever you choose to improve — no judgment, no comparisons with anyone. An honest mirror, not an exam.",
+    "descripcion": "Assess how your life is going by category, at your own pace, and get concrete suggestions for whatever you choose to improve — no judgment, no comparisons with anyone.",
     "crearCuenta": "Create account",
     "iniciarSesion": "Log in",
     "imagenIA": "AI-generated image",
@@ -54,7 +52,11 @@
       "posicion": "Audio position",
       "cerrar": "Close the player"
     },
-    "irAInicio": "Go to my home"
+    "irAInicio": "Go to my home",
+    "lema": "An <em>honest</em> mirror,<br/>not an <em>exam</em>.",
+    "subtitulo": "See how your life is going, area by area, at your own pace, and take the next step.",
+    "seguir": "Continue",
+    "verCategorias": "See the categories"
   },
   "registro": {
     "titulo": "Create account",
@@ -5377,6 +5379,79 @@
           "texto": "Public employment services offer free career guidance. And many people will happily have a coffee and tell you how they started."
         }
       }
+    }
+  },
+  "comoFunciona": {
+    "privacidadTitulo": "Your data is yours",
+    "privacidad": "What you write is private, and you can download or delete it whenever you like. MyLifeMirror doesn't replace any professional: it's a space to pause, look at yourself calmly and take the next step."
+  },
+  "paginasPublicas": {
+    "titulo": "What you can do here",
+    "comunes": "And, as on every page, see how your score changes over time, save ideas and plans, and read what works for other people.",
+    "categoriasIntro": "Every area of life has its own page, with ideas, tools, videos and podcasts. Open any of them to see what it offers.",
+    "ctaTitulo": "Start whenever you like",
+    "ctaTexto": "With an account, this page fills up with what's yours: your score, your ideas and your plans. It's free, and your data is yours.",
+    "posibilidades": {
+      "economia": [
+        "See at a glance how your money is doing.",
+        "Run the numbers with the calculator: savings, interest and terms.",
+        "Find concrete ideas to improve your finances."
+      ],
+      "vidaSocial": [
+        "Keep the people who matter to you close at hand.",
+        "Discover hobbies to share with others.",
+        "Find plans and ideas to look after your relationships."
+      ],
+      "pareja": [
+        "See ideas for your situation: with a partner or without one.",
+        "Find plans for the stage you're going through together.",
+        "Think about what helps you and what you find hard."
+      ],
+      "deporte": [
+        "Find the sport that suits you.",
+        "Log your races and personal bests.",
+        "Get ideas to move more, at your own pace."
+      ],
+      "aventura": [
+        "Mark on a map the trips you've made and the ones you dream of.",
+        "Discover experiences to try.",
+        "Log the challenges you complete."
+      ],
+      "espiritualidad": [
+        "Meditate for a few minutes with guided breathing.",
+        "Keep your moments of calm.",
+        "Explore practices to get to know yourself better."
+      ],
+      "familia": [
+        "See plans for your family, with or without children.",
+        "Keep important dates in mind.",
+        "Read about families of many shapes and about pets."
+      ],
+      "salud": [
+        "Choose the habits you want to change and count the days.",
+        "Build a bedtime ritual and breathe calmly.",
+        "Know who to turn to and which therapies have evidence."
+      ],
+      "tecnologia": [
+        "Learn to use AI in your daily life, safely.",
+        "Know what you should never give an AI.",
+        "Look after your relationship with your phone, your connected home and what's coming."
+      ],
+      "formacion": [
+        "Set yourself learning challenges.",
+        "Find ideas to keep learning, including learning to play an instrument.",
+        "Get suggestions that suit you."
+      ],
+      "voluntariado": [
+        "Find the way of helping that suits you.",
+        "Know where to look for volunteering and how to choose a charity.",
+        "Learn about your footprint and how to reduce it at home and on the road."
+      ],
+      "trabajo": [
+        "See ideas for your work situation.",
+        "Know your rights.",
+        "Think about where you see yourself and how to grow or change."
+      ]
     }
   }
 }

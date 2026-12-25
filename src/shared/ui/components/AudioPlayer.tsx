@@ -11,10 +11,11 @@ import { useTranslation } from "react-i18next";
 import { pauseOtherAudio } from "../audio/pauseOtherAudio";
 import { prefersReducedMotion } from "../motion";
 import { PALETTE } from "../theme";
+import { alpha } from "@mui/material/styles";
 
 /** Borde de 2 px con el acento de la marca, en los botones redondos del reproductor. */
 // eslint-disable-next-line react-refresh/only-export-components -- estilo que comparten los botones de empezar.
-export const ROUND_BUTTON_SX = { color: "common.white", border: `2px solid ${PALETTE.countryBlue}`, flexShrink: 0, "&:hover": { bgcolor: "rgba(107, 158, 168, 0.25)" } };
+export const ROUND_BUTTON_SX = { color: "common.white", border: `2px solid ${PALETTE.countryBlue}`, flexShrink: 0, "&:hover": { bgcolor: alpha(PALETTE.countryBlue, 0.25) } };
 
 interface AudioPlayerProps {
   source: string;

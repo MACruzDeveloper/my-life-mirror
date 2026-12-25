@@ -8,10 +8,10 @@ import { Link as RouterLink, useLocation } from "react-router";
  * el mundo y siempre a la vista: nunca aparece por algo que el usuario puntúe o
  * escriba (RES-09).
  */
-export function HelpLink({ variant = "caption" }: { variant?: "caption" | "body2" }) {
+export function HelpLink() {
   const { t } = useTranslation();
   return (
-    <Link component={RouterLink} to="/ayuda" variant={variant} color="text.secondary" underline="always">
+    <Link component={RouterLink} to="/ayuda" variant="body2" color="text.secondary" underline="always" sx={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
       {t("ayuda.enlace")}
     </Link>
   );

@@ -4,48 +4,49 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { Landing } from "@pages/Landing";
+import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
+import { SessionProvider } from "@shared/ui/context/SessionContext";
 
 describe("Landing (RF-39)", () => {
-  it("muestra enlaces a registro e inicio de sesión", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("UX-15: el lema va sobre la imagen, que dice estar generada con IA y no se anuncia; sin sesión, invita a crear la cuenta o a entrar", () => {
     render(
       <MemoryRouter>
         <Landing />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: /crear cuenta/i })).toHaveAttribute("href", "/registro");
-    expect(screen.getByRole("link", { name: /iniciar sesión/i })).toHaveAttribute("href", "/login");
-  });
-
-  it("viniendo de la app (con sesión), ofrece volver a Inicio en lugar de crear cuenta o entrar", () => {
-    render(
-      <MemoryRouter initialEntries={[{ pathname: "/", state: { fromApp: true } }]}>
-        <Landing />
-      </MemoryRouter>,
-    );
-
-    expect(screen.getByRole("link", { name: /ir a mi inicio/i })).toHaveAttribute("href", "/inicio");
-    expect(screen.queryByRole("link", { name: /crear cuenta/i })).not.toBeInTheDocument();
-  });
-
-  it("UX-08: el título, la descripción, el audio y los botones van sobre la imagen, que dice estar generada con IA y no se anuncia", () => {
-    render(
-      <MemoryRouter>
-        <Landing />
-      </MemoryRouter>,
-    );
-
-    const hero = screen.getByRole("region", { name: "MyLifeMirror" });
-    expect(within(hero).getByRole("heading", { level: 1, name: "MyLifeMirror" })).toBeInTheDocument();
-    // Quien ya tiene cuenta entra desde aquí mismo: los botones, en la primera vista, después del audio.
+    const hero = screen.getByRole("region", { name: /un espejo honesto/i });
+    expect(within(hero).getByRole("heading", { level: 1, name: /un espejo honesto.*no un examen/i })).toBeInTheDocument();
     expect(within(hero).getByRole("link", { name: /crear cuenta/i })).toHaveAttribute("href", "/registro");
     expect(within(hero).getByRole("link", { name: /iniciar sesión/i })).toHaveAttribute("href", "/login");
     // El aviso de imagen generada con IA, una sola vez (fijo sobre las dos imágenes), no repetido en cada una.
     expect(screen.getAllByText(/imagen generada con ia/i)).toHaveLength(1);
     // La flecha es un enlace a la parte siguiente: funciona también sin JavaScript y con el teclado.
-    expect(within(hero).getByRole("link", { name: "Ver cómo funciona" })).toHaveAttribute("href", "#como-funciona");
+    expect(within(hero).getByRole("link", { name: "Seguir" })).toHaveAttribute("href", "#seguir");
+    // «Cómo funciona», en su página.
+    expect(screen.getByRole("link", { name: /ver cómo funciona/i })).toHaveAttribute("href", "/como-funciona");
     // Decorativa: es un fondo, no una imagen con texto alternativo.
     expect(within(hero).queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("UX-15: con sesión, ofrece volver a Inicio, y en la cabecera está el menú de la cuenta con Cerrar sesión", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ autenticado: true, email: "ana@ejemplo.com" }) }));
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <ProtectedLayout overlayHeader>
+            <Landing />
+          </ProtectedLayout>
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole("link", { name: /ir a mi inicio/i })).toHaveAttribute("href", "/inicio");
+    expect(screen.queryByRole("link", { name: /crear cuenta/i })).not.toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole("group", { name: "Mi cuenta" })).getByRole("button", { name: /ana@ejemplo.com/i }));
+    expect(screen.getByRole("menuitem", { name: "Cerrar sesión" })).toBeInTheDocument();
   });
 
   describe("enlace de recuperación que llega a la portada (RF-38)", () => {
@@ -83,7 +84,7 @@ describe("Landing (RF-39)", () => {
     });
 
     it("sin nada de eso, la portada se queda como está", () => {
-      renderWithHash("#como-funciona");
+      renderWithHash("#seguir");
 
       expect(screen.getByRole("link", { name: /crear cuenta/i })).toBeInTheDocument();
     });
@@ -103,7 +104,7 @@ describe("Landing: presentación en audio", () => {
       </MemoryRouter>,
     );
 
-    const hero = screen.getByRole("region", { name: "MyLifeMirror" });
+    const hero = screen.getByRole("region", { name: /un espejo honesto/i });
     expect(play).not.toHaveBeenCalled();
     // Antes de pulsar, solo el botón: el aviso de IA y la transcripción aparecen con el resto del reproductor.
     expect(within(hero).queryByText(/voz generada con ia/i)).not.toBeInTheDocument();

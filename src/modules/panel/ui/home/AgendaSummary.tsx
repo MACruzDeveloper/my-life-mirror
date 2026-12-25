@@ -74,7 +74,7 @@ export function AgendaSummary({ categoryNames }: { categoryNames: Record<string,
         <Box component="section" aria-labelledby={titleId} sx={{ p: 2.5, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <EventOutlinedIcon fontSize="small" color="primary" />
-            <Typography id={titleId} variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
+            <Typography id={titleId} variant="h3" component="h2">
               {t("calendario.proximamente")}
             </Typography>
           </Box>

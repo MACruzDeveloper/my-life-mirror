@@ -1,4 +1,5 @@
-import { TEXT_SECONDARY } from "../../theme";
+import { CHART_FONT_SIZE, NEUTRAL, TEXT_SECONDARY } from "../../theme";
+import { FONT } from "../../fonts";
 export interface RadarAxis {
   name: string;
   value: number;
@@ -22,7 +23,7 @@ export interface RadarChartOptionInput {
 }
 
 const SECONDARY_INK = TEXT_SECONDARY;
-const GRID_LINE = "#DCDFE1";
+const GRID_LINE = NEUTRAL[200];
 
 /**
  * Opción de ECharts de la plantilla `RadarChart`: un único polígono sobre ejes
@@ -34,6 +35,8 @@ export function buildRadarChartOption({ axes, scale, color, reducedMotion, compa
     ? [{ value: comparison, symbol: "rect", symbolSize: 5, lineStyle: { type: "dashed", color: comparisonColor, width: 2 }, itemStyle: { color: comparisonColor }, areaStyle: { opacity: 0 } }]
     : [];
   return {
+    // ECharts dibuja en un canvas y no hereda la fuente del tema.
+    textStyle: { fontFamily: FONT.family },
     animation: !reducedMotion,
     aria: { enabled: false }, // la descripción textual la pone el componente
     tooltip: { trigger: "item", confine: true, formatter: () => formatTooltip(axes) },
@@ -42,7 +45,7 @@ export function buildRadarChartOption({ axes, scale, color, reducedMotion, compa
       splitNumber: scale.splitNumber ?? 5,
       radius: compact ? "46%" : "62%",
       center: ["50%", "54%"],
-      axisName: { color: SECONDARY_INK, fontSize: compact ? 10 : 11 },
+      axisName: { color: SECONDARY_INK, fontSize: compact ? CHART_FONT_SIZE.axisCompact : CHART_FONT_SIZE.axis },
       axisLine: { lineStyle: { color: GRID_LINE } },
       splitLine: { lineStyle: { color: GRID_LINE } },
       splitArea: { show: false },

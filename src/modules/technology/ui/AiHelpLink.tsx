@@ -4,8 +4,8 @@ import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import { useTranslation } from "react-i18next";
-import { PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { aiTabLink } from "./technologyAnchors";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * RF-49: en cada página de categoría, una línea discreta que lleva a su
@@ -15,7 +15,7 @@ import { aiTabLink } from "./technologyAnchors";
 export function AiHelpLink({ categoryKey }: { categoryKey: string }) {
   const { t } = useTranslation();
   return (
-    <Box sx={{ maxWidth: PAGE_MAX_WIDTH, mx: "auto", px: 2, py: 2 }}>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2, py: 2 }}>
       <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
         <AutoAwesomeOutlinedIcon fontSize="small" color="secondary" aria-hidden sx={{ mt: 0.25 }} />
         <Typography variant="body2" color="text.secondary">

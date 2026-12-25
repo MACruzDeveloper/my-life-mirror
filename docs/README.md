@@ -41,7 +41,7 @@ Mapa de todo lo que hay en `docs/`, una línea por documento, y por dónde empez
 
 ### Historias de usuario (`user-stories/`)
 
-Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). `DEV-xx`: herramientas de desarrollo locales, fuera del producto ([DEV-01, agente revisor del catálogo y MCP](user-stories/DEV-01-agente-y-mcp-locales.md); [DEV-02, ideas desde fuentes externas](user-stories/DEV-02-ideas-desde-fuentes.md)). [Ver carpeta](user-stories/). Las páginas completas de las categorías (Fase 2) comparten una sola: [RF-49, páginas completas](user-stories/RF-49-paginas-completas.md), con un apartado por categoría. La página de una categoría creada desde el panel: [ADM-06](user-stories/ADM-06-pagina-de-una-categoria-nueva.md).
+Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-xx` (requisitos funcionales), `ADM-xx` (administración), `UX-xx` (mejoras salidas de la validación) y `SEC-xx` (seguridad, salidas del [plan de seguridad](security/01_Plan_Seguridad.md)). `DEV-xx`: herramientas de desarrollo locales, fuera del producto ([DEV-01, agente revisor del catálogo y MCP](user-stories/DEV-01-agente-y-mcp-locales.md); [DEV-02, ideas desde fuentes externas](user-stories/DEV-02-ideas-desde-fuentes.md)). [Ver carpeta](user-stories/). Las páginas completas de las categorías (Fase 2) comparten una sola: [RF-49, páginas completas](user-stories/RF-49-paginas-completas.md), con un apartado por categoría. La página de una categoría creada desde el panel: [ADM-06](user-stories/ADM-06-pagina-de-una-categoria-nueva.md). Lo que se ve sin cuenta (categorías y «Cómo funciona»): [UX-15](user-stories/UX-15-paginas-publicas.md).
 
 ### Gestión del proyecto (`project-management/`)
 
@@ -70,6 +70,7 @@ Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-
 
 - [Historial de prompts](Historial_Prompts.md): las peticiones que fijaron una decisión durante el TFM. Cerrado el 30 nov. 2026.
 - [Diseño de la interfaz](design.md): reglas visuales de las páginas (color, botones de opciones, tarjetas, bloques e imágenes).
+- [Revisión de diseño](design-review.md): auditoría visual en móvil, tablet y escritorio (24 dic. 2026), propuesta de sistema de diseño completo y mejoras con su coste.
 - [Plan de la documentación de la API](plans/openapi-swagger.md): OpenAPI 3.1 generado desde los esquemas zod de los controladores (`npm run docs:api`) y Swagger UI en local (`npm run dev:local`, `/api-docs/`); decisiones y fases (22 dic. 2026). Resumen en ADR-03, apartado 3.4.1.
 - [Plan de la IA: coste, agente, MCP y skill](plans/ia-agentes-mcp.md): registrar el gasto de la API, endurecer la salida estructurada, y un agente y un servidor MCP solo locales (ADR-05, apartado 7.1); 23 dic. 2026.
 - [Informe SEO](informe-seo.md): estado del SEO (20 dic. 2026), tareas propuestas, decisiones por tomar y cómo sacar a público la parte general de las páginas de categoría.

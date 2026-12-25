@@ -31,7 +31,6 @@ import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { PERSONALIZED_IDEAS_KEY, RECOMMENDATIONS_KEY, useRecommendations, type RecommendationDto } from "@modules/recommendations/ui/queries";
 import { Bubble } from "./interview/Bubble";
 import { QuestionsBar } from "./interview/QuestionsBar";
-import { WIDE_PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { CategoryPicker } from "./interview/CategoryPicker";
 import { CategorySelection } from "./interview/CategorySelection";
 import { InterviewSteps, type InterviewStep } from "./interview/InterviewSteps";
@@ -54,6 +53,7 @@ import { ScoreFeedbackToast, type ScoreFeedbackMessage } from "./interview/Score
 import { scoreFeedback } from "./scoreFeedback";
 import type { LatestScoreDto } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * Lleva a la pregunta de una categoría y la hace aparecer con un fundido, para
@@ -669,7 +669,7 @@ export function InterviewPage() {
     <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 1.5, sm: 2 }, minWidth: 0 }}>
     <Box component="section" aria-labelledby="entrevista-titulo" sx={{ ...MODULE_STYLES, bgcolor: PALE_TINT, scrollMarginTop: 72 }}>
       {/* La entrevista es la primera vez; con respuestas guardadas, la misma pantalla se presenta como "actualizarlas". */}
-      <Typography id="entrevista-titulo" variant="h5" component="h1">
+      <Typography id="entrevista-titulo" variant="h1">
         {isFirstInterview ? t("entrevista.titulo") : t("entrevista.tituloActualizar")}
       </Typography>
       {isFirstInterview && <InterviewSteps active={step} />}
@@ -710,7 +710,7 @@ export function InterviewPage() {
       {isFirstInterview && step === "categories" && (
         <>
           <Box>
-            <Typography variant="h6" component="h2">
+            <Typography variant="h2">
               {t("entrevista.queHablarTitulo")}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -754,7 +754,7 @@ export function InterviewPage() {
     {showQuestions && (
     <Box component="section" aria-labelledby="entrevista-preguntas" sx={{ ...MODULE_STYLES, bgcolor: "background.default", pt: { xs: 1, sm: 1.5 } }}>
       {activeCategories.length > 0 && (
-        <Typography id="entrevista-preguntas" variant="h6" component="h2">
+        <Typography id="entrevista-preguntas" variant="h2">
           {t("entrevista.preguntasTitulo")}
         </Typography>
       )}
@@ -783,7 +783,7 @@ export function InterviewPage() {
               boxShadow: 2,
             }}
           >
-            <Box sx={{ maxWidth: WIDE_PAGE_MAX_WIDTH, mx: "auto", px: 2, py: 0.75 }}>
+            <Box sx={{ maxWidth: LAYOUT.wide, mx: "auto", px: 2, py: 0.75 }}>
               <QuestionsBar {...questionsBarProps} compact />
             </Box>
           </Box>

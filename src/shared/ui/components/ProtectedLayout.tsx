@@ -1,11 +1,12 @@
 import { Suspense, type ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { useNavigate } from "react-router";
-import { Breadcrumbs, type BreadcrumbItem, PAGE_MAX_WIDTH, WIDE_PAGE_MAX_WIDTH } from "./Breadcrumbs";
+import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
 import { PageLoader } from "./PageLoader";
-import { useSession } from "../context/SessionContext";
+import { useOptionalSession } from "../context/SessionContext";
+import { LAYOUT } from "../layout";
 
 export interface ProtectedLayoutProps {
   /**
@@ -22,7 +23,7 @@ export interface ProtectedLayoutProps {
 }
 
 /**
- * Envoltura visual común a toda pantalla protegida (RF-39): `Header` +
+ * Envoltura visual común a toda pantalla con la cabecera de la app (RF-39; también las públicas desde UX-15): `Header` +
  * breadcrumbs opcionales. Factorizado de `Home` en cuanto apareció una
  * segunda pantalla protegida (RF-03) — evita repetir el cableado de
  * sesión/cierre de sesión en cada página nueva. Lee de `useSession`
@@ -31,11 +32,13 @@ export interface ProtectedLayoutProps {
  * puede invalidarlo con `refresh()` tras guardar).
  */
 export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = false, children }: ProtectedLayoutProps) {
-  const { email, name, rol, avatarKey } = useSession();
+  const session = useOptionalSession();
   const navigate = useNavigate();
 
   async function handleLogout() {
     await fetch("/api/accounts/logout", { method: "POST" });
+    // La portada está dentro de la misma ruta de sesión: se le dice ya que no hay sesión (la caché se vacía al volver a entrar).
+    session?.signOut();
     // A la portada, no al formulario de inicio de sesión: quien sale no tiene por qué querer volver a entrar.
     navigate("/", { replace: true });
   }
@@ -46,8 +49,13 @@ export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = fal
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
       <Box sx={{ flexGrow: 1 }}>
         {/* name (RF-03) tiene prioridad sobre el email en cuanto existe — ver api/sesion.ts. */}
-        <Header displayName={name ?? email} avatarKey={avatarKey} onLogout={handleLogout} isAdmin={rol === "admin"} overlay={overlayHeader} />
-        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} align="start" maxWidth={wide ? WIDE_PAGE_MAX_WIDTH : PAGE_MAX_WIDTH} /> : null}
+        {/* UX-15: también en las páginas que se ven sin sesión (categorías, cómo funciona); ahí, la cabecera pública. */}
+        {session?.authenticated ? (
+          <Header displayName={session.name ?? session.email} avatarKey={session.avatarKey} onLogout={handleLogout} isAdmin={session.rol === "admin"} overlay={overlayHeader} />
+        ) : (
+          <Header pending={session?.loading ?? false} overlay={overlayHeader} />
+        )}
+        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} align="start" maxWidth={wide ? LAYOUT.wide : LAYOUT.page} /> : null}
         {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera y las migas se quedan. */}
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </Box>

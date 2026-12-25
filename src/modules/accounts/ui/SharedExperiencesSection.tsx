@@ -22,7 +22,7 @@ export function SharedExperiencesSection() {
 
   return (
     <Box component="section" aria-labelledby={titleId} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-      <Typography variant="h6" component="h2" id={titleId}>
+      <Typography variant="h2" id={titleId}>
         {t("datos.compartidasTitulo")}
       </Typography>
       <Typography variant="body2">{t("datos.compartidasTexto")}</Typography>
@@ -51,7 +51,7 @@ function SharedList({ experiences }: { experiences: ExperienceDto[] }) {
     <>
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         {experiences.map((experience) => (
-          <Box component="li" key={experience.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: "action.hover" }}>
+          <Box component="li" key={experience.id} sx={{ p: 1.5, bgcolor: "action.hover" }}>
             <Typography variant="caption" color="text.secondary" component="p">
               {categoryLabel(catalogIdOf(experience.categoryId)).name}
             </Typography>
@@ -65,7 +65,7 @@ function SharedList({ experiences }: { experiences: ExperienceDto[] }) {
                   setError(false);
                   if (!(await unshare(experience))) setError(true);
                 }}
-                sx={{ textTransform: "none" }}
+                
               >
                 {t("entrevista.dejarDeCompartir")}
               </Button>

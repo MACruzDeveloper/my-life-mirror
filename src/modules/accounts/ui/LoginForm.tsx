@@ -52,7 +52,7 @@ export function LoginForm() {
     <>
       <Breadcrumbs items={[{ label: t("breadcrumbs.inicio"), path: "/" }, { label: t("breadcrumbs.iniciarSesion") }]} />
       <PublicFormBox component="form" onSubmit={handleSubmit}>
-        <Typography variant="h5" component="h1" gutterBottom>
+        <Typography variant="h1" gutterBottom>
           {t("login.titulo")}
         </Typography>
         <Stack spacing={2}>

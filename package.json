@@ -39,6 +39,7 @@
     "@anthropic-ai/sdk": "^0.133.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/titillium-web": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.4.0",
     "@supabase/supabase-js": "^2.120.1",

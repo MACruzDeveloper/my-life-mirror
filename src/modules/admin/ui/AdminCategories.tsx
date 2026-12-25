@@ -245,7 +245,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
       <Box>
-        <Typography variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+        <Typography variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
           {t("admin.catalogoTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -267,7 +267,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
 
       <Box component="form" onSubmit={addCategory} sx={{ ...ADMIN_PANEL_SX, p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
         <Box>
-          <Typography variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+          <Typography variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
             {t("admin.anadirTitulo")}
           </Typography>
           {/* Hasta que se publica su página (ADM-06), la tarjeta sale en Categorías como "Próximamente". */}

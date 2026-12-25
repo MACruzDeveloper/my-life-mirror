@@ -109,7 +109,7 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
   }
 
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: added ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: added ? "secondary.main" : "divider", bgcolor: "background.paper" }}>
       <Box>
         <Typography variant="subtitle2" component="h3">
           {name}

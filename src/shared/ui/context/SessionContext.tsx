@@ -22,17 +22,27 @@ export interface SessionContextValue extends SessionState {
    * volver (bug real encontrado en pruebas manuales).
    */
   refresh: () => void;
+  /** Al cerrar sesión: la interfaz lo sabe ya, sin esperar a otra consulta (la portada sigue dentro de la misma ruta). */
+  signOut: () => void;
 }
 
 const SessionContext = createContext<SessionContextValue | undefined>(undefined);
 
 /**
- * Única fuente de verdad de "quién ha iniciado sesión" para toda el área
- * protegida — ProtectedRoute la instala una vez por ruta; ProtectedLayout y
- * cualquier pantalla dentro (ProfileForm) leen del mismo contexto, así que
- * comparten una sola llamada a /api/accounts/session y pueden invalidarla entre sí.
+ * Única fuente de verdad de "quién ha iniciado sesión" — `SessionRoute` la instala una
+ * vez para todas las pantallas que dependen de la sesión (las protegidas y las que
+ * cambian con ella: portada, categorías, ayuda); ProtectedLayout y cualquier pantalla
+ * dentro (ProfileForm) leen del mismo contexto, así que comparten una sola llamada a
+ * /api/accounts/session y pueden invalidarla entre sí. Dentro de otro, no crea uno
+ * nuevo: usa el de fuera (y no repite la llamada).
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const outer = useContext(SessionContext);
+  if (outer) return <>{children}</>;
+  return <OwnSessionProvider>{children}</OwnSessionProvider>;
+}
+
+function OwnSessionProvider({ children }: { children: ReactNode }) {
   const [formState, setFormState] = useState<SessionState>({ loading: true, authenticated: false });
   const mounted = useRef(true);
 
@@ -60,7 +70,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     refresh();
   }, [refresh]);
 
-  return <SessionContext.Provider value={{ ...formState, refresh }}>{children}</SessionContext.Provider>;
+  const signOut = useCallback(() => setFormState({ loading: false, authenticated: false }), []);
+
+  return <SessionContext.Provider value={{ ...formState, refresh, signOut }}>{children}</SessionContext.Provider>;
 }
 
 /** Debe usarse dentro de <SessionProvider> — lo instala ProtectedRoute. */

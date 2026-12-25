@@ -116,7 +116,7 @@ export function NotificationsBell() {
         slotProps={{ paper: { role: "dialog", "aria-labelledby": titleId, sx: { width: { xs: "calc(100vw - 32px)", sm: 360 }, maxHeight: 420 } } }}
       >
         <Box sx={{ p: 2 }}>
-          <Typography id={titleId} variant="subtitle1" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
+          <Typography id={titleId} variant="h3" component="h2" sx={{ mb: 1 }}>
             {t("avisos.titulo")}
           </Typography>
           {items.length === 0 ? (

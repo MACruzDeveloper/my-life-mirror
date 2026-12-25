@@ -9,11 +9,9 @@
     "abrirMenu": "Abrir menú",
     "cargando": "Cargando…",
     "demasiadosIntentos": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
-    "seleccionaIdioma": "Selecciona idioma",
     "paginas": "Páginas",
     "miCuenta": "Mi cuenta",
-    "cerrar": "Cerrar",
-    "sobreMyLifeMirror": "Sobre MyLifeMirror"
+    "cerrar": "Cerrar"
   },
   "breadcrumbs": {
     "entrevista": "Entrevista",
@@ -32,7 +30,7 @@
   },
   "landing": {
     "titulo": "MyLifeMirror",
-    "descripcion": "Evalúa cómo va tu vida por categorías, a tu ritmo, y recibe sugerencias concretas para lo que tú decidas mejorar — sin juicios, sin comparaciones con nadie. Un espejo honesto, no un examen.",
+    "descripcion": "Evalúa cómo va tu vida por categorías, a tu ritmo, y recibe sugerencias concretas para lo que tú decidas mejorar — sin juicios, sin comparaciones con nadie.",
     "crearCuenta": "Crear cuenta",
     "iniciarSesion": "Iniciar sesión",
     "imagenIA": "Imagen generada con IA",
@@ -54,7 +52,11 @@
       "posicion": "Posición del audio",
       "cerrar": "Cerrar el reproductor"
     },
-    "irAInicio": "Ir a mi inicio"
+    "irAInicio": "Ir a mi inicio",
+    "lema": "Un espejo <em>honesto</em>,<br/>no un <em>examen</em>.",
+    "subtitulo": "Mira cómo va tu vida por áreas, a tu ritmo, y da el siguiente paso.",
+    "seguir": "Seguir",
+    "verCategorias": "Ver las categorías"
   },
   "registro": {
     "titulo": "Crear cuenta",
@@ -5377,6 +5379,79 @@
           "texto": "Los servicios públicos de empleo tienen orientación profesional gratuita. Y mucha gente acepta un café para contarte cómo empezó."
         }
       }
+    }
+  },
+  "comoFunciona": {
+    "privacidadTitulo": "Tus datos son tuyos",
+    "privacidad": "Lo que escribes es privado, y puedes descargarlo o borrarlo cuando quieras. MyLifeMirror no sustituye a ningún profesional: es un espacio para pararte, mirarte con calma y dar el siguiente paso."
+  },
+  "paginasPublicas": {
+    "titulo": "Qué puedes hacer aquí",
+    "comunes": "Y, como en todas, ver cómo cambia tu nota con el tiempo, guardar ideas y planes, y leer lo que les funciona a otras personas.",
+    "categoriasIntro": "Cada área de la vida tiene su página, con ideas, herramientas, vídeos y podcasts. Entra en cualquiera para ver qué ofrece.",
+    "ctaTitulo": "Empieza cuando quieras",
+    "ctaTexto": "Con una cuenta, esta página se llena con lo tuyo: tu nota, tus ideas y tus planes. Es gratis, y tus datos son tuyos.",
+    "posibilidades": {
+      "economia": [
+        "Ver de un vistazo cómo va tu dinero.",
+        "Hacer cuentas con la calculadora: ahorro, intereses y plazos.",
+        "Encontrar ideas concretas para mejorar tu economía."
+      ],
+      "vidaSocial": [
+        "Tener a mano a la gente que te importa.",
+        "Descubrir aficiones para compartir con otras personas.",
+        "Encontrar planes e ideas para cuidar tus relaciones."
+      ],
+      "pareja": [
+        "Ver ideas según tu situación: con pareja o sin ella.",
+        "Encontrar planes para la etapa que estáis viviendo.",
+        "Pensar en lo que os ayuda y en lo que os cuesta."
+      ],
+      "deporte": [
+        "Encontrar el deporte que encaja contigo.",
+        "Apuntar tus carreras y tus marcas.",
+        "Recibir ideas para moverte más, a tu ritmo."
+      ],
+      "aventura": [
+        "Marcar en un mapa los viajes que has hecho y los que sueñas.",
+        "Descubrir experiencias para probar.",
+        "Apuntar los retos que superas."
+      ],
+      "espiritualidad": [
+        "Meditar unos minutos con una respiración guiada.",
+        "Guardar tus momentos de calma.",
+        "Explorar prácticas para conocerte mejor."
+      ],
+      "familia": [
+        "Ver planes según tu familia, con hijos o sin ellos.",
+        "Tener presentes las fechas importantes.",
+        "Leer sobre familias de muchas formas y sobre las mascotas."
+      ],
+      "salud": [
+        "Elegir los hábitos que quieres cambiar y llevar la cuenta de los días.",
+        "Preparar un ritual para dormir mejor y respirar con calma.",
+        "Saber a quién acudir y qué terapias tienen evidencia."
+      ],
+      "tecnologia": [
+        "Aprender a usar la IA en tu día a día, con seguridad.",
+        "Saber lo que nunca le das a una IA.",
+        "Cuidar tu relación con el móvil, tu casa conectada y lo que viene."
+      ],
+      "formacion": [
+        "Ponerte retos de aprendizaje.",
+        "Encontrar ideas para formarte, también para aprender a tocar un instrumento.",
+        "Recibir sugerencias a tu medida."
+      ],
+      "voluntariado": [
+        "Encontrar la forma de ayudar que va contigo.",
+        "Saber dónde buscar un voluntariado y cómo elegir una ONG.",
+        "Conocer tu huella y cómo reducirla en casa y con el coche."
+      ],
+      "trabajo": [
+        "Ver ideas según tu situación laboral.",
+        "Conocer tus derechos.",
+        "Pensar dónde te ves y cómo crecer o cambiar."
+      ]
     }
   }
 }

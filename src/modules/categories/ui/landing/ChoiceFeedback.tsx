@@ -36,7 +36,7 @@ export function ChoiceFeedback({ failed, errorText, effect }: { failed: boolean;
               {target && (
                 <Link component="button" type="button" variant="body2" color="secondary" onClick={() => revealSection(target, theme.palette.secondary.main)} sx={{ display: "inline-flex", alignItems: "center", gap: 0.25 }}>
                   {effect.linkLabel}
-                  <ArrowDownwardIcon sx={{ fontSize: "1em" }} aria-hidden />
+                  <ArrowDownwardIcon fontSize="inherit" aria-hidden />
                 </Link>
               )}
             </>
@@ -49,7 +49,7 @@ export function ChoiceFeedback({ failed, errorText, effect }: { failed: boolean;
 export function ForYouTag() {
   const { t } = useTranslation();
   return (
-    <Typography variant="caption" sx={{ color: "secondary.main", fontWeight: 600 }}>
+    <Typography variant="caption" sx={{ color: "accent.text", fontWeight: 600 }}>
       {t("paginasCategoria.paraTi")}
     </Typography>
   );

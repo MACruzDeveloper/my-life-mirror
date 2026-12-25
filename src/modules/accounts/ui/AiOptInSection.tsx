@@ -56,7 +56,7 @@ export function AiOptInSection({ field, endpoint, titleKey, explanationKeys, nev
 
   return (
     <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-      <Typography variant="h6" component="h2">
+      <Typography variant="h2">
         {t(titleKey)}
       </Typography>
       <FormControlLabel control={<Switch checked={enabled} onChange={(event) => void toggle(event.target.checked)} />} label={t(titleKey)} />

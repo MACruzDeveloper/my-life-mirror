@@ -118,7 +118,7 @@ function OwnPlanCard({ plan, icon, forYou }: { plan: FamilyPlanCard; icon: React
   const { t } = useTranslation();
   const name = t(`familia.planes.lista.${plan.key}.nombre`);
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: forYou ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: forYou ? "secondary.main" : "divider", bgcolor: "background.paper" }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
         {icon}
         <Box>

@@ -33,12 +33,12 @@ function CounterCard({ counter, today, actions, onFailed }: { counter: HabitCoun
   const slippedToday = counter.slips.includes(today);
 
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main", bgcolor: "background.paper" }}>
       <Typography variant="subtitle2" component="h3">
         {name}
       </Typography>
       <Typography component="p" sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
-        <Box component="span" sx={{ fontSize: "2.25rem", fontWeight: 700, color: "secondary.main", lineHeight: 1 }}>
+        <Box component="span" sx={{ typography: "stat", color: "secondary.main" }}>
           {summary.daysWithout}
         </Box>
         <span>{t("salud.diasSin.dias", { count: summary.daysWithout })}</span>
@@ -51,10 +51,10 @@ function CounterCard({ counter, today, actions, onFailed }: { counter: HabitCoun
       )}
       {counter.dailyCostCents !== undefined && counter.dailyCostCents > 0 && <Typography variant="body2">{t("salud.diasSin.ahorrado", { cantidad: money.format(summary.savedCents / 100) })}</Typography>}
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: "auto", pt: 1 }}>
-        <Button size="small" variant="outlined" color="secondary" disabled={slippedToday} onClick={async () => (await actions.slip(counter.habitKey, today)) || onFailed()} sx={{ textTransform: "none" }}>
+        <Button size="small" variant="outlined" color="secondary" disabled={slippedToday} onClick={async () => (await actions.slip(counter.habitKey, today)) || onFailed()}>
           {slippedToday ? t("salud.diasSin.recaidaApuntada") : t("salud.diasSin.recaida")}
         </Button>
-        <Button size="small" color="inherit" onClick={async () => (await actions.remove(counter.habitKey)) || onFailed()} sx={{ textTransform: "none" }}>
+        <Button size="small" color="inherit" onClick={async () => (await actions.remove(counter.habitKey)) || onFailed()}>
           {t("salud.diasSin.quitar")}
         </Button>
       </Box>

@@ -35,7 +35,7 @@ function ExternalLink({ url, label }: { url: string; label: string }) {
   return (
     <Link href={url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
       {label}
-      <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+      <OpenInNewIcon fontSize="inherit" aria-hidden />
     </Link>
   );
 }
@@ -52,7 +52,7 @@ export function ScreensSection() {
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
         {TECHNOLOGY_CONTENT.screens.map(({ key, tips, links }) => (
           <Box component="li" key={key} sx={CARD_SX}>
-            <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+            <Typography variant="h3">
               {t(`tecnologia.pantallas.tarjetas.${key}.titulo`)}
             </Typography>
             <IconList icon={CheckCircleOutlineIcon} items={tips.map((tip) => t(`tecnologia.pantallas.tarjetas.${key}.consejos.${tip}`))} />
@@ -83,13 +83,13 @@ export function SmartHomeSection() {
     <LandingSection icon={HomeOutlinedIcon} title={t("tecnologia.casa.titulo")} intro={t("tecnologia.casa.intro")}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
         <Box sx={CARD_SX}>
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          <Typography variant="h3">
             {t("tecnologia.casa.worthItTitulo")}
           </Typography>
           <IconList icon={CheckCircleOutlineIcon} items={worthIt.map((item) => t(`tecnologia.casa.worthIt.${item}`))} />
         </Box>
         <Box sx={CARD_SX}>
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          <Typography variant="h3">
             {t("tecnologia.casa.thinkFirstTitulo")}
           </Typography>
           <IconList icon={HelpOutlineIcon} items={thinkFirst.map((item) => t(`tecnologia.casa.thinkFirst.${item}`))} />
@@ -112,13 +112,13 @@ export function RoboticsSection() {
     <LandingSection icon={PrecisionManufacturingOutlinedIcon} title={t("tecnologia.robots.titulo")} intro={t("tecnologia.robots.intro")}>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
         <Box sx={CARD_SX}>
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          <Typography variant="h3">
             {t("tecnologia.robots.todayTitulo")}
           </Typography>
           <IconList icon={CheckCircleOutlineIcon} items={today.map((item) => t(`tecnologia.robots.today.${item}`))} />
         </Box>
         <Box sx={CARD_SX}>
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          <Typography variant="h3">
             {t("tecnologia.robots.startTitulo")}
           </Typography>
           <IconList icon={CheckCircleOutlineIcon} items={start.map((item) => t(`tecnologia.robots.start.${item}`))} />

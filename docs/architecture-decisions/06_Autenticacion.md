@@ -50,7 +50,7 @@ Supabase guarda y comprueba las contraseñas; **qué contraseña se acepta** lo 
 - **Excepciones:** la contraseña temporal de la administración se genera cumpliendo la política (`generatePassword`). La cuenta de prueba se crea directamente en el proveedor, pero su contraseña (privada) pasa también por `Password.create` ([TFM-01](../user-stories/TFM-01-cuenta-de-prueba.md)).
 - **Email ya registrado:** mensaje neutro. No cierra del todo la enumeración de cuentas; eso exigiría verificar el email (ver [SEC-01](../user-stories/SEC-01-contrasenas-fuertes.md), nota de límites).
 - **Límite de intentos** ([SEC-02](../user-stories/SEC-02-limite-de-intentos.md)): propio, por IP y por cuenta, contado en la base de datos (migración 0021). El de Supabase no sirve aquí: ve la IP de Vercel, no la de quien llama.
-- **Plantilla `publicHandler`:** los controladores sin sesión (desde el 22 dic., también `logout`, sin tope de intentos) comparten método, origen, tamaño, validación, tope de intentos y traducción de errores (ADR-03, apartado 3.4, hace lo mismo con `sessionHandler` para los que tienen sesión).
+- **Plantilla `publicHandler`:** los controladores sin sesión (desde el 22 dic., también `logout`, sin tope de intentos) comparten método, origen, tamaño, validación, tope de intentos y traducción de errores (ADR-03, apartado 3.4, hace lo mismo con `sessionHandler` para los que tienen sesión). Para leer contenido común sin sesión (UX-15), `publicReadHandler`: solo `GET`, sin cuerpo y sin datos de personas, por eso sin tope de intentos.
 - **Cliente del servidor** (`createServiceClient`): sin sesión guardada; el inicio de sesión usa uno que se descarta, para que el compartido nunca actúe como la última persona que entró.
 
 ## 2. Bloqueo resuelto (13-14 sept. 2026)

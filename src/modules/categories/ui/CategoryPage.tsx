@@ -6,7 +6,6 @@ import { Link as RouterLink, useParams } from "react-router";
 import { TripsSection } from "@modules/agenda/ui/trips/TripsSection";
 import { MilestonesSection } from "@modules/agenda/ui/milestones/MilestonesSection";
 import { isMilestoneCategory } from "@modules/agenda/domain/Milestone";
-import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useCategoryLabel } from "./categoryLabels";
 import { categoryPageKey, hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
@@ -59,6 +58,7 @@ import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
 import { CATEGORY_MEDIA, type CategoryMedia, categorySong, familyMedia } from "./categoryMedia";
 import { CreatedCategoryPage } from "./CreatedCategoryPage";
 import { AllCategoriesButton, CategoryHeader } from "./landing/CategoryHeader";
+import { BrandNotice } from "./landing/BrandNotice";
 import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
@@ -71,22 +71,8 @@ import { SECTION_SPACING } from "./landing/landingLayout";
 import { CommunitySection } from "./landing/CommunitySection";
 import { useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
 import type { Locale } from "@shared/domain/locales";
-import { PageLoader } from "@shared/ui/components/PageLoader";
-
-/**
- * La ruta de una página de categoría. Sin migas de pan: la página es una
- * landing con su imagen de cabecera pegada a la cabecera de la app, y las
- * migas encima de la imagen no quedaban bien (decisión del autor, 16 oct.).
- * Se vuelve con "Categorías" de la cabecera, que aquí va transparente encima
- * de la imagen (`overlayHeader`), y la imagen empieza en el borde superior.
- */
-export function CategoryPageRoute() {
-  return (
-    <ProtectedLayout overlayHeader>
-      <CategoryPage />
-    </ProtectedLayout>
-  );
-}
+import { HeroPlaceholder } from "./landing/HeroPlaceholder";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * RF-49: la página de una categoría, con lo que la persona ha vivido en ella.
@@ -125,11 +111,7 @@ export function CategoryPage() {
   // Trabajo: la situación ordena los bloques (no es sensible: se guarda sin activar la categoría).
   const work = useWorkProfile(key === "trabajo");
 
-  if (labels.isPending) {
-    return (
-      <PageLoader />
-    );
-  }
+  if (labels.isPending) return <HeroPlaceholder />;
 
   const entries = Array.isArray(labels.data) ? labels.data : [];
   // Creada desde administración (ADM-06): su dirección es su id del catálogo.
@@ -139,7 +121,7 @@ export function CategoryPage() {
   const entry = entries.find((candidate) => candidate.key === key);
   if (!entry || !hasCategoryPage(key)) {
     return (
-      <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2 }}>
+      <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2 }}>
         <Typography variant="body1" gutterBottom>
           {t("paginasCategoria.sinPagina")}
         </Typography>
@@ -302,17 +284,7 @@ export function CategoryPage() {
       </Box>
     )}
     <AllCategoriesButton />
-    {hero.resemblesBrands && (
-      // Al pie: la imagen (generada con IA) tiene elementos que recuerdan a marcas reales, sin relación con la app.
-      <Box component="aside" aria-labelledby="aviso-marcas" sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: 2 }}>
-        <Typography id="aviso-marcas" variant="caption" component="h2" sx={{ fontWeight: 700, display: "block" }}>
-          * {t("paginasCategoria.avisoMarcasTitulo")}
-        </Typography>
-        <Typography variant="caption" color="text.secondary" component="p">
-          {t("paginasCategoria.avisoMarcas")}
-        </Typography>
-      </Box>
-    )}
+    {hero.resemblesBrands && <BrandNotice />}
     <ScrollToTopButton side="right" />
     </>
   );

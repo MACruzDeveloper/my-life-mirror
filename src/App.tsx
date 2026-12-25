@@ -2,8 +2,9 @@ import { lazy, Suspense, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Landing } from '@pages/Landing'
-import { ProtectedRoute } from '@modules/accounts/ui/ProtectedRoute'
+import { RequireSession, SessionRoute } from '@modules/accounts/ui/ProtectedRoute'
 import { AdminRoute } from '@modules/admin/ui/AdminRoute'
+import { CategoriesRoute, CategoryPageRoute } from '@modules/categories/ui/routes'
 import { ScrollToTopOnNavigate } from '@shared/ui/components/ScrollToTopOnNavigate'
 import { ProtectedLayout } from '@shared/ui/components/ProtectedLayout'
 import { PublicLayout } from '@shared/ui/components/PublicLayout'
@@ -33,8 +34,7 @@ const Home = lazyNamed(() => import('@modules/panel/ui/home/Home'), 'Home')
 const InterviewPage = lazyNamed(() => import('@modules/assessments/ui/InterviewPage'), 'InterviewPage')
 const ResultsPage = lazyNamed(() => import('@modules/assessments/ui/ResultsPage'), 'ResultsPage')
 const CalendarPage = lazyNamed(() => import('@modules/agenda/ui/CalendarPage'), 'CalendarPage')
-const CategoriesPage = lazyNamed(() => import('@modules/categories/ui/CategoriesPage'), 'CategoriesPage')
-const CategoryPageRoute = lazyNamed(() => import('@modules/categories/ui/CategoryPage'), 'CategoryPageRoute')
+const HowItWorksRoute = lazyNamed(() => import('@pages/HowItWorksPage'), 'HowItWorksRoute')
 const AdminPage = lazyNamed(() => import('@modules/admin/ui/AdminPage'), 'AdminPage')
 const HelpRoute = lazyNamed(() => import('@modules/wellbeing/ui/HelpPage'), 'HelpRoute')
 
@@ -49,11 +49,7 @@ function App() {
         {/* Para las rutas sin layout (ayuda, página de categoría); las demás esperan dentro del suyo. */}
         <Suspense fallback={<PageLoader />}>
         <Routes>
-          {/* Páginas públicas: selector de idioma disponible antes de tener cuenta (RNF-10). */}
-          {/* UX-08: la portada ocupa toda la pantalla; el selector de idioma va sobre la imagen. */}
-          <Route element={<PublicLayout overlay />}>
-            <Route path="/" element={<Landing />} />
-          </Route>
+          {/* Páginas de cuenta sin sesión, con la cabecera pública (UX-15). */}
           <Route element={<PublicLayout />}>
             <Route path="/registro" element={<RegisterForm />} />
             <Route path="/login" element={<LoginForm />} />
@@ -61,57 +57,65 @@ function App() {
             <Route path="/restablecer-password" element={<ResetPasswordForm />} />
             <Route path="/politica-privacidad" element={<PrivacyPolicyPage />} />
           </Route>
-          {/* Ruta de diseño: un único SessionProvider para todas las pantallas protegidas (no se remonta al navegar). */}
-          {/* RF-30: pública, con la cabecera de la app si hay sesión. */}
-          <Route path="/ayuda" element={<HelpRoute />} />
-
-          <Route element={<ProtectedRoute />}>
+          {/*
+            Ruta de diseño: un único SessionProvider para todas las pantallas que dependen de la sesión (no se
+            remonta al navegar). Las de arriba cambian con ella (UX-15: con sesión, la cabecera de la cuenta;
+            sin ella, la pública); las de `RequireSession`, solo con sesión.
+          */}
+          <Route element={<SessionRoute />}>
+            {/* UX-08: la portada ocupa toda la pantalla; la cabecera va transparente encima. */}
             <Route
-              path="/inicio"
+              path="/"
               element={
-                <ProtectedLayout>
-                  <Home />
+                <ProtectedLayout overlayHeader>
+                  <Landing />
                 </ProtectedLayout>
               }
             />
-            <Route
-              path="/perfil"
-              element={
-                <ProtectedLayout wide>
-                  <AccountPage breadcrumbs={[{ label: t('breadcrumbs.inicio'), path: '/inicio' }, { label: t('breadcrumbs.miPerfil') }]} />
-                </ProtectedLayout>
-              }
-            >
-              <Route index element={<ProfileForm />} />
-              <Route path="entrevista" element={<InterviewPage />} />
-              <Route path="resultados" element={<ResultsPage />} />
-              <Route path="calendario" element={<CalendarPage />} />
-              <Route path="datos" element={<DataPrivacyPage />} />
-            </Route>
-            <Route
-              path="/categorias"
-              element={
-                <ProtectedLayout breadcrumbs={[{ label: t('breadcrumbs.inicio'), path: '/inicio' }, { label: t('breadcrumbs.categorias') }]}>
-                  <CategoriesPage />
-                </ProtectedLayout>
-              }
-            />
+            {/* RF-30: pública, con la cabecera de la app si hay sesión. */}
+            <Route path="/ayuda" element={<HelpRoute />} />
+            <Route path="/como-funciona" element={<HowItWorksRoute />} />
+            <Route path="/categorias" element={<CategoriesRoute />} />
             <Route path="/categorias/:key" element={<CategoryPageRoute />} />
-            <Route
-              path="/admin"
-              element={
-                <AdminRoute>
-                  <ProtectedLayout
-                    breadcrumbs={[
-                      { label: t('breadcrumbs.inicio'), path: '/inicio' },
-                      { label: t('breadcrumbs.administracion') },
-                    ]}
-                  >
-                    <AdminPage />
+            <Route element={<RequireSession />}>
+              <Route
+                path="/inicio"
+                element={
+                  <ProtectedLayout>
+                    <Home />
                   </ProtectedLayout>
-                </AdminRoute>
-              }
-            />
+                }
+              />
+              <Route
+                path="/perfil"
+                element={
+                  <ProtectedLayout wide>
+                    <AccountPage breadcrumbs={[{ label: t('breadcrumbs.inicio'), path: '/inicio' }, { label: t('breadcrumbs.miPerfil') }]} />
+                  </ProtectedLayout>
+                }
+              >
+                <Route index element={<ProfileForm />} />
+                <Route path="entrevista" element={<InterviewPage />} />
+                <Route path="resultados" element={<ResultsPage />} />
+                <Route path="calendario" element={<CalendarPage />} />
+                <Route path="datos" element={<DataPrivacyPage />} />
+              </Route>
+              <Route
+                path="/admin"
+                element={
+                  <AdminRoute>
+                    <ProtectedLayout
+                      breadcrumbs={[
+                        { label: t('breadcrumbs.inicio'), path: '/inicio' },
+                        { label: t('breadcrumbs.administracion') },
+                      ]}
+                    >
+                      <AdminPage />
+                    </ProtectedLayout>
+                  </AdminRoute>
+                }
+              />
+            </Route>
           </Route>
         </Routes>
         </Suspense>

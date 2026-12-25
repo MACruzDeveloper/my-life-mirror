@@ -28,7 +28,7 @@ export function ChartDataTable({ caption, headers, rows, showLabel, hideLabel }:
   return (
     <Box>
       {/* Con aspecto de botón (no un enlace suelto): se ve que se puede pulsar, igual en todos los gráficos. */}
-      <Button size="small" variant="outlined" color="secondary" startIcon={<TableChartOutlinedIcon />} aria-expanded={open} onClick={() => setOpen((value) => !value)} sx={{ textTransform: "none" }}>
+      <Button size="small" variant="outlined" color="secondary" startIcon={<TableChartOutlinedIcon />} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? hideLabel : showLabel}
       </Button>
       {open && (

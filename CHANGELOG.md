@@ -7,8 +7,31 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido
 
+- **La app se puede ver antes de crear una cuenta** ([UX-15](docs/user-stories/UX-15-paginas-publicas.md)): una sola cabecera para toda la app; sin sesión, con Categorías, Cómo funciona, el idioma, Iniciar sesión y Crear cuenta (en la propia portada, el logo no es un enlace). `/categorias` y `/categorias/:clave` sirven a los dos: sin sesión, cada categoría enseña qué se puede hacer en ella, su imagen, frase y canción, los vídeos y podcasts, «Para explorar», las páginas relacionadas y una invitación a crear la cuenta. «Cómo funciona» pasa a su página (`/como-funciona`). En el servidor, los textos del catálogo, el contenido de las páginas y los vídeos pasan a ser públicos con una plantilla nueva de solo lectura (`publicReadHandler`), en sus funciones de siempre.
+- **Portada nueva:** el lema, grande y en dos líneas («Un espejo *honesto*, / no un *examen*.», con una palabra de cada línea en cursiva con serifa), una frase corta, el audio y los botones; al bajar, la descripción se desliza a la izquierda con el enlace a «Cómo funciona». Con sesión, la cabecera lleva el menú de la cuenta con «Cerrar sesión». Se quita «Selecciona idioma» y el selector con banderas: solo ES / EN, en la cabecera. El audio va encima del lema; los botones, «Crear cuenta» e «Iniciar sesión»; la flecha baja despacio (1,6 s) para que se vea cómo una imagen tapa a la otra, y la cabecera no lleva fondo en la portada tampoco al bajar. En el menú de la cuenta, «Sobre MyLifeMirror» pasa a «Cómo funciona».
+- **Las páginas de categoría se ven al instante:** la cabecera y el hueco de la imagen, con el indicador de carga, se pintan antes de que llegue el código de la página. Desde Categorías, ese código se descarga al abrir la lista, y la imagen de una categoría al pasar el ratón o el dedo por su tarjeta (solo la de esa: las doce son 2 MB).
+- **Sin sesión, la cabecera de cada categoría** baja el título y la canción hacia el pie de la imagen (no hay tarjetas debajo), con el velo más denso abajo para que el texto se lea. En la portada, «Crear cuenta» pierde el borde claro: junto al botón oscuro parecía de otro tamaño, aunque miden lo mismo.
 - **La respiración guiada dice qué toca** («Medita ahora» en Espiritualidad y «Respira» en Salud): dentro del círculo, bajo el tiempo, se alternan «Coge aire» (4 s) y «Suelta» (6 s), con su mismo ciclo y su misma pausa. Con «reducir movimiento» el círculo sigue quieto, pero el texto cambia igual, de golpe: antes la guía desaparecía. Los avisos no se leen en voz alta (cambian cada pocos segundos); la instrucción fija explica el ritmo sin depender de ver el círculo.
 - **Radar «antes y ahora»** (RF-15, ampliado): en «Tu equilibrio», el botón «Comparar con el principio» añade la primera nota de cada categoría en naranja y discontinua, con una leyenda a la derecha del radar que tiene su sitio reservado para que nada salte; el botón se ve pulsado y una frase explica qué hace. «Ver datos» tiene ahora aspecto de botón en todos los gráficos. Sin colores de «mejor» o «peor» (RN-04). La descripción, el tooltip y la tabla «Ver datos» incluyen las dos notas y la fecha de la primera. Solo se ofrece si alguna categoría tiene más de una nota. Se compara con la primera nota y no con una fecha fija porque ECharts dibuja un eje sin valor como un 0.
+
+### Cambiado (diseño)
+
+- **Tokens de diseño en el tema** ([revisión de diseño](docs/design-review.md)): escala del acento (`ACCENT_SCALE`), grises (`NEUTRAL`), variantes de los colores con significado (`SEMANTIC`), movimiento (`MOTION`) y anchos (`LAYOUT`, en `shared/ui/layout.ts`). Los grises y amarillos escritos a mano en la entrevista, las ideas y los gráficos salen ahora de ahí, y los `maxWidth: 1100` sueltos, de `LAYOUT.page`.
+- **Fuente propia: Titillium Web** (elegida frente a Jost tras compararlas en la app), alojada en el proyecto (sin CDN), solo con los pesos 400, 600 y 700 (36 kB), y con un respaldo de métricas ajustadas para que el texto no salte al cargar (`shared/ui/fonts.ts`). El cuerpo sube a 17 px y el peso «medio» de MUI pasa a 600, porque Titillium no tiene 500. Hasta ahora no había ninguna y cada sistema ponía la suya (Helvetica, Arial o Roboto). La usan también los gráficos; el texto de las ideas sigue en Georgia, ahora desde un solo token (`FONT_QUOTE`).
+- **Escala tipográfica**: tamaños que crecen con la pantalla y una jerarquía fija en todas las pantallas (título de página, de bloque y de tarjeta), con una variante `display` para la portada y las cabeceras de categoría. Se quitan los `fontSize` y `fontWeight` escritos a mano en los títulos; el texto de tarjeta y las notas suben un punto (15 y 13 px).
+- **Sin `fontSize` escritos a mano** (57): los textos usan variantes del tema (nuevas: `stat` para cifras y `quote` para el texto de las ideas), los iconos los tamaños de MUI (y dos nuevos para iconos de ilustración), y los gráficos `CHART_FONT_SIZE`, con los ejes a 12 px como mínimo (antes 10-11).
+- **Botones con tres estados** (reposo, al pasar el ratón y al pulsar) desde el tema, y una variante `onImage` para los que van sobre una foto (portada, «← Categorías»).
+- **Propuestas de la revisión de diseño:** Inicio en rejilla «bento» desde 900 px (el radar y las ideas, lado a lado); las tarjetas-enlace (Categorías, «Conectado con») responden al pasar el ratón o con el foco; más aire entre los bloques de las páginas de categoría y su entrada en texto normal, con un ancho de lectura.
+- **Cabecera:** el menú pasa a 15 px (13 px al compactarse al bajar), sin la línea de acento de abajo. Las tarjetas enlazadas se levantan con un fundido de un segundo.
+- **Dónde va cada estilo:** valores en el tema, el `sx` solo para colocar y `skin.css` para lo que el CSS hace mejor (`design.md`, apartado 1.1).
+- **Esquinas rectas en toda la app**, botones sin sombra y sin mayúsculas (salvo el que envía un formulario, como «Añadir»), desde el tema: se quitan 37 `textTransform` y 25 radios escritos a mano.
+- **Accesibilidad:** el acento como texto (enlaces, botones de contorno, «Guardado») pasa al tono 700, que llega a 5,9:1 sobre el fondo (antes 4,1:1); anillo de foco visible en todo lo que se pulsa; botones de icono de 44 px en pantallas táctiles, igual que los de idioma de la portada y «¿Necesitas ayuda ahora?», que además pasa a texto normal.
+
+### Corregido (diseño)
+
+- En tablet (600-899 px) la cabecera de escritorio no cabía y la campana de avisos quedaba fuera de la pantalla: hasta 900 px se usa el menú de móvil.
+- Los pasos de la primera entrevista desbordaban en 375 px: en móvil, la etiqueta va debajo del número.
+- «Imagen generada con IA» se leía a 2,3:1 sobre las cabeceras claras: va sobre una pastilla oscura. La frase del banner de vídeo pasa de peso fino a normal.
 
 ### Cambiado (rendimiento)
 
@@ -18,6 +41,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido (documentación)
 
+- Revisión de diseño (`docs/design-review.md`): auditoría en 375, 768 y 1280 px, sistema de color, comparativa de fuentes (Titillium Web y Jost) y plan; y el agente que la hace (`.claude/agents/design-reviewer.md`).
 - Informe de animaciones v2, centrado en la portada (`docs/animations-v2.md`), y el plan de rendimiento y portada con Three.js (`docs/plans/portada-threejs.md`): Three.js solo en la portada y en diferido, con su presupuesto y sus fases.
 
 ### Corregido

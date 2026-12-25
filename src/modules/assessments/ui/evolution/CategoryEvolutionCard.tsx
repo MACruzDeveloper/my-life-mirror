@@ -44,7 +44,7 @@ export function CategoryEvolutionCard({ categoryName, currentScore, points, hist
       sx={{ p: 2, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: "background.paper", display: "flex", flexDirection: "column", gap: 1, minWidth: 0 }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 1 }}>
-        <Typography id={titleId} variant="subtitle1" component="h3">
+        <Typography id={titleId} variant="h3">
           {categoryName}
         </Typography>
         {currentScore !== undefined && (
@@ -109,7 +109,7 @@ function BandLabel({ score }: { score: number }) {
       variant="caption"
       component="span"
       data-band={band}
-      sx={{ px: 1, py: 0.25, borderRadius: 999, bgcolor: BAND_COLORS[band].bg, color: "text.primary", border: 1, borderColor: BAND_COLORS[band].border }}
+      sx={{ px: 1, py: 0.25, borderRadius: "999px", bgcolor: BAND_COLORS[band].bg, color: "text.primary", border: 1, borderColor: BAND_COLORS[band].border }}
     >
       {t(BAND_LABEL_KEYS[band])}
     </Typography>

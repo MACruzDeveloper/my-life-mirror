@@ -18,6 +18,7 @@ import { useSession } from "@shared/ui/context/SessionContext";
 import { AvatarPicker } from "./AvatarPicker";
 import { AiProfilePreview } from "./AiProfilePreview";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { LAYOUT } from "@shared/ui/layout";
 
 const TIME_ZONES = Intl.supportedValuesOf("timeZone");
 const DETECTED_TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -119,13 +120,13 @@ function ProfileFields({ initial: inicial, loadError: errorCarga, avatarKeys }: 
       sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 300px" }, columnGap: 5, rowGap: 3, alignItems: "start" }}
     >
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, maxWidth: 760 }}>
-      <Typography variant="h5" component="h1" sx={{ mb: 2 }}>
+      <Typography variant="h1" sx={{ mb: 2 }}>
         {t("perfil.titulo")}
       </Typography>
         {formState.kind === "error" && <Alert severity="error">{formState.message}</Alert>}
         {formState.kind === "guardado" && <Alert severity="success">{t("perfil.exito")}</Alert>}
         {/* Los campos de texto, estrechos (se leen mejor); aficiones y avatar, a todo lo ancho. */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: { sm: 560 } }}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: { sm: LAYOUT.narrow } }}>
         <TextField label={t("perfil.nombre")} value={name} onChange={(e) => setName(e.target.value)} required fullWidth />
         <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 2 }}>
           <TextField
@@ -167,7 +168,7 @@ function ProfileFields({ initial: inicial, loadError: errorCarga, avatarKeys }: 
         </TextField>
         </Box>
         <Box role="group" aria-labelledby={hobbiesTitleId}>
-          <Typography id={hobbiesTitleId} variant="subtitle1" component="h2" sx={{ fontWeight: 700 }}>
+          <Typography id={hobbiesTitleId} variant="h3" component="h2">
             {t("perfil.aficionesTitulo")}
           </Typography>
           <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 1 }}>

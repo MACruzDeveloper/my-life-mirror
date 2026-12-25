@@ -51,7 +51,7 @@ function CardLinks({ keys }: { keys: readonly string[] }) {
       {keys.map(workLink).map((link) => (
         <Link key={link.key} href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
           {t(`trabajo.enlaces.${link.key}`)}
-          <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+          <OpenInNewIcon fontSize="inherit" aria-hidden />
         </Link>
       ))}
     </Box>
@@ -73,7 +73,7 @@ function Cards({ block, status }: { block: "search" | "balance" | "rights" | "gr
               key === "ai" ? (
                 <Link component={RouterLink} to={aiTabLink("trabajo")} variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                   {t("trabajo.search.verIA")}
-                  <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden />
+                  <ArrowForwardIcon fontSize="inherit" aria-hidden />
                 </Link>
               ) : links.length > 0 ? (
                 <CardLinks keys={links} />
@@ -121,7 +121,7 @@ export function WorkSituationSection({ choice, onChoose }: { choice: WorkChoice;
         sx={{ flexWrap: "wrap" }}
       >
         {WORK_STATUSES.map((status) => (
-          <ToggleButton key={status} value={status} sx={{ textTransform: "none", px: 2 }}>
+          <ToggleButton key={status} value={status} sx={{ px: 2 }}>
             {t(`trabajo.situacion.opciones.${status}`)}
           </ToggleButton>
         ))}
@@ -205,8 +205,8 @@ export function FutureSection({ choice, onChoose }: { choice: WorkChoice; onChoo
           const plan = future[horizon] ?? {};
           const labelId = `trabajo-futuro-${horizon}`;
           return (
-            <Box key={horizon} component="section" aria-labelledby={labelId} sx={{ p: 2, border: 1, borderColor: "divider", borderLeft: 4, borderLeftColor: "secondary.main", borderRadius: 2, bgcolor: "background.paper" }}>
-              <Typography id={labelId} variant="subtitle1" component="h3" sx={{ mb: 1 }}>
+            <Box key={horizon} component="section" aria-labelledby={labelId} sx={{ p: 2, border: 1, borderColor: "divider", borderLeft: 4, borderLeftColor: "secondary.main", bgcolor: "background.paper" }}>
+              <Typography id={labelId} variant="h3" sx={{ mb: 1 }}>
                 {t(`trabajo.futuro.plazos.${horizon}`)}
               </Typography>
               <ToggleButtonGroup
@@ -219,7 +219,7 @@ export function FutureSection({ choice, onChoose }: { choice: WorkChoice; onChoo
                 sx={{ flexWrap: "wrap" }}
               >
                 {FUTURE_DIRECTIONS.map((direction) => (
-                  <ToggleButton key={direction} value={direction} sx={{ textTransform: "none", px: 2 }}>
+                  <ToggleButton key={direction} value={direction} sx={{ px: 2 }}>
                     {t(`trabajo.futuro.direcciones.${direction}`)}
                   </ToggleButton>
                 ))}
@@ -304,7 +304,7 @@ export function DreamJobSection({ choice, onChoose }: { choice: WorkChoice; onCh
       )}
       {dream && (
         <Box sx={{ mt: 3 }}>
-          <Typography variant="subtitle1" component="h3" sx={{ mb: 1.5 }}>
+          <Typography variant="h3" sx={{ mb: 1.5 }}>
             {t("trabajo.sueno.pasosTitulo", { sueno: t(`trabajo.sueno.lista.${dream.key}.nombre`) })}
           </Typography>
           <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2 }}>
@@ -312,11 +312,11 @@ export function DreamJobSection({ choice, onChoose }: { choice: WorkChoice; onCh
               const Icon = categoryIcon(page);
               const name = pageName(page);
               return (
-                <Box component="li" key={index} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+                <Box component="li" key={index} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
                   <Typography variant="body2">{t(`trabajo.sueno.lista.${dream.key}.pasos.${index}`)}</Typography>
                   {name && (
                     <Link component={RouterLink} to={`/categorias/${page}`} variant="body2" sx={{ mt: "auto", display: "inline-flex", alignItems: "center", gap: 0.5 }}>
-                      <Icon sx={{ fontSize: 18 }} aria-hidden />
+                      <Icon fontSize="inherit" aria-hidden />
                       {t("trabajo.sueno.verEn", { pagina: name })}
                     </Link>
                   )}

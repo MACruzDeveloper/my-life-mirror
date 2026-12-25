@@ -175,7 +175,7 @@ export function AdminUsers() {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-        <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 700 }}>
+        <Typography variant="h3" component="h2">
           {t("admin.usuarios")} · {t("admin.total", { count: list.length })}
         </Typography>
         <Button variant="contained" size="small" onClick={() => setCreating(true)}>

@@ -55,7 +55,7 @@ export function DashboardGuide() {
 
   return (
     <Box component="section" aria-labelledby={headingId} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 0, bgcolor: PALE_TINT }}>
-      <Typography id={headingId} variant="subtitle1" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
+      <Typography id={headingId} variant="h3" component="h2" sx={{ mb: 1 }}>
         {t("guia.panelTitulo")}
       </Typography>
       <Box component="ul" sx={{ my: 0, pl: 2.5, display: "flex", flexDirection: "column", gap: 0.5 }}>

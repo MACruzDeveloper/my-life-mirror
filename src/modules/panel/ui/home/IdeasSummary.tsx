@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { RecommendationButton } from "@modules/recommendations/ui/RecommendationButton";
+import { SEMANTIC } from "@shared/ui/theme";
 
 export interface IdeaSummaryItem {
   id: string;
@@ -28,8 +29,8 @@ export function IdeasSummary({ ideas, personalize = false }: { ideas: IdeaSummar
   if (ideas.length === 0) return null;
 
   return (
-    <Box component="section" aria-labelledby={headingId} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 0, bgcolor: "#FFFBEB", border: 1, borderColor: "#F1D98A" }}>
-      <Typography id={headingId} variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
+    <Box component="section" aria-labelledby={headingId} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 0, bgcolor: SEMANTIC.idea.bgSoft, border: 1, borderColor: SEMANTIC.idea.border }}>
+      <Typography id={headingId} variant="h3" component="h2">
         {t("recomendaciones.resumenTitulo")}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

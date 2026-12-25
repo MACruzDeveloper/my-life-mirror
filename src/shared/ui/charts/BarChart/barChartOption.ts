@@ -1,4 +1,5 @@
-import { PALETTE, TEXT_SECONDARY } from "../../theme";
+import { CHART_FONT_SIZE, NEUTRAL, PALETTE, TEXT_SECONDARY } from "../../theme";
+import { FONT } from "../../fonts";
 
 export interface Bar {
   name: string;
@@ -19,7 +20,7 @@ export interface BarChartOptionInput {
 }
 
 const SECONDARY_INK = TEXT_SECONDARY;
-const GRID_LINE = "#DCDFE1";
+const GRID_LINE = NEUTRAL[200];
 const ROW_HEIGHT = 40;
 
 /** Altura del gráfico: una fila por barra, más el eje; con un mínimo para que una sola no quede aplastada. */
@@ -34,6 +35,8 @@ export function barChartHeight(barCount: number) {
  */
 export function buildBarChartOption({ bars, scale, color, reducedMotion, compact = false, formatTooltip }: BarChartOptionInput) {
   return {
+    // ECharts dibuja en un canvas y no hereda la fuente del tema.
+    textStyle: { fontFamily: FONT.family },
     animation: !reducedMotion,
     aria: { enabled: false }, // la descripción textual la pone el componente
     grid: { left: 8, right: 32, top: 4, bottom: 4, containLabel: true },
@@ -50,7 +53,7 @@ export function buildBarChartOption({ bars, scale, color, reducedMotion, compact
       min: scale.min,
       max: scale.max,
       splitNumber: scale.splitNumber ?? 5,
-      axisLabel: { color: SECONDARY_INK, fontSize: 11 },
+      axisLabel: { color: SECONDARY_INK, fontSize: CHART_FONT_SIZE.axis },
       splitLine: { lineStyle: { color: GRID_LINE } },
     },
     yAxis: {
@@ -60,7 +63,7 @@ export function buildBarChartOption({ bars, scale, color, reducedMotion, compact
       inverse: true,
       axisTick: { show: false },
       axisLine: { lineStyle: { color: GRID_LINE } },
-      axisLabel: { color: PALETTE.midnight, fontSize: compact ? 11 : 13, fontWeight: 600, width: compact ? 90 : 160, overflow: "break" },
+      axisLabel: { color: PALETTE.midnight, fontSize: compact ? CHART_FONT_SIZE.axisCompact : CHART_FONT_SIZE.label, fontWeight: 600, width: compact ? 90 : 160, overflow: "break" },
     },
     series: [
       {
@@ -70,7 +73,7 @@ export function buildBarChartOption({ bars, scale, color, reducedMotion, compact
         // Más suave que el color lleno (pedido por el autor); al pasar por encima, entero.
         itemStyle: { color, opacity: 0.7, borderRadius: [0, 4, 4, 0] },
         emphasis: { itemStyle: { color, opacity: 1 } },
-        label: { show: true, position: "right", color: PALETTE.midnight, fontWeight: 700, fontSize: 13 },
+        label: { show: true, position: "right", color: PALETTE.midnight, fontWeight: 700, fontSize: CHART_FONT_SIZE.label },
       },
     ],
   };

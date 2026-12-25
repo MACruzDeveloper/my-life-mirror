@@ -27,11 +27,10 @@ export function ExpandToggle({ icon, open, onToggle, children, status }: ExpandT
       aria-expanded={open}
       onClick={onToggle}
       sx={{
-        textTransform: "none",
         flexShrink: 0,
         whiteSpace: "nowrap",
         fontWeight: 600,
-        borderRadius: 999,
+        borderRadius: "999px",
         px: 1.25,
         bgcolor: "rgba(255, 255, 255, 0.7)",
         "&:hover": { bgcolor: "rgba(255, 255, 255, 0.95)" },

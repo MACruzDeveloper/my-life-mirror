@@ -53,7 +53,7 @@ export function BreathingCircle({ paused, children }: { paused: boolean; childre
       />
       <Box sx={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
         {children}
-        <Box aria-hidden sx={{ display: "grid", fontSize: "1.05rem", fontWeight: 500, letterSpacing: "0.02em" }}>
+        <Box aria-hidden sx={{ display: "grid", typography: "body1", fontWeight: "fontWeightMedium", letterSpacing: "0.02em" }}>
           <Box component="span" sx={cueSx(inhaleFade, inhaleStep, paused)}>
             {t("meditar.cogeAire")}
           </Box>

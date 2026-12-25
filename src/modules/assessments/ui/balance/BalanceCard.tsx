@@ -54,29 +54,27 @@ export function BalanceCard({ latestScores, sessions }: { latestScores: LatestSc
       aria-labelledby="balance-title"
       sx={{ p: 2, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: "background.paper", display: "flex", flexDirection: "column", gap: 1 }}
     >
-      {/* Textos a la izquierda (la mitad del ancho en escritorio) y el botón de comparar a la derecha. */}
-      <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 1.5 }}>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, maxWidth: { md: "50%" } }}>
-          <Typography id="balance-title" variant="h6" component="h2">
-            {t("equilibrio.titulo")}
+      {/* El título y la descripción a todo el ancho; debajo, qué hace «Comparar» (la mitad en escritorio) con su botón a la derecha. */}
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+        <Typography id="balance-title" variant="h2">
+          {t("equilibrio.titulo")}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t("equilibrio.descripcion")}
+        </Typography>
+      </Box>
+      {balance.hasEnoughData && balance.canCompare && (
+        <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "center" }, justifyContent: "space-between", gap: 1.5 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: { md: "50%" } }}>
+            {t("equilibrio.compararAyuda")}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t("equilibrio.descripcion")}
-          </Typography>
-          {balance.hasEnoughData && balance.canCompare && (
-            <Typography variant="body2" color="text.secondary">
-              {t("equilibrio.compararAyuda")}
-            </Typography>
-          )}
-        </Box>
-        {balance.hasEnoughData && balance.canCompare && (
           // Se ve pulsado: relleno de acento, desde el tema (MuiToggleButton).
-          <ToggleButton value="compare" size="small" selected={comparing} onChange={() => setComparing((current) => !current)} sx={{ gap: 0.75, textTransform: "none", px: 1.5, alignSelf: { xs: "flex-start", md: "center" }, flexShrink: 0 }}>
+          <ToggleButton value="compare" size="small" selected={comparing} onChange={() => setComparing((current) => !current)} sx={{ gap: 0.75, px: 1.5, alignSelf: { xs: "flex-start", md: "center" }, flexShrink: 0 }}>
             <CompareArrowsIcon fontSize="small" />
             {t("equilibrio.comparar")}
           </ToggleButton>
-        )}
-      </Box>
+        </Box>
+      )}
 
       {balance.hasEnoughData ? (
         <>

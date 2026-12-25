@@ -73,7 +73,7 @@ export function ScoreFeedbackToast({ feedback, onClose }: { feedback: ScoreFeedb
             </Button>
           ) : undefined
         }
-        sx={{ bgcolor: "primary.main", color: "primary.contrastText", maxWidth: 560, alignItems: "center", ...(balanced && { py: 1.5, px: 2.5, fontSize: "1rem", boxShadow: 8 }) }}
+        sx={{ bgcolor: "primary.main", color: "primary.contrastText", maxWidth: 560, alignItems: "center", ...(balanced && { py: 1.5, px: 2.5, typography: "body1", boxShadow: 8 }) }}
       >
         {text}
       </Alert>

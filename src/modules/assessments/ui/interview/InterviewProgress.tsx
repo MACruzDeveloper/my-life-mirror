@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useTranslation } from "react-i18next";
 import { PENDING_COLORS } from "./pendingColors";
+import { ACCENT_SCALE, NEUTRAL, SEMANTIC } from "@shared/ui/theme";
 
 export type ProgressStatus = { kind: "unanswered" } | { kind: "unsaved" } | { kind: "savedToday" } | { kind: "saved"; recordedAt: string };
 
@@ -18,8 +19,8 @@ export interface ProgressItem {
   status: ProgressStatus;
 }
 
-/** Color del punto de cada estado: lila para lo pendiente (como "Sin responder", RN-04), ámbar suave sin guardar, verde guardado. */
-const STATUS_COLORS: Record<ProgressStatus["kind"], string> = { unanswered: PENDING_COLORS.border, unsaved: "#E8B54D", savedToday: "#183140", saved: "#72828C" };
+/** Color del punto de cada estado: gris azulado para lo pendiente (como "Sin responder", RN-04), ámbar sin guardar, acento oscuro guardada hoy y gris guardada antes. Siempre con su texto al lado. */
+const STATUS_COLORS: Record<ProgressStatus["kind"], string> = { unanswered: PENDING_COLORS.border, unsaved: SEMANTIC.unsaved.main, savedToday: ACCENT_SCALE[900], saved: NEUTRAL[500] };
 
 /**
  * UX-05: progreso de la entrevista en la columna derecha (escritorio): cuántas
@@ -58,7 +59,7 @@ export function InterviewProgress({ items, onSelect }: { items: ProgressItem[]; 
           <Box component="li" key={item.categoryId}>
             <ButtonBase
               onClick={() => onSelect(item.categoryId)}
-              sx={{ width: "100%", justifyContent: "flex-start", textAlign: "left", gap: 1, px: 1, py: 0.75, borderRadius: 2, "&:hover, &:focus-visible": { bgcolor: "background.default" } }}
+              sx={{ width: "100%", justifyContent: "flex-start", textAlign: "left", gap: 1, px: 1, py: 0.75, "&:hover": { bgcolor: "action.hover" } }}
             >
               <Box component="span" aria-hidden sx={{ width: 10, height: 10, borderRadius: "50%", flexShrink: 0, bgcolor: STATUS_COLORS[item.status.kind] }} />
               <Box component="span" sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
