@@ -5,6 +5,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.6.0] - 2026-12-25
+
+La app se puede ver antes de crear una cuenta: portada nueva y páginas públicas de las categorías, con SEO y GEO (HTML prerenderizado, datos estructurados, «Sobre el proyecto», `llms.txt`). Tokens de diseño y fuente propia (Titillium Web), cada pantalla en su propio archivo, el inglés bajo demanda, «reducir movimiento» en toda la app y la campana de avisos en una sola llamada. Sin migraciones de base de datos ni cambios en la política de privacidad.
+
 ### Añadido
 
 - **SEO básico** ([informe SEO](docs/informe-seo.md), apartado 2.1): descripción, Open Graph con imagen propia y datos estructurados en `index.html`; `robots.txt` y `sitemap.xml` con las páginas públicas; `noindex` en la cabecera de lo privado y de las pantallas de cuenta; título, descripción y dirección canónica en cada página pública (`PageMeta`), y una página «Esta página no existe» en lugar de la pantalla en blanco. **Prerender:** al construir, cada página pública (portada, categorías, «Cómo funciona», ayuda y privacidad) tiene su propio HTML con su título, vista previa y contenido general, para los buscadores, las vistas previas al compartir y los asistentes de IA, que no ejecutan JavaScript (`scripts/prerender.mjs`).
@@ -49,6 +53,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Corregido
 
+- **Pareja y Salud guardan lo que se elige nada más entrar:** si se pulsaba antes de que llegaran las categorías, la página daba la categoría por desactivada y no guardaba la elección; ahora espera a saberlo. Y al guardar ya no se pinta un instante sin elección: en Pareja, eso volvía a montar el control de los años y perdía el foco del teclado.
 - **Privacidad y datos ya no lista como compartida una experiencia retirada tras un reporte** (RF-43): el servidor la sigue marcando como compartida (para que no se pueda volver a compartir), y la sección solo miraba eso. Además, mientras cargaba decía «No tienes ninguna experiencia compartida», y el E2E pasaba por eso sin comprobar nada.
 - **Los errores salen siempre en el idioma de la app** (RNF-10): varias pantallas (entrevista, perfil, privacidad, registro y contraseña, administración de categorías) enseñaban el texto del servidor, a veces en inglés. Ahora cada una traduce por el código del error (`apiErrorMessage`), con mensajes propios para el nombre repetido de una categoría y la contraseña incorrecta al borrar la cuenta. Una regla de ESLint impide volver a enseñar el texto del servidor.
 - **Puntuar una categoría recién activada ya no falla a veces** («Only active categories can be scored»): se veía activa al momento, pero si la nota llegaba al servidor antes que la activación, la rechazaba. Ahora guardar espera a que termine la activación.

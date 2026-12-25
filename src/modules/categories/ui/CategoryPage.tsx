@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
@@ -69,7 +70,7 @@ import { PlansSection } from "./landing/PlansSection";
 import { VideosSection } from "./landing/VideosSection";
 import { SECTION_SPACING } from "./landing/landingLayout";
 import { CommunitySection } from "./landing/CommunitySection";
-import { useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
+import { type CategoryDto, ensureCategories, useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
 import type { Locale } from "@shared/domain/locales";
 import { HeroPlaceholder } from "./landing/HeroPlaceholder";
 import { LAYOUT } from "@shared/ui/layout";
@@ -99,6 +100,7 @@ export function CategoryPage() {
   const landing = useLandingContent(key ?? "", { enabled: hasCategoryPage(key) });
   const labels = useCategoryLabelsQuery();
   const categories = useCategories();
+  const queryClient = useQueryClient();
   const { categoryLabel } = useCategoryLabel();
   // Pareja: la situación decide qué ideas y qué bloques se ven.
   const relationship = useRelationshipChoice(key === "pareja");
@@ -142,10 +144,15 @@ export function CategoryPage() {
   const song = landing.isPending ? undefined : (landing.data?.songUrl ?? categorySong(key, new Date()));
   const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
-  const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
+  const ownCategoryIn = (list: readonly CategoryDto[]) => list.find((category) => category.catalogId === entry.catalogId);
+  const ownCategory = ownCategoryIn(categories.data ?? []);
   const ownCategoryId = ownCategory?.id;
   // En una sensible sin activar no se guarda nada (RF-04); el servidor lo comprueba también.
-  const canSave = ownCategory !== undefined && (ownCategory.isSensitiveData !== true || ownCategory.status === "active");
+  const canSaveIn = (own: CategoryDto | undefined) => own !== undefined && (own.isSensitiveData !== true || own.status === "active");
+  const canSave = canSaveIn(ownCategory);
+  // Si se elige algo nada más entrar, antes de que lleguen las categorías, se espera a ellas: si no, una
+  // sensible ya activa se daría por desactivada y la elección no se guardaría.
+  const confirmCanSave = async () => (categories.data ? canSave : canSaveIn(ownCategoryIn(await ensureCategories(queryClient).catch(() => []))));
   // En las sensibles y en las excluidas de la IA (Pareja) no se comparten experiencias (RF-43).
   // Hasta tener las categorías de la persona no se sabe si esta es sensible: mientras, sin el bloque.
   const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
@@ -164,14 +171,14 @@ export function CategoryPage() {
     {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
     {key === "economia" && <MoneySection />}
     {/* En Pareja, lo primero, tu situación: decide qué se ve debajo. */}
-    {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, canSave)} />}
+    {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, confirmCanSave())} />}
     {/* En Familia, igual: hijos y mascotas ordenan los planes de debajo. */}
     {key === "familia" && <FamilySection choice={family.choice} onChoose={family.choose} />}
     {key === "familia" && <ImportantDatesSection />}
     {/* En Voluntariado, igual: las causas y la forma de ayudar ordenan lo de debajo. */}
     {key === "voluntariado" && <VolunteerSection choice={volunteering.choice} onChoose={volunteering.choose} />}
     {/* En Salud, lo primero, tus hábitos: lo que quieres cambiar trae cómo empezar y quién ayuda. */}
-    {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, canSave)} />}
+    {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, confirmCanSave())} />}
     {/* Y justo debajo, «Días sin»: lo que quiere dejar, contado. */}
     {key === "salud" && <DaysWithoutSection counters={habitCounters.counters} changing={healthHabits.habits.changing} canSave={canSave} actions={habitCounters} />}
     {/* En Trabajo, lo primero, tu situación: decide qué variante de cada bloque se ve y en qué orden. */}

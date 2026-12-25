@@ -28,12 +28,12 @@ export function useRelationshipChoice(enabled: boolean) {
   const [local, setLocal] = useState<RelationshipChoice | null>(null);
   const choice = local ?? query.data ?? null;
 
-  async function choose(next: RelationshipChoice, canSave: boolean): Promise<boolean> {
-    if (!canSave) {
-      setLocal(next);
-      return true;
-    }
-    setLocal(null);
+  /** `canSave` puede llegar después (las categorías aún cargando): lo elegido se ve ya, y la siguiente elección parte de ello. */
+  async function choose(next: RelationshipChoice, canSave: boolean | Promise<boolean>): Promise<boolean> {
+    // Lo elegido se sigue viendo mientras se actualiza la caché: si se vaciaba antes, se pintaba un momento sin
+    // elección, y lo que dependía de ella se volvía a montar (en Pareja, el control de años perdía el foco).
+    setLocal(next);
+    if (!(await canSave)) return true;
     await queryClient.cancelQueries({ queryKey: relationshipProfileKey });
     queryClient.setQueryData<RelationshipChoice | null>(relationshipProfileKey, next);
     const request = queue.then(async () => {
@@ -46,7 +46,11 @@ export function useRelationshipChoice(enabled: boolean) {
     });
     queue = request;
     const saved = await request;
-    if (!saved) await queryClient.invalidateQueries({ queryKey: relationshipProfileKey });
+    // Si falla, se vuelve a lo que tenga el servidor.
+    if (!saved) {
+      setLocal(null);
+      await queryClient.invalidateQueries({ queryKey: relationshipProfileKey });
+    }
     return saved;
   }
 
