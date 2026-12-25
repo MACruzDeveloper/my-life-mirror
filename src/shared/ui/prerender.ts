@@ -38,8 +38,12 @@ function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-/** Quita las marcas de formato de un texto traducido (`<em>`, `<br/>`) antes de escaparlo. */
-const plain = (text: string) => escapeHtml(text.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, ""));
+/**
+ * Un texto traducido, escapado y sin sus marcas de formato (`<em>`, `<br/>`, las únicas que usan).
+ * Primero se escapa y luego se quitan esas marcas ya escapadas: sin ningún `<` en el texto, no hay
+ * forma de que quitar algo deje una etiqueta (lo que avisa CodeQL al quitar etiquetas con una regex).
+ */
+const plain = (text: string) => escapeHtml(text).replace(/&lt;br\s*\/?&gt;/g, " ").replace(/&lt;\/?em&gt;/g, "");
 const paragraph = (text: string) => `<p>${plain(text)}</p>`;
 const list = (items: readonly string[]) => `<ul>${items.map((item) => `<li>${plain(item)}</li>`).join("")}</ul>`;
 const link = (path: string, text: string) => `<a href="${path}">${plain(text)}</a>`;
