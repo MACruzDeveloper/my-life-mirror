@@ -24,6 +24,7 @@ import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { VideosSection } from "./landing/VideosSection";
 import { useCategoryLabelsQuery, useLandingContent } from "./queries";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * UX-15: la página de una categoría sin sesión, en la misma dirección. Lo común: la cabecera
@@ -69,6 +70,7 @@ export function PublicCategoryPage() {
 
   return (
     <>
+      <PageMeta title={label.name} description={label.description} path={`/categorias/${key}`} />
       <CategoryHeader personal={false} catalogId={entry.catalogId} title={label.name} description={label.description} hero={hero} song={song && <HeroSong key={key} categoryKey={key} appSong={song} />} />
       <LandingSection icon={ChecklistIcon} title={t("paginasPublicas.titulo")}>
         {possibilities.length > 0 && (

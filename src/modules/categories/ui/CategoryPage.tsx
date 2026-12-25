@@ -73,6 +73,7 @@ import { useCategories, useCategoryLabelsQuery, useLandingContent } from "./quer
 import type { Locale } from "@shared/domain/locales";
 import { HeroPlaceholder } from "./landing/HeroPlaceholder";
 import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RF-49: la página de una categoría, con lo que la persona ha vivido en ella.
@@ -150,6 +151,7 @@ export function CategoryPage() {
   const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
   return (
     <>
+    <PageMeta title={label.name} description={label.description} path={`/categorias/${key}`} />
     <CategoryHeader catalogId={entry.catalogId} title={label.name} description={label.description} hero={hero} song={song && <HeroSong key={key} categoryKey={key} appSong={song} />} />
     {/* Cada bloque, con el mismo espacio arriba y abajo. Lo propio de cada categoría primero: en Aventura, los viajes (el mapa, a todo lo ancho). */}
     {key === "aventura" && (

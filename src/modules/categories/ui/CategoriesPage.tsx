@@ -18,6 +18,7 @@ import { hasCategoryPage } from "./categoryPages";
 import { useCategoryLabelsQuery } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RF-49: todas las categorías del catálogo en tarjetas. Cada una lleva a su
@@ -49,6 +50,7 @@ export function CategoriesPage({ personal = true }: { /** Sin sesión (UX-15): o
 
   return (
     <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2 }}>
+      <PageMeta title={t("paginasCategoria.titulo")} description={t("seo.categorias")} path="/categorias" />
       <Typography variant="h1" gutterBottom>
         {t("paginasCategoria.titulo")}
       </Typography>

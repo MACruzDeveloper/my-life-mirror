@@ -35,6 +35,8 @@ const InterviewPage = lazyNamed(() => import('@modules/assessments/ui/InterviewP
 const ResultsPage = lazyNamed(() => import('@modules/assessments/ui/ResultsPage'), 'ResultsPage')
 const CalendarPage = lazyNamed(() => import('@modules/agenda/ui/CalendarPage'), 'CalendarPage')
 const HowItWorksRoute = lazyNamed(() => import('@pages/HowItWorksPage'), 'HowItWorksRoute')
+const AboutRoute = lazyNamed(() => import('@pages/AboutPage'), 'AboutRoute')
+const NotFoundPage = lazyNamed(() => import('@pages/NotFoundPage'), 'NotFoundPage')
 const AdminPage = lazyNamed(() => import('@modules/admin/ui/AdminPage'), 'AdminPage')
 const HelpRoute = lazyNamed(() => import('@modules/wellbeing/ui/HelpPage'), 'HelpRoute')
 
@@ -75,8 +77,18 @@ function App() {
             {/* RF-30: pública, con la cabecera de la app si hay sesión. */}
             <Route path="/ayuda" element={<HelpRoute />} />
             <Route path="/como-funciona" element={<HowItWorksRoute />} />
+            <Route path="/sobre-el-proyecto" element={<AboutRoute />} />
             <Route path="/categorias" element={<CategoriesRoute />} />
             <Route path="/categorias/:key" element={<CategoryPageRoute />} />
+            {/* SEO: una dirección que no existe dice que no existe (y no se indexa), en vez de una pantalla en blanco. */}
+            <Route
+              path="*"
+              element={
+                <ProtectedLayout>
+                  <NotFoundPage />
+                </ProtectedLayout>
+              }
+            />
             <Route element={<RequireSession />}>
               <Route
                 path="/inicio"

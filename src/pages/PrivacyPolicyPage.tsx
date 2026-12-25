@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CURRENT_POLICY_VERSION } from "@modules/consent/domain/CurrentPolicy";
 import { Breadcrumbs } from "@shared/ui/components/Breadcrumbs";
 import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RGPD (RNF-05): página pública, enlazada desde el modal de consentimiento
@@ -18,6 +19,7 @@ export function PrivacyPolicyPage() {
 
   return (
     <>
+      <PageMeta title={t("breadcrumbs.politicaPrivacidad")} description={t("seo.privacidad")} path="/politica-privacidad" />
       <Breadcrumbs
         items={[{ label: t("breadcrumbs.inicio"), path: "/" }, { label: t("breadcrumbs.politicaPrivacidad") }]}
       />

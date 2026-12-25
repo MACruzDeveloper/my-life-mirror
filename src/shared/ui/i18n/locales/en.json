@@ -5383,7 +5383,38 @@
   },
   "comoFunciona": {
     "privacidadTitulo": "Your data is yours",
-    "privacidad": "What you write is private, and you can download or delete it whenever you like. MyLifeMirror doesn't replace any professional: it's a space to pause, look at yourself calmly and take the next step."
+    "privacidad": "What you write is private, and you can download or delete it whenever you like. MyLifeMirror doesn't replace any professional: it's a space to pause, look at yourself calmly and take the next step.",
+    "preguntasTitulo": "Frequently asked questions",
+    "preguntas": [
+      {
+        "pregunta": "How much does it cost?",
+        "respuesta": "Nothing: it's free, and your data is never used for advertising."
+      },
+      {
+        "pregunta": "Do I need an account?",
+        "respuesta": "Not to see the categories and what each one offers. To score your areas, save ideas and plans and see how you change over time, yes: an email and a password are all it takes."
+      },
+      {
+        "pregunta": "Who sees what I write?",
+        "respuesta": "Only you. The only thing other people can read is an experience you choose to share, anonymously and without your name, in a category that's going well for you; never from the sensitive categories."
+      },
+      {
+        "pregunta": "Can I download or delete my data?",
+        "respuesta": "Yes, whenever you like, from your profile: you can download it or delete it along with your account."
+      },
+      {
+        "pregunta": "Does it use artificial intelligence?",
+        "respuesta": "Only if you switch it on: it's off by default. It adapts the app's ideas to you without making up new advice, and it never receives your name, your email or anything from the sensitive categories."
+      },
+      {
+        "pregunta": "Does it replace a professional?",
+        "respuesta": "No. It's a space to pause, look at yourself calmly and take the next step. If you're going through a hard time, Help lists free, confidential phone lines available at any hour."
+      },
+      {
+        "pregunta": "Which languages is it in?",
+        "respuesta": "Spanish and English. You can change the language in the header."
+      }
+    ]
   },
   "paginasPublicas": {
     "titulo": "What you can do here",
@@ -5453,5 +5484,35 @@
         "Think about where you see yourself and how to grow or change."
       ]
     }
+  },
+  "seo": {
+    "portada": "MyLifeMirror · An honest mirror, not an exam",
+    "descripcion": "Assess how your life is going, area by area, at your own pace, and get concrete ideas for whatever you choose to improve. No judgement, no comparisons.",
+    "categorias": "The areas of your life, one by one: ideas, tools, videos and podcasts for each, from health to finances or volunteering.",
+    "comoFunciona": "Choose the areas of your life you want to look at, score them from 1 to 10 and get ideas for whatever you want to improve. Your data is yours.",
+    "ayuda": "Free, confidential phone lines and services to get help now, in Spain and other countries.",
+    "privacidad": "What data MyLifeMirror keeps, why, for how long, and how to download or delete it whenever you like.",
+    "sobreProyecto": "Who makes MyLifeMirror, how its content is written and reviewed, what the AI does and doesn't do, and what the app isn't."
+  },
+  "noEncontrada": {
+    "titulo": "This page doesn't exist",
+    "texto": "The address may be mistyped, or the page may have moved.",
+    "irPortada": "Go to the home page"
+  },
+  "sobreProyecto": {
+    "titulo": "About the project",
+    "queEsTitulo": "What it is",
+    "queEs": "MyLifeMirror is a free app for looking at how your life is going, area by area, from health to finances or volunteering: you score them from 1 to 10, at your own pace, and get specific ideas for whatever you want to improve. It began in 2026 as the master's thesis for BIG School's Master's in Development with AI, and it is still maintained.",
+    "quienTitulo": "Who makes it",
+    "quien": "It is designed, built and written by one person, {{autor}}.",
+    "perfil": "{{autor}}'s GitHub profile",
+    "contenidoTitulo": "How the content is written",
+    "contenido": "The ideas, the text for each category and the options you can tick make up a closed catalogue, written and reviewed one by one by the author. The help lines are real and are checked regularly.",
+    "iaTitulo": "What the AI does, and what it doesn't",
+    "ia": "The AI is optional and off by default. If you switch it on, it adapts the catalogue's ideas to you without going beyond them: an automatic check reviews every answer and, if anything doesn't fit, you see the original idea. In your journal, if you switch on the other option, it can suggest what to tick in “What helps you?”: you accept or dismiss each suggestion. It doesn't write new advice of its own and never receives data from the sensitive categories. The header images and the voice of the introduction are also made with AI, and this is stated in each case.",
+    "limitesTitulo": "What it isn't",
+    "limites": "MyLifeMirror is not a professional or emergency service, and it doesn't replace anyone who can help you: not your doctor, a psychologist or an adviser. Nor does it assess how you are or detect risks.",
+    "ayuda": "If you're going through a hard time, Help lists free, confidential phone lines available at any hour.",
+    "revisado": "Content last reviewed: {{fecha}}."
   }
 }

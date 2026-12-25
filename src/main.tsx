@@ -23,6 +23,9 @@ window.addEventListener('vite:preloadError', (event) =>
 // Con `.then()` y no con `await` de primer nivel: con este, el empaquetador sacaba lo compartido del
 // archivo de entrada a 50 archivos sueltos que comprimen peor (30 kB más).
 void i18nReady.then(() => {
+  // La canónica del HTML prerenderizado (scripts/prerender.mjs) vale para la página con la que se
+  // entra; desde aquí la pone `PageMeta` en cada página pública y la quita al salir.
+  document.head.querySelector('link[rel="canonical"]')?.remove()
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>

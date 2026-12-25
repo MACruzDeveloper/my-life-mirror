@@ -48,6 +48,10 @@ describe("UX-15: la página de una categoría sin sesión", () => {
     expect(screen.getByText("Elegir los hábitos que quieres cambiar y llevar la cuenta de los días.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Empieza cuando quieras" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Crear cuenta" }).length).toBeGreaterThan(0);
+    // SEO: su título, su descripción y su dirección canónica.
+    expect(document.title).toBe("Salud · MyLifeMirror");
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute("content", "Cómo te encuentras.");
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://my-life-mirror.vercel.app/categorias/salud");
     // Nada de la página con sesión: ni la nota ni las experiencias.
     expect(screen.queryByText("Tus experiencias")).not.toBeInTheDocument();
 

@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { PublicFormBox } from "@shared/ui/components/PublicFormBox";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { Breadcrumbs } from "@shared/ui/components/Breadcrumbs";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 type FormState = { kind: "inicial" } | { kind: "enviando" } | { kind: "error"; message: string };
 
@@ -50,6 +51,7 @@ export function LoginForm() {
 
   return (
     <>
+      <PageMeta title={t("breadcrumbs.iniciarSesion")} />
       <Breadcrumbs items={[{ label: t("breadcrumbs.inicio"), path: "/" }, { label: t("breadcrumbs.iniciarSesion") }]} />
       <PublicFormBox component="form" onSubmit={handleSubmit}>
         <Typography variant="h1" gutterBottom>

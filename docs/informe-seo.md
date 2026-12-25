@@ -2,6 +2,32 @@
 
 Revisado el 20 dic. 2026, en la rama `feature/social-life-page`. Solo análisis: no se ha cambiado ningún archivo. Las rutas de archivo son relativas a la raíz del repositorio.
 
+## Estado (25 dic. 2026)
+
+- **Decidido distinto a este informe:** las categorías son públicas en sus mismas direcciones (`/categorias/:clave`), no en `/guias/:slug`, con un componente aparte para la versión sin sesión (`PublicCategoryPage`) y endpoints públicos de solo lectura ([UX-15](user-stories/UX-15-paginas-publicas.md)). Con eso, el riesgo del apartado 3 (que se cuele un dato privado) lo vigila un test que comprueba qué endpoints se llaman sin sesión.
+- **Hecho (apartado 2.1, rama `feature/seo-basics`):**
+  - metadatos base, Open Graph, `theme-color`, imagen para compartir (`public/og-image.jpg`) y JSON-LD `WebApplication` en `index.html`;
+  - `robots.txt` y `sitemap.xml` con las páginas públicas, las doce categorías incluidas;
+  - `X-Robots-Tag: noindex` para lo privado y las pantallas de cuenta (`vercel.json`);
+  - la página «no encontrada», con `noindex`;
+  - título, descripción y canónica por página pública (`PageMeta`);
+  - el `h1` de la portada, ya con intención (el lema);
+  - **prerender de las páginas públicas** (apartados 2.2 y 4, sin dependencias, SSR ni framework nuevo).
+  Un test (`tests/public/seo.test.ts`) comprueba que el sitemap, `robots.txt`, las cabeceras, las reescrituras e `index.html` siguen de acuerdo.
+- **Cómo funciona el prerender:** tras `vite build`, `scripts/prerender.mjs` escribe una copia de `index.html` por página pública con su título, descripción, canónica, vista previa y, en las categorías, migas en JSON-LD (`BreadcrumbList`). Dentro de `#root` va el contenido general en HTML sencillo: qué se puede hacer, las páginas relacionadas, los pasos, las líneas de ayuda, la política. Sale de `shared/ui/prerender.ts`, con los mismos textos (`es.json`) y datos (`STANDARD_CATEGORIES`, `connections.json`, `helplines.json`) que la app; en español, el idioma por defecto. Los archivos: `dist/index.html` (portada), `dist/p/…` (el resto, servidos por las reescrituras de `vercel.json`, con `noindex` si se piden directamente) y `dist/app.html` (el shell vacío, para las demás rutas de la app).
+  - React sustituye ese contenido al arrancar; hasta entonces va oculto a la vista (`.mlm-prerender`, en `index.html`), así que no hay salto ni parpadeo.
+  - Ayuda sobre todo al **GEO y a las vistas previas**: los asistentes de IA (GPTBot, ClaudeBot, PerplexityBot) y WhatsApp o LinkedIn no ejecutan JavaScript. Google sí lo ejecuta, pero en una segunda pasada que puede tardar días: con el prerender, indexa desde la primera.
+  - Las categorías sensibles (Pareja, Espiritualidad, Salud) también se prerenderizan e indexan: es contenido general, igual para todo el mundo (decisión del autor, 25 dic. 2026).
+  - Para cambiar el contenido, se edita `prerender.ts`; para una página pública nueva, también su reescritura (lo avisa `tests/shared/ui/prerender.test.ts`).
+- **GEO (25 dic. 2026):**
+  - **«Sobre el proyecto»** (`/sobre-el-proyecto`, en el pie de todas las páginas): qué es, quién lo hace, cómo se escribe el contenido, qué hace la IA y qué no, lo que la app no es y la fecha de la última revisión. El autor sale con su alias y su perfil de GitHub, por decisión suya (`AUTHOR` en `shared/ui/seo.ts`). Al revisar el contenido general, actualizar `CONTENT_REVIEWED`.
+  - **Preguntas frecuentes** en «Cómo funciona», visibles y como `FAQPage`. Google ya solo muestra este resultado enriquecido a webs oficiales de salud o de la Administración, pero otros buscadores y los asistentes de IA sí lo leen.
+  - **Datos estructurados:** en `index.html`, un grafo con `WebSite`, `WebApplication` y su autor (`Person`: sin empresa detrás, `Organization` no encaja); por página, `BreadcrumbList` en las categorías, `ItemList` en Categorías, `FAQPage` en «Cómo funciona» y `AboutPage` (con autor y `lastReviewed`) en «Sobre el proyecto».
+  - **`llms.txt`**, generado con el prerender: un resumen del sitio y un enlace a cada página pública, para los asistentes de IA.
+  - **Descartado:** `Product` (no se vende nada: `WebApplication` con su oferta gratuita ya lo cubre), valoraciones (no hay reseñas reales y no se inventan) y `HowTo` (Google lo retiró en 2023).
+- **Del autor:** verificar el sitio en Search Console y enviar el sitemap tras el próximo despliegue.
+- **Pendiente:** la imagen de la portada descubrible para el LCP, las decisiones del apartado 4 y lo marcado como hecho por otras tareas en el 2.2 (pantallas en archivos aparte, inglés bajo demanda).
+
 ## 1. Contexto
 
 - **Producción:** v1.4.3. Estamos en la Fase 2: se trabaja solo en `develop` y no se despliega hasta que lo decida el autor. Ninguna tarea de este informe se notará en Google hasta el próximo despliegue.
@@ -94,7 +120,7 @@ Es un nicho YMYL (bienestar y salud): Google exige autor, fuentes y avisos claro
   - Qué: hoy es un `background-image` en CSS-in-JS (`src/shared/ui/components/FixedBackdrop.tsx:25`), que el navegador no ve hasta ejecutar todo el JS. Opciones: `<link rel="preload" as="image" imagesrcset>` para `portada-a`, o pasar a `<img fetchpriority="high">` con `object-fit`.
   - Hecho cuando: Lighthouse no marca "LCP request discovery".
 
-- [ ] **Prerender en el build de las páginas públicas**
+- [x] **Prerender en el build de las páginas públicas** (25 dic. 2026, ver «Estado»)
   - Qué: generar HTML con contenido para `/`, `/ayuda`, `/politica-privacidad` y, más adelante, las guías de categoría.
   - Por qué: los asistentes de IA (GEO) y las vistas previas al compartir no ejecutan JS. Además, el title y los metadatos de cada página quedan en el HTML.
   - Choca con: posible dependencia nueva (apartado 4).
@@ -199,7 +225,7 @@ Los componentes "mixtos" (catálogo con botón de guardar o con orden por perfil
   - Qué: claves `seo.guias.<clave>.titulo/descripcion` en `es.json`/`en.json`, `<link rel="canonical">` a `/guias/<slug>`, y JSON-LD `Article` (o `WebPage`) + `BreadcrumbList` (Inicio → Guías → Categoría). Fecha de revisión visible, sobre todo en "Lo que te puede afectar" de Voluntariado, que el TODO pide revisar cada pocos meses.
   - Hecho cuando: cada guía tiene un title único y pasa la Prueba de resultados enriquecidos.
 
-- [ ] **Prerender de las guías**
+- [x] **Prerender de las guías** (25 dic. 2026, con las categorías en `/categorias/:clave`)
   - Qué: generar HTML con contenido de cada guía en el build (12 páginas como mucho).
   - Por qué: sin prerender, Google acaba indexando tarde y mal, y los asistentes de IA no las leen (GEO).
   - Choca con: posible dependencia nueva (apartado 4).
@@ -240,7 +266,7 @@ Los componentes "mixtos" (catálogo con botón de guardar o con orden por perfil
 
 - [ ] **Traducciones bajo demanda**: también cambia ADR-09 ("recursos en el bundle"). Valorar si compensa frente a solo cargar las pantallas por separado.
 
-- [ ] **Prerender con dependencia nueva**
+- [x] **Prerender con dependencia nueva** (resuelto sin dependencia: un script propio que escribe el HTML desde los mismos textos, sin navegador)
   - Opciones:
     - un script propio con Playwright, que ya es dependencia de desarrollo, que recorra las rutas públicas tras `vite build` y guarde el HTML;
     - o un plugin de prerender.

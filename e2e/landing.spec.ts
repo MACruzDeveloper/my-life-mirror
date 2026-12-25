@@ -95,6 +95,17 @@ test.describe("Idioma en las páginas públicas (RNF-10)", () => {
   });
 });
 
+test.describe("SEO", () => {
+  test("una dirección que no existe lo dice, con la cabecera y el camino a la portada, y no se indexa", async ({ page }) => {
+    await page.goto("/no-existe");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Esta página no existe" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Crear cuenta" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    await expect(page).toHaveTitle("Esta página no existe · MyLifeMirror");
+  });
+});
+
 test.describe("Líneas de ayuda (RF-30)", () => {
   test("desde el pie de la portada, sin cuenta, se llega a las líneas de ayuda con sus números para llamar", async ({ page }) => {
     await page.goto("/");

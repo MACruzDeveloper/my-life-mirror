@@ -19,6 +19,7 @@ import heroMobile from "../assets/backgrounds/portada-a-828.webp";
 import secondDesktop from "../assets/backgrounds/portada-b-1672.webp";
 import secondMobile from "../assets/backgrounds/portada-b-828.webp";
 import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * La capa oscura sobre las imágenes: ligera arriba, donde están las figuras, y más densa
@@ -51,6 +52,7 @@ export function Landing() {
 
   return (
     <>
+      <PageMeta fullTitle={t("seo.portada")} description={t("seo.descripcion")} path="/" />
       {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). */}
       <Box component="section" aria-labelledby="landing-title" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
         <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight} />

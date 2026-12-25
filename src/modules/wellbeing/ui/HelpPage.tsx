@@ -8,6 +8,7 @@ import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { SessionProvider, useSession } from "@shared/ui/context/SessionContext";
 import { getCrisisHelplines } from "../application/getCrisisHelplines";
 import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RF-30: "¿Necesitas ayuda ahora?". Pública (con y sin sesión) y estática: no
@@ -21,6 +22,7 @@ export function HelpPage() {
 
   return (
     <Box component="main" sx={{ maxWidth: LAYOUT.narrow, mx: "auto", px: 2, py: { xs: 2, sm: 4 }, display: "flex", flexDirection: "column", gap: 2.5 }}>
+      <PageMeta title={t("breadcrumbs.ayuda")} description={t("seo.ayuda")} path="/ayuda" />
       <Typography variant="h1">
         {t("ayuda.titulo")}
       </Typography>

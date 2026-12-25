@@ -68,7 +68,7 @@ export function BalanceCard({ latestScores, sessions }: { latestScores: LatestSc
           <Typography variant="body2" color="text.secondary" sx={{ maxWidth: { md: "50%" } }}>
             {t("equilibrio.compararAyuda")}
           </Typography>
-          // Se ve pulsado: relleno de acento, desde el tema (MuiToggleButton).
+          {/* Se ve pulsado: relleno de acento, desde el tema (MuiToggleButton). */}
           <ToggleButton value="compare" size="small" selected={comparing} onChange={() => setComparing((current) => !current)} sx={{ gap: 0.75, px: 1.5, alignSelf: { xs: "flex-start", md: "center" }, flexShrink: 0 }}>
             <CompareArrowsIcon fontSize="small" />
             {t("equilibrio.comparar")}
