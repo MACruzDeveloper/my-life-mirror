@@ -20,7 +20,23 @@ Para darme cuenta de qué áreas de mi vida están más equilibradas y cuáles m
 - **Tono (RN-04):** un único relleno suave en el color principal; sin zonas rojas ni verdes, sin marcar "lo peor".
 - **Accesibilidad:** descripción textual con todas las categorías y sus puntuaciones, y tabla "Ver datos" (la misma alternativa que en RF-16).
 - **Sin datos nuevos:** usa las últimas puntuaciones que el panel ya tiene en caché (`GET /api/assessments`). Sin endpoint nuevo: seguimos en 10 de 12 funciones.
-- **Fuera de alcance:** comparar con un periodo anterior (segundo polígono), puntuación global (RF-17).
+- **Fuera de alcance:** puntuación global (RF-17).
+
+## Ampliación: «antes y ahora» (confirmada por el autor el 21 dic. 2026)
+
+- **Qué:** un botón «Comparar con el principio» añade al radar una segunda forma, en naranja (el de las bandas, elegido por el autor), discontinua, con puntos cuadrados y sin relleno: **la primera nota de cada categoría**. El botón va a la derecha de los textos, se ve pulsado (relleno de acento) y se vuelve a pulsar para quitarla; debajo de la descripción, una frase explica qué hace. Una leyenda («Ahora», «Al empezar», una debajo de otra) va a la derecha del radar (debajo en móvil) y tiene su sitio reservado desde el principio: al comparar no se mueve nada. Sin datos nuevos: el historial ya está en la caché del panel.
+- **Por qué la primera nota y no una fecha fija** («hace un mes»): ECharts dibuja un eje sin valor en el centro, es decir, como un 0, y una categoría que no existía entonces parecería hundida. Toda categoría con nota actual tiene una primera, así que la forma de antes siempre está completa. Y es una referencia amable: de dónde partías.
+- **Solo si hay algo que comparar:** el botón aparece si al menos una categoría tiene más de una nota.
+- **Tono (RN-04):** sin rojo ni verde, sin «has mejorado» ni «has empeorado»: solo «al empezar» y «ahora». La forma actual no cambia de color. La de antes se distingue también sin ver el color, por el trazo.
+- **Accesibilidad:** la descripción y la tabla «Ver datos» incluyen las dos notas y la fecha de la primera; el botón lleva `aria-pressed`; la leyenda es una lista con texto.
+
+6. Given al menos una categoría con más de una nota
+   When pulsa «Comparar con el principio»
+   Then el botón se ve pulsado, el radar añade la forma de sus primeras notas en otro color y trazo, la leyenda la nombra sin mover nada, y la tabla y la descripción incluyen cada primera nota con su fecha
+
+7. Given todas las categorías con una sola nota
+   When entra en `/inicio`
+   Then no se ofrece comparar
 
 ## Criterios de aceptación
 

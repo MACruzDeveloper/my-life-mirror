@@ -15,6 +15,10 @@ export interface RadarChartOptionInput {
   compact?: boolean;
   /** Texto (HTML) del tooltip; debe escapar cualquier texto no controlado (`escapeHtml`). */
   formatTooltip: (axes: RadarAxis[]) => string;
+  /** Una segunda forma para comparar (un valor por eje, en el mismo orden): discontinua y sin relleno. */
+  comparison?: number[];
+  /** Color de la forma de comparar; por defecto, el gris del texto secundario. */
+  comparisonColor?: string;
 }
 
 const SECONDARY_INK = TEXT_SECONDARY;
@@ -24,7 +28,11 @@ const GRID_LINE = "#DCDFE1";
  * Opción de ECharts de la plantilla `RadarChart`: un único polígono sobre ejes
  * con la misma escala, relleno suave del color recibido.
  */
-export function buildRadarChartOption({ axes, scale, color, reducedMotion, compact = false, formatTooltip }: RadarChartOptionInput) {
+export function buildRadarChartOption({ axes, scale, color, reducedMotion, compact = false, formatTooltip, comparison, comparisonColor = SECONDARY_INK }: RadarChartOptionInput) {
+  // La de comparar va primero para quedar debajo, discontinua y sin relleno: se distingue también sin ver el color.
+  const comparisonData = comparison
+    ? [{ value: comparison, symbol: "rect", symbolSize: 5, lineStyle: { type: "dashed", color: comparisonColor, width: 2 }, itemStyle: { color: comparisonColor }, areaStyle: { opacity: 0 } }]
+    : [];
   return {
     animation: !reducedMotion,
     aria: { enabled: false }, // la descripción textual la pone el componente
@@ -44,7 +52,7 @@ export function buildRadarChartOption({ axes, scale, color, reducedMotion, compa
         type: "radar",
         symbol: "circle",
         symbolSize: 6,
-        data: [{ value: axes.map((axis) => axis.value) }],
+        data: [...comparisonData, { value: axes.map((axis) => axis.value) }],
         lineStyle: { color, width: 2 },
         itemStyle: { color },
         areaStyle: { color, opacity: 0.18 },

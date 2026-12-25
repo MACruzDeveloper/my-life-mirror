@@ -92,7 +92,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
         }))}
       />
       <Suspense fallback={<ChartsFallback />}>
-        <BalanceCard latestScores={displayedScores} />
+        <BalanceCard latestScores={displayedScores} sessions={history.data} />
       </Suspense>
       <Box sx={{ mt: 1 }}>
         <Typography variant="h6" component="h2">

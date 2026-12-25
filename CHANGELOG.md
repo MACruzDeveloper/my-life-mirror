@@ -5,6 +5,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Añadido
+
+- **Radar «antes y ahora»** (RF-15, ampliado): en «Tu equilibrio», el botón «Comparar con el principio» añade la primera nota de cada categoría en naranja y discontinua, con una leyenda a la derecha del radar que tiene su sitio reservado para que nada salte; el botón se ve pulsado y una frase explica qué hace. «Ver datos» tiene ahora aspecto de botón en todos los gráficos. Sin colores de «mejor» o «peor» (RN-04). La descripción, el tooltip y la tabla «Ver datos» incluyen las dos notas y la fecha de la primera. Solo se ofrece si alguna categoría tiene más de una nota. Se compara con la primera nota y no con una fecha fija porque ECharts dibuja un eje sin valor como un 0.
+
 ### Cambiado (rendimiento)
 
 - **Cada pantalla, en su propio archivo** (plan de la portada, fase 1): solo la portada va en el JavaScript inicial; las demás se descargan al entrar. Pasa de 733 a 357 kB con gzip (el mapa de viajes y los gráficos ya iban aparte). Mientras llega una pantalla, la cabecera, las migas y el menú de «Mi perfil» se quedan y en el hueco sale `PageLoader`. Tras un despliegue, una pestaña abierta que pide un archivo que ya no existe recarga una vez sola, sin bucle.

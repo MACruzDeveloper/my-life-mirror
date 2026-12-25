@@ -897,7 +897,14 @@
     "pocasCategorias": "Your balance appears once three categories are scored.",
     "faltan": "Not scored yet: {{lista}}",
     "categoria": "Category",
-    "tabla": "Latest score by category"
+    "tabla": "Latest score by category",
+    "comparar": "Compare with the start",
+    "alEmpezar": "At the start",
+    "resumenInicio": "At the start: {{lista}}",
+    "tooltipInicio": "at the start",
+    "ahora": "Now",
+    "leyendaTitulo": "Chart key",
+    "compararAyuda": "Press ‘Compare with the start’ to see, next to your current score, the first one you gave in each category."
   },
   "idiomas": {
     "es": "Spanish",

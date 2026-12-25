@@ -36,5 +36,16 @@ describe("buildRadarChartOption (plantilla de radar)", () => {
     expect(buildRadarChartOption({ ...base, reducedMotion: true }).animation).toBe(false);
   });
 
-});
 
+  it("con una comparación, la dibuja detrás: línea discontinua gris, sin relleno; la actual no cambia", () => {
+    const compared = buildRadarChartOption({ ...base, comparison: [4, 3, 9] });
+    const [series] = compared.series as { data: { value: number[]; lineStyle?: { type: string; color: string }; areaStyle?: { opacity: number } }[] }[];
+    expect(series.data).toHaveLength(2);
+    const [before, now] = series.data;
+    expect(before.value).toEqual([4, 3, 9]);
+    expect(before.lineStyle?.type).toBe("dashed");
+    expect(before.lineStyle?.color).not.toBe("#1976d2");
+    expect(before.areaStyle?.opacity).toBe(0);
+    expect(now.value).toEqual([7, 3, 9]);
+  });
+});

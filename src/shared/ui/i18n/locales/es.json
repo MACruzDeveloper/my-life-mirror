@@ -897,7 +897,14 @@
     "pocasCategorias": "El equilibrio aparece a partir de la tercera categoría puntuada.",
     "faltan": "Faltan por puntuar: {{lista}}",
     "categoria": "Categoría",
-    "tabla": "Última puntuación por categoría"
+    "tabla": "Última puntuación por categoría",
+    "comparar": "Comparar con el principio",
+    "alEmpezar": "Al empezar",
+    "resumenInicio": "Al empezar: {{lista}}",
+    "tooltipInicio": "al empezar",
+    "ahora": "Ahora",
+    "leyendaTitulo": "Leyenda del gráfico",
+    "compararAyuda": "Pulsa «Comparar con el principio» para ver, junto a tu puntuación actual, la primera que diste en cada categoría."
   },
   "idiomas": {
     "es": "español",

@@ -61,4 +61,33 @@ describe("BalanceCard (RF-15)", () => {
     expect(tooltip).not.toContain("<img");
   });
 
+
+  it("«Comparar con el principio» añade las primeras notas al radar, a la descripción y a la tabla; volver a pulsarlo las quita", () => {
+    const sessions = [
+      { recordedAt: "2026-10-01T10:00:00.000Z", entries: [{ categoryId: "c1", categoryName: "Finanzas", score: 4 }] },
+      { recordedAt: "2026-12-20T10:00:00.000Z", entries: SCORED.map(({ categoryId, categoryName, score }) => ({ categoryId, categoryName, score })) },
+    ];
+    render(<BalanceCard latestScores={SCORED} sessions={sessions} />);
+
+    const compare = screen.getByRole("button", { name: "Comparar con el principio" });
+    expect(compare).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(compare);
+
+    expect(compare).toHaveAttribute("aria-pressed", "true");
+    const lastOption = setOption.mock.calls.at(-1)?.[0] as { series: { data: { value: number[] }[] }[] };
+    expect(lastOption.series[0].data.map((item) => item.value)).toEqual([[4, 3, 9], [7, 3, 9]]);
+    expect(screen.getByRole("img", { name: /al empezar[\s\S]*finanzas 4/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ver datos" }));
+    expect(screen.getByRole("columnheader", { name: "Al empezar" })).toBeInTheDocument();
+
+    fireEvent.click(compare);
+    const finalOption = setOption.mock.calls.at(-1)?.[0] as { series: { data: unknown[] }[] };
+    expect(finalOption.series[0].data).toHaveLength(1);
+  });
+
+  it("si ninguna categoría tiene más de una nota, no ofrece comparar", () => {
+    const sessions = [{ recordedAt: "2026-12-20T10:00:00.000Z", entries: SCORED.map(({ categoryId, categoryName, score }) => ({ categoryId, categoryName, score })) }];
+    render(<BalanceCard latestScores={SCORED} sessions={sessions} />);
+    expect(screen.queryByRole("button", { name: "Comparar con el principio" })).not.toBeInTheDocument();
+  });
 });

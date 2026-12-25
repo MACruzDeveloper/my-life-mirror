@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -26,7 +27,8 @@ export function ChartDataTable({ caption, headers, rows, showLabel, hideLabel }:
 
   return (
     <Box>
-      <Button size="small" aria-expanded={open} onClick={() => setOpen((value) => !value)} sx={{ px: 0.5 }}>
+      {/* Con aspecto de botón (no un enlace suelto): se ve que se puede pulsar, igual en todos los gráficos. */}
+      <Button size="small" variant="outlined" color="secondary" startIcon={<TableChartOutlinedIcon />} aria-expanded={open} onClick={() => setOpen((value) => !value)} sx={{ textTransform: "none" }}>
         {open ? hideLabel : showLabel}
       </Button>
       {open && (
