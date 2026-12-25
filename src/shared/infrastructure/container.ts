@@ -178,6 +178,7 @@ import { SupabaseAssessmentRepository } from "#modules/assessments/infrastructur
 import { createRecordAssessments } from "#modules/assessments/application/RecordAssessments.js";
 import { createGetAssessmentHistory } from "#modules/assessments/application/GetAssessmentHistory.js";
 import { createGetLatestScores } from "#modules/assessments/application/GetLatestScores.js";
+import { createGetNotifications } from "#modules/panel/application/GetNotifications.js";
 
 /**
  * Composition Root — ADR-03 apartado 3.4. Único lugar del sistema con permiso para
@@ -599,6 +600,7 @@ export interface AppContext {
   getFamilyProfile: ReturnType<typeof createGetFamilyProfile>;
   saveFamilyProfile: ReturnType<typeof createSaveFamilyProfile>;
   listImportantDates: ReturnType<typeof createListImportantDates>;
+  getNotifications: ReturnType<typeof createGetNotifications>;
   addImportantDate: ReturnType<typeof createAddImportantDate>;
   deleteImportantDate: ReturnType<typeof createDeleteImportantDate>;
   getVolunteerProfile: ReturnType<typeof createGetVolunteerProfile>;
@@ -808,6 +810,17 @@ export function createAppContext(environment: Environment = detectEnvironment())
     getFamilyProfile: createGetFamilyProfile(familyProfileRepository),
     saveFamilyProfile: createSaveFamilyProfile({ familyProfileRepository, clock }),
     listImportantDates: createListImportantDates(importantDateRepository),
+    // La campana, en una sola llamada: las mismas listas que ya sirven sus pantallas.
+    getNotifications: createGetNotifications({
+      listEvents: createListEvents(eventRepository),
+      listFavorites: createListFavorites(favoriteRepository),
+      listImportantDates: createListImportantDates(importantDateRepository),
+      listIdeaReactions: createListIdeaReactions(ideaReactionRepository),
+      getLatestScores: createGetLatestScores(assessmentRepository, categoryRepository),
+      findCategories: (userId) => categoryRepository.findByUserId(userId),
+      getProfile: createGetProfile(profileRepository),
+      clock,
+    }),
     addImportantDate: createAddImportantDate({ importantDateRepository, clock }),
     deleteImportantDate: createDeleteImportantDate(importantDateRepository),
     getVolunteerProfile: createGetVolunteerProfile(volunteerProfileRepository),

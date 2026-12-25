@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { meetingStatus } from "@modules/agenda/ui/meetingReminders";
+import { meetingStatus } from "@modules/agenda/domain/meetingReminders";
 import type { FavoriteDto } from "@modules/agenda/ui/favoriteQueries";
 
 const TODAY = "2026-12-13";
