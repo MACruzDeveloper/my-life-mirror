@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACCENT, CHART_ACCENT, PALETTE, theme } from "@shared/ui/theme";
+import { ACCENT, CHART_ACCENT, PALETTE, headerTheme, theme } from "@shared/ui/theme";
 
 /** Contraste WCAG entre dos colores "#RRGGBB". */
 function contrast(a: string, b: string): number {
@@ -32,5 +32,14 @@ describe("paleta de la app (Black Mirror, 14 oct.)", () => {
   it("el acento con texto blanco encima (botones de acción) llega a AA (4,5:1)", () => {
     expect(contrast(ACCENT, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(theme.palette.secondary.main).toBe(ACCENT);
+  });
+});
+
+// RNF de accesibilidad: en MUI 9 el valor por defecto es "never", y fundidos, despliegues y la onda
+// de los botones se animaban aunque la persona pidiera menos movimiento.
+describe("«reducir movimiento» (animations.md, 2.2)", () => {
+  it("los dos temas siguen la preferencia del sistema", () => {
+    expect(theme.motion.reducedMotion).toBe("system");
+    expect(headerTheme.motion.reducedMotion).toBe("system");
   });
 });

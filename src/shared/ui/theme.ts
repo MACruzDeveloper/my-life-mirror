@@ -52,6 +52,8 @@ export const TEXT_SECONDARY = "#4A5A63";
  * MUI podían quedar desincronizados con el modo oscuro del navegador.
  */
 export const theme = createTheme({
+  // Fundidos, despliegues y la onda de los botones, quietos con «reducir movimiento» (MUI 9 lo trae en "never").
+  motion: { reducedMotion: "system" },
   palette: {
     mode: "light",
     primary: { main: PALETTE.richBlack, contrastText: PALETTE.antiFlash },
@@ -91,6 +93,7 @@ export const theme = createTheme({
  * hereda este tema) toman los colores de aquí, sin estilos sueltos por componente.
  */
 export const headerTheme = createTheme({
+  motion: { reducedMotion: "system" },
   palette: {
     mode: "dark",
     primary: { main: PALETTE.antiFlash },

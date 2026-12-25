@@ -16,7 +16,8 @@ import { useCategories } from "@modules/categories/ui/queries";
 export function SharedExperiencesSection() {
   const { t } = useTranslation();
   const experiences = useExperiences().data;
-  const shared = (Array.isArray(experiences) ? experiences : []).filter((experience) => experience.shared);
+  // Una reportada conserva `shared` (no puede volver a compartirse), pero ya nadie la ve: no cuenta.
+  const shared = (Array.isArray(experiences) ? experiences : []).filter((experience) => experience.shared && !experience.reported);
   const titleId = useId();
 
   return (
@@ -25,7 +26,8 @@ export function SharedExperiencesSection() {
         {t("datos.compartidasTitulo")}
       </Typography>
       <Typography variant="body2">{t("datos.compartidasTexto")}</Typography>
-      {shared.length === 0 ? (
+      {/* Mientras cargan, ni la lista ni «ninguna»: decirlo antes de saberlo es falso. */}
+      {experiences === undefined ? null : shared.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
           {t("datos.compartidasNinguna")}
         </Typography>

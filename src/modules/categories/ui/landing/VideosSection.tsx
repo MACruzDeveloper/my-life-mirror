@@ -11,6 +11,7 @@ import type { MediaKind } from "@modules/categories/domain/InspirationVideo";
 import { PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { type InspirationVideoDto, useInspirationVideos } from "../queries";
 import { SECTION_SPACING } from "./landingLayout";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 
 /** Cada tipo, con sus textos y su icono; lo demás es igual. */
 const KINDS = {
@@ -82,7 +83,7 @@ function VideoCard({ video }: { video: InspirationVideoDto }) {
         ) : (
           <ButtonBase onClick={() => setPlaying(true)} aria-label={t("videos.reproducir", { titulo: title })} sx={{ position: "absolute", inset: 0, "&:hover .mlm-play, &:focus-visible .mlm-play": { transform: "scale(1.1)" } }}>
             <Box component="img" src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            <PlayCircleFilledIcon className="mlm-play" sx={{ position: "absolute", fontSize: 64, color: "common.white", filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5))", transition: "transform 150ms" }} />
+            <PlayCircleFilledIcon className="mlm-play" sx={{ position: "absolute", fontSize: 64, color: "common.white", filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5))", transition: "transform 150ms", ...NO_TRANSITION_IF_REDUCED }} />
           </ButtonBase>
         )}
       </Box>

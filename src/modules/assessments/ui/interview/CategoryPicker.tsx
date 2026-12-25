@@ -8,6 +8,7 @@ import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import { useTranslation } from "react-i18next";
 import type { CategoryLabel } from "@modules/categories/ui/categoryLabels";
 import type { CategoryDto } from "@modules/categories/ui/queries";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 
 interface CategoryPickerProps {
   categories: CategoryDto[];
@@ -48,6 +49,7 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
           borderColor: isActive ? "primary.main" : "#D5DBDF",
           bgcolor: isActive ? "#E3E9ED" : "#FFFFFF",
           transition: "background-color 150ms, border-color 150ms",
+          ...NO_TRANSITION_IF_REDUCED,
           "&:hover, &:focus-visible": { borderColor: "primary.main" },
         }}
       >

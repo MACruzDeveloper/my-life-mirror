@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { Link as RouterLink, Outlet, useLocation } from "react-router";
 import { Breadcrumbs, type BreadcrumbItem, WIDE_PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 
 const MENU_WIDTH = 220;
 const COLLAPSED_WIDTH = 64;
@@ -71,7 +72,7 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
   }
 
   const menu = (collapsed: boolean) => (
-    <List component="nav" aria-label={t("cuenta.menu")} sx={{ width: collapsed ? COLLAPSED_WIDTH : MENU_WIDTH, pt: 1, transition: "width 150ms" }}>
+    <List component="nav" aria-label={t("cuenta.menu")} sx={{ width: collapsed ? COLLAPSED_WIDTH : MENU_WIDTH, pt: 1, transition: "width 150ms", ...NO_TRANSITION_IF_REDUCED }}>
       {SECTIONS.map(({ path, labelKey, Icon }) => {
         const label = t(labelKey);
         const item = (

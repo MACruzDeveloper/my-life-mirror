@@ -23,6 +23,7 @@ import { Link as RouterLink, useLocation } from "react-router";
 import { CHART_ACCENT, headerTheme } from "../theme";
 import { useHeaderExtras } from "../context/HeaderExtrasContext";
 import { UserAvatar } from "./UserAvatar";
+import { NO_TRANSITION_IF_REDUCED } from "../motion";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export interface HeaderProps {
@@ -147,14 +148,15 @@ export function Header({ displayName, avatarKey, onLogout, isAdmin, overlay = fa
           bgcolor: transparent ? "transparent" : "background.default",
           color: "text.primary",
           transition: "box-shadow 200ms, background-color 200ms, border-color 200ms",
+          ...NO_TRANSITION_IF_REDUCED,
           borderBottom: `2px solid ${transparent ? "transparent" : CHART_ACCENT}`,
           // Letra de los botones: más pequeña en compacto (el logo cambia aparte).
-          "& .MuiButton-root": { fontSize: isCompact ? "0.75rem" : "0.8125rem", transition: "font-size 200ms" },
+          "& .MuiButton-root": { fontSize: isCompact ? "0.75rem" : "0.8125rem", transition: "font-size 200ms", ...NO_TRANSITION_IF_REDUCED },
         }}
       >
-        <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease" }}>
+        <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease", ...NO_TRANSITION_IF_REDUCED }}>
           {/* El logo lleva a la portada; con la marca, la portada ofrece volver a Inicio en vez de registrarse. */}
-          <Typography variant="h6" component={RouterLink} to="/" state={{ fromApp: true }} sx={{ alignSelf: "center", fontWeight: 700, fontSize: isCompact ? "1.05rem" : "1.25rem", transition: "font-size 200ms ease", color: "inherit", textDecoration: "none" }}>
+          <Typography variant="h6" component={RouterLink} to="/" state={{ fromApp: true }} sx={{ alignSelf: "center", fontWeight: 700, fontSize: isCompact ? "1.05rem" : "1.25rem", transition: "font-size 200ms ease", ...NO_TRANSITION_IF_REDUCED, color: "inherit", textDecoration: "none" }}>
             MyLifeMirror
           </Typography>
           {isMobile ? (

@@ -12,6 +12,7 @@ import { CHART_ACCENT, PALE_TINT, PALETTE } from "@shared/ui/theme";
 import type { TripDto } from "../tripQueries";
 import { countryName, tripDate } from "./countryNames";
 import { MAP_HEIGHT } from "./mapSize";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 
 interface TripsMapProps {
   trips: readonly TripDto[];
@@ -200,7 +201,7 @@ export function TripsMap({ trips, onCountryClick }: TripsMapProps) {
     <Box sx={{ position: "relative" }}>
       <Box ref={containerRef} role="group" aria-label={t("viajes.mapa")} sx={{ height: MAP_HEIGHT, width: "100%", overflow: "hidden", bgcolor: SEA }} />
       {/* El aviso, encima del mapa y sin capturar el ratón. */}
-      <Box aria-live="polite" sx={{ position: "absolute", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", bgcolor: hint ? "rgba(0, 19, 18, 0.45)" : "transparent", transition: "background-color 200ms" }}>
+      <Box aria-live="polite" sx={{ position: "absolute", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", bgcolor: hint ? "rgba(0, 19, 18, 0.45)" : "transparent", transition: "background-color 200ms", ...NO_TRANSITION_IF_REDUCED }}>
         {hint && (
           <Typography variant="body1" sx={{ color: "common.white", fontWeight: 600, px: 2, textAlign: "center" }}>
             {t(hint === "wheel" ? "viajes.avisoRueda" : "viajes.avisoDosDedos")}

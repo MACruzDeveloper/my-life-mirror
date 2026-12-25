@@ -9,6 +9,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Cada pantalla, en su propio archivo** (plan de la portada, fase 1): solo la portada va en el JavaScript inicial; las demás se descargan al entrar. Pasa de 733 a 357 kB con gzip (el mapa de viajes y los gráficos ya iban aparte). Mientras llega una pantalla, la cabecera, las migas y el menú de «Mi perfil» se quedan y en el hueco sale `PageLoader`. Tras un despliegue, una pestaña abierta que pide un archivo que ya no existe recarga una vez sola, sin bucle.
 - **El inglés se descarga solo al elegirlo** (fase 2): el JavaScript inicial pasa de 357 a 279 kB con gzip (el inglés, 78 kB aparte). Quien lo tiene guardado espera a su archivo antes de ver la página, sin un instante en español.
+- **«Reducir movimiento» en toda la app** (fase 3): los dos temas de MUI siguen la preferencia del sistema (fundidos, despliegues, la onda de los botones), y las transiciones propias que faltaban (cabecera, menú de «Mi perfil», entrevista, mapa de viajes, vídeos) se quitan con ella (`NO_TRANSITION_IF_REDUCED`). Con la preferencia, la carga de pantalla dice «Cargando…», porque MUI para el giro y el arco quieto parecía un fallo. Un E2E recorre las pantallas principales con la preferencia y falla si algo se anima.
 
 ### Añadido (documentación)
 
@@ -16,6 +17,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Corregido
 
+- **Privacidad y datos ya no lista como compartida una experiencia retirada tras un reporte** (RF-43): el servidor la sigue marcando como compartida (para que no se pueda volver a compartir), y la sección solo miraba eso. Además, mientras cargaba decía «No tienes ninguna experiencia compartida», y el E2E pasaba por eso sin comprobar nada.
 - **Los errores salen siempre en el idioma de la app** (RNF-10): varias pantallas (entrevista, perfil, privacidad, registro y contraseña, administración de categorías) enseñaban el texto del servidor, a veces en inglés. Ahora cada una traduce por el código del error (`apiErrorMessage`), con mensajes propios para el nombre repetido de una categoría y la contraseña incorrecta al borrar la cuenta. Una regla de ESLint impide volver a enseñar el texto del servidor.
 - **Puntuar una categoría recién activada ya no falla a veces** («Only active categories can be scored»): se veía activa al momento, pero si la nota llegaba al servidor antes que la activación, la rechazaba. Ahora guardar espera a que termine la activación.
 
