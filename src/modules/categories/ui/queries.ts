@@ -1,6 +1,6 @@
 import type { MediaKind } from "@modules/categories/domain/InspirationVideo";
 import type { LandingIcon } from "@modules/categories/domain/landingIcons";
-import { useQuery } from "@tanstack/react-query";
+import { type QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { Locale } from "@shared/domain/locales";
 
@@ -35,9 +35,16 @@ export const CATEGORIES_KEY = ["categories"] as const;
 /** Bajo `["categories"]`: añadir o retirar una categoría (admin) invalida también los textos. */
 export const CATEGORY_LABELS_KEY = ["categories", "labels"] as const;
 
+const categoriesQuery = queryOptions({ queryKey: CATEGORIES_KEY, queryFn: ({ signal }) => getJson<CategoryDto[]>("/api/categories", signal) });
+
 /** Categorías del usuario (RF-06), en caché compartida entre pantallas. */
 export function useCategories() {
-  return useQuery({ queryKey: CATEGORIES_KEY, queryFn: ({ signal }) => getJson<CategoryDto[]>("/api/categories", signal) });
+  return useQuery(categoriesQuery);
+}
+
+/** Las categorías ya cargadas o, si la petición está en marcha, cuando llegue (sin pedirlas otra vez). */
+export function ensureCategories(client: QueryClient): Promise<CategoryDto[]> {
+  return client.ensureQueryData(categoriesQuery);
 }
 
 /** Textos de todas las categorías del catálogo en cada idioma (RNF-10). */
