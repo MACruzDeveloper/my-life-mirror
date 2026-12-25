@@ -25,14 +25,14 @@ export function LeisureIdeas({ scores }: { /** La última nota de cada categorí
     <Box component="section" aria-labelledby={titleId} sx={{ p: { xs: 2, sm: 3 }, border: 1, borderColor: "divider", bgcolor: "background.paper", borderLeft: 4, borderLeftColor: BAND_COLORS.mediumLow.fg }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <SpaOutlinedIcon color="secondary" />
-        <Typography id={titleId} variant="subtitle1" component="h2" sx={{ fontWeight: 700 }}>
+        <Typography id={titleId} variant="h3" component="h2">
           {t("recomendaciones.ocio.titulo")}
         </Typography>
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2 }}>
         {t("recomendaciones.ocio.texto")}
       </Typography>
-      <Typography aria-live="polite" sx={{ fontFamily: 'Georgia, Cambria, "Times New Roman", serif', fontSize: { xs: "1.1rem", sm: "1.2rem" }, lineHeight: 1.4, color: "primary.main", mb: 2 }}>
+      <Typography aria-live="polite" variant="quote" sx={{ color: "primary.main", mb: 2 }}>
         {t(`recomendaciones.ocio.ideas.${ideaNumber}`)}
       </Typography>
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.5 }}>

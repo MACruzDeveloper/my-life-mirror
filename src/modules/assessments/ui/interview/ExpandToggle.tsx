@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 
 interface ExpandToggleProps {
   icon: ReactNode;
@@ -22,15 +23,14 @@ export function ExpandToggle({ icon, open, onToggle, children, status }: ExpandT
     <Button
       size="small"
       startIcon={icon}
-      endIcon={<ExpandMoreIcon sx={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 150ms" }} />}
+      endIcon={<ExpandMoreIcon sx={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 150ms", ...NO_TRANSITION_IF_REDUCED }} />}
       aria-expanded={open}
       onClick={onToggle}
       sx={{
-        textTransform: "none",
         flexShrink: 0,
         whiteSpace: "nowrap",
         fontWeight: 600,
-        borderRadius: 999,
+        borderRadius: "999px",
         px: 1.25,
         bgcolor: "rgba(255, 255, 255, 0.7)",
         "&:hover": { bgcolor: "rgba(255, 255, 255, 0.95)" },

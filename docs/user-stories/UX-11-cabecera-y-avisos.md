@@ -16,6 +16,7 @@ Para no tener que ir a Inicio a buscarlo
 - **Dentro de la app:** sin correo ni notificaciones del sistema (RF-22 sigue fuera de alcance).
 - **Estilo:** los elementos de la cabecera ocupan toda su altura al pasar el ratón, sin esquinas redondeadas. En móvil: idioma, campana y un menú con todo lo demás.
 - **Arquitectura:** la cabecera es compartida y no conoce los módulos; la campana la pone la ruta protegida (`HeaderExtrasProvider`).
+- **Una sola llamada** (25 dic. 2026): el servidor calcula los avisos (`panel/application/GetNotifications.ts`, en `GET /api/agenda/notifications`, que comparte la función de la agenda). Antes, el navegador pedía siete listas al entrar en cualquier pantalla con sesión. El navegador manda su día (`?today=`), porque las fechas se cuentan en la zona horaria de quien mira y el servidor está en UTC; uno a más de un día del servidor no vale. Lo que vive en el navegador se queda en él: los avisos ya vistos y las invitaciones cerradas en Inicio, que se quitan al recibir la lista. Para no tocar cada acción, la campana vigila las cachés de lo que da avisos (eventos, contactos, fechas, ideas, notas, categorías y perfil): si una pantalla las cambia tras guardar o las invalida, vuelve a pedir los avisos; si solo las carga, no.
 
 ## Criterios de aceptación
 

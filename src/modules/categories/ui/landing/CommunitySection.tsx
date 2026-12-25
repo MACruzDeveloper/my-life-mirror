@@ -6,8 +6,8 @@ import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { useTranslation } from "react-i18next";
-import { PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { useReportSharedExperience, useSharedExperiences } from "@modules/assessments/ui/queries";
+import { LAYOUT } from "@shared/ui/layout";
 
 /** Las tres primeras: la página no es un muro; el resto sigue en la ventana de ideas. */
 const SHOWN = 3;
@@ -36,10 +36,10 @@ export function CommunitySection({ categoryId }: { categoryId: string | undefine
   }
 
   return (
-    <Box component="section" aria-labelledby={titleId} sx={{ maxWidth: PAGE_MAX_WIDTH, mx: "auto", px: 2 }}>
+    <Box component="section" aria-labelledby={titleId} sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <ForumOutlinedIcon color="primary" />
-        <Typography id={titleId} variant="h6" component="h2">
+        <Typography id={titleId} variant="h2">
           {t("comunidad.titulo")}
         </Typography>
       </Box>
@@ -58,7 +58,7 @@ export function CommunitySection({ categoryId }: { categoryId: string | undefine
               <Typography variant="body2" sx={{ flex: 1, whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
                 {experience.text}
               </Typography>
-              <Button size="small" color="inherit" startIcon={<FlagOutlinedIcon fontSize="small" />} onClick={() => void handleReport(experience.id)} sx={{ alignSelf: "flex-end", mt: 1, textTransform: "none", color: "text.secondary" }}>
+              <Button size="small" color="inherit" startIcon={<FlagOutlinedIcon fontSize="small" />} onClick={() => void handleReport(experience.id)} sx={{ alignSelf: "flex-end", mt: 1, color: "text.secondary" }}>
                 {t("recomendaciones.reportar")}
               </Button>
             </Box>

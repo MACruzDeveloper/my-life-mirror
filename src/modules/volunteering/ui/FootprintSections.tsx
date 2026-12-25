@@ -23,7 +23,7 @@ function OutLink({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
       {label}
-      <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+      <OpenInNewIcon fontSize="inherit" aria-hidden />
     </Link>
   );
 }
@@ -67,7 +67,7 @@ export function FootprintSection({ footprint, onSave }: { footprint: FootprintCh
       </Typography>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2 }}>
         {HABIT_AREAS.map((area) => (
-          <Box key={area} component="section" aria-label={t(`voluntariado.huella.areas.${area}`)} sx={{ p: 2, border: 1, borderColor: "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+          <Box key={area} component="section" aria-label={t(`voluntariado.huella.areas.${area}`)} sx={{ p: 2, border: 1, borderColor: "divider", bgcolor: "background.paper" }}>
             <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
               {t(`voluntariado.huella.areas.${area}`)}
             </Typography>
@@ -80,10 +80,10 @@ export function FootprintSection({ footprint, onSave }: { footprint: FootprintCh
                     <Typography variant="body2">{name}</Typography>
                     {/* Pulsar la marcada la quita. */}
                     <ToggleButtonGroup exclusive size="small" color="secondary" value={current} aria-label={name} onChange={(_, value: Mark | null) => mark(habit.key, value)} sx={{ flexShrink: 0 }}>
-                      <ToggleButton value="doing" sx={{ textTransform: "none", py: 0.25 }}>
+                      <ToggleButton value="doing" sx={{ py: 0.25 }}>
                         {t("voluntariado.huella.yaLoHago")}
                       </ToggleButton>
-                      <ToggleButton value="wanted" sx={{ textTransform: "none", py: 0.25 }}>
+                      <ToggleButton value="wanted" sx={{ py: 0.25 }}>
                         {t("voluntariado.huella.quiero")}
                       </ToggleButton>
                     </ToggleButtonGroup>
@@ -124,7 +124,7 @@ export function HomeAndCarSection({ footprint, onSave }: { footprint: FootprintC
         sx={{ flexWrap: "wrap" }}
       >
         {HOME_RATINGS.map((rating) => (
-          <ToggleButton key={rating} value={rating} sx={{ textTransform: "none", px: 1.75 }}>
+          <ToggleButton key={rating} value={rating} sx={{ px: 1.75 }}>
             {rating === "unknown" ? t("voluntariado.casaCoche.noLoSe") : rating}
           </ToggleButton>
         ))}
@@ -151,7 +151,7 @@ export function HomeAndCarSection({ footprint, onSave }: { footprint: FootprintC
         sx={{ flexWrap: "wrap" }}
       >
         {CAR_LABELS.map((label) => (
-          <ToggleButton key={label} value={label} sx={{ textTransform: "none", px: 1.75 }}>
+          <ToggleButton key={label} value={label} sx={{ px: 1.75 }}>
             {t(`voluntariado.casaCoche.etiquetas.${label}`)}
           </ToggleButton>
         ))}

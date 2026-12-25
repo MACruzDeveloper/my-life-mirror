@@ -2,64 +2,34 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { MemoryRouter, Route, Routes } from "react-router";
+import { MemoryRouter } from "react-router";
 import i18n from "@shared/ui/i18n";
 import { PublicLayout } from "@shared/ui/components/PublicLayout";
-import { Landing } from "@pages/Landing";
 
 function renderPublic() {
   return render(
-    <MemoryRouter initialEntries={["/"]}>
-      <Routes>
-        {/* Como en la app: la portada ocupa toda la pantalla y pone ella el pie (UX-08). */}
-        <Route element={<PublicLayout overlay />}>
-          <Route path="/" element={<Landing />} />
-        </Route>
-      </Routes>
+    <MemoryRouter initialEntries={["/login"]}>
+      <PublicLayout>
+        <p>Un formulario</p>
+      </PublicLayout>
     </MemoryRouter>,
   );
 }
 
-describe("PublicLayout (páginas públicas)", () => {
+describe("PublicLayout (páginas de cuenta sin sesión)", () => {
   afterEach(async () => {
     await i18n.changeLanguage("es");
   });
 
-  it("las páginas públicas tienen selector de idioma y pintan su contenido", () => {
+  it("UX-15: la cabecera pública, con el idioma, y al pie el enlace a las líneas de ayuda (RF-30)", () => {
     renderPublic();
 
-    expect(screen.getByRole("button", { name: "English" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Crear cuenta" })).toBeInTheDocument();
-  });
-
-  it("RF-30: al pie, siempre, el enlace a las líneas de ayuda", () => {
-    renderPublic();
-
+    expect(screen.getByText("Un formulario")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
     expect(screen.getByRole("link", { name: "¿Necesitas ayuda ahora?" })).toHaveAttribute("href", "/ayuda");
   });
 
-  it("en las demás páginas públicas, el pie lo pone la envoltura; a pantalla completa, la propia página (UX-08)", () => {
-    const { unmount } = render(
-      <MemoryRouter>
-        <PublicLayout>
-          <p>Un formulario</p>
-        </PublicLayout>
-      </MemoryRouter>,
-    );
-    expect(screen.getByRole("link", { name: "¿Necesitas ayuda ahora?" })).toBeInTheDocument();
-    unmount();
-
-    render(
-      <MemoryRouter>
-        <PublicLayout overlay>
-          <p>Una página a pantalla completa</p>
-        </PublicLayout>
-      </MemoryRouter>,
-    );
-    expect(screen.queryByRole("link", { name: "¿Necesitas ayuda ahora?" })).not.toBeInTheDocument();
-  });
-
-  it("se puede pasar la portada a inglés antes de tener cuenta", async () => {
+  it("se puede pasar a inglés antes de tener cuenta (RNF-10)", async () => {
     renderPublic();
 
     fireEvent.click(screen.getByRole("button", { name: "English" }));

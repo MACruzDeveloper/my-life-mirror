@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
@@ -6,7 +7,6 @@ import { Link as RouterLink, useParams } from "react-router";
 import { TripsSection } from "@modules/agenda/ui/trips/TripsSection";
 import { MilestonesSection } from "@modules/agenda/ui/milestones/MilestonesSection";
 import { isMilestoneCategory } from "@modules/agenda/domain/Milestone";
-import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useCategoryLabel } from "./categoryLabels";
 import { categoryPageKey, hasCategoryPage } from "./categoryPages";
 import { CATEGORY_HEROES } from "./categoryHeroes";
@@ -59,6 +59,7 @@ import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
 import { CATEGORY_MEDIA, type CategoryMedia, categorySong, familyMedia } from "./categoryMedia";
 import { CreatedCategoryPage } from "./CreatedCategoryPage";
 import { AllCategoriesButton, CategoryHeader } from "./landing/CategoryHeader";
+import { BrandNotice } from "./landing/BrandNotice";
 import { LandingSection } from "./landing/LandingSection";
 import { MediaBanner } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
@@ -69,24 +70,11 @@ import { PlansSection } from "./landing/PlansSection";
 import { VideosSection } from "./landing/VideosSection";
 import { SECTION_SPACING } from "./landing/landingLayout";
 import { CommunitySection } from "./landing/CommunitySection";
-import { useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
+import { type CategoryDto, ensureCategories, useCategories, useCategoryLabelsQuery, useLandingContent } from "./queries";
 import type { Locale } from "@shared/domain/locales";
-import { PageLoader } from "@shared/ui/components/PageLoader";
-
-/**
- * La ruta de una página de categoría. Sin migas de pan: la página es una
- * landing con su imagen de cabecera pegada a la cabecera de la app, y las
- * migas encima de la imagen no quedaban bien (decisión del autor, 16 oct.).
- * Se vuelve con "Categorías" de la cabecera, que aquí va transparente encima
- * de la imagen (`overlayHeader`), y la imagen empieza en el borde superior.
- */
-export function CategoryPageRoute() {
-  return (
-    <ProtectedLayout overlayHeader>
-      <CategoryPage />
-    </ProtectedLayout>
-  );
-}
+import { HeroPlaceholder } from "./landing/HeroPlaceholder";
+import { LAYOUT } from "@shared/ui/layout";
+import { PageMeta } from "@shared/ui/components/PageMeta";
 
 /**
  * RF-49: la página de una categoría, con lo que la persona ha vivido en ella.
@@ -112,6 +100,7 @@ export function CategoryPage() {
   const landing = useLandingContent(key ?? "", { enabled: hasCategoryPage(key) });
   const labels = useCategoryLabelsQuery();
   const categories = useCategories();
+  const queryClient = useQueryClient();
   const { categoryLabel } = useCategoryLabel();
   // Pareja: la situación decide qué ideas y qué bloques se ven.
   const relationship = useRelationshipChoice(key === "pareja");
@@ -125,11 +114,7 @@ export function CategoryPage() {
   // Trabajo: la situación ordena los bloques (no es sensible: se guarda sin activar la categoría).
   const work = useWorkProfile(key === "trabajo");
 
-  if (labels.isPending) {
-    return (
-      <PageLoader />
-    );
-  }
+  if (labels.isPending) return <HeroPlaceholder />;
 
   const entries = Array.isArray(labels.data) ? labels.data : [];
   // Creada desde administración (ADM-06): su dirección es su id del catálogo.
@@ -139,7 +124,7 @@ export function CategoryPage() {
   const entry = entries.find((candidate) => candidate.key === key);
   if (!entry || !hasCategoryPage(key)) {
     return (
-      <Box sx={{ maxWidth: 1100, mx: "auto", mt: 3, px: 2 }}>
+      <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", mt: 3, px: 2 }}>
         <Typography variant="body1" gutterBottom>
           {t("paginasCategoria.sinPagina")}
         </Typography>
@@ -159,15 +144,21 @@ export function CategoryPage() {
   const song = landing.isPending ? undefined : (landing.data?.songUrl ?? categorySong(key, new Date()));
   const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
-  const ownCategory = (categories.data ?? []).find((category) => category.catalogId === entry.catalogId);
+  const ownCategoryIn = (list: readonly CategoryDto[]) => list.find((category) => category.catalogId === entry.catalogId);
+  const ownCategory = ownCategoryIn(categories.data ?? []);
   const ownCategoryId = ownCategory?.id;
   // En una sensible sin activar no se guarda nada (RF-04); el servidor lo comprueba también.
-  const canSave = ownCategory !== undefined && (ownCategory.isSensitiveData !== true || ownCategory.status === "active");
+  const canSaveIn = (own: CategoryDto | undefined) => own !== undefined && (own.isSensitiveData !== true || own.status === "active");
+  const canSave = canSaveIn(ownCategory);
+  // Si se elige algo nada más entrar, antes de que lleguen las categorías, se espera a ellas: si no, una
+  // sensible ya activa se daría por desactivada y la elección no se guardaría.
+  const confirmCanSave = async () => (categories.data ? canSave : canSaveIn(ownCategoryIn(await ensureCategories(queryClient).catch(() => []))));
   // En las sensibles y en las excluidas de la IA (Pareja) no se comparten experiencias (RF-43).
   // Hasta tener las categorías de la persona no se sabe si esta es sensible: mientras, sin el bloque.
   const allowsSharing = categories.data !== undefined && ownCategory?.isSensitiveData !== true && entry.aiExcluded !== true;
   return (
     <>
+    <PageMeta title={label.name} description={label.description} path={`/categorias/${key}`} />
     <CategoryHeader catalogId={entry.catalogId} title={label.name} description={label.description} hero={hero} song={song && <HeroSong key={key} categoryKey={key} appSong={song} />} />
     {/* Cada bloque, con el mismo espacio arriba y abajo. Lo propio de cada categoría primero: en Aventura, los viajes (el mapa, a todo lo ancho). */}
     {key === "aventura" && (
@@ -180,14 +171,14 @@ export function CategoryPage() {
     {/* En Finanzas, lo más importante de la página va lo primero: Tu dinero. */}
     {key === "economia" && <MoneySection />}
     {/* En Pareja, lo primero, tu situación: decide qué se ve debajo. */}
-    {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, canSave)} />}
+    {key === "pareja" && <SituationSection choice={relationship.choice} canSave={canSave} onChoose={(next) => relationship.choose(next, confirmCanSave())} />}
     {/* En Familia, igual: hijos y mascotas ordenan los planes de debajo. */}
     {key === "familia" && <FamilySection choice={family.choice} onChoose={family.choose} />}
     {key === "familia" && <ImportantDatesSection />}
     {/* En Voluntariado, igual: las causas y la forma de ayudar ordenan lo de debajo. */}
     {key === "voluntariado" && <VolunteerSection choice={volunteering.choice} onChoose={volunteering.choose} />}
     {/* En Salud, lo primero, tus hábitos: lo que quieres cambiar trae cómo empezar y quién ayuda. */}
-    {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, canSave)} />}
+    {key === "salud" && <HabitsSection habits={healthHabits.habits} canSave={canSave} onChoose={(next) => healthHabits.choose(next, confirmCanSave())} />}
     {/* Y justo debajo, «Días sin»: lo que quiere dejar, contado. */}
     {key === "salud" && <DaysWithoutSection counters={habitCounters.counters} changing={healthHabits.habits.changing} canSave={canSave} actions={habitCounters} />}
     {/* En Trabajo, lo primero, tu situación: decide qué variante de cada bloque se ve y en qué orden. */}
@@ -302,17 +293,7 @@ export function CategoryPage() {
       </Box>
     )}
     <AllCategoriesButton />
-    {hero.resemblesBrands && (
-      // Al pie: la imagen (generada con IA) tiene elementos que recuerdan a marcas reales, sin relación con la app.
-      <Box component="aside" aria-labelledby="aviso-marcas" sx={{ maxWidth: 1100, mx: "auto", px: 2, pb: 2 }}>
-        <Typography id="aviso-marcas" variant="caption" component="h2" sx={{ fontWeight: 700, display: "block" }}>
-          * {t("paginasCategoria.avisoMarcasTitulo")}
-        </Typography>
-        <Typography variant="caption" color="text.secondary" component="p">
-          {t("paginasCategoria.avisoMarcas")}
-        </Typography>
-      </Box>
-    )}
+    {hero.resemblesBrands && <BrandNotice />}
     <ScrollToTopButton side="right" />
     </>
   );

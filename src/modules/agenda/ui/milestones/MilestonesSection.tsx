@@ -9,10 +9,10 @@ import Typography from "@mui/material/Typography";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import { useTranslation } from "react-i18next";
-import { PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { MAX_MILESTONE_TITLE_LENGTH, type MilestoneCategory } from "@modules/agenda/domain/Milestone";
 import { type MilestoneDto, useMilestoneActions, useMilestones } from "../milestoneQueries";
 import { monthNames, tripDate } from "../trips/countryNames";
+import { LAYOUT } from "@shared/ui/layout";
 
 const FIRST_YEAR = 1900;
 
@@ -53,10 +53,10 @@ export function MilestonesSection({ categoryKey }: { categoryKey: MilestoneCateg
   }
 
   return (
-    <Box component="section" aria-labelledby={titleId} sx={{ maxWidth: PAGE_MAX_WIDTH, mx: "auto", px: 2 }}>
+    <Box component="section" aria-labelledby={titleId} sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <EmojiEventsOutlinedIcon color="primary" />
-        <Typography id={titleId} variant="h6" component="h2">
+        <Typography id={titleId} variant="h2">
           {t(`hitos.titulo.${categoryKey}`)}
         </Typography>
       </Box>

@@ -44,7 +44,7 @@ export function FamilyShapesSection() {
         ))}
       </InfoCardList>
 
-      <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mt: 3, mb: 0.5 }}>
+      <Typography variant="h3" sx={{ mt: 3, mb: 0.5 }}>
         {t("familia.ayudaTitulo")}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

@@ -11,11 +11,13 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import { useNavigate } from "react-router";
 import { deleteAllOwnSongs } from "@modules/categories/ui/ownSongStore";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { AiIdeasSection, AiSuggestionsSection } from "./AiOptInSection";
 import { SharedExperiencesSection } from "./SharedExperiencesSection";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * Vista de RF-05 (y RNF-12): descargar mis datos y eliminar mi cuenta. Ambas
@@ -73,9 +75,9 @@ export function DataPrivacyPage() {
       });
       if (!response.ok) {
         const data = await response.json();
-        // 409 = es el único administrador: siempre debe existir uno (mensaje propio, traducido).
-        // TFM-01: la cuenta de demostración de la entrega está protegida.
-        setDeleteError(data.code === "DEMO_ACCOUNT" ? t("datos.errorCuentaDemo") : response.status === 409 ? t("datos.errorUltimoAdmin") : (data.error ?? t("datos.errorEliminar")));
+        // CONFLICT = es el único administrador: siempre debe existir uno. TFM-01: la cuenta de demostración
+        // de la entrega está protegida. Siempre un texto traducido, nunca el del servidor (RNF-10).
+        setDeleteError(apiErrorMessage(t, data, t("datos.errorEliminar"), { DEMO_ACCOUNT: t("datos.errorCuentaDemo"), CONFLICT: t("datos.errorUltimoAdmin"), AUTHENTICATION_ERROR: t("datos.errorContrasena") }));
         return;
       }
       // La cuenta ya no existe: nada de sus datos debe quedar en memoria.
@@ -91,8 +93,8 @@ export function DataPrivacyPage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 640, mt: 1, display: "flex", flexDirection: "column", gap: 4 }}>
-      <Typography variant="h5" component="h1">
+    <Box sx={{ maxWidth: LAYOUT.prose, mt: 1, display: "flex", flexDirection: "column", gap: 4 }}>
+      <Typography variant="h1">
         {t("datos.titulo")}
       </Typography>
 
@@ -100,7 +102,7 @@ export function DataPrivacyPage() {
       <AiSuggestionsSection />
       <SharedExperiencesSection />
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-        <Typography variant="subtitle1" component="h2">
+        <Typography variant="h3" component="h2">
           {t("datos.exportarTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -115,7 +117,7 @@ export function DataPrivacyPage() {
       </Box>
 
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5, p: 2, border: 1, borderColor: "error.light", borderRadius: 0 }}>
-        <Typography variant="subtitle1" component="h2">
+        <Typography variant="h3" component="h2">
           {t("datos.eliminarTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">

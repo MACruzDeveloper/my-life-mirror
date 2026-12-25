@@ -8,17 +8,11 @@ import Typography from "@mui/material/Typography";
 import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
-import { useFavorites } from "@modules/agenda/ui/favoriteQueries";
-import { useEvents } from "@modules/agenda/ui/queries";
-import { useProfile } from "@modules/accounts/ui/queries";
 import { readDismissedFollowUps } from "@modules/agenda/ui/followUps";
-import { useLatestScores } from "@modules/assessments/ui/queries";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
-import { useCategories } from "@modules/categories/ui/queries";
-import { useIdeaReactions } from "@modules/recommendations/ui/ideaReactions";
+import type { AppNotification, CategoryRef } from "@modules/panel/domain/AppNotification";
 import { formatDay } from "@modules/recommendations/ui/planDates";
-import { useImportantDates } from "@modules/family/ui/importantDateQueries";
-import { type AppNotification, buildNotifications } from "./notifications";
+import { useNotifications, useNotificationsFollowSources } from "./notificationQueries";
 
 // Preferencia de este navegador: los avisos que ya se vieron (el contador solo cuenta los nuevos).
 const SEEN_KEY = "mlm.notificationsSeen";
@@ -45,35 +39,23 @@ function saveSeen(ids: string[]) {
  * (revisar la nota tras un evento, ideas con fecha que ha llegado, categorías
  * sin revisar desde hace un mes, contactos con los que apetecía quedar, fechas importantes de la semana). El número cuenta los que aún no se han
  * visto; al abrirla, dejan de ser nuevos. Todo dentro de la app: sin correo
- * ni notificaciones del sistema. Los datos salen de la caché de cada pantalla.
+ * ni notificaciones del sistema. Los calcula el servidor en una sola llamada
+ * (antes eran siete); aquí solo se quitan las invitaciones cerradas en Inicio y
+ * se cuentan los no vistos, que se guardan en este navegador.
  */
 export function NotificationsBell() {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [seen, setSeen] = useState(readSeen);
-  const events = useEvents().data;
-  const reactions = useIdeaReactions().data;
-  const latest = useLatestScores().data;
-  const favorites = useFavorites().data;
-  const importantDates = useImportantDates().data;
-  const categories = useCategories().data;
-  const profile = useProfile();
+  const notifications = useNotifications().data;
+  useNotificationsFollowSources();
   const { categoryLabel } = useCategoryLabel();
+  // En su idioma por el catálogo; una categoría propia, con su nombre.
+  const name = (category: CategoryRef) => categoryLabel(category.catalogId).name || category.name;
 
-  const categoryNames = Object.fromEntries((Array.isArray(categories) ? categories : []).map((category) => [category.id, categoryLabel(category.catalogId).name || category.name]));
-  const items = buildNotifications({
-    now: new Date(),
-    categoryNames,
-    events: Array.isArray(events) ? events : [],
-    dismissedFollowUps: readDismissedFollowUps(),
-    reactions: Array.isArray(reactions) ? reactions : [],
-    latestScores: (Array.isArray(latest) ? latest : []).map((score) => ({ ...score, categoryName: categoryNames[score.categoryId] ?? score.categoryName })),
-    favorites: Array.isArray(favorites) ? favorites : [],
-    importantDates: Array.isArray(importantDates) ? importantDates : [],
-    // Solo si ha llegado bien: un fallo al cargarlo no es "perfil vacío".
-    profile: profile.isSuccess ? profile.data : undefined,
-  });
+  const dismissed = readDismissedFollowUps();
+  const items = (Array.isArray(notifications) ? notifications : []).filter((item) => item.kind !== "event" || !dismissed.includes(item.eventId));
   const unseen = items.filter((item) => !seen.includes(item.id)).length;
 
   function open(target: HTMLElement) {
@@ -84,15 +66,15 @@ export function NotificationsBell() {
   }
 
   function text(item: AppNotification): string {
-    if (item.kind === "event") return t("avisos.evento", { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories) });
+    if (item.kind === "event") return t("avisos.evento", { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories.map(name)) });
     if (item.kind === "meet") return t("avisos.quedar", { nombre: item.name, frecuencia: t(`contactos.frecuencias.${item.everyDays}`).toLocaleLowerCase(i18n.language) });
     if (item.kind === "profile") return t("avisos.perfil");
     if (item.kind === "date") {
       const values = { tipo: t(`familia.fechas.tipos.${item.dateKind}`), titulo: item.title, count: item.daysUntil };
       return item.daysUntil === 0 ? t("avisos.fechaHoy", values) : item.daysUntil === 1 ? t("avisos.fechaManana", values) : t("avisos.fechaDias", values);
     }
-    if (item.kind === "idea") return t("avisos.idea", { categoria: item.category, fecha: formatDay(item.day, i18n.language) });
-    return t("avisos.revisar", { categoria: item.category, count: item.weeks });
+    if (item.kind === "idea") return t("avisos.idea", { categoria: name(item.category), fecha: formatDay(item.day, i18n.language) });
+    return t("avisos.revisar", { categoria: name(item.category), count: item.weeks });
   }
 
   return (
@@ -116,7 +98,7 @@ export function NotificationsBell() {
         slotProps={{ paper: { role: "dialog", "aria-labelledby": titleId, sx: { width: { xs: "calc(100vw - 32px)", sm: 360 }, maxHeight: 420 } } }}
       >
         <Box sx={{ p: 2 }}>
-          <Typography id={titleId} variant="subtitle1" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
+          <Typography id={titleId} variant="h3" component="h2" sx={{ mb: 1 }}>
             {t("avisos.titulo")}
           </Typography>
           {items.length === 0 ? (

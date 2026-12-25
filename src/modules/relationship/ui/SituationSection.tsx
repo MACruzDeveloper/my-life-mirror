@@ -15,6 +15,7 @@ import { revealSection } from "@modules/categories/ui/landing/revealSection";
 import { MIN_SINCE_YEAR, RELATIONSHIP_STATUSES, type RelationshipStatus, relationshipStage } from "@modules/relationship/domain/RelationshipProfile";
 import type { RelationshipChoice } from "./relationshipQueries";
 import { SINGLE_BLOCKS_ANCHOR, STAGE_PLANS_ANCHOR } from "./relationshipAnchors";
+import { LAYOUT } from "@shared/ui/layout";
 
 /** Donde empieza cada etapa, para marcarlo en el control. */
 const STAGE_STARTS = [0, 2, 7, 20];
@@ -70,14 +71,14 @@ export function SituationSection({ choice, canSave, onChoose }: { choice: Relati
         sx={{ flexWrap: "wrap" }}
       >
         {RELATIONSHIP_STATUSES.map((status) => (
-          <ToggleButton key={status} value={status} sx={{ textTransform: "none", px: 2 }}>
+          <ToggleButton key={status} value={status} sx={{ px: 2 }}>
             {t(`relacion.situacion.opciones.${status}`)}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
 
       {choice?.status === "partnered" && (
-        <Box sx={{ mt: 3, maxWidth: 560 }}>
+        <Box sx={{ mt: 3, maxWidth: LAYOUT.narrow }}>
           <Box
             sx={{
               display: "flex",
@@ -109,7 +110,7 @@ export function SituationSection({ choice, canSave, onChoose }: { choice: Relati
                   {t("relacion.situacion.verPlanes", {
                     etapa: t(`relacion.etapas.${relationshipStage(currentYear - years, currentYear)}`),
                   })}
-                  <ArrowDownwardIcon sx={{ fontSize: "1em" }} />
+                  <ArrowDownwardIcon fontSize="inherit" />
                 </Link>
               </Typography>
             )}

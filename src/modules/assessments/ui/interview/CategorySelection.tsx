@@ -11,6 +11,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useTranslation } from "react-i18next";
 import type { CategoryLabel } from "@modules/categories/ui/categoryLabels";
 import type { CategoryDto } from "@modules/categories/ui/queries";
+import { NEUTRAL } from "@shared/ui/theme";
 
 interface CategorySelectionProps {
   categories: CategoryDto[];
@@ -21,9 +22,9 @@ interface CategorySelectionProps {
 }
 
 // El color va después de `border` (la abreviatura lo pondría en negro).
-const GROUP_STYLES = {
-  regular: { bgcolor: "#FFFFFF", borderColor: "#DCDFE1" },
-  sensitive: { bgcolor: "#F8F7F9", borderColor: "divider" },
+const GROUP_STYLES: Record<"regular" | "sensitive", { bgcolor: string; borderColor: string }> = {
+  regular: { bgcolor: "background.paper", borderColor: NEUTRAL[200] },
+  sensitive: { bgcolor: NEUTRAL[50], borderColor: "divider" },
 };
 
 /**

@@ -5,7 +5,7 @@ import { newUser } from "./pages/users";
 
 // PERF-01: el guardado devuelve las últimas puntuaciones y las recomendaciones; solo se vuelve a pedir el historial.
 test.describe("PERF-01: menos llamadas al guardar en la entrevista", () => {
-  test("guardar una categoría hace 2 peticiones (más la de la ventana de ideas, RF-43) y la idea nueva sale igual en el modal", async ({ page }) => {
+  test("guardar una categoría hace 2 peticiones (más las de la ventana de ideas y los avisos) y la idea nueva sale igual en el modal", async ({ page }) => {
     await new AccountPages(page).register(newUser());
     const interview = new InterviewPage(page);
     await interview.open();
@@ -32,9 +32,10 @@ test.describe("PERF-01: menos llamadas al guardar en la entrevista", () => {
     await historyAfterSaving;
     await page.waitForTimeout(500); // margen por si saliera alguna petición más, que haría fallar el test
 
-    // El guardado sigue siendo 2 peticiones; la otra es de la ventana de ideas, una sola vez (luego, de la caché): lo
-    // que comparten otras personas (RF-43). Lo que la persona decidió sobre sus ideas (RF-19) ya estaba en la caché:
-    // lo pidió la campana de avisos de la cabecera al abrir la página.
-    expect([...requests.values()].sort()).toEqual(["GET /api/assessments/history", "GET /api/categories/shared", "POST /api/assessments"]);
+    // El guardado sigue siendo 2 peticiones. Las otras: la ventana de ideas, una sola vez (luego, de la caché), pide lo
+    // que comparten otras personas (RF-43) y lo que la persona decidió sobre sus ideas (RF-19), que antes ya había
+    // cargado la campana; y la campana vuelve a pedir sus avisos, en una llamada, porque la nota nueva puede quitar
+    // el de «sin revisar».
+    expect([...requests.values()].sort()).toEqual(["GET /api/agenda/notifications", "GET /api/assessments/history", "GET /api/categories/shared", "GET /api/recommendations/reactions", "POST /api/assessments"]);
   });
 });

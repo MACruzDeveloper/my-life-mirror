@@ -60,7 +60,7 @@ export function FamilySection({ choice, onChoose }: { choice: FamilyChoice | nul
         sx={{ flexWrap: "wrap" }}
       >
         {CHILDREN_ANSWERS.map((answer) => (
-          <ToggleButton key={answer} value={answer} sx={{ textTransform: "none", px: 2 }}>
+          <ToggleButton key={answer} value={answer} sx={{ px: 2 }}>
             {t(`familia.situacion.hijos.${answer}`)}
           </ToggleButton>
         ))}

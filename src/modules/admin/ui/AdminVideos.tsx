@@ -134,7 +134,7 @@ export function AdminVideos({ categoryKey }: { categoryKey: string }) {
   return (
     <Box component="section" aria-labelledby="pagina-videos" sx={{ ...ADMIN_PANEL_SX, p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
       <Box>
-        <Typography id="pagina-videos" variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+        <Typography id="pagina-videos" variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
           {t("admin.videos.bloque")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -151,7 +151,7 @@ export function AdminVideos({ categoryKey }: { categoryKey: string }) {
       >
         <Box sx={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 1 }}>
           <YouTubeIcon sx={{ color: "text.secondary" }} aria-hidden />
-          <Typography variant="subtitle1" component="h2" sx={{ ...ADMIN_BLOCK_TITLE_SX, mb: 0 }}>
+          <Typography variant="h3" component="h2" sx={{ ...ADMIN_BLOCK_TITLE_SX, mb: 0 }}>
             {formTitle}
           </Typography>
         </Box>

@@ -36,11 +36,16 @@ describe("buildRadarChartOption (plantilla de radar)", () => {
     expect(buildRadarChartOption({ ...base, reducedMotion: true }).animation).toBe(false);
   });
 
-  it("en modo compacto (móvil) el radar es más pequeño y las etiquetas más cortas de fuente, para que quepan los nombres largos", () => {
-    const normal = buildRadarChartOption(base).radar as { radius: string; axisName: { fontSize: number } };
-    const compact = buildRadarChartOption({ ...base, compact: true }).radar as { radius: string; axisName: { fontSize: number } };
-    expect(parseFloat(compact.radius)).toBeLessThan(parseFloat(normal.radius));
-    expect(compact.axisName.fontSize).toBeLessThan(normal.axisName.fontSize);
+
+  it("con una comparación, la dibuja detrás: línea discontinua gris, sin relleno; la actual no cambia", () => {
+    const compared = buildRadarChartOption({ ...base, comparison: [4, 3, 9] });
+    const [series] = compared.series as { data: { value: number[]; lineStyle?: { type: string; color: string }; areaStyle?: { opacity: number } }[] }[];
+    expect(series.data).toHaveLength(2);
+    const [before, now] = series.data;
+    expect(before.value).toEqual([4, 3, 9]);
+    expect(before.lineStyle?.type).toBe("dashed");
+    expect(before.lineStyle?.color).not.toBe("#1976d2");
+    expect(before.areaStyle?.opacity).toBe(0);
+    expect(now.value).toEqual([7, 3, 9]);
   });
 });
-

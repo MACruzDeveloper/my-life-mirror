@@ -29,12 +29,12 @@ export function useHealthHabits(enabled: boolean) {
   const query = useQuery({ queryKey: healthHabitsKey, queryFn: ({ signal }) => getJson<HealthHabitsChoice | null>(HABITS_URL, signal), enabled });
   const [local, setLocal] = useState<HealthHabitsChoice | null>(null);
 
-  async function choose(next: HealthHabitsChoice, canSave: boolean): Promise<boolean> {
-    if (!canSave) {
-      setLocal(next);
-      return true;
-    }
-    setLocal(null);
+  /** `canSave` puede llegar después (las categorías aún cargando): lo elegido se ve ya, y la siguiente elección parte de ello. */
+  async function choose(next: HealthHabitsChoice, canSave: boolean | Promise<boolean>): Promise<boolean> {
+    // Lo elegido se sigue viendo mientras se actualiza la caché: si se vaciaba antes, se pintaba un momento sin
+    // elección, y lo que dependía de ella se volvía a montar (en Pareja, el control de años perdía el foco).
+    setLocal(next);
+    if (!(await canSave)) return true;
     await queryClient.cancelQueries({ queryKey: healthHabitsKey });
     queryClient.setQueryData<HealthHabitsChoice | null>(healthHabitsKey, next);
     const request = queue.then(async () => {
@@ -47,7 +47,11 @@ export function useHealthHabits(enabled: boolean) {
     });
     queue = request;
     const saved = await request;
-    if (!saved) await queryClient.invalidateQueries({ queryKey: healthHabitsKey });
+    // Si falla, se vuelve a lo que tenga el servidor.
+    if (!saved) {
+      setLocal(null);
+      await queryClient.invalidateQueries({ queryKey: healthHabitsKey });
+    }
     return saved;
   }
 

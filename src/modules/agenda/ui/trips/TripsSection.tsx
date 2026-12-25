@@ -11,13 +11,13 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import FlightTakeoffOutlinedIcon from "@mui/icons-material/FlightTakeoffOutlined";
 import { useTranslation } from "react-i18next";
 import { LoadErrorBoundary } from "@shared/ui/components/LoadErrorBoundary";
-import { PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { CHART_ACCENT } from "@shared/ui/theme";
 import { type TripDto, useTripActions, useTrips } from "../tripQueries";
 import { countryName, countryOptions, monthNames, tripDate } from "./countryNames";
 import { preloadTripsMap } from "./preloadTripsMap";
 import { MAP_HEIGHT } from "./mapSize";
 import Skeleton from "@mui/material/Skeleton";
+import { LAYOUT } from "@shared/ui/layout";
 
 /** Leaflet y las formas de los países solo se descargan al abrir la página que los usa (como los gráficos en Inicio). */
 const TripsMap = lazy(() => preloadTripsMap().then((module) => ({ default: module.TripsMap })));
@@ -27,7 +27,7 @@ const FIRST_YEAR = 1900;
 const YEARS_AHEAD = 2;
 
 /** El ancho del contenido de la página (el mapa, en cambio, va de lado a lado). */
-const CONTAINER_WIDTH = PAGE_MAX_WIDTH;
+const CONTAINER_WIDTH = LAYOUT.page;
 
 /**
  * RF-49: "Tus viajes", en la página de Aventura. Arriba, el mapa a todo lo
@@ -71,7 +71,7 @@ export function TripsSection() {
       <Box sx={{ maxWidth: CONTAINER_WIDTH, mx: "auto", px: 2 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <FlightTakeoffOutlinedIcon color="primary" />
-        <Typography id={titleId} variant="h6" component="h2">
+        <Typography id={titleId} variant="h2">
           {t("viajes.titulo")}
         </Typography>
       </Box>

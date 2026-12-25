@@ -6,7 +6,7 @@ import { newUser } from "./pages/users";
 
 // El recorrido de la validación (tareas 1-3), de extremo a extremo y con base de datos real (local).
 test.describe("primer uso: registro → entrevista → panel", () => {
-  test("RF-01 + RF-39: registrarse deja la sesión iniciada y lleva a la bienvenida (UX-01)", async ({ page }) => {
+  test("RF-01 + RF-39: registrarse deja la sesión iniciada y lleva a la bienvenida (UX-01)", { tag: "@mobile" }, async ({ page }) => {
     const user = newUser();
     await new AccountPages(page).register(user);
 
@@ -15,7 +15,7 @@ test.describe("primer uso: registro → entrevista → panel", () => {
     await expect(page.getByRole("region", { name: "Cómo funciona" })).toBeVisible();
   });
 
-  test("RF-10 + RF-14 + RF-15 + RF-18: puntuar tres áreas muestra el panel, el equilibrio y una idea para la más baja", async ({ page }) => {
+  test("RF-10 + RF-14 + RF-15 + RF-18: puntuar tres áreas muestra el panel, el equilibrio y una idea para la más baja", { tag: "@mobile" }, async ({ page }) => {
     await new AccountPages(page).register(newUser());
     await new HomePage(page).startInterviewLink().click();
 

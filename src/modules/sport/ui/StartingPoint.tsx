@@ -75,7 +75,7 @@ function StartingPointForm({ initial, canCancel, onDone, onSaved }: { initial: S
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 1.5 }}>
         {questions.map(({ field, key, options }) => (
           <FormControl key={field}>
-            <FormLabel id={`sport-${field}`} sx={{ fontSize: "0.875rem" }}>
+            <FormLabel id={`sport-${field}`} sx={{ typography: "body2" }}>
               {t(`deporte.partida.${key}.pregunta`)}
             </FormLabel>
             <RadioGroup

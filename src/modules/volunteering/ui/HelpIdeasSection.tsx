@@ -98,7 +98,7 @@ function HelpIdeaCard({ idea, forYou }: { idea: HelpIdea; forYou: boolean }) {
   const name = t(`voluntariado.ideas.lista.${idea.key}.nombre`);
   const details = [t(`voluntariado.ideas.compromiso.${idea.commitment}`), t(`voluntariado.ideas.lugar.${idea.place}`), ...(idea.withKids ? [t("voluntariado.ideas.conPeques")] : [])];
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: forYou ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: forYou ? "secondary.main" : "divider", bgcolor: "background.paper" }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
         {createElement(helpIdeaIcon(idea.key), { color: "secondary", "aria-hidden": true })}
         <Box>

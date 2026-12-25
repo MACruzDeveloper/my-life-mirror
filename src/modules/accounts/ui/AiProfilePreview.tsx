@@ -31,7 +31,7 @@ export function AiProfilePreview({ occupation, hobbies }: AiProfilePreviewProps)
     <Box component="aside" aria-labelledby={titleId} sx={{ p: 2.5, border: 1, borderColor: "divider", bgcolor: "background.default", display: "flex", flexDirection: "column", gap: 1.5 }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <AutoAwesomeOutlinedIcon fontSize="small" color="secondary" />
-        <Typography id={titleId} variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
+        <Typography id={titleId} variant="h3" component="h2">
           {t("perfilIa.titulo")}
         </Typography>
       </Box>

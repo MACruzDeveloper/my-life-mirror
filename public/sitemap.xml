@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Las páginas públicas (UX-15). Una categoría nueva con página va aquí también: un test lo comprueba. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://my-life-mirror.vercel.app/</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/economia</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/vidaSocial</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/pareja</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/deporte</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/aventura</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/espiritualidad</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/familia</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/salud</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/tecnologia</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/formacion</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/voluntariado</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/categorias/trabajo</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/como-funciona</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/sobre-el-proyecto</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/ayuda</loc></url>
+  <url><loc>https://my-life-mirror.vercel.app/politica-privacidad</loc></url>
+</urlset>

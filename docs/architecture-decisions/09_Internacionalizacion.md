@@ -12,7 +12,7 @@ Se adopta **react-i18next** (sobre `i18next`) para cumplir RNF-10 (español e in
 
 - Config centralizada en [src/shared/ui/i18n/index.ts](../../src/shared/ui/i18n/index.ts) — vive en `shared/ui/` (no en `shared/infrastructure/`) porque es un problema de presentación, igual que `theme.ts`; nunca se importa desde `api/` (AGENTS.md).
 - Catálogos de texto en `src/shared/ui/i18n/locales/{es,en}.json`, con los mismos namespaces que las páginas/módulos que los usan (`comun`, `breadcrumbs`, `landing`, `registro`, `login`, `olvidePassword`, `restablecerPassword`, `panel`).
-- Recursos **incluidos en el bundle** (sin `i18next-http-backend`): el catálogo es pequeño para el MVP, así se evita una petición de red extra solo para cargar textos. Se revisita si el catálogo crece mucho.
+- **El español va en el JavaScript inicial; el inglés, en su propio archivo**, que se descarga al elegirlo (desde el 24 dic. 2026: los dos idiomas eran unos 165 kB con gzip del arranque). Lo hace un *backend* mínimo de i18next en `i18n/index.ts` (`import()` del JSON, sin `i18next-http-backend` ni dependencias). `main.tsx` espera a `i18nReady` antes de pintar, para que quien eligió inglés no vea el español un instante; y cambiar de idioma tarda lo que tarda ese archivo la primera vez. Esperar con `.then()`, no con `await` de primer nivel: con este, el empaquetador partía el archivo de entrada en unos 50 y pesaba 30 kB más.
 
 ## 2. Sin detección automática del navegador
 
@@ -27,6 +27,10 @@ Los nombres y descripciones de las categorías no están en `es.json`/`en.json` 
 - `useCategoryLabel()` (`modules/categories/ui/categoryLabels.ts`) devuelve `categoryLabel(catalogId)` → `{ name, description, key }` en el idioma activo, con `DEFAULT_LOCALE` como reserva.
 - Solo las páginas traducen; los componentes hoja (tarjetas, gráficos, botón de recomendación) reciben el texto ya resuelto.
 - La lista de idiomas vive en un único sitio, `src/shared/domain/locales.ts` (`SUPPORTED_LOCALES`, `DEFAULT_LOCALE`), que usan el caso de uso de alta (exige todos los idiomas), el formulario y la tabla del admin. Añadir un idioma = añadirlo ahí, a los `.json` y a las categorías estándar; ni el esquema ni los DTO cambian.
+
+### 2.2 Errores de la API: por código, nunca su texto
+
+El campo `error` de una respuesta de la API es para quien lee los logs, no para la persona: va en un idioma fijo (los mensajes del dominio, en inglés; algunos de cuentas, en español). La interfaz nunca lo enseña. `apiErrorMessage` (`shared/ui/api/`) elige un texto traducido por el `code` (`CONFLICT`, `AUTHENTICATION_ERROR`, `RATE_LIMITED`…): cada pantalla pasa los códigos que tienen texto propio allí y su mensaje genérico para el resto. Una regla de ESLint impide escribir `data.error ?? …` en los componentes. Visto el 24 dic. 2026: la entrevista enseñaba «Only active categories can be scored».
 
 ## 3. Testing
 

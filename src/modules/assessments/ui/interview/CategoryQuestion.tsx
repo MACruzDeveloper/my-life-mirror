@@ -34,6 +34,7 @@ import { ExperienceJournal, type ExperienceSharing, type ExperienceSuggestions, 
 import { avatarSrc } from "@shared/ui/components/UserAvatar";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { ToggleRow } from "./ToggleRow";
+import { NEUTRAL } from "@shared/ui/theme";
 
 const SCORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -226,7 +227,7 @@ export function CategoryQuestion({
         )}
         {/* UX-05: lo último que se guardó de esta categoría (el historial completo está en Resultados). */}
         {lastUpdate && (
-          <Box data-last-update sx={{ mt: 1, pt: 1, borderTop: "1px dashed #CBD2D6" }}>
+          <Box data-last-update sx={{ mt: 1, pt: 1, borderTop: `1px dashed ${NEUTRAL[300]}` }}>
             <Typography variant="caption" color="text.secondary" component="p">
               {t("entrevista.ultimaActualizacion", {
                 fecha: formatDate(lastUpdate.recordedAt),

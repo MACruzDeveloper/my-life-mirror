@@ -29,6 +29,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { ADMIN_BLOCK_TITLE_SX, ADMIN_PANEL_SX, ADMIN_TABLE_HEAD_SX } from "./adminStyles";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import { getJson, HttpError } from "@shared/ui/api/getJson";
 import { DEFAULT_LOCALE, isSupportedLocale, SUPPORTED_LOCALES, type Locale } from "@shared/domain/locales";
 import { CATEGORIES_KEY, useCategoryLabelsQuery } from "@modules/categories/ui/queries";
@@ -119,7 +120,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
       const response = await fetch("/api/admin/categories", sendJson("POST", form));
       if (!response.ok) {
         const data = await response.json();
-        setActionError(data.error ?? t("admin.errorGuardar"));
+        setActionError(apiErrorMessage(t, data, t("admin.errorGuardar"), { CONFLICT: t("admin.errorNombreRepetido"), VALIDATION_ERROR: t("admin.errorDatos") }));
         return;
       }
       const { id } = (await response.json()) as { id: string };
@@ -142,7 +143,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
       const response = await fetch("/api/admin/categories/retire", sendJson("POST", { categoryId: category.id }));
       if (!response.ok) {
         const data = await response.json();
-        setActionError(data.error ?? t("admin.errorGuardar"));
+        setActionError(apiErrorMessage(t, data, t("admin.errorGuardar")));
         return;
       }
       await refresh();
@@ -244,7 +245,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
       <Box>
-        <Typography variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+        <Typography variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
           {t("admin.catalogoTitulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -266,7 +267,7 @@ export function AdminCategories({ onCreatePage }: { onCreatePage: (catalogId: st
 
       <Box component="form" onSubmit={addCategory} sx={{ ...ADMIN_PANEL_SX, p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
         <Box>
-          <Typography variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+          <Typography variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
             {t("admin.anadirTitulo")}
           </Typography>
           {/* Hasta que se publica su página (ADM-06), la tarjeta sale en Categorías como "Próximamente". */}

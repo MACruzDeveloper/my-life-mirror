@@ -43,7 +43,7 @@ export function ResultsPage() {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <Typography variant="h5" component="h1">
+      <Typography variant="h1">
         {t("resultados.titulo")}
       </Typography>
       <Typography variant="body2" color="text.secondary">
@@ -57,7 +57,7 @@ export function ResultsPage() {
           {ideas.length > 0 && (
             // RF-18: las ideas abiertas, cada una junto al nombre de su categoría (un gráfico no lleva botones).
             <Box component="section" aria-labelledby="resultados-ideas">
-              <Typography id="resultados-ideas" variant="subtitle1" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
+              <Typography id="resultados-ideas" variant="h3" component="h2" sx={{ mb: 1 }}>
                 {t("resultados.ideas")}
               </Typography>
               <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: 1 }}>

@@ -4,7 +4,68 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyLifeMirror</title>
+    <title>MyLifeMirror · Un espejo honesto, no un examen</title>
+    <!--
+      SEO y vistas previas al compartir: WhatsApp, LinkedIn y los asistentes de IA no ejecutan
+      JavaScript y solo leen esto. Cada página pone después su título, descripción y canónica
+      (`PageMeta`). El color es PALETTE.richBlack, el de la cabecera.
+    -->
+    <meta name="description" content="Evalúa cómo va tu vida por áreas, a tu ritmo, y recibe ideas concretas para lo que tú decidas mejorar. Sin juicios ni comparaciones." />
+    <meta name="theme-color" content="#001312" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyLifeMirror" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://my-life-mirror.vercel.app/" />
+    <meta property="og:title" content="MyLifeMirror · Un espejo honesto, no un examen" />
+    <meta property="og:description" content="Evalúa cómo va tu vida por áreas, a tu ritmo, y recibe ideas concretas para lo que tú decidas mejorar. Sin juicios ni comparaciones." />
+    <meta property="og:image" content="https://my-life-mirror.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dos figuras frente a frente, separadas por una línea de luz, como ante un espejo. Imagen generada con IA." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Datos estructurados: un bloque de datos, no un script que se ejecute (la CSP `script-src 'self'` no lo bloquea).
+      El sitio, la app y quien la hace: una persona, no una empresa (`AUTHOR` en shared/ui/seo.ts; un test comprueba que coinciden).
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://my-life-mirror.vercel.app/#website",
+            "name": "MyLifeMirror",
+            "url": "https://my-life-mirror.vercel.app/",
+            "inLanguage": ["es", "en"],
+            "publisher": { "@id": "https://my-life-mirror.vercel.app/#author" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://my-life-mirror.vercel.app/#app",
+            "name": "MyLifeMirror",
+            "url": "https://my-life-mirror.vercel.app/",
+            "description": "Evalúa cómo va tu vida por áreas, a tu ritmo, y recibe ideas concretas para lo que tú decidas mejorar. Sin juicios ni comparaciones.",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web",
+            "inLanguage": ["es", "en"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "author": { "@id": "https://my-life-mirror.vercel.app/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://my-life-mirror.vercel.app/#author",
+            "name": "MACruzDeveloper",
+            "url": "https://github.com/MACruzDeveloper",
+            "sameAs": ["https://github.com/MACruzDeveloper"]
+          }
+        ]
+      }
+    </script>
+    <!-- El contenido prerenderizado de #root (scripts/prerender.mjs) es para quien no ejecuta JavaScript: oculto a la vista hasta que React lo sustituye, sin saltos. -->
+    <style>
+      .mlm-prerender { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

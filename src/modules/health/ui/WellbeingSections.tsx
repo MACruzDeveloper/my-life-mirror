@@ -28,7 +28,7 @@ function SourceLinks({ keys }: { keys: readonly string[] }) {
       {keys.map(healthLink).map((link) => (
         <Link key={link.key} href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
           {t(`salud.enlaces.${link.key}`)}
-          <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+          <OpenInNewIcon fontSize="inherit" aria-hidden />
         </Link>
       ))}
     </>
@@ -89,7 +89,7 @@ export function BreatheSection() {
 
   return (
     <LandingSection icon={AirOutlinedIcon} title={t("salud.respira.titulo")} intro={t("salud.respira.intro")}>
-      <Box sx={{ minHeight: 340, p: 3, borderRadius: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2.5, textAlign: "center", color: "common.white", bgcolor: PALETTE.midnight }}>
+      <Box sx={{ minHeight: 340, p: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2.5, textAlign: "center", color: "common.white", bgcolor: PALETTE.midnight }}>
         {phase === "idle" && (
           <>
             <ToggleButtonGroup
@@ -98,7 +98,7 @@ export function BreatheSection() {
               onChange={(_, next: number | null) => next && setMinutes(next)}
               aria-label={t("salud.respira.cuanto")}
               sx={{
-                "& .MuiToggleButton-root": { color: "common.white", bgcolor: "transparent", borderColor: alpha("#fff", 0.5), textTransform: "none", px: 2.5 },
+                "& .MuiToggleButton-root": { color: "common.white", bgcolor: "transparent", borderColor: alpha("#fff", 0.5), px: 2.5 },
                 "& .MuiToggleButton-root.Mui-selected": { color: PALETTE.midnight, bgcolor: "common.white", "&:hover": { bgcolor: "common.white" } },
               }}
             >
@@ -116,7 +116,7 @@ export function BreatheSection() {
         {phase === "running" && (
           <>
             <BreathingCircle paused={false}>
-              <Typography role="timer" aria-label={t("meditar.queda")} sx={{ position: "relative", fontSize: "2.25rem", fontVariantNumeric: "tabular-nums" }}>
+              <Typography role="timer" variant="stat" aria-label={t("meditar.queda")} sx={{ position: "relative", fontWeight: "fontWeightRegular" }}>
                 {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
               </Typography>
             </BreathingCircle>
@@ -128,7 +128,7 @@ export function BreatheSection() {
         )}
         {phase === "done" && (
           <>
-            <Typography role="status" sx={{ fontSize: "1.25rem" }}>
+            <Typography role="status" variant="h3" component="p">
               {t("salud.respira.terminado")}
             </Typography>
             <Button color="inherit" onClick={() => setPhase("idle")}>

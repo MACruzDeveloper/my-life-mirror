@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import { Suspense, useState, type ComponentType } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Drawer from "@mui/material/Drawer";
@@ -17,7 +17,10 @@ import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink, Outlet, useLocation } from "react-router";
-import { Breadcrumbs, type BreadcrumbItem, WIDE_PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
+import { Breadcrumbs, type BreadcrumbItem } from "@shared/ui/components/Breadcrumbs";
+import { PageLoader } from "@shared/ui/components/PageLoader";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
+import { LAYOUT } from "@shared/ui/layout";
 
 const MENU_WIDTH = 220;
 const COLLAPSED_WIDTH = 64;
@@ -70,7 +73,7 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
   }
 
   const menu = (collapsed: boolean) => (
-    <List component="nav" aria-label={t("cuenta.menu")} sx={{ width: collapsed ? COLLAPSED_WIDTH : MENU_WIDTH, pt: 1, transition: "width 150ms" }}>
+    <List component="nav" aria-label={t("cuenta.menu")} sx={{ width: collapsed ? COLLAPSED_WIDTH : MENU_WIDTH, pt: 1, transition: "width 150ms", ...NO_TRANSITION_IF_REDUCED }}>
       {SECTIONS.map(({ path, labelKey, Icon }) => {
         const label = t(labelKey);
         const item = (
@@ -82,7 +85,7 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
             aria-current={pathname === path ? "page" : undefined}
             aria-label={collapsed ? label : undefined}
             onClick={() => setIsMobileOpen(false)}
-            sx={{ borderRadius: 2, mx: 1, minHeight: 44, justifyContent: collapsed ? "center" : "flex-start" }}
+            sx={{ mx: 1, minHeight: 44, justifyContent: collapsed ? "center" : "flex-start" }}
           >
             <ListItemIcon sx={{ minWidth: collapsed ? 0 : 36 }}>
               <Icon fontSize="small" />
@@ -112,7 +115,7 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
         alignItems: "start",
         px: 2,
         mt: 2,
-        maxWidth: WIDE_PAGE_MAX_WIDTH,
+        maxWidth: LAYOUT.wide,
         mx: "auto",
       }}
     >
@@ -147,11 +150,14 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
           startIcon={<MenuIcon />}
           aria-label={t("cuenta.menu")}
           onClick={() => setIsMobileOpen(true)}
-          sx={{ display: { md: "none" }, mb: 1.5, borderRadius: 999, textTransform: "none" }}
+          sx={{ display: { md: "none" }, mb: 1.5, borderRadius: "999px" }}
         >
           {t(currentSection.labelKey)}
         </Button>
-        <Outlet />
+        {/* Cada pestaña llega en su propio archivo (App.tsx): el menú lateral no desaparece al cambiar. */}
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
         </Box>
       </Box>
     </Box>

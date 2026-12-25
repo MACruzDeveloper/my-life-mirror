@@ -25,9 +25,9 @@ export function AdventureWishCard({ activity }: { activity: AdventureActivity })
   const name = t(`aventura.actividades.${activity.key}.nombre`);
   const search = t(`aventura.actividades.${activity.key}.buscar`);
   return (
-    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: wished ? "secondary.main" : "divider", borderRadius: 2, bgcolor: "background.paper" }}>
+    <Box component="li" aria-label={name} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: wished ? "secondary.main" : "divider", bgcolor: "background.paper" }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-        <Box sx={{ width: 48, height: 48, flexShrink: 0, borderRadius: 1, overflow: "hidden", "& img": { width: "100%", height: "100%", objectFit: "cover", display: "block" } }}>
+        <Box sx={{ width: 48, height: 48, flexShrink: 0, overflow: "hidden", "& img": { width: "100%", height: "100%", objectFit: "cover", display: "block" } }}>
           <ActivityThumb activity={activity} index={ADVENTURE_ACTIVITIES.indexOf(activity)} fill />
         </Box>
         <Box>

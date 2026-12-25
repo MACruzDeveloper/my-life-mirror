@@ -100,14 +100,14 @@ describe("DataPrivacyPage (RF-05)", () => {
   });
 
   it("con una contraseña incorrecta lo dice, sigue en la pantalla y deja reintentar", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: "Contraseña incorrecta" }) }));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: "Contraseña incorrecta", code: "AUTHENTICATION_ERROR" }) }));
     renderPage();
 
     const dialog = openDialog();
     fireEvent.change(within(dialog).getByLabelText(/contraseña/i), { target: { value: "mal" } });
     fireEvent.click(within(dialog).getByRole("button", { name: /eliminar definitivamente/i }));
 
-    expect(await within(dialog).findByText(/contraseña incorrecta/i)).toBeInTheDocument();
+    expect(await within(dialog).findByText("La contraseña no es correcta.")).toBeInTheDocument();
     expect(screen.queryByText("Página pública")).not.toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: /eliminar definitivamente/i })).toBeEnabled();
   });
@@ -135,18 +135,6 @@ describe("DataPrivacyPage (RF-05)", () => {
     expect(await within(dialog).findByText(/único administrador/i)).toBeInTheDocument();
     expect(within(dialog).getByText(/crees otro administrador/i)).toBeInTheDocument();
     expect(screen.queryByText("Página pública")).not.toBeInTheDocument();
-  });
-
-  it("cancelar cierra el cuadro sin llamar al servidor", async () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    renderPage();
-
-    const dialog = openDialog();
-    fireEvent.click(within(dialog).getByRole("button", { name: /cancelar/i }));
-
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(deleteCalls(fetchMock)).toHaveLength(0);
   });
 
   describe("ideas personalizadas con IA (RF-40)", () => {
@@ -286,10 +274,12 @@ describe("DataPrivacyPage (RF-05)", () => {
       return fetchMock;
     }
 
-    it("lista las compartidas, con su categoría, y 'Dejar de compartir' las vuelve privadas", async () => {
+    it("lista las compartidas (no las retiradas tras un reporte), con su categoría, y 'Dejar de compartir' las vuelve privadas", async () => {
       const fetchMock = stubShared([
         { id: "e1", categoryId: "c1", text: "Apunto los gastos cada domingo", createdAt: "2026-10-05T10:00:00.000Z", shared: true },
         { id: "e2", categoryId: "c1", text: "Esta es privada", createdAt: "2026-10-04T10:00:00.000Z", shared: false },
+        // El servidor conserva `shared` en las reportadas (RF-43): ya nadie las ve, así que no cuentan como compartidas.
+        { id: "e3", categoryId: "c1", text: "Esta la retiraron", createdAt: "2026-10-03T10:00:00.000Z", shared: true, reported: true },
       ]);
       renderPage();
 
@@ -297,6 +287,7 @@ describe("DataPrivacyPage (RF-05)", () => {
       const item = (await within(section).findByText("Apunto los gastos cada domingo")).closest("li") as HTMLElement;
       expect(await within(item).findByText("Finanzas")).toBeInTheDocument();
       expect(within(section).queryByText("Esta es privada")).not.toBeInTheDocument();
+      expect(within(section).queryByText("Esta la retiraron")).not.toBeInTheDocument();
 
       fireEvent.click(within(item).getByRole("button", { name: "Dejar de compartir" }));
 

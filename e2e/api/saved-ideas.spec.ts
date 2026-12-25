@@ -6,7 +6,7 @@ import { newUser } from "./pages/users";
 
 // RF-19: guardar una idea para no olvidarla, darla por hecha, o apartar la que no sirve.
 test.describe("RF-19: guardar, hacer o descartar una idea", () => {
-  test("una idea guardada en el carrusel aparece en Inicio, sigue tras recargar y sale al marcarla hecha", async ({ page }) => {
+  test("una idea guardada en el carrusel aparece en Inicio, sigue tras recargar y sale al marcarla hecha", { tag: "@mobile" }, async ({ page }) => {
     await new AccountPages(page).register(newUser());
     await new HomePage(page).startInterviewLink().click();
     const interview = new InterviewPage(page);
@@ -60,16 +60,3 @@ test.describe("RF-19: guardar, hacer o descartar una idea", () => {
   });
 });
 
-// La categoría Salud, añadida tras la segunda prueba con una usuaria: sensible, como Pareja y Espiritualidad.
-test.describe("Salud: categoría sensible", () => {
-  test("está en el catálogo y pide consentimiento al activarla", async ({ page }) => {
-    await new AccountPages(page).register(newUser());
-    const interview = new InterviewPage(page);
-    await interview.open();
-    await interview.startIfFirstTime();
-
-    await interview.categoryOption("Salud").click();
-
-    await expect(interview.consentDialog()).toContainText(/datos sensibles/i);
-  });
-});

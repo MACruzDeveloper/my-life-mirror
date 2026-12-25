@@ -33,9 +33,10 @@ import { templateKeysFor } from "../domain/recommendationCatalog";
 import { type IdeaReactionDto, useIdeaReactions, useSetIdeaReaction, visibleIdeaKeys } from "./ideaReactions";
 import { IdeaPlan } from "./IdeaPlan";
 import { usePersonalizedIdea } from "./queries";
+import { SEMANTIC } from "@shared/ui/theme";
+import { FONT_QUOTE } from "@shared/ui/fonts";
 
 /** Tono "idea" amarillo suave: destaca sin sonar a aviso ni a error (RN-04, RES-07). */
-const IDEA_COLORS = { background: "#FFF6D6", text: "#6B4E00", border: "#F1D98A", hoverBackground: "#FDEFBE" };
 
 interface RecommendationButtonProps {
   templateKey: string;
@@ -99,14 +100,13 @@ export function RecommendationButton({ templateKey, categoryName, label, recomme
           alignSelf: "flex-start",
           mt: 0.5,
           px: 1.5,
-          borderRadius: 999,
+          borderRadius: "999px",
           border: "1px solid",
-          borderColor: IDEA_COLORS.border,
-          bgcolor: IDEA_COLORS.background,
-          color: IDEA_COLORS.text,
+          borderColor: SEMANTIC.idea.border,
+          bgcolor: SEMANTIC.idea.bg,
+          color: SEMANTIC.idea.text,
           fontWeight: 600,
-          textTransform: "none",
-          "&:hover": { bgcolor: IDEA_COLORS.hoverBackground },
+          "&:hover": { bgcolor: SEMANTIC.idea.hover },
         }}
       >
         {label ?? t("recomendaciones.titulo")}
@@ -315,7 +315,7 @@ function IdeaCarousel({ templateKey, categoryName, recommendationId, categoryId,
             borderColor: "divider",
             // Pestañas de verdad: subrayado azul marino bajo la elegida, que además lleva un fondo suave de la marca.
             "& .MuiTabs-indicator": { height: 3, bgcolor: "primary.main" },
-            "& .MuiTab-root": { minHeight: 48, px: 1, textTransform: "none", fontSize: "0.95rem", lineHeight: 1.3, color: "text.secondary" },
+            "& .MuiTab-root": { minHeight: 48, px: 1, lineHeight: 1.3, color: "text.secondary" },
             "& .MuiTab-root.Mui-selected": { color: "primary.main", bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06) },
           }}
         >
@@ -416,7 +416,7 @@ function IdeaSlides({ keys, index, move, curatedText, personalized, actions, fee
  * la ventana. Fuentes del sistema (Georgia o equivalente): no se descarga
  * ninguna fuente de fuera.
  */
-const IDEA_TEXT_SX = { color: "primary.main", fontFamily: 'Georgia, Cambria, "Times New Roman", serif', fontSize: { xs: "1.15rem", sm: "1.3rem" }, lineHeight: 1.35 };
+const IDEA_TEXT_SX = { color: "primary.main", typography: "quote" };
 
 /** El bloque de la idea: fondo suave de la marca y sitio a la izquierda para las comillas. Crece hasta llenar la pestaña. */
 const IDEA_BOX_SX = {
@@ -437,7 +437,7 @@ const IDEA_BOX_SX = {
  */
 function QuoteMark() {
   return (
-    <Box component="span" aria-hidden sx={{ position: "absolute", top: -16, left: { xs: -32, sm: -38 }, fontFamily: 'Georgia, Cambria, "Times New Roman", serif', fontSize: { xs: "3.5rem", sm: "4.5rem" }, lineHeight: 1, color: "secondary.main", userSelect: "none" }}>
+    <Box component="span" aria-hidden className="mlm-quote-mark" sx={{ position: "absolute", top: -16, left: { xs: -32, sm: -38 }, typography: "display", fontFamily: FONT_QUOTE, fontWeight: "fontWeightRegular", color: "secondary.main" }}>
       “
     </Box>
   );
@@ -459,7 +459,7 @@ function QuotedText({ children, sx }: { children: React.ReactNode; sx?: object }
 /** Las comillas de cierre, justo detrás de la última palabra (no en la esquina del bloque). */
 function CloseQuote() {
   return (
-    <Box component="span" aria-hidden sx={{ ml: 0.5, fontSize: "2.4em", lineHeight: 0, verticalAlign: "-0.42em", color: "secondary.main", userSelect: "none" }}>
+    <Box component="span" aria-hidden className="mlm-quote-mark mlm-quote-close" sx={{ color: "secondary.main" }}>
       ”
     </Box>
   );
@@ -554,7 +554,7 @@ function SharedExperiencesList({ experiences, categoryId, reported, onReported }
             </Box>
             {/* Fuera del bloque de la cita: no es parte de lo que escribió la otra persona. */}
             <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 0.5 }}>
-              <Button size="small" color="inherit" startIcon={<FlagOutlinedIcon fontSize="small" />} onClick={() => void report(experience)} sx={{ textTransform: "none", color: "text.secondary" }}>
+              <Button size="small" color="inherit" startIcon={<FlagOutlinedIcon fontSize="small" />} onClick={() => void report(experience)} sx={{ color: "text.secondary" }}>
                 {t("recomendaciones.reportar")}
               </Button>
             </Box>

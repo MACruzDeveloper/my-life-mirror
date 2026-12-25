@@ -1,23 +1,24 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router";
+import { EVENTS_KEY } from "@modules/agenda/ui/queries";
 import { NotificationsBell } from "@modules/panel/ui/notifications/NotificationsBell";
-import { withClient } from "../../../../helpers/queryClient";
+import { createTestClient, withClient } from "../../../../helpers/queryClient";
 
-const DATA: Record<string, unknown> = {
-  "/api/agenda/events": [{ id: "e1", title: "Boda de Marta", day: "2026-10-10", categoryIds: ["c1"] }],
-  "/api/recommendations/reactions": [],
-  "/api/assessments": [],
-  // Con avatar: el aviso de completar el perfil no sale (se prueba aparte, en notifications.test).
-  "/api/accounts/profile": { name: "Ana", avatarKey: "roundGlasses" },
-  "/api/categories": [{ id: "c1", catalogId: "k-social", name: "Vida social", status: "active" }],
-  "/api/categories/translations": [{ catalogId: "k-social", key: "vidaSocial", translations: { es: { name: "Vida social", description: "" } } }],
-};
+const NOTIFICATIONS_URL = "/api/agenda/notifications?today=2026-10-14";
+const BODA = { kind: "event", id: "event:e1", eventId: "e1", title: "Boda de Marta", categories: [{ catalogId: "k-social", name: "Vida social" }], link: "/perfil/entrevista" };
+const LABELS = [{ catalogId: "k-social", key: "vidaSocial", translations: { es: { name: "Vida social", description: "" } } }];
 
-function renderBell() {
-  return render(withClient(<MemoryRouter><NotificationsBell /></MemoryRouter>));
+function serve(notifications: unknown[]) {
+  const fetchMock = vi.fn((url: string) => Promise.resolve({ ok: true, json: async () => (url === NOTIFICATIONS_URL ? notifications : url === "/api/categories/translations" ? LABELS : []) }));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+function renderBell(client = createTestClient()) {
+  return render(withClient(<MemoryRouter><NotificationsBell /></MemoryRouter>, client));
 }
 
 describe("NotificationsBell", () => {
@@ -25,35 +26,49 @@ describe("NotificationsBell", () => {
     window.localStorage.clear();
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2026, 9, 14, 12));
-    vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve({ ok: true, json: async () => DATA[url] ?? [] })));
   });
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  it("dice cuántos avisos nuevos hay; al abrirla se ven y el contador desaparece, también al volver", async () => {
+  it("pide los avisos en una sola llamada, con el día del navegador; al abrirla se ven y el contador desaparece, también al volver", async () => {
+    const fetchMock = serve([BODA]);
     const view = renderBell();
 
     const bell = await screen.findByRole("button", { name: "Avisos: 1 nuevo" });
+    // Solo los avisos y los nombres de las categorías (compartidos con toda la app).
+    expect(fetchMock.mock.calls.map(([url]) => url).sort()).toEqual([NOTIFICATIONS_URL, "/api/categories/translations"]);
     fireEvent.click(bell);
 
     const list = within(screen.getByRole("dialog", { name: "Avisos" }));
-    expect(list.getByRole("link", { name: /¿cómo fue «boda de marta»\?/i })).toHaveAttribute("href", "/perfil/entrevista");
-    // Con la lista abierta, el resto de la página queda oculto para el lector de pantalla (por eso `hidden`).
-    expect(screen.getByRole("button", { name: "Avisos", hidden: true })).toBeInTheDocument();
+    expect(list.getByRole("link", { name: /¿cómo fue «boda de marta»\?.*vida social/i })).toHaveAttribute("href", "/perfil/entrevista");
     view.unmount();
 
     renderBell();
     expect(await screen.findByRole("button", { name: "Avisos" })).toBeInTheDocument();
   });
 
-  it("sin avisos, lo dice", async () => {
-    vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve({ ok: true, json: async () => (url === "/api/accounts/profile" ? { name: "Ana", avatarKey: "roundGlasses" } : []) })));
+  it("no repite la invitación de un evento que ya se cerró en Inicio (se guarda en este navegador); sin avisos, lo dice", async () => {
+    window.localStorage.setItem("mlm.eventFollowUpsDismissed", JSON.stringify(["e1"]));
+    serve([BODA]);
     renderBell();
 
     fireEvent.click(await screen.findByRole("button", { name: "Avisos" }));
 
     expect(screen.getByText(/no tienes avisos/i)).toBeInTheDocument();
+  });
+
+  it("cuando otra pantalla cambia algo que da avisos (aquí, un evento nuevo), vuelve a pedirlos", async () => {
+    serve([]);
+    const client = createTestClient();
+    renderBell(client);
+    await screen.findByRole("button", { name: "Avisos" });
+
+    const again = serve([BODA]);
+    act(() => client.setQueryData(EVENTS_KEY, [{ id: "e1", title: "Boda de Marta", day: "2026-10-10", categoryIds: ["c1"] }]));
+
+    expect(await screen.findByRole("button", { name: "Avisos: 1 nuevo" })).toBeInTheDocument();
+    expect(again.mock.calls.map(([url]) => url)).toEqual([NOTIFICATIONS_URL]);
   });
 });

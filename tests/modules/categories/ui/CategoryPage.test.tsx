@@ -380,7 +380,7 @@ describe("CategoryPage: las demás categorías (RF-49)", () => {
     expect(within(hero).getByText(/imagen generada con ia/i)).toBeInTheDocument();
   });
 
-  it.each(["pareja", "salud"])("%s no tiene 'De la comunidad': en ella no se puede compartir (RF-43)", async (key) => {
+  it.each(["pareja"])("%s no tiene 'De la comunidad': en ella no se puede compartir (RF-43)", async (key) => {
     stubApi();
     renderPage(key);
 

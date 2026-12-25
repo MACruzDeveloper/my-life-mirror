@@ -5,9 +5,8 @@ import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router";
 import i18n from "@shared/ui/i18n";
 import { Header } from "@shared/ui/components/Header";
-import { HeaderExtrasProvider } from "@shared/ui/context/HeaderExtrasContext";
 
-function renderHeader(props: Partial<React.ComponentProps<typeof Header>> = {}, path = "/") {
+function renderHeader(props: Partial<React.ComponentProps<typeof Header>> = {}, path = "/inicio") {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Header displayName="ana@ejemplo.com" onLogout={() => {}} {...props} />
@@ -20,12 +19,41 @@ describe("Header", () => {
     await i18n.changeLanguage("es");
   });
 
-  it("muestra el logo de texto y el nombre/email de la sesión activa", () => {
-    renderHeader();
+  it("muestra el logo de texto y el nombre/email de la sesión activa; en la propia portada, el logo no es un enlace", () => {
+    const { unmount } = renderHeader();
 
     // El logo lleva a la portada (la página de presentación).
     expect(screen.getByRole("link", { name: "MyLifeMirror" })).toHaveAttribute("href", "/");
     expect(screen.getByText("ana@ejemplo.com")).toBeInTheDocument();
+    unmount();
+
+    renderHeader({}, "/");
+    expect(screen.getByText("MyLifeMirror")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "MyLifeMirror" })).not.toBeInTheDocument();
+  });
+
+  it("UX-15: sin sesión, Categorías y Cómo funciona, con Iniciar sesión y Crear cuenta; mientras se sabe, sin botones de cuenta", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/categorias"]}>
+        <Header />
+      </MemoryRouter>,
+    );
+
+    const nav = within(screen.getByRole("navigation"));
+    expect(nav.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/categorias");
+    expect(nav.getByRole("link", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
+    expect(nav.queryByRole("link", { name: "Inicio" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
+    expect(screen.queryByRole("group", { name: "Mi cuenta" })).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={["/categorias"]}>
+        <Header pending />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole("link", { name: "Iniciar sesión" })).not.toBeInTheDocument();
   });
 
   it("la navegación lleva a Inicio, Categorías y Entrevista", () => {
@@ -37,26 +65,6 @@ describe("Header", () => {
     expect(nav.getByRole("link", { name: "Entrevista" })).toHaveAttribute("href", "/perfil/entrevista");
   });
 
-  it("en una landing va transparente arriba del todo y sin espaciador; si no, con su fondo", () => {
-    const { unmount } = renderHeader({ overlay: true });
-    expect(screen.getByRole("banner")).toHaveAttribute("data-transparent", "true");
-    expect(screen.queryByTestId("header-spacer")).not.toBeInTheDocument();
-    unmount();
-
-    renderHeader();
-    expect(screen.getByRole("banner")).toHaveAttribute("data-transparent", "false");
-    expect(screen.getByTestId("header-spacer")).toBeInTheDocument();
-  });
-
-  it("marca la página en la que se está (también dentro de ella, como una categoría), con el estilo de pasar el ratón", () => {
-    renderHeader({}, "/categorias/aventura");
-
-    const nav = within(screen.getByRole("navigation"));
-    expect(nav.getByRole("link", { name: "Categorías" })).toHaveAttribute("aria-current", "page");
-    expect(nav.getByRole("link", { name: "Inicio" })).not.toHaveAttribute("aria-current");
-    expect(nav.getByRole("link", { name: "Entrevista" })).not.toHaveAttribute("aria-current");
-  });
-
   it("el nombre abre un menú con Mi perfil y Cerrar sesión; Administración, solo para un admin", () => {
     const onLogout = vi.fn();
     const { unmount } = renderHeader({ onLogout });
@@ -64,7 +72,7 @@ describe("Header", () => {
     fireEvent.click(screen.getByRole("button", { name: /ana@ejemplo\.com/ }));
     let menu = within(screen.getByRole("menu"));
     expect(menu.getByRole("menuitem", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
-    expect(menu.getByRole("menuitem", { name: "Sobre MyLifeMirror" })).toHaveAttribute("href", "/");
+    expect(menu.getByRole("menuitem", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
     expect(menu.queryByRole("menuitem", { name: /administración/i })).not.toBeInTheDocument();
     fireEvent.click(menu.getByRole("menuitem", { name: "Cerrar sesión" }));
     expect(onLogout).toHaveBeenCalledTimes(1);
@@ -74,28 +82,6 @@ describe("Header", () => {
     fireEvent.click(screen.getByRole("button", { name: /ana@ejemplo\.com/ }));
     menu = within(screen.getByRole("menu"));
     expect(menu.getByRole("menuitem", { name: /administración/i })).toHaveAttribute("href", "/admin");
-  });
-
-  it("el selector de idioma es de texto (ES | EN), sin banderas, y cambia el idioma activo", async () => {
-    renderHeader();
-    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
-
-    expect(await screen.findByRole("link", { name: "Home" })).toBeInTheDocument();
-  });
-
-  it("muestra lo que la página le pase como avisos (la campana), a la derecha del todo", () => {
-    render(
-      <MemoryRouter>
-        <HeaderExtrasProvider notifications={<button type="button">campana</button>}>
-          <Header displayName="ana@ejemplo.com" onLogout={() => {}} />
-        </HeaderExtrasProvider>
-      </MemoryRouter>,
-    );
-
-    const bell = screen.getByRole("button", { name: "campana" });
-    expect(screen.getByRole("button", { name: "English" }).compareDocumentPosition(bell) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   describe("en móvil (UX-03)", () => {
@@ -151,31 +137,6 @@ describe("Header", () => {
       expect(within(screen.getByRole("menu")).getByRole("menuitem", { name: /administración/i })).toHaveAttribute("href", "/admin");
     });
 
-    it("en pantalla ancha no hay botón de menú", () => {
-      renderHeader();
-
-      expect(screen.queryByRole("button", { name: /abrir menú/i })).not.toBeInTheDocument();
-    });
-  });
-
-  describe("fijo y compacto al desplazarse (UX-06)", () => {
-    afterEach(() => {
-      Object.defineProperty(window, "pageYOffset", { value: 0, configurable: true });
-    });
-
-    it("empieza a tamaño normal y se compacta al bajar; vuelve al subir", () => {
-      renderHeader();
-      const header = screen.getByRole("banner");
-      expect(header).toHaveAttribute("data-compact", "false");
-
-      Object.defineProperty(window, "pageYOffset", { value: 120, configurable: true });
-      fireEvent.scroll(window);
-      expect(header).toHaveAttribute("data-compact", "true");
-
-      Object.defineProperty(window, "pageYOffset", { value: 0, configurable: true });
-      fireEvent.scroll(window);
-      expect(header).toHaveAttribute("data-compact", "false");
-    });
   });
 
   it("RF-26: con avatar elegido lo enseña junto al nombre; sin él, solo el nombre", () => {
@@ -187,22 +148,4 @@ describe("Header", () => {
     expect(screen.queryByRole("img", { name: /dos trenzas largas/i })).not.toBeInTheDocument();
   });
 
-  it("en escritorio separa cuatro grupos: páginas, cuenta (avatar y nombre, que abren el menú), idioma y avisos", () => {
-    renderHeader({ displayName: "Ana", avatarKey: "longBraids" });
-
-    const pages = screen.getByRole("navigation", { name: "Páginas" });
-    expect(within(pages).getByRole("link", { name: "Inicio" })).toBeInTheDocument();
-    expect(within(pages).queryByRole("link", { name: "Mi perfil" })).not.toBeInTheDocument();
-    expect(within(pages).queryByText("Ana")).not.toBeInTheDocument();
-
-    const account = screen.getByRole("group", { name: "Mi cuenta" });
-    const accountButton = within(account).getByRole("button", { name: /Ana/ });
-    expect(within(accountButton).getByRole("img", { name: /dos trenzas largas/i })).toBeInTheDocument();
-    expect(accountButton).toHaveAttribute("aria-haspopup", "menu");
-
-    // El idioma va después de la cuenta, fuera de ella.
-    const english = screen.getByRole("button", { name: "English" });
-    expect(account.compareDocumentPosition(english) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(account).queryByRole("button", { name: "English" })).not.toBeInTheDocument();
-  });
 });

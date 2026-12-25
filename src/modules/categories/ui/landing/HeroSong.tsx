@@ -87,7 +87,7 @@ function StartButton({ onPlay }: { onPlay: () => void }) {
   const { t } = useTranslation();
   return (
     <IconButton onClick={onPlay} aria-label={t("cancion.escuchar")} sx={{ ...ROUND_BUTTON_SX, width: { xs: 64, md: 80 }, height: { xs: 64, md: 80 }, bgcolor: alpha(PALETTE.midnight, 0.35) }}>
-      <PlayArrowRoundedIcon sx={{ fontSize: { xs: 36, md: 48 } }} />
+      <PlayArrowRoundedIcon fontSize="xlarge" />
     </IconButton>
   );
 }

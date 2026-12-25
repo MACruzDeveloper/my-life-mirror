@@ -5,8 +5,20 @@
   ],
   "rewrites": [
     {
+      "source": "/categorias",
+      "destination": "/p/categorias.html"
+    },
+    {
+      "source": "/categorias/:key(economia|vidaSocial|pareja|deporte|aventura|espiritualidad|familia|salud|tecnologia|formacion|voluntariado|trabajo)",
+      "destination": "/p/categorias/:key.html"
+    },
+    {
+      "source": "/:page(como-funciona|sobre-el-proyecto|ayuda|politica-privacidad)",
+      "destination": "/p/:page.html"
+    },
+    {
       "source": "/((?!api/|src/|@|node_modules/)[^.]*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -36,6 +48,33 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(inicio|perfil|admin|login|registro|olvide-password|restablecer-password)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(p/.*|app\\.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(inicio|perfil|admin)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

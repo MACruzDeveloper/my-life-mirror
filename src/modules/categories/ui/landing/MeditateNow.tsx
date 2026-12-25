@@ -120,7 +120,7 @@ export function MeditateNow({ categoryKey, canSave }: MeditateNowProps) {
               value={minutes}
               onChange={(_, next: number | null) => next && setMinutes(next)}
               aria-label={t("meditar.cuanto")}
-              sx={{ "& .MuiToggleButton-root": { color: "common.white", borderColor: alpha("#fff", 0.5), textTransform: "none", px: { xs: 1.75, sm: 2.5 } }, "& .MuiToggleButton-root.Mui-selected": { color: PALETTE.midnight, bgcolor: "common.white", "&:hover": { bgcolor: "common.white" } } }}
+              sx={{ "& .MuiToggleButton-root": { color: "common.white", borderColor: alpha("#fff", 0.5), px: { xs: 1.75, sm: 2.5 } }, "& .MuiToggleButton-root.Mui-selected": { color: PALETTE.midnight, bgcolor: "common.white", "&:hover": { bgcolor: "common.white" } } }}
             >
               {DURATIONS.map((option) => (
                 <ToggleButton key={option} value={option}>
@@ -137,7 +137,7 @@ export function MeditateNow({ categoryKey, canSave }: MeditateNowProps) {
         {active && (
           <>
             <BreathingCircle paused={phase === "paused"}>
-              <Typography role="timer" aria-label={t("meditar.queda")} sx={{ position: "relative", fontSize: "2.25rem", fontVariantNumeric: "tabular-nums" }}>
+              <Typography role="timer" variant="stat" aria-label={t("meditar.queda")} sx={{ position: "relative", fontWeight: "fontWeightRegular" }}>
                 {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
               </Typography>
             </BreathingCircle>
@@ -154,7 +154,7 @@ export function MeditateNow({ categoryKey, canSave }: MeditateNowProps) {
         )}
         {phase === "done" && (
           <>
-            <Typography role="status" sx={{ fontSize: "1.25rem" }}>
+            <Typography role="status" variant="h3" component="p">
               {t("meditar.terminado", { minutos: minutes })}
             </Typography>
             {canSave && <SaveMoment categoryKey={categoryKey} />}

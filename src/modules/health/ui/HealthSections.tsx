@@ -30,11 +30,11 @@ function HealthLinks({ keys }: { keys: readonly string[] }) {
         <Box key={link.key} sx={{ display: "flex", flexWrap: "wrap", columnGap: 2, rowGap: 0.5 }}>
           <Link href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
             {t(`salud.enlaces.${link.key}`)}
-            <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+            <OpenInNewIcon fontSize="inherit" aria-hidden />
           </Link>
           {link.phone && (
             <Link href={`tel:${link.phone}`} variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
-              <PhoneOutlinedIcon sx={{ fontSize: 16 }} aria-hidden />
+              <PhoneOutlinedIcon fontSize="inherit" aria-hidden />
               {t("salud.llamar", { telefono: link.phone.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4") })}
             </Link>
           )}
@@ -107,7 +107,7 @@ export function HabitsSection({ habits, canSave, onChoose }: { habits: HealthHab
 
       {changing.length > 0 && (
         <Box id={START_ANCHOR} component="section" aria-label={t("salud.habitos.comoEmpezar")} sx={{ mt: 3, scrollMarginTop: 80 }}>
-          <Typography variant="subtitle1" component="h3" sx={{ mb: 1.5, fontWeight: 600 }}>
+          <Typography variant="h3" sx={{ mb: 1.5 }}>
             {t("salud.habitos.comoEmpezar")}
           </Typography>
           <InfoCardList>
@@ -149,11 +149,11 @@ export function WhoCanHelpSection() {
           </InfoCard>
         ))}
       </InfoCardList>
-      <Box sx={{ mt: 2, p: 2, borderRadius: 2, borderLeft: 4, borderColor: "secondary.main", bgcolor: "background.paper" }}>
+      <Box sx={{ mt: 2, p: 2, borderLeft: 4, borderColor: "secondary.main", bgcolor: "background.paper" }}>
         <Typography variant="body2" sx={{ mb: 0.5 }}>
           {t("salud.quien.urgente")}
         </Typography>
-        <HelpLink variant="body2" />
+        <HelpLink />
       </Box>
     </LandingSection>
   );
@@ -166,7 +166,7 @@ export function BasicsSection() {
     <LandingSection icon={FavoriteBorderOutlinedIcon} title={t("salud.basico.titulo")} intro={t("salud.basico.intro")}>
       <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
         {HEALTH_CONTENT.basics.map(({ key, links = [] }) => (
-          <Box component="li" key={key} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main", borderRadius: 2, bgcolor: "background.paper" }}>
+          <Box component="li" key={key} sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main", bgcolor: "background.paper" }}>
             <Typography variant="subtitle2" component="h3">
               {t(`salud.basico.lista.${key}.titulo`)}
             </Typography>

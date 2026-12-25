@@ -50,7 +50,7 @@ export function SleepRitualSection({ saved, canSave, onSave }: { saved: RitualSt
 
   return (
     <LandingSection icon={BedtimeOutlinedIcon} title={t("salud.ritual.titulo")} intro={t("salud.ritual.intro")}>
-      <Box sx={{ p: 2, border: 1, borderColor: "divider", borderLeft: 4, borderLeftColor: "secondary.main", borderRadius: 2, bgcolor: "background.paper" }}>
+      <Box sx={{ p: 2, border: 1, borderColor: "divider", borderLeft: 4, borderLeftColor: "secondary.main", bgcolor: "background.paper" }}>
         {steps.length === 0 ? (
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             {t("salud.ritual.vacio")}
@@ -86,10 +86,10 @@ export function SleepRitualSection({ saved, canSave, onSave }: { saved: RitualSt
           </Box>
         )}
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-          <Button size="small" startIcon={<AddOutlinedIcon />} disabled={steps.length >= MAX_RITUAL_STEPS} onClick={() => edit([...steps, { time: "22:00", label: "" }])} sx={{ textTransform: "none" }}>
+          <Button size="small" startIcon={<AddOutlinedIcon />} disabled={steps.length >= MAX_RITUAL_STEPS} onClick={() => edit([...steps, { time: "22:00", label: "" }])}>
             {t("salud.ritual.anadir")}
           </Button>
-          <Button size="small" startIcon={<NightsStayOutlinedIcon />} onClick={() => edit(template)} sx={{ textTransform: "none" }}>
+          <Button size="small" startIcon={<NightsStayOutlinedIcon />} onClick={() => edit(template)}>
             {t("salud.ritual.usarEjemplo")}
           </Button>
           <Box sx={{ flexGrow: 1 }} />
@@ -105,7 +105,7 @@ export function SleepRitualSection({ saved, canSave, onSave }: { saved: RitualSt
         {!canSave && <ActivateFirst />}
       </Box>
 
-      <Typography variant="subtitle1" component="h3" sx={{ mt: 3, mb: 1, fontWeight: 600 }}>
+      <Typography variant="h3" sx={{ mt: 3, mb: 1 }}>
         {t("salud.ritual.consejosTitulo")}
       </Typography>
       <Box component="ul" sx={{ m: 0, pl: 2.5, display: "flex", flexDirection: "column", gap: 0.75 }}>

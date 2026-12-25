@@ -89,7 +89,6 @@ function Card({ title, children, footer }: { title: string; children: ReactNode;
         p: 2,
         border: 1,
         borderColor: "divider",
-        borderRadius: 2,
         bgcolor: "background.paper",
       }}
     >
@@ -155,7 +154,6 @@ function StagePlans({ sinceYear }: { sinceYear?: number }) {
               key={option}
               value={option}
               sx={{
-                textTransform: "none",
                 px: 1.5,
                 flexDirection: "column",
                 alignItems: "flex-start",
@@ -208,7 +206,7 @@ function MeetPeopleSection() {
   return (
     <>
       <Section icon={PeopleAltOutlinedIcon} block="conocer">
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mb: 1 }}>
+        <Typography variant="h3" sx={{ mb: 1 }}>
           {t("relacion.appsTitulo")}
         </Typography>
         <Box
@@ -248,7 +246,7 @@ function MeetPeopleSection() {
                     }}
                   >
                     {new URL(app.url).hostname.replace(/^www\./, "")}
-                    <OpenInNewIcon sx={{ fontSize: 16 }} aria-hidden />
+                    <OpenInNewIcon fontSize="inherit" aria-hidden />
                   </Link>
                 }
               >
@@ -261,7 +259,7 @@ function MeetPeopleSection() {
           {t("relacion.appsAviso")}
         </Typography>
 
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600, mt: 3, mb: 1 }}>
+        <Typography variant="h3" sx={{ mt: 3, mb: 1 }}>
           {t("relacion.otrasFormasTitulo")}
         </Typography>
         <Box

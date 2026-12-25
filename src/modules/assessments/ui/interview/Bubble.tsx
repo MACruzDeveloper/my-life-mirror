@@ -3,13 +3,14 @@ import Box from "@mui/material/Box";
 import { BandBackground } from "../BandBackground";
 import type { ScoreBand } from "../scoreBand";
 import { PENDING_COLORS } from "./pendingColors";
+import { NEUTRAL } from "@shared/ui/theme";
 
 /** Etiqueta pequeña "Sin responder". */
 export function PendingBadge({ label }: { label: string }) {
   return (
     <Box
       component="span"
-      sx={{ px: 1, py: 0.25, borderRadius: 999, fontSize: "0.75rem", fontWeight: 600, bgcolor: PENDING_COLORS.bg, color: PENDING_COLORS.fg, whiteSpace: "nowrap" }}
+      sx={{ px: 1, py: 0.25, borderRadius: "999px", typography: "caption", fontWeight: "fontWeightMedium", bgcolor: PENDING_COLORS.bg, color: PENDING_COLORS.fg, whiteSpace: "nowrap" }}
     >
       {label}
     </Box>
@@ -37,9 +38,9 @@ export function Bubble({ children, side, avatar, alt, band }: { children: React.
         sx={{
           position: "relative",
           overflow: "hidden",
-          bgcolor: isLeft ? "#FFFFFF" : "#EDF0F2",
+          bgcolor: isLeft ? "background.paper" : NEUTRAL[100],
           border: "1px solid",
-          borderColor: isLeft ? "#DCE3E7" : "#D5DBDF",
+          borderColor: isLeft ? "divider" : NEUTRAL[300],
           borderRadius: isLeft ? "4px 20px 20px 20px" : "20px 4px 20px 20px",
           px: 2,
           py: 1.5,

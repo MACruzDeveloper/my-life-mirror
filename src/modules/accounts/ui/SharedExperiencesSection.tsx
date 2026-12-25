@@ -16,16 +16,18 @@ import { useCategories } from "@modules/categories/ui/queries";
 export function SharedExperiencesSection() {
   const { t } = useTranslation();
   const experiences = useExperiences().data;
-  const shared = (Array.isArray(experiences) ? experiences : []).filter((experience) => experience.shared);
+  // Una reportada conserva `shared` (no puede volver a compartirse), pero ya nadie la ve: no cuenta.
+  const shared = (Array.isArray(experiences) ? experiences : []).filter((experience) => experience.shared && !experience.reported);
   const titleId = useId();
 
   return (
     <Box component="section" aria-labelledby={titleId} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-      <Typography variant="h6" component="h2" id={titleId}>
+      <Typography variant="h2" id={titleId}>
         {t("datos.compartidasTitulo")}
       </Typography>
       <Typography variant="body2">{t("datos.compartidasTexto")}</Typography>
-      {shared.length === 0 ? (
+      {/* Mientras cargan, ni la lista ni «ninguna»: decirlo antes de saberlo es falso. */}
+      {experiences === undefined ? null : shared.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
           {t("datos.compartidasNinguna")}
         </Typography>
@@ -49,7 +51,7 @@ function SharedList({ experiences }: { experiences: ExperienceDto[] }) {
     <>
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         {experiences.map((experience) => (
-          <Box component="li" key={experience.id} sx={{ p: 1.5, borderRadius: 2, bgcolor: "action.hover" }}>
+          <Box component="li" key={experience.id} sx={{ p: 1.5, bgcolor: "action.hover" }}>
             <Typography variant="caption" color="text.secondary" component="p">
               {categoryLabel(catalogIdOf(experience.categoryId)).name}
             </Typography>
@@ -63,7 +65,7 @@ function SharedList({ experiences }: { experiences: ExperienceDto[] }) {
                   setError(false);
                   if (!(await unshare(experience))) setError(true);
                 }}
-                sx={{ textTransform: "none" }}
+                
               >
                 {t("entrevista.dejarDeCompartir")}
               </Button>

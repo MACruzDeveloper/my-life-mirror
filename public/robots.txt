@@ -1,0 +1,12 @@
+# Lo privado y las pantallas de cuenta no se rastrean (además llevan noindex, ver vercel.json).
+User-agent: *
+Disallow: /inicio
+Disallow: /perfil
+Disallow: /admin
+Disallow: /login
+Disallow: /registro
+Disallow: /olvide-password
+Disallow: /restablecer-password
+Disallow: /api/
+
+Sitemap: https://my-life-mirror.vercel.app/sitemap.xml

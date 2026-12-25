@@ -22,6 +22,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import interviewerAvatar from "../../../assets/avatars/interviewer.webp";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { CATEGORIES_KEY, useCategories, type CategoryDto } from "@modules/categories/ui/queries";
@@ -30,7 +31,6 @@ import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { PERSONALIZED_IDEAS_KEY, RECOMMENDATIONS_KEY, useRecommendations, type RecommendationDto } from "@modules/recommendations/ui/queries";
 import { Bubble } from "./interview/Bubble";
 import { QuestionsBar } from "./interview/QuestionsBar";
-import { WIDE_PAGE_MAX_WIDTH } from "@shared/ui/components/Breadcrumbs";
 import { CategoryPicker } from "./interview/CategoryPicker";
 import { CategorySelection } from "./interview/CategorySelection";
 import { InterviewSteps, type InterviewStep } from "./interview/InterviewSteps";
@@ -53,6 +53,7 @@ import { ScoreFeedbackToast, type ScoreFeedbackMessage } from "./interview/Score
 import { scoreFeedback } from "./scoreFeedback";
 import type { LatestScoreDto } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { LAYOUT } from "@shared/ui/layout";
 
 /**
  * Lleva a la pregunta de una categoría y la hace aparecer con un fundido, para
@@ -137,6 +138,8 @@ export function InterviewPage() {
   const [firstInterview, setFirstInterview] = useState<boolean | null>(null);
   const [step, setStep] = useState<InterviewStep>("intro");
   // Última puntuación de las categorías desactivadas en esta visita, para devolverla al reactivarlas.
+  /** Las activaciones en curso, por categoría: guardar su nota espera a que terminen. */
+  const activationsRef = useRef(new Map<string, Promise<boolean>>());
   const deactivatedScoresRef = useRef(new Map<string, LatestScoreDto>());
   const [saveStatuses, setSaveStatuses] = useState<Record<string, CategorySaveStatus>>({});
   // UX-05: la idea nueva que ha abierto el último guardado (abre "Cambios guardados").
@@ -360,8 +363,14 @@ export function InterviewPage() {
    * funciona). Las sensibles no pueden ser optimistas — el servidor puede
    * pedir consentimiento (RF-04) — y muestran un indicador mientras tanto.
    */
-  async function activateCategory(category: CategoryDto) {
-    if (pendingCategoryIds.has(category.id)) return;
+  function activateCategory(category: CategoryDto) {
+    if (pendingCategoryIds.has(category.id)) return activationsRef.current.get(category.id);
+    const activation = runActivation(category).finally(() => activationsRef.current.delete(category.id));
+    activationsRef.current.set(category.id, activation);
+    return activation;
+  }
+
+  async function runActivation(category: CategoryDto) {
     markPending(category.id, true);
     const isOptimistic = !category.isSensitiveData;
     if (isOptimistic) {
@@ -382,7 +391,7 @@ export function InterviewPage() {
         if (data.code === "CONSENT_REQUIRED") {
           setCategoryAwaitingConsent(category);
         } else {
-          setPageError(data.error ?? t("entrevista.errorActivar"));
+          setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         }
         return false;
       }
@@ -421,7 +430,7 @@ export function InterviewPage() {
       if (!response.ok) {
         const data = await response.json();
         setCategoryStatus(category.id, "active");
-        setPageError(data.error ?? t("entrevista.errorActivar"));
+        setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         return;
       }
       refreshResults();
@@ -447,7 +456,7 @@ export function InterviewPage() {
       const response = await fetch("/api/consent/grant", categoryRequest(category.id));
       if (!response.ok) {
         const data = await response.json();
-        setPageError(data.error ?? t("entrevista.errorActivar"));
+        setPageError(apiErrorMessage(t, data, t("entrevista.errorActivar")));
         return;
       }
       await activateCategory(category);
@@ -528,6 +537,9 @@ export function InterviewPage() {
     if (entries.length === 0) return false;
     const savedIds = entries.map((entry) => entry.categoryId);
     for (const categoryId of savedIds) setSaveStatus(categoryId, { kind: "saving" });
+    // Una categoría recién marcada se ve activa al momento, pero el servidor solo deja puntuar las activas:
+    // la nota espera a que termine su activación (si no, a veces llegaba antes y se rechazaba).
+    await Promise.all(savedIds.map((categoryId) => activationsRef.current.get(categoryId)));
     const openBefore = new Set((queryClient.getQueryData<RecommendationDto[]>(RECOMMENDATIONS_KEY) ?? []).filter(isOpenRecommendation).map((recommendation) => recommendation.id));
     // RF-50: ¿estaba ya todo en verde antes de guardar? Solo se avisa cuando se llega, no cada vez.
     const balancedBefore = isBalanced(activeCategories.map((category) => savedScores[category.id]));
@@ -548,7 +560,7 @@ export function InterviewPage() {
         body: JSON.stringify({ entries }),
       });
       const data = await response.json();
-      if (!response.ok) return fail(onError ? t("entrevista.errorGuardarTodo") : (data.error ?? t("entrevista.errorGenerico")));
+      if (!response.ok) return fail(onError ? t("entrevista.errorGuardarTodo") : apiErrorMessage(t, data, t("entrevista.errorGenerico")));
 
       // PERF-01: el servidor devuelve las últimas puntuaciones y las recomendaciones; van directas a la
       // caché y solo se vuelve a pedir el historial. Sin ellas (un servidor anterior), como antes.
@@ -657,7 +669,7 @@ export function InterviewPage() {
     <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 1.5, sm: 2 }, minWidth: 0 }}>
     <Box component="section" aria-labelledby="entrevista-titulo" sx={{ ...MODULE_STYLES, bgcolor: PALE_TINT, scrollMarginTop: 72 }}>
       {/* La entrevista es la primera vez; con respuestas guardadas, la misma pantalla se presenta como "actualizarlas". */}
-      <Typography id="entrevista-titulo" variant="h5" component="h1">
+      <Typography id="entrevista-titulo" variant="h1">
         {isFirstInterview ? t("entrevista.titulo") : t("entrevista.tituloActualizar")}
       </Typography>
       {isFirstInterview && <InterviewSteps active={step} />}
@@ -698,7 +710,7 @@ export function InterviewPage() {
       {isFirstInterview && step === "categories" && (
         <>
           <Box>
-            <Typography variant="h6" component="h2">
+            <Typography variant="h2">
               {t("entrevista.queHablarTitulo")}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -742,7 +754,7 @@ export function InterviewPage() {
     {showQuestions && (
     <Box component="section" aria-labelledby="entrevista-preguntas" sx={{ ...MODULE_STYLES, bgcolor: "background.default", pt: { xs: 1, sm: 1.5 } }}>
       {activeCategories.length > 0 && (
-        <Typography id="entrevista-preguntas" variant="h6" component="h2">
+        <Typography id="entrevista-preguntas" variant="h2">
           {t("entrevista.preguntasTitulo")}
         </Typography>
       )}
@@ -771,7 +783,7 @@ export function InterviewPage() {
               boxShadow: 2,
             }}
           >
-            <Box sx={{ maxWidth: WIDE_PAGE_MAX_WIDTH, mx: "auto", px: 2, py: 0.75 }}>
+            <Box sx={{ maxWidth: LAYOUT.wide, mx: "auto", px: 2, py: 0.75 }}>
               <QuestionsBar {...questionsBarProps} compact />
             </Box>
           </Box>

@@ -27,6 +27,7 @@ import { hasOffensiveTerms } from "@modules/recommendations/domain/offensiveTerm
 import { HelpLink } from "@shared/ui/components/HelpLink";
 import type { ExperienceDto, ShareOutcome } from "../queries";
 import { ToggleRow } from "./ToggleRow";
+import { SEMANTIC } from "@shared/ui/theme";
 
 /** Las que se ven sin pulsar "Ver todas". */
 const VISIBLE_EXPERIENCES = 3;
@@ -111,7 +112,7 @@ function ShareDialog({ experience, onShare, onClose }: { experience: ExperienceD
       <DialogTitle id={titleId}>{t("entrevista.compartir")}</DialogTitle>
       <DialogContent>
         <DialogContentText variant="body2">{t("entrevista.compartirVistaPrevia")}</DialogContentText>
-        <Box component="blockquote" sx={{ m: 0, my: 1.5, p: 1.5, borderRadius: 2, bgcolor: "action.hover", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
+        <Box component="blockquote" sx={{ m: 0, my: 1.5, p: 1.5, bgcolor: "action.hover", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
           <Typography variant="body2">{experience?.text}</Typography>
         </Box>
         <Box component="ul" sx={{ m: 0, pl: 2.5, display: "flex", flexDirection: "column", gap: 0.5 }}>
@@ -143,7 +144,7 @@ function ShareControls({ experience, sharing, onShare }: { experience: Experienc
   if (experience.reported) {
     return (
       <Typography variant="caption" color="text.secondary" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mt: 0.5 }}>
-        <FlagOutlinedIcon sx={{ fontSize: 14 }} />
+        <FlagOutlinedIcon fontSize="inherit" />
         {t("entrevista.retiradaReporte")}
       </Typography>
     );
@@ -152,7 +153,7 @@ function ShareControls({ experience, sharing, onShare }: { experience: Experienc
     return (
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", mt: 0.5 }}>
         <Chip icon={<VolunteerActivismOutlinedIcon />} label={t("entrevista.compartida")} size="small" color="success" variant="outlined" />
-        <Button size="small" color="inherit" onClick={() => sharing.onUnshare(experience)} sx={{ textTransform: "none", px: 0.5 }}>
+        <Button size="small" color="inherit" onClick={() => sharing.onUnshare(experience)} sx={{ px: 0.5 }}>
           {t("entrevista.dejarDeCompartir")}
         </Button>
       </Box>
@@ -160,7 +161,7 @@ function ShareControls({ experience, sharing, onShare }: { experience: Experienc
   }
   if (!sharing.canShare) return null;
   return (
-    <Button size="small" variant="outlined" startIcon={<VolunteerActivismOutlinedIcon fontSize="small" />} onClick={onShare} sx={{ mt: 0.75, textTransform: "none" }}>
+    <Button size="small" variant="outlined" startIcon={<VolunteerActivismOutlinedIcon fontSize="small" />} onClick={onShare} sx={{ mt: 0.75 }}>
       {t("entrevista.compartir")}
     </Button>
   );
@@ -199,22 +200,22 @@ function ExperienceSuggestionsBox({ experience, suggestions }: { experience: Exp
 
   if (status === "idle") {
     return (
-      <Button size="small" startIcon={<AutoAwesomeOutlinedIcon fontSize="small" />} onClick={() => void ask()} sx={{ mt: 0.5, textTransform: "none", px: 0.5 }}>
+      <Button size="small" startIcon={<AutoAwesomeOutlinedIcon fontSize="small" />} onClick={() => void ask()} sx={{ mt: 0.5, px: 0.5 }}>
         {t("entrevista.sugerirConIa")}
       </Button>
     );
   }
   if (status === "warning") {
     return (
-      <Box sx={{ mt: 0.75, p: 1, borderRadius: 2, bgcolor: "#FFF8E5" }}>
+      <Box sx={{ mt: 0.75, p: 1, bgcolor: SEMANTIC.unsaved.bg }}>
         <Typography variant="caption" component="p">
           {t("entrevista.avisoOfensivo")}
         </Typography>
         <Box sx={{ display: "flex", gap: 1, mt: 0.5 }}>
-          <Button size="small" onClick={() => void ask(true)} sx={{ textTransform: "none" }}>
+          <Button size="small" onClick={() => void ask(true)}>
             {t("entrevista.enviarIgualmente")}
           </Button>
-          <Button size="small" color="inherit" onClick={() => setStatus("idle")} sx={{ textTransform: "none" }}>
+          <Button size="small" color="inherit" onClick={() => setStatus("idle")}>
             {t("entrevista.cancelar")}
           </Button>
         </Box>
@@ -246,13 +247,13 @@ function ExperienceSuggestionsBox({ experience, suggestions }: { experience: Exp
           {t("entrevista.iaSugiere")}
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ display: "inline-flex", alignItems: "center", gap: 0.25 }}>
-          <AutoAwesomeOutlinedIcon sx={{ fontSize: 14 }} />
+          <AutoAwesomeOutlinedIcon fontSize="inherit" />
           {t("entrevista.sugeridoPorIa")}
         </Typography>
       </Box>
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mt: 0.5 }}>
         {items.map((item) => (
-          <Box key={`${item.kind}:${item.key}`} sx={{ display: "inline-flex", alignItems: "center", border: "1px dashed", borderColor: "primary.light", borderRadius: 999, pl: 0.5 }}>
+          <Box key={`${item.kind}:${item.key}`} sx={{ display: "inline-flex", alignItems: "center", border: "1px dashed", borderColor: "primary.light", borderRadius: "999px", pl: 0.5 }}>
             <Button
               size="small"
               aria-label={t("entrevista.aceptarSugerencia", { opcion: labelOf(item) })}
@@ -260,12 +261,12 @@ function ExperienceSuggestionsBox({ experience, suggestions }: { experience: Exp
                 suggestions.onAccept(item.kind, item.key);
                 remove(item);
               }}
-              sx={{ textTransform: "none", borderRadius: 999, py: 0 }}
+              sx={{ borderRadius: "999px", py: 0 }}
             >
               {labelOf(item)}
             </Button>
             <IconButton size="small" aria-label={t("entrevista.descartarSugerencia", { opcion: labelOf(item) })} onClick={() => remove(item)}>
-              <CloseIcon sx={{ fontSize: 16 }} />
+              <CloseIcon fontSize="inherit" />
             </IconButton>
           </Box>
         ))}
@@ -358,7 +359,6 @@ export function ExperienceJournal({ experiences, statusText, justAddedId, onAdd,
                 alignItems: "flex-start",
                 gap: 0.5,
                 p: 1,
-                borderRadius: 2,
                 bgcolor: "rgba(255, 255, 255, 0.7)",
                 ...(experience.id === justAddedId && { animation: `${appear} 360ms ease-out both` }),
                 "@media (prefers-reduced-motion: reduce)": { animation: "none" },

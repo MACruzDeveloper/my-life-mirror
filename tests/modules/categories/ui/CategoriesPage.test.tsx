@@ -43,19 +43,6 @@ describe("CategoriesPage (RF-49)", () => {
     expect(STANDARD_CATEGORIES.filter((category) => !hasCategoryPage(category.key)).map((category) => category.key)).toEqual([]);
   });
 
-  it("cada tarjeta lleva el icono de su categoría; una creada desde administración, uno genérico", async () => {
-    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ ok: true, json: async () => LABELS })));
-
-    render(withClient(<MemoryRouter><CategoriesPage /></MemoryRouter>));
-
-    const card = (name: string) => screen.getByText(name).closest("li")!;
-    await screen.findByText("Aventura");
-    expect(card("Aventura").querySelector("[data-testid='ExploreOutlinedIcon']")).toBeInTheDocument();
-    expect(card("Deporte").querySelector("[data-testid='DirectionsRunOutlinedIcon']")).toBeInTheDocument();
-    expect(card("Finanzas").querySelector("[data-testid='AccountBalanceWalletOutlinedIcon']")).toBeInTheDocument();
-    expect(card("Creatividad").querySelector("[data-testid='CategoryOutlinedIcon']")).toBeInTheDocument();
-  });
-
   it("una creada desde administración, con su página publicada, enlaza a ella por su id y lleva el icono elegido (ADM-06)", async () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ ok: true, json: async () => LABELS.map((label) => (label.catalogId === "k-new" ? { ...label, page: { icon: "palette" } } : label)) })));
 

@@ -20,7 +20,7 @@ export function ActivityThumb({ activity, index, fill = false }: { activity: Adv
   if (url) return <img className="mlm-activity__image" src={url} alt="" loading={fill ? "eager" : "lazy"} style={{ aspectRatio, height }} />;
   return (
     <Box aria-hidden sx={{ width: "100%", aspectRatio, height, display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "action.hover" }}>
-      {createElement(ELEMENT_ICONS[activity.element], { color: "primary", sx: { fontSize: 40 } })}
+      {createElement(ELEMENT_ICONS[activity.element], { color: "primary", fontSize: "xlarge" })}
     </Box>
   );
 }

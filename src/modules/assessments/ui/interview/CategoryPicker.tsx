@@ -8,6 +8,8 @@ import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import { useTranslation } from "react-i18next";
 import type { CategoryLabel } from "@modules/categories/ui/categoryLabels";
 import type { CategoryDto } from "@modules/categories/ui/queries";
+import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
+import { NEUTRAL, PALE_TINT } from "@shared/ui/theme";
 
 interface CategoryPickerProps {
   categories: CategoryDto[];
@@ -43,11 +45,11 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
           textAlign: "left",
           gap: 1.25,
           p: 1.5,
-          borderRadius: 2,
           border: "1px solid",
-          borderColor: isActive ? "primary.main" : "#D5DBDF",
-          bgcolor: isActive ? "#E3E9ED" : "#FFFFFF",
+          borderColor: isActive ? "primary.main" : NEUTRAL[300],
+          bgcolor: isActive ? PALE_TINT : "background.paper",
           transition: "background-color 150ms, border-color 150ms",
+          ...NO_TRANSITION_IF_REDUCED,
           "&:hover, &:focus-visible": { borderColor: "primary.main" },
         }}
       >
@@ -73,7 +75,7 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
       <Box>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, mb: 1 }}>
-          <Typography variant="subtitle1" component="h3">
+          <Typography variant="h3">
             {t("entrevista.elegirTitulo")}
           </Typography>
           <Button size="small" onClick={onToggleAllRegular}>
@@ -82,8 +84,8 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
         </Box>
         {optionsGrid(regularCategories)}
       </Box>
-      <Box sx={{ bgcolor: "#F8F7F9", borderRadius: 0, p: { xs: 1.5, sm: 2 } }}>
-        <Typography variant="subtitle1" component="h3">
+      <Box sx={{ bgcolor: NEUTRAL[50], borderRadius: 0, p: { xs: 1.5, sm: 2 } }}>
+        <Typography variant="h3">
           {t("entrevista.sensiblesTitulo")}
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 1 }}>

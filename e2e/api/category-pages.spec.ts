@@ -7,7 +7,7 @@ const VISITED_FILL = 'path.leaflet-interactive[fill="#5F929C"]';
 
 // RF-49: páginas de categoría; la primera, Aventura, con los viajes en un mapa de países.
 test.describe("RF-49: Categorías y viajes en Aventura", () => {
-  test("desde la cabecera a Aventura; un viaje a Myanmar pinta Myanmar, sigue tras recargar y se borra", async ({ page }, testInfo) => {
+  test("desde la cabecera a Aventura; un viaje a Myanmar pinta Myanmar, sigue tras recargar y se borra", { tag: "@mobile" }, async ({ page }, testInfo) => {
     // El mapa no pide nada fuera de la app: cualquier petición a otro dominio haría fallar el test.
     // La única excepción son las miniaturas de los vídeos de inspiración (i.ytimg.com, permitido en la política de contenido).
     const external: string[] = [];

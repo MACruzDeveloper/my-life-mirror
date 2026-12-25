@@ -4,7 +4,7 @@ import { InterviewPage } from "./pages/InterviewPage";
 import { newUser } from "./pages/users";
 
 test.describe("RF-04: consentimiento de las categorías sensibles", () => {
-  test("activar una categoría sensible pide consentimiento y, al aceptar, queda activa", async ({ page }) => {
+  test("activar una categoría sensible pide consentimiento y, al aceptar, queda activa", { tag: "@mobile" }, async ({ page }) => {
     await new AccountPages(page).register(newUser());
     const interview = new InterviewPage(page);
     await interview.open();

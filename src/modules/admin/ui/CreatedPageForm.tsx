@@ -76,7 +76,7 @@ export function CreatedPageForm({ name, description, page, accept, busy, onPubli
   return (
     <Box component="section" aria-labelledby="pagina-cabecera" sx={{ ...ADMIN_PANEL_SX, p: 2, display: "flex", flexDirection: "column", gap: 2.5 }}>
       <Box>
-        <Typography id="pagina-cabecera" variant="subtitle1" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
+        <Typography id="pagina-cabecera" variant="h3" component="h2" sx={ADMIN_BLOCK_TITLE_SX}>
           {t("admin.paginas.nueva.titulo")}
         </Typography>
         <Typography variant="body2" color="text.secondary">

@@ -80,7 +80,7 @@ export function AiForYouSection() {
               borderBottom: 2,
               borderColor: "secondary.main",
               "& .MuiTabs-indicator": { display: "none" },
-              "& .MuiTab-root": { textTransform: "none", minHeight: 44, "&:hover": { bgcolor: alpha(theme.palette.secondary.main, 0.08) } },
+              "& .MuiTab-root": { minHeight: 44, "&:hover": { bgcolor: alpha(theme.palette.secondary.main, 0.08) } },
               "& .MuiTab-root.Mui-selected": { bgcolor: "secondary.main", color: "secondary.contrastText", fontWeight: 600 },
             }}
           >
@@ -148,7 +148,7 @@ function AiAtWork() {
   return (
     <Box component="article" aria-labelledby="ia-trabajo-titulo" sx={{ p: { xs: 2, md: 3 }, border: 1, borderLeft: 4, borderColor: "secondary.main", bgcolor: "background.paper" }}>
       <ForYouTag />
-      <Typography id="ia-trabajo-titulo" variant="subtitle1" component="h3" sx={{ fontWeight: 600, mb: 1.5 }}>
+      <Typography id="ia-trabajo-titulo" variant="h3" sx={{ mb: 1.5 }}>
         {t("tecnologia.ia.trabajo.titulo", { profesion: t(`perfil.ocupaciones.${occupation}`) })}
       </Typography>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 3 }}>

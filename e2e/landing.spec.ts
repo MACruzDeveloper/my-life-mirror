@@ -9,17 +9,18 @@ import { expect, test } from "@playwright/test";
  * limpieza tras cada test) — no asumida aquí, ver AGENTS.md/pregunta al usuario.
  */
 test.describe("Landing pública", () => {
-  test("muestra la introducción y enlaza a registro e inicio de sesión", async ({ page }) => {
+  test("muestra el lema y enlaza a registro e inicio de sesión (en la cabecera, UX-15)", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { name: "MyLifeMirror" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
-    await expect(page.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
+    await expect(page.getByRole("heading", { level: 1, name: /Un espejo honesto/ })).toBeVisible();
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
+    await expect(header.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
   });
 
   test("el enlace de registro navega al formulario con los campos esperados", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Crear cuenta" }).click();
+    await page.getByRole("region", { name: /Un espejo honesto/ }).getByRole("link", { name: "Crear cuenta" }).click();
 
     await expect(page).toHaveURL("/registro");
     await expect(page.getByLabel("Nombre")).toBeVisible();
@@ -40,7 +41,7 @@ test.describe("UX-08: portada con imagen", () => {
     ["móvil", { width: 390, height: 844 }, "828", "1672"],
     ["escritorio", { width: 1280, height: 800 }, "1672", "828"],
   ] as const) {
-    test(`en ${name}, la primera vista es la imagen a pantalla completa; al bajar aparecen la segunda imagen y "Cómo funciona"`, async ({ page }) => {
+    test(`en ${name}, la primera vista es la imagen a pantalla completa; al bajar aparecen la segunda imagen y el enlace a "Cómo funciona"`, async ({ page }) => {
       await page.setViewportSize(viewport);
       const images: string[] = [];
       // Solo las descargas de imagen: en desarrollo, Vite sirve además cada import como un módulo.
@@ -48,7 +49,7 @@ test.describe("UX-08: portada con imagen", () => {
       await page.goto("/");
 
       // Primera vista: la imagen ocupa exactamente la pantalla, desde arriba del todo.
-      const hero = page.getByRole("region", { name: "MyLifeMirror" });
+      const hero = page.getByRole("region", { name: /Un espejo honesto/ });
       const box = (await hero.boundingBox())!;
       expect(box.y).toBe(0);
       expect(box.width).toBe(viewport.width);
@@ -56,13 +57,14 @@ test.describe("UX-08: portada con imagen", () => {
       await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
       await expect(hero.getByRole("link", { name: "Crear cuenta" })).toBeInViewport();
       await expect(page.getByRole("button", { name: "English" })).toBeInViewport();
-      const howItWorks = page.getByRole("heading", { name: "Cómo funciona" });
+      const howItWorks = page.getByRole("link", { name: "Ver cómo funciona" });
       await expect(howItWorks).not.toBeInViewport();
 
       // La flecha lleva a la segunda parte, que sube sobre su propia imagen de fondo.
-      await hero.getByRole("link", { name: "Ver cómo funciona" }).click();
+      await hero.getByRole("link", { name: "Seguir" }).click();
       await expect(howItWorks).toBeInViewport();
-      // El idioma y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
+      await expect(howItWorks).toHaveAttribute("href", "/como-funciona");
+      // La cabecera (con el idioma) y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
       await expect(page.getByRole("button", { name: "English" })).toBeInViewport();
       await expect(page.getByText("Imagen generada con IA")).toHaveCount(1);
       await expect(page.getByText("Imagen generada con IA")).toBeInViewport();
@@ -86,10 +88,21 @@ test.describe("Idioma en las páginas públicas (RNF-10)", () => {
 
     await page.getByRole("button", { name: "English" }).click();
 
-    await expect(page.getByRole("link", { name: "Create account" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Create account" }).first()).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await page.reload();
-    await expect(page.getByRole("link", { name: "Create account" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Create account" }).first()).toBeVisible();
+  });
+});
+
+test.describe("SEO", () => {
+  test("una dirección que no existe lo dice, con la cabecera y el camino a la portada, y no se indexa", async ({ page }) => {
+    await page.goto("/no-existe");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Esta página no existe" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Crear cuenta" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    await expect(page).toHaveTitle("Esta página no existe · MyLifeMirror");
   });
 });
 
@@ -110,7 +123,7 @@ test.describe("Líneas de ayuda (RF-30)", () => {
 test.describe("Capas CSS: el CSS propio gana a Material UI sin !important", () => {
   test("una regla sin capa se impone a la de MUI aunque tenga menos especificidad", async ({ page }) => {
     await page.goto("/");
-    const button = page.getByRole("link", { name: "Crear cuenta" });
+    const button = page.getByRole("link", { name: "Crear cuenta" }).first();
     await expect(button).toHaveClass(/MuiButton-root/);
     await expect(button).not.toHaveCSS("text-transform", "lowercase");
 
@@ -130,7 +143,8 @@ test.describe("Capas CSS: el CSS propio gana a Material UI sin !important", () =
     const box = await field.boundingBox();
     const label = await page.locator("label", { hasText: /email/i }).boundingBox();
 
-    expect(box?.height).toBe(56);
+    // Al menos el alto de MUI (56 px): el fallo los dejaba en 33. Un punto más con el cuerpo a 17 px es lo esperado.
+    expect(box!.height).toBeGreaterThanOrEqual(56);
     // La etiqueta, sin escribir nada, queda dentro del campo y centrada en vertical.
     const labelCentre = label!.y + label!.height / 2;
     expect(Math.abs(labelCentre - (box!.y + box!.height / 2))).toBeLessThan(3);

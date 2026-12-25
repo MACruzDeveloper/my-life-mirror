@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { useTranslation } from "react-i18next";
 import { PENDING_COLORS } from "./pendingColors";
+import { NEUTRAL } from "@shared/ui/theme";
 
 export interface QuestionsBarItem {
   id: string;
@@ -60,12 +61,12 @@ export function QuestionsBar({ items, unsavedCount, saving, error, onGoTo, onSav
               gap: 0.75,
               px: compact ? 1 : 1.5,
               py: compact ? 0.25 : 0.5,
-              borderRadius: 999,
+              borderRadius: "999px",
               border: "1px solid",
-              borderColor: item.isUnanswered ? PENDING_COLORS.border : "#D5DBDF",
-              bgcolor: item.isUnanswered ? PENDING_COLORS.bg : "#FFFFFF",
+              borderColor: item.isUnanswered ? PENDING_COLORS.border : NEUTRAL[300],
+              bgcolor: item.isUnanswered ? PENDING_COLORS.bg : "background.paper",
               color: item.isUnanswered ? PENDING_COLORS.fg : "text.primary",
-              fontSize: compact ? "0.75rem" : "0.875rem",
+              typography: compact ? "caption" : "body2",
               textDecoration: "none",
               // En una línea: en móvil la barra se desplaza en horizontal, no parte las píldoras.
               whiteSpace: "nowrap",
@@ -75,7 +76,7 @@ export function QuestionsBar({ items, unsavedCount, saving, error, onGoTo, onSav
           >
             {item.name}
             {item.isUnanswered && (
-              <Box component="span" sx={{ fontSize: compact ? "0.6875rem" : "0.75rem", fontWeight: 600 }}>
+              <Box component="span" sx={{ typography: "caption", fontWeight: "fontWeightMedium" }}>
                 · {t("entrevista.sinResponder")}
               </Box>
             )}
