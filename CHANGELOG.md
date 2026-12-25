@@ -7,6 +7,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido
 
+- **La respiración guiada dice qué toca** («Medita ahora» en Espiritualidad y «Respira» en Salud): dentro del círculo, bajo el tiempo, se alternan «Coge aire» (4 s) y «Suelta» (6 s), con su mismo ciclo y su misma pausa. Con «reducir movimiento» el círculo sigue quieto, pero el texto cambia igual, de golpe: antes la guía desaparecía. Los avisos no se leen en voz alta (cambian cada pocos segundos); la instrucción fija explica el ritmo sin depender de ver el círculo.
 - **Radar «antes y ahora»** (RF-15, ampliado): en «Tu equilibrio», el botón «Comparar con el principio» añade la primera nota de cada categoría en naranja y discontinua, con una leyenda a la derecha del radar que tiene su sitio reservado para que nada salte; el botón se ve pulsado y una frase explica qué hace. «Ver datos» tiene ahora aspecto de botón en todos los gráficos. Sin colores de «mejor» o «peor» (RN-04). La descripción, el tooltip y la tabla «Ver datos» incluyen las dos notas y la fecha de la primera. Solo se ofrece si alguna categoría tiene más de una nota. Se compara con la primera nota y no con una fecha fija porque ECharts dibuja un eje sin valor como un 0.
 
 ### Cambiado (rendimiento)

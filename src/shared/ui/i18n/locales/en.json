@@ -2057,14 +2057,16 @@
     "conMusica": "With music",
     "empezar": "Start",
     "queda": "Time left",
-    "respira": "If it helps, follow the circle: breathe in as it grows and let the air out slowly as it shrinks.",
+    "respira": "If it helps, follow the rhythm: breathe in for about 4 seconds and out slowly for about 6. The circle tells you when.",
     "pausar": "Pause",
     "seguir": "Continue",
     "dejarlo": "Stop",
     "terminado": "{{minutos}} minutes for you. Stay a moment longer if you like.",
     "apuntar": "Add it to your moments of calm",
     "apuntado": "Added.",
-    "otraVez": "Start again"
+    "otraVez": "Start again",
+    "cogeAire": "Breathe in",
+    "suelta": "Breathe out"
   },
   "momentosCalma": {
     "titulo": "Your moments of calm",
@@ -4842,7 +4844,7 @@
     },
     "respira": {
       "titulo": "Breathe",
-      "intro": "One, two or three minutes to release tension, anywhere. Breathe in as the circle grows and out slowly as it shrinks.",
+      "intro": "One, two or three minutes to release tension, anywhere. Breathe in for about 4 seconds and out slowly for about 6: the circle guides you.",
       "cuanto": "How many minutes?",
       "empezar": "Start breathing",
       "terminado": "Done. Notice how you feel now."

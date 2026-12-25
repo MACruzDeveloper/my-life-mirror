@@ -67,6 +67,8 @@ Los 303 kB (989 kB sin comprimir) del [tablero](project-management/01_Backlog_MV
 
 ### 3.1 Respiración guiada con texto
 
+**Hecho el 25 dic. 2026** (con 2.4).
+
 - **Qué aporta:** dice «Coge aire» y «Suelta» en cada momento. Sirve a todo el mundo y arregla 2.4.
 - **Archivos:** `BreathingCircle.tsx`, que comparten [MeditateNow.tsx](../src/modules/categories/ui/landing/MeditateNow.tsx) y [WellbeingSections.tsx](../src/modules/health/ui/WellbeingSections.tsx), y las traducciones es/en.
 - **Cambio:** dos textos superpuestos que se alternan con `@keyframes` de `opacity`, con el ciclo del círculo (4 s y 6 s) y la misma pausa. Con «reducir movimiento», el círculo sigue quieto y el texto cambia de golpe (`steps`). Reescribir `meditar.respira` y `salud.respira.intro` para que no dependan de ver el círculo.

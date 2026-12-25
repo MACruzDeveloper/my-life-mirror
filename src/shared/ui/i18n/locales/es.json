@@ -2057,14 +2057,16 @@
     "conMusica": "Con música",
     "empezar": "Empezar",
     "queda": "Tiempo que queda",
-    "respira": "Si te ayuda, sigue el círculo: coge aire cuando crece y suéltalo despacio cuando baja.",
+    "respira": "Si te ayuda, sigue el ritmo: coge aire unos 4 segundos y suéltalo despacio, unos 6. El círculo te dice cuándo.",
     "pausar": "Pausar",
     "seguir": "Seguir",
     "dejarlo": "Dejarlo",
     "terminado": "{{minutos}} minutos para ti. Quédate un momento más, si te apetece.",
     "apuntar": "Apuntarlo en tus momentos de calma",
     "apuntado": "Apuntado.",
-    "otraVez": "Volver a empezar"
+    "otraVez": "Volver a empezar",
+    "cogeAire": "Coge aire",
+    "suelta": "Suelta"
   },
   "momentosCalma": {
     "titulo": "Tus momentos de calma",
@@ -4842,7 +4844,7 @@
     },
     "respira": {
       "titulo": "Respira",
-      "intro": "Uno, dos o tres minutos para soltar tensión, en cualquier sitio. Coge aire cuando el círculo crece y suéltalo despacio cuando baja.",
+      "intro": "Uno, dos o tres minutos para soltar tensión, en cualquier sitio. Coge aire unos 4 segundos y suéltalo despacio, unos 6: el círculo te va guiando.",
       "cuanto": "¿Cuántos minutos?",
       "empezar": "Empezar a respirar",
       "terminado": "Hecho. Nota cómo estás ahora."
