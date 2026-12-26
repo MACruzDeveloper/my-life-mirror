@@ -14,6 +14,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.
 - **Si la IA no responde, la idea lo dice** (RF-40): con el proveedor caído, sin saldo o tardando demasiado, la idea original lleva ahora un aviso («Ahora no se ha podido personalizar con IA») en lugar de caer sin decir nada; si el filtro o la revisión descartan el borrador, sigue sin aviso. Al volver a abrir esa idea se prueba otra vez, en vez de quedarse con la original hasta recargar la página. La cuenta sin saldo queda en el log como error, para recargarla.
+- **Pareja y Salud confirman lo elegido nada más entrar:** si se elegía algo antes de que llegaran las categorías, se guardaba (1.6.0), pero no salía «Guardado» ni el enlace a lo que cambia, porque la sección decidía con lo que sabía al pulsar. Ahora lo decide el resultado del guardado.
 
 ## [1.6.0] - 2026-12-25
 

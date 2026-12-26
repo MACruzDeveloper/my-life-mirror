@@ -10,7 +10,7 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
-import { type ChoiceEffect, ChoiceFeedback } from "@modules/categories/ui/landing/ChoiceFeedback";
+import { type ChoiceEffect, ChoiceFeedback, type ChoiceOutcome } from "@modules/categories/ui/landing/ChoiceFeedback";
 import { revealSection } from "@modules/categories/ui/landing/revealSection";
 import { MIN_SINCE_YEAR, RELATIONSHIP_STATUSES, type RelationshipStatus, relationshipStage } from "@modules/relationship/domain/RelationshipProfile";
 import type { RelationshipChoice } from "./relationshipQueries";
@@ -25,7 +25,7 @@ const STAGE_STARTS = [0, 2, 7, 20];
  * con pareja, los años juntos (se guarda el año en que empezasteis). Lo que se
  * elige decide qué bloques enseña la página: al guardar, lo dice y lleva allí.
  */
-export function SituationSection({ choice, canSave, onChoose }: { choice: RelationshipChoice | null; canSave: boolean; onChoose: (next: RelationshipChoice) => Promise<boolean> }) {
+export function SituationSection({ choice, canSave, onChoose }: { choice: RelationshipChoice | null; canSave: boolean; onChoose: (next: RelationshipChoice) => Promise<ChoiceOutcome> }) {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
   const maxYears = currentYear - MIN_SINCE_YEAR;
@@ -47,10 +47,11 @@ export function SituationSection({ choice, canSave, onChoose }: { choice: Relati
 
   async function save(next: RelationshipChoice, changed: "status" | "years") {
     setFailed(false);
-    const saved = await onChoose(next);
-    setFailed(!saved);
-    // Sin activar la categoría no se guarda: entonces el aviso de siempre, no "Guardado".
-    setEffect(saved && canSave ? effectOf(next, changed) : null);
+    const outcome = await onChoose(next);
+    setFailed(outcome === "failed");
+    // Sin activar la categoría no se guarda: entonces el aviso de siempre, no "Guardado". Lo dice el
+    // resultado, no `canSave` al pulsar: antes de llegar las categorías aún no se sabía.
+    setEffect(outcome === "saved" ? effectOf(next, changed) : null);
   }
 
   return (

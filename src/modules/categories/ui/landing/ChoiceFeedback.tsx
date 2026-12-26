@@ -6,6 +6,13 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlin
 import { useTranslation } from "react-i18next";
 import { revealSection } from "./revealSection";
 
+/**
+ * Qué pasó con una respuesta: guardada, solo en la pantalla (la categoría sin activar) o
+ * fallida. Lo dice quien guarda, al terminar: al pulsar quizá aún no se sabía si la
+ * categoría estaba activa (se pulsó antes de que llegaran las categorías).
+ */
+export type ChoiceOutcome = "saved" | "local" | "failed";
+
 /** Lo que ha cambiado en la página con la última respuesta, y el bloque al que llevar. */
 export interface ChoiceEffect {
   message: string;
