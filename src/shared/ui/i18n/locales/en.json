@@ -860,6 +860,7 @@
     "reportarAyuda": "\"Report\" hides that experience straight away for everyone. Use it if it isn't respectful, gives away someone's details or has nothing to do with the category; nobody will know it was you.",
     "avisoOtros": "Other people's experiences: they aren't professional advice. If one doesn't seem appropriate, report it.",
     "limiteIa": "You've reached today's maximum of AI uses: this is the original idea. You can try again tomorrow.",
+    "iaNoDisponible": "It couldn't be personalised with AI right now: this is the original idea. Please try again later.",
     "meGusta": "I like it",
     "noMeGusta": "Not for me",
     "ideaGuardada": "The idea has been saved. You'll find it on Home.",

@@ -501,10 +501,10 @@ function PersonalizedIdea({ recommendationId, templateKey, categoryId, curatedTe
     return (
       <>
         <QuotedText>{curatedText}</QuotedText>
-        {/* RF-40b: si es por el tope diario, se dice; ante un fallo del proveedor, solo la idea original. */}
-        {data?.notice === "limit" && (
+        {/* RF-40b: si no es la idea personalizada por el tope diario o porque la IA no responde, se dice. */}
+        {data?.notice && (
           <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1.5 }}>
-            {t("recomendaciones.limiteIa")}
+            {t(data.notice === "limit" ? "recomendaciones.limiteIa" : "recomendaciones.iaNoDisponible")}
           </Typography>
         )}
       </>
