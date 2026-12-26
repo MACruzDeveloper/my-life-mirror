@@ -9,6 +9,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
+### Corregido
+
+- **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.
+
 ## [1.6.0] - 2026-12-25
 
 La app se puede ver antes de crear una cuenta: portada nueva y páginas públicas de las categorías, con SEO y GEO (HTML prerenderizado, datos estructurados, «Sobre el proyecto», `llms.txt`). Tokens de diseño y fuente propia (Titillium Web), cada pantalla en su propio archivo, el inglés bajo demanda, «reducir movimiento» en toda la app y la campana de avisos en una sola llamada. Sin migraciones de base de datos ni cambios en la política de privacidad.

@@ -74,7 +74,8 @@
     "botonEnviando": "Iniciando sesión…",
     "olvideContrasena": "¿Olvidaste tu contraseña?",
     "errorGenerico": "No se pudo iniciar sesión",
-    "errorCredenciales": "Email o contraseña incorrectos"
+    "errorCredenciales": "Email o contraseña incorrectos",
+    "servicioNoDisponible": "Ahora mismo no podemos conectar con el servidor. No es tu contraseña: vuelve a probar en unos minutos."
   },
   "contrasena": {
     "verRequisitos": "Requisitos de la contraseña",
