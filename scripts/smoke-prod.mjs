@@ -28,6 +28,8 @@ const checks = [
       body: JSON.stringify({ email: "smoke-no-existe@example.com", password: "no-es-una-clave" }),
     });
     // 401 = la función arrancó, leyó sus variables y Supabase respondió. 500 = algo de eso falla.
+    // 503 = Supabase no responde (la base pausada, por ejemplo): antes también daba 401 y pasaba.
+    if (res.status === 503) return "HTTP 503: Supabase no responde (¿base pausada?)";
     return res.status === 401 || `HTTP ${res.status}`;
   }],
   // Cabeceras de seguridad (vercel.json, SEC-03): si un cambio de configuración las quita, que se note.

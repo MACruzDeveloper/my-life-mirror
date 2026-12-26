@@ -74,7 +74,8 @@
     "botonEnviando": "Logging in…",
     "olvideContrasena": "Forgot your password?",
     "errorGenerico": "Could not log in",
-    "errorCredenciales": "Wrong email or password"
+    "errorCredenciales": "Wrong email or password",
+    "servicioNoDisponible": "We can't reach the server right now. It isn't your password: please try again in a few minutes."
   },
   "contrasena": {
     "verRequisitos": "Password requirements",
