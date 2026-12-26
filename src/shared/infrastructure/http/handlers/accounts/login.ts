@@ -20,7 +20,8 @@ const LoginSchema = z.object({
  *
  * Aquí no se da ninguna pista (SEC-01): email desconocido, contraseña
  * equivocada o contraseña que no cumpliría la política reciben el mismo 401
- * con el mismo mensaje. Y los intentos están contados (SEC-02).
+ * con el mismo mensaje. Y los intentos están contados (SEC-02). Lo único que se distingue es
+ * que el servidor no responda (503): no dice nada de la cuenta, y evita culpar a la contraseña.
  */
 export default publicHandler({
   route: "/api/accounts/login",
@@ -29,6 +30,7 @@ export default publicHandler({
   limit: { name: "login", ...AUTH_LIMITS.login, identity: (body) => body.email },
   execute: async ({ context, body }) => {
     const result = await context.logIn(body);
+    if (!result.ok && result.error.code === "SERVICE_UNAVAILABLE") return reply(503, { error: "Servicio no disponible", code: result.error.code });
     if (!result.ok) return reply(401, { error: "Email o contraseña incorrectos" });
     return reply(200, { id: result.value.id, email: result.value.email }, { "Set-Cookie": sessionCookies(result.value) });
   },

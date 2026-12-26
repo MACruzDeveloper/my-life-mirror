@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { RitualStep } from "@modules/health/domain/SleepRitual";
+import type { ChoiceOutcome } from "@modules/categories/ui/landing/ChoiceFeedback";
 
 const HABITS_URL = "/api/agenda/health";
 const RITUAL_URL = "/api/agenda/sleep";
@@ -30,11 +31,11 @@ export function useHealthHabits(enabled: boolean) {
   const [local, setLocal] = useState<HealthHabitsChoice | null>(null);
 
   /** `canSave` puede llegar después (las categorías aún cargando): lo elegido se ve ya, y la siguiente elección parte de ello. */
-  async function choose(next: HealthHabitsChoice, canSave: boolean | Promise<boolean>): Promise<boolean> {
+  async function choose(next: HealthHabitsChoice, canSave: boolean | Promise<boolean>): Promise<ChoiceOutcome> {
     // Lo elegido se sigue viendo mientras se actualiza la caché: si se vaciaba antes, se pintaba un momento sin
     // elección, y lo que dependía de ella se volvía a montar (en Pareja, el control de años perdía el foco).
     setLocal(next);
-    if (!(await canSave)) return true;
+    if (!(await canSave)) return "local";
     await queryClient.cancelQueries({ queryKey: healthHabitsKey });
     queryClient.setQueryData<HealthHabitsChoice | null>(healthHabitsKey, next);
     const request = queue.then(async () => {
@@ -52,7 +53,7 @@ export function useHealthHabits(enabled: boolean) {
       setLocal(null);
       await queryClient.invalidateQueries({ queryKey: healthHabitsKey });
     }
-    return saved;
+    return saved ? "saved" : "failed";
   }
 
   const saved = query.data;

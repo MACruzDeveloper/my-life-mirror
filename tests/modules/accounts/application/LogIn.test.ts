@@ -32,6 +32,17 @@ describe("IniciarSesion (RF-01)", () => {
     }
   });
 
+  it("si el proveedor falla sin decir por qué, no lo da por una contraseña incorrecta", async () => {
+    const authProvider = new InMemoryAuthProvider();
+    authProvider.logIn = async () => {
+      throw new Error("fetch failed");
+    };
+
+    const result = await createLogIn(authProvider)({ email: "ana@ejemplo.com", password: "Bici-Azul-Lluvia-47" });
+
+    expect(!result.ok && result.error.code).toBe("SERVICE_UNAVAILABLE");
+  });
+
   it("rechaza un email con formato inválido sin llegar a tocar el proveedor de auth", async () => {
     const logIn = createLogIn(new InMemoryAuthProvider());
 

@@ -3,6 +3,7 @@ import { createServiceClient } from "#shared/infrastructure/supabaseServiceClien
 import type { AuthProvider, LoggedInSession, AuthenticatedUser, RenewedTokens, UserSummary } from "../domain/AuthProvider.js";
 import { DEFAULT_ROLE, readRoleFromMetadata, type UserRole } from "../domain/UserRole.js";
 import { AuthenticationError, ConflictError, ValidationError } from "#shared/domain/DomainError.js";
+import { logInFailure } from "./supabaseAuthErrors.js";
 
 function isSuspended(bannedUntil?: string): boolean {
   return !!bannedUntil && new Date(bannedUntil).getTime() > Date.now();
@@ -51,9 +52,7 @@ export class SupabaseAuthProvider implements AuthProvider {
     // del servidor, sin la sesión de la última persona que entró.
     const { data, error } = await this.createSignInClient().auth.signInWithPassword({ email, password });
 
-    if (error || !data.session || !data.user) {
-      throw new AuthenticationError("Email o contraseña incorrectos");
-    }
+    if (error || !data.session || !data.user) throw logInFailure(error);
 
     return {
       id: data.user.id,

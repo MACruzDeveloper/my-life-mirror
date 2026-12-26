@@ -12,7 +12,7 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { InfoCard, InfoCardList, MapsLink } from "@modules/categories/ui/landing/InfoCards";
-import { type ChoiceEffect, ChoiceFeedback } from "@modules/categories/ui/landing/ChoiceFeedback";
+import { type ChoiceEffect, ChoiceFeedback, type ChoiceOutcome } from "@modules/categories/ui/landing/ChoiceFeedback";
 import { ActivateFirst } from "@modules/agenda/ui/favorites/ActivateFirst";
 import { HelpLink } from "@shared/ui/components/HelpLink";
 import { HEALTH_HABITS, type HabitKind } from "@modules/health/domain/HealthHabits";
@@ -67,7 +67,7 @@ function HabitChips({ kind, selected, label, onToggle }: { kind: HabitKind; sele
  * cambiar, cómo empezar y quién ayuda; la app no deduce nada (RES-09). Solo se
  * guarda con Salud activa.
  */
-export function HabitsSection({ habits, canSave, onChoose }: { habits: HealthHabitsChoice; canSave: boolean; onChoose: (next: HealthHabitsChoice) => Promise<boolean> }) {
+export function HabitsSection({ habits, canSave, onChoose }: { habits: HealthHabitsChoice; canSave: boolean; onChoose: (next: HealthHabitsChoice) => Promise<ChoiceOutcome> }) {
   const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
   const [effect, setEffect] = useState<ChoiceEffect | null>(null);
@@ -77,10 +77,11 @@ export function HabitsSection({ habits, canSave, onChoose }: { habits: HealthHab
     const adding = !current.includes(key);
     const next = { ...habits, [list]: adding ? [...current, key] : current.filter((item) => item !== key) };
     setFailed(false);
-    const saved = await onChoose(next);
-    setFailed(!saved);
-    // Sin activar no se guarda nada: en vez de "Guardado", el aviso de activar (debajo).
-    if (!saved || !canSave) return setEffect(null);
+    const outcome = await onChoose(next);
+    setFailed(outcome === "failed");
+    // Sin activar no se guarda nada: en vez de "Guardado", el aviso de activar (debajo). Lo dice el
+    // resultado, no `canSave` al pulsar: antes de llegar las categorías aún no se sabía.
+    if (outcome !== "saved") return setEffect(null);
     if (list === "changing" && adding) return setEffect({ message: t("salud.habitos.efectoCambiar", { habito: t(`salud.habitos.lista.${key}`) }), target: START_ANCHOR, linkLabel: t("salud.habitos.verComoEmpezar") });
     setEffect({ message: "" });
   }

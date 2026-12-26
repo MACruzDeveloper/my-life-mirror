@@ -78,6 +78,7 @@ export const STATUS_BY_CODE: Record<string, number> = {
   // 403, no 401: la sesión es válida; lo que falla es la confirmación con la contraseña.
   AUTHENTICATION_ERROR: 403,
   NOT_SHAREABLE: 422,
+  SERVICE_UNAVAILABLE: 503,
 };
 
 /** Estado y cuerpo de un error de dominio: una sola tabla para todos los controladores. */

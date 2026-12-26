@@ -83,9 +83,13 @@ SetAiIdeas({ userId, enabled }) → Ok(Profile) | Err(NotFound sin perfil)
    When abre su idea
    Then ve el texto curado aunque lo tenga activado
 
-5. Given el escritor falla, tarda demasiado o devuelve algo que no pasa el filtro o la revisión
+5. Given el escritor o el revisor fallan o tardan demasiado (proveedor caído, sin saldo)
    When abre la idea
-   Then ve el texto curado, sin error
+   Then ve el texto curado, sin error, y un aviso de que ahora no se ha podido personalizar
+
+5.1. Given el borrador no pasa el filtro o la revisión
+   When abre la idea
+   Then ve el texto curado, sin aviso: la idea original es la buena
 
 6. Given el usuario lo desactiva
    When vuelve a abrir una idea
@@ -112,7 +116,7 @@ SetAiIdeas({ userId, enabled }) → Ok(Profile) | Err(NotFound sin perfil)
 Sustituye al *Fake* en producción, para RF-40 (ideas) y RF-45 (sugerencias desde el diario). No cambia nada de lo anterior: mismos puertos, mismo filtro, misma caída al texto curado.
 
 - **Proveedor y modelo:** API de Anthropic, Claude Haiku 5.5 (`claude-haiku-5-5`), con esfuerzo bajo. Se activa con `AI_IDEAS_PROVIDER=anthropic` y `ANTHROPIC_API_KEY` (solo en el servidor). Sin clave, la función queda apagada, con un aviso en el log. En local y en los tests se sigue usando el *Fake*: desarrollar no gasta crédito.
-- **Salida estructurada:** cada llamada pide una respuesta con esquema (Zod). Si no encaja, si el modelo rehúsa o si falla o tarda, es un error del proveedor y se cae al texto curado (ideas) o a "sin sugerencias" (RF-45), como hasta ahora.
+- **Salida estructurada:** cada llamada pide una respuesta con esquema (Zod). Si no encaja, si el modelo rehúsa o si falla o tarda, es un error del proveedor y se cae al texto curado (ideas) o a "sin sugerencias" (RF-45), con un aviso de que ahora no se ha podido (desde el 26 dic.; antes, las ideas caían sin decir nada). La cuenta sin saldo va al log como error («La API de Anthropic no tiene saldo»), para recargarla: ninguna API dice el saldo que queda.
 - **Tres llamadas posibles:**
   - *Escritor* (RF-40): reescribe **la** idea candidata, en el idioma pedido, en 1-3 frases (40-400 caracteres), con tono cálido y de propuesta. Puede apoyarse en lo que al usuario le ayuda y en la tendencia; no cita la puntuación.
   - *Revisor* (RF-40): segunda pasada sobre el borrador; aprueba o rechaza con motivos (lenguaje diagnóstico, consejo profesional o financiero, obligación, juicio, se aparta de la idea original).
@@ -131,7 +135,7 @@ Sustituye al *Fake* en producción, para RF-40 (ideas) y RF-45 (sugerencias desd
 
 10. Given el modelo devuelve algo que no encaja con el esquema, o rehúsa
     When se pide una idea personalizada
-    Then se ve el texto curado, sin error
+    Then se ve el texto curado, sin error, con el aviso de que ahora no se ha podido personalizar
 
 11. Given un usuario que ya ha agotado su tope diario
     When pide otra idea personalizada o una sugerencia

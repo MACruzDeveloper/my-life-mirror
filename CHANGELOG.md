@@ -7,7 +7,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido
 
+- **Gasto de IA en el panel de administración** ([ADM-07](docs/user-stories/ADM-07-gasto-de-ia.md)): pestaña nueva con el gasto del mes, en total y por función (escribir ideas, revisarlas, sugerencias del diario), y un saldo estimado: el que se apunta de la consola de Anthropic menos lo gastado desde entonces, con un aviso por debajo de 1 USD. Cada llamada real guarda sus tokens y su coste estimado, sin id de usuario ni nada de lo que se pidió (migración 0064); con el proveedor simulado, nada. En la función de administración que ya existía.
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
+
+### Corregido
+
+- **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.
+- **Si la IA no responde, la idea lo dice** (RF-40): con el proveedor caído, sin saldo o tardando demasiado, la idea original lleva ahora un aviso («Ahora no se ha podido personalizar con IA») en lugar de caer sin decir nada; si el filtro o la revisión descartan el borrador, sigue sin aviso. Al volver a abrir esa idea se prueba otra vez, en vez de quedarse con la original hasta recargar la página. La cuenta sin saldo queda en el log como error, para recargarla.
+- **Pareja y Salud confirman lo elegido nada más entrar:** si se elegía algo antes de que llegaran las categorías, se guardaba (1.6.0), pero no salía «Guardado» ni el enlace a lo que cambia, porque la sección decidía con lo que sabía al pulsar. Ahora lo decide el resultado del guardado.
 
 ## [1.6.0] - 2026-12-25
 

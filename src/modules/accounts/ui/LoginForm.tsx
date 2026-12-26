@@ -11,6 +11,7 @@ import { PublicFormBox } from "@shared/ui/components/PublicFormBox";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { Breadcrumbs } from "@shared/ui/components/Breadcrumbs";
 import { PageMeta } from "@shared/ui/components/PageMeta";
+import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 
 type FormState = { kind: "inicial" } | { kind: "enviando" } | { kind: "error"; message: string };
 
@@ -36,8 +37,9 @@ export function LoginForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        // SEC-01: un único mensaje, sin pistas sobre qué ha fallado; salvo el aviso de esperar (SEC-02).
-        setFormState({ kind: "error", message: data.code === "RATE_LIMITED" ? t("comun.demasiadosIntentos") : response.status === 401 ? t("login.errorCredenciales") : t("login.errorGenerico") });
+        // SEC-01: un único mensaje, sin pistas sobre qué ha fallado; salvo el aviso de esperar (SEC-02)
+        // y que el servidor no responda, que no dice nada de la cuenta.
+        setFormState({ kind: "error", message: apiErrorMessage(t, data, response.status === 401 ? t("login.errorCredenciales") : t("login.errorGenerico"), { SERVICE_UNAVAILABLE: t("login.servicioNoDisponible") }) });
         return;
       }
 
