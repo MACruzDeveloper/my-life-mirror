@@ -9,6 +9,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
+### Corregido
+
+- **Pareja y Salud confirman lo elegido nada más entrar:** si se elegía algo antes de que llegaran las categorías, se guardaba (1.6.0), pero no salía «Guardado» ni el enlace a lo que cambia, porque la sección decidía con lo que sabía al pulsar. Ahora lo decide el resultado del guardado.
+
 ## [1.6.0] - 2026-12-25
 
 La app se puede ver antes de crear una cuenta: portada nueva y páginas públicas de las categorías, con SEO y GEO (HTML prerenderizado, datos estructurados, «Sobre el proyecto», `llms.txt`). Tokens de diseño y fuente propia (Titillium Web), cada pantalla en su propio archivo, el inglés bajo demanda, «reducir movimiento» en toda la app y la campana de avisos en una sola llamada. Sin migraciones de base de datos ni cambios en la política de privacidad.
