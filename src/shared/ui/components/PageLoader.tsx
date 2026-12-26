@@ -8,13 +8,16 @@ import { useTranslation } from "react-i18next";
  * un margen superior colapsa hasta el `body` y, al llegar el contenido, toda la página saltaba 64 px
  * (CLS de 1,0 en Lighthouse, 18 oct.).
  *
+ * Ocupa al menos una pantalla: así el pie empieza fuera de la vista y no salta cuando llega el contenido
+ * (en Inicio, 0,048 de CLS en móvil, 26 dic.).
+ *
  * Con «reducir movimiento», MUI para el giro y queda un arco quieto que parece un fallo: entonces se
  * ve también el texto. Lo lee solo el indicador (`aria-label`), para no decirlo dos veces.
  */
 export function PageLoader() {
   const { t } = useTranslation();
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1, pt: 8 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1, pt: 8, minHeight: "100dvh" }}>
       <CircularProgress aria-label={t("comun.cargando")} />
       <Typography aria-hidden variant="body2" color="text.secondary" sx={{ display: "none", "@media (prefers-reduced-motion: reduce)": { display: "block" } }}>
         {t("comun.cargando")}

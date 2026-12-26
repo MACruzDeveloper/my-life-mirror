@@ -53,14 +53,15 @@ export function Landing() {
   return (
     <>
       <PageMeta fullTitle={t("seo.portada")} description={t("seo.descripcion")} path="/" />
-      {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). */}
-      <Box component="section" aria-labelledby="landing-title" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
+      {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). Sin nombre de región:
+          el lector de pantalla repetía el lema al entrar en ella; basta con el h1 (auditoría de accesibilidad, 26 dic.). */}
+      <Box component="section" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
         <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight} />
         <Box sx={{ maxWidth: LAYOUT.prose }}>
           {/* La presentación en audio, encima del lema: voz generada con IA, solo al pulsar. */}
           <PresentationAudio />
           {/* UX-15: el lema, grande y en dos líneas, con una palabra de cada una en cursiva con serifa. */}
-          <Typography id="landing-title" variant="display" component="h1" sx={{ mb: "0.2em" }}>
+          <Typography variant="display" component="h1" sx={{ mb: "0.2em" }}>
             <Trans i18nKey="landing.lema" components={{ em: <span className="mlm-serif-em" />, br: <br /> }} />
           </Typography>
           <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.narrow, mx: "auto" }}>

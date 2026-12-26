@@ -14,6 +14,8 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Auditoría de accesibilidad** ([informe](docs/informe-accesibilidad.md)): de 128 avisos de axe a 2. Cada pantalla tiene ahora su `main` y un enlace «Saltar al contenido» al empezar a tabular; el selector de idioma, los enlaces a Google Maps y el menú del perfil en móvil se anuncian empezando por lo que se ve (WCAG 2.5.3); los botones de zoom del mapa de viajes, en el idioma de la app; los títulos de la entrevista, en orden; y los enlaces que abren otra pestaña lo dicen al lector de pantalla. El contraste de «Escuchar la presentación» sobre la imagen de la portada se deja como está, por decisión del autor.
 - **Portada:** menos espacio bajo el lema (0,2em) y bajo el audio (10 px).
+- **La portada ya no repite el lema al lector de pantalla:** la primera parte no se anuncia como región con su nombre; el lema queda solo en el h1.
+- **Inicio en móvil, más ligero:** los gráficos se dibujan al acercarse a la pantalla, no todos al cargar, y el pie ya no salta cuando llega el contenido (el indicador de carga ocupa una pantalla).
 
 ### Corregido
 

@@ -20,7 +20,7 @@ test.describe("Landing pública", () => {
 
   test("el enlace de registro navega al formulario con los campos esperados", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("region", { name: /Un espejo honesto/ }).getByRole("link", { name: "Crear cuenta" }).click();
+    await page.locator("section", { has: page.getByRole("heading", { level: 1 }) }).getByRole("link", { name: "Crear cuenta" }).click();
 
     await expect(page).toHaveURL("/registro");
     await expect(page.getByLabel("Nombre")).toBeVisible();
@@ -49,7 +49,7 @@ test.describe("UX-08: portada con imagen", () => {
       await page.goto("/");
 
       // Primera vista: la imagen ocupa exactamente la pantalla, desde arriba del todo.
-      const hero = page.getByRole("region", { name: /Un espejo honesto/ });
+      const hero = page.locator("section", { has: page.getByRole("heading", { level: 1 }) });
       const box = (await hero.boundingBox())!;
       expect(box.y).toBe(0);
       expect(box.width).toBe(viewport.width);
