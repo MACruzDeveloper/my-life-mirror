@@ -25,7 +25,7 @@ Revisado el 20 dic. 2026, en la rama `feature/social-life-page`. Solo análisis:
   - **Datos estructurados:** en `index.html`, un grafo con `WebSite`, `WebApplication` y su autor (`Person`: sin empresa detrás, `Organization` no encaja); por página, `BreadcrumbList` en las categorías, `ItemList` en Categorías, `FAQPage` en «Cómo funciona» y `AboutPage` (con autor y `lastReviewed`) en «Sobre el proyecto».
   - **`llms.txt`**, generado con el prerender: un resumen del sitio y un enlace a cada página pública, para los asistentes de IA.
   - **Descartado:** `Product` (no se vende nada: `WebApplication` con su oferta gratuita ya lo cubre), valoraciones (no hay reseñas reales y no se inventan) y `HowTo` (Google lo retiró en 2023).
-- **Del autor:** verificar el sitio en Search Console y enviar el sitemap tras el próximo despliegue.
+- **Search Console:** el sitio se verifica con el archivo `public/googled23cc85697989405.html` (propiedad por prefijo de URL, `https://my-life-mirror.vercel.app/`). **No se borra:** sin él, Google deja de reconocer al autor como propietario. Al llegar a producción, el autor envía el sitemap.
 - **Pendiente:** la imagen de la portada descubrible para el LCP, las decisiones del apartado 4 y lo marcado como hecho por otras tareas en el 2.2 (pantallas en archivos aparte, inglés bajo demanda).
 
 ## 1. Contexto
@@ -100,7 +100,7 @@ Es un nicho YMYL (bienestar y salud): Google exige autor, fuentes y avisos claro
   - Hecho cuando: el `h1` contiene "evaluar/áreas de la vida". La frase final la decide el autor.
 
 - [ ] **Search Console**
-  - Qué: verificar el sitio por DNS o con un archivo HTML en `public/` (ninguno de los dos toca la CSP) y enviar el sitemap.
+  - Qué: verificar el sitio con un archivo HTML en `public/` (un dominio `.vercel.app` no admite DNS; no toca la CSP) y enviar el sitemap.
   - Hecho cuando: la propiedad está verificada y el sitemap enviado.
 
 ### 2.2 Medio plazo
