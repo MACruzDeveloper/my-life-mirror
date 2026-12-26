@@ -51,11 +51,11 @@ type MessagesClient = { messages: Pick<Anthropic["messages"], "parse"> };
 export class AnthropicStructuredModel implements StructuredModel {
   readonly model = ANTHROPIC_MODEL;
   private readonly client: MessagesClient;
-  private readonly onUsage?: (usage: TokenUsage) => void;
+  private readonly onUsage?: (usage: TokenUsage) => void | Promise<void>;
   private readonly maxTokens: number;
 
   /** `maxTokens`: solo para las herramientas locales (DEV-02), con respuestas más largas que las de la app. */
-  constructor(client: MessagesClient, options: { onUsage?: (usage: TokenUsage) => void; maxTokens?: number } = {}) {
+  constructor(client: MessagesClient, options: { onUsage?: (usage: TokenUsage) => void | Promise<void>; maxTokens?: number } = {}) {
     this.client = client;
     this.onUsage = options.onUsage;
     this.maxTokens = options.maxTokens ?? MAX_TOKENS;
@@ -69,7 +69,8 @@ export class AnthropicStructuredModel implements StructuredModel {
       messages: [{ role: "user", content: user }],
       output_config: { effort: "low", format: zodOutputFormat(schema) },
     });
-    this.onUsage?.({
+    // Se espera: en una función serverless, lo que queda pendiente al responder puede no terminar.
+    await this.onUsage?.({
       inputTokens: response.usage.input_tokens,
       outputTokens: response.usage.output_tokens,
       cacheReadTokens: response.usage.cache_read_input_tokens ?? 0,
@@ -87,6 +88,6 @@ export class AnthropicStructuredModel implements StructuredModel {
 }
 
 /** El modelo real, con la clave del servidor. */
-export function createAnthropicModel(apiKey: string, options: { onUsage?: (usage: TokenUsage) => void } = {}): AnthropicStructuredModel {
+export function createAnthropicModel(apiKey: string, options: { onUsage?: (usage: TokenUsage) => void | Promise<void> } = {}): AnthropicStructuredModel {
   return new AnthropicStructuredModel(new Anthropic({ apiKey, timeout: TIMEOUT_MS, maxRetries: 0 }), options);
 }

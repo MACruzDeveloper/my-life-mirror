@@ -22,9 +22,21 @@ export interface AuditEntryDto {
 
 export const ADMIN_USERS_KEY = ["admin", "users"] as const;
 export const ADMIN_AUDIT_KEY = ["admin", "audit"] as const;
+export const ADMIN_AI_SPEND_KEY = ["admin", "ai-spend"] as const;
+
+/** ADM-07: lo que devuelve `/api/admin/ai-spend` (las fechas, en ISO). */
+export interface AiSpendDto {
+  month: { from: string; calls: number; totalUsd: number; byLabel: { label: string; calls: number; costUsd: number }[] };
+  balance?: { checkedUsd: number; checkedAt: string; spentSinceUsd: number; estimatedUsd: number; low: boolean };
+  checks: { id: string; balanceUsd: number; checkedAt: string }[];
+}
 
 export function useAdminUsers() {
   return useQuery({ queryKey: ADMIN_USERS_KEY, queryFn: ({ signal }) => getJson<AdminUserDto[]>("/api/admin/users", signal) });
+}
+
+export function useAdminAiSpend() {
+  return useQuery({ queryKey: ADMIN_AI_SPEND_KEY, queryFn: ({ signal }) => getJson<AiSpendDto>("/api/admin/ai-spend", signal) });
 }
 
 export function useAdminAudit() {

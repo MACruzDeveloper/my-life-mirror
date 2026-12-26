@@ -59,7 +59,7 @@ describe("AnthropicStructuredModel (RF-40b)", () => {
     const { client } = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "hola" }, usage: { ...usage, cache_read_input_tokens: 1000 } });
     const seen: unknown[] = [];
 
-    await new AnthropicStructuredModel(client, { onUsage: (tokens) => seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema, label: "writer" });
+    await new AnthropicStructuredModel(client, { onUsage: (tokens) => void seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema, label: "writer" });
 
     expect(seen).toEqual([{ inputTokens: 120, outputTokens: 40, cacheReadTokens: 1000, cacheWriteTokens: 0, model: "claude-haiku-5-5", label: "writer" }]);
   });
