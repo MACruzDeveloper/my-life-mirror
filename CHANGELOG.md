@@ -9,6 +9,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
+### Corregido
+
+- **Si la IA no responde, la idea lo dice** (RF-40): con el proveedor caído, sin saldo o tardando demasiado, la idea original lleva ahora un aviso («Ahora no se ha podido personalizar con IA») en lugar de caer sin decir nada; si el filtro o la revisión descartan el borrador, sigue sin aviso. Al volver a abrir esa idea se prueba otra vez, en vez de quedarse con la original hasta recargar la página. La cuenta sin saldo queda en el log como error, para recargarla.
+
 ## [1.6.0] - 2026-12-25
 
 La app se puede ver antes de crear una cuenta: portada nueva y páginas públicas de las categorías, con SEO y GEO (HTML prerenderizado, datos estructurados, «Sobre el proyecto», `llms.txt`). Tokens de diseño y fuente propia (Titillium Web), cada pantalla en su propio archivo, el inglés bajo demanda, «reducir movimiento» en toda la app y la campana de avisos en una sola llamada. Sin migraciones de base de datos ni cambios en la política de privacidad.

@@ -28,7 +28,7 @@ import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain
 import { FakeIdeaReviewer, FakeIdeaWriter } from "#modules/recommendations/infrastructure/FakeIdeaWriter.js";
 import { FakeOptionSuggester } from "#modules/recommendations/infrastructure/FakeOptionSuggester.js";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "#modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider.js";
-import { createAnthropicModel, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
+import { createAnthropicModel, isOutOfCredit, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import { createAddEvent, createDeleteEvent, createListEvents } from "#modules/agenda/application/Events.js";
 import { InMemoryEventRepository } from "#modules/agenda/infrastructure/InMemoryEventRepository.js";
@@ -189,6 +189,17 @@ import { createGetNotifications } from "#modules/panel/application/GetNotificati
 
 export const ENVIRONMENTS = ["dev", "test", "production"] as const;
 export type Environment = (typeof ENVIRONMENTS)[number];
+
+/**
+ * Un fallo de la IA (RF-40, RF-45) va al log como aviso: la persona ve el texto curado con su aviso.
+ * Sin saldo en la API, como error, para que se vea y se recargue (ninguna API dice el saldo que queda).
+ */
+function aiFailureReporter(message: string) {
+  return (reason: string, error?: unknown) => {
+    if (isOutOfCredit(error)) return logger.error("La API de Anthropic no tiene saldo: la IA cae al texto curado hasta recargarlo", error, { reason });
+    logger.warn(message, { reason, ...(error ? { error: String(error) } : {}) });
+  };
+}
 
 function detectEnvironment(): Environment {
   const value = process.env.APP_ENV ?? process.env.NODE_ENV ?? "dev";
@@ -854,7 +865,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       ideaTexts: new JsonIdeaTexts(),
       suggester: ideaProvider.suggester,
       usageLimiter: ideaProvider.usageLimiter,
-      report: (reason, error) => logger.warn("Sin sugerencias de la IA (RF-45)", { reason, ...(error ? { error: String(error) } : {}) }),
+      report: aiFailureReporter("Sin sugerencias de la IA (RF-45)"),
     }),
     personalizeRecommendation: createPersonalizeRecommendation({
       recommendationRepository,
@@ -868,7 +879,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       reviewer: ideaProvider.reviewer,
       usageLimiter: ideaProvider.usageLimiter,
       clock,
-      report: (reason, error) => logger.warn("Idea personalizada descartada: se muestra el texto curado", { reason, ...(error ? { error: String(error) } : {}) }),
+      report: aiFailureReporter("Idea personalizada descartada: se muestra el texto curado"),
     }),
     setAiIdeas: createSetAiIdeas({ profileRepository, personalizedIdeaRepository, clock }),
   };

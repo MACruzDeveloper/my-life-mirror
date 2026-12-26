@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import Anthropic, { APIError } from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 import type { StructuredModel } from "./StructuredModel.js";
@@ -37,6 +37,17 @@ export function estimateCostUsd(usage: TokenUsage): number {
 /** E0: la línea del log de cada llamada real ("Uso de IA"): tokens, modelo, para qué y coste. Nunca el id de la persona. */
 export function usageLogFields(usage: TokenUsage) {
   return { ...usage, costUsd: Number(estimateCostUsd(usage).toFixed(6)) };
+}
+
+/**
+ * La cuenta de la API sin saldo: un 400 «Your credit balance is too low» o un error de facturación.
+ * El usuario ve lo mismo que con cualquier fallo (la idea original con su aviso); esto es para que el
+ * log lo diga claro y el autor recargue el saldo, que ninguna API permite consultar.
+ */
+export function isOutOfCredit(error: unknown): boolean {
+  if (!(error instanceof APIError)) return false;
+  const type = (error.error as { error?: { type?: unknown } } | undefined)?.error?.type;
+  return error.status === 402 || type === "billing_error" || /credit balance/i.test(error.message);
 }
 
 type MessagesClient = { messages: Pick<Anthropic["messages"], "parse"> };

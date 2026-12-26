@@ -234,6 +234,17 @@ describe("PersonalizeRecommendation (RF-40)", () => {
     });
   }
 
+  it("si el proveedor falla o tarda (sin saldo, caído), la idea original lleva el aviso 'unavailable'; si el filtro o el revisor la descartan, no", async () => {
+    const failing = await setup({ writer: new ScriptedWriter(async () => Promise.reject(new Error("credit balance too low"))) });
+    const reviewerDown = await setup({ reviewer: { review: async () => Promise.reject(new Error("caído")) } });
+    const rejected = await setup({ reviewer: { review: async () => ({ approved: false, reasons: ["tono"] }) } });
+    const input = { userId: "u1", recommendationId: "r-finances", locale: "es" };
+
+    expect(await failing.personalize(input)).toEqual({ ok: true, value: { source: "catalog", templateKey: "economia.1", notice: "unavailable" } });
+    expect(await reviewerDown.personalize(input)).toEqual({ ok: true, value: { source: "catalog", templateKey: "economia.1", notice: "unavailable" } });
+    expect(await rejected.personalize(input)).toEqual({ ok: true, value: { source: "catalog", templateKey: "economia.1" } });
+  });
+
   it("una recomendación de otro usuario no existe para este", async () => {
     const { personalize } = await setup();
 

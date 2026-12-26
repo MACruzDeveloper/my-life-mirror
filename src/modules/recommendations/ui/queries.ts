@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
+import type { AiNotice } from "@modules/recommendations/domain/OptionSuggester";
 
 export interface RecommendationDto {
   id: string;
@@ -22,8 +23,8 @@ export function useRecommendations() {
   return useQuery({ queryKey: RECOMMENDATIONS_KEY, queryFn: ({ signal }) => getJson<RecommendationDto[]>("/api/recommendations", signal) });
 }
 
-/** `notice: "limit"`: se ve la idea original porque se agotó el tope diario de IA (RF-40b). */
-export type PersonalizedIdeaDto = { source: "ai"; templateKey: string; text: string } | { source: "catalog"; templateKey: string; notice?: "limit" };
+/** `notice`: se ve la idea original y se dice por qué: el tope diario de IA agotado (RF-40b) o la IA no disponible. */
+export type PersonalizedIdeaDto = { source: "ai"; templateKey: string; text: string } | { source: "catalog"; templateKey: string; notice?: AiNotice };
 
 /**
  * RF-40. Fuera de `["assessments"]` a propósito: guardar puntuaciones no debe
@@ -40,6 +41,8 @@ export function usePersonalizedIdea(recommendationId: string, templateKey: strin
   return useQuery({
     queryKey: [...PERSONALIZED_IDEAS_KEY, recommendationId, templateKey, locale, [...experienceTags].sort().join("|")],
     enabled,
+    // Si la IA no respondió, la idea original no se da por definitiva: al volver a abrirla se prueba otra vez.
+    staleTime: ({ state }: { state: { data?: PersonalizedIdeaDto } }) => (state.data?.source === "catalog" && state.data.notice === "unavailable" ? 0 : Infinity),
     // Con la señal de la carga: si se cancela (p. ej. al cambiar "¿Qué te ayuda?"), la petición se aborta.
     queryFn: async ({ signal }) => {
       const response = await fetch("/api/recommendations/personalize", {

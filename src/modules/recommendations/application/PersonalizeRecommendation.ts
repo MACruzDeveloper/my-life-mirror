@@ -9,6 +9,7 @@ import type { CategoryCatalogRepository } from "#modules/categories/domain/Categ
 import type { CategoryRepository } from "#modules/categories/domain/CategoryRepository.js";
 import { isExcludedFromAi } from "#modules/categories/domain/CatalogCategory.js";
 import type { IdeaRequest, IdeaReviewer, IdeaTrend, IdeaWriter } from "../domain/IdeaWriter.js";
+import type { AiNotice } from "../domain/OptionSuggester.js";
 import type { AiUsageLimiter } from "../domain/AiUsageLimiter.js";
 import type { IdeaTexts } from "../domain/IdeaTexts.js";
 import { checkIdeaSafety } from "../domain/ideaSafety.js";
@@ -25,8 +26,12 @@ export interface PersonalizeRecommendationInput {
   locale: string;
 }
 
-/** `notice: "limit"`: se ve el texto curado porque el usuario agotó su tope diario de IA (RF-40b), y la interfaz lo dice. */
-export type PersonalizedResult = { source: "ai"; templateKey: string; text: string } | { source: "catalog"; templateKey: string; notice?: "limit" };
+/**
+ * `notice`: se ve el texto curado y la interfaz dice por qué: el tope diario de IA agotado (RF-40b, `limit`)
+ * o el proveedor que falla o tarda (`unavailable`: caído o sin saldo). Si el filtro o el revisor descartan
+ * el borrador, no hay aviso: la idea original es la respuesta buena.
+ */
+export type PersonalizedResult = { source: "ai"; templateKey: string; text: string } | { source: "catalog"; templateKey: string; notice?: AiNotice };
 
 interface Dependencies {
   recommendationRepository: RecommendationRepository;
@@ -70,6 +75,8 @@ export function createPersonalizeRecommendation(deps: Dependencies) {
   const { recommendationRepository, categoryRepository, catalog, assessmentRepository, profileRepository, personalizedIdeaRepository, ideaTexts, writer, reviewer, clock } = deps;
   const timeoutMs = deps.timeoutMs ?? 8000;
   const report = deps.report ?? (() => {});
+  /** El proveedor falló o tardó: se registra y la idea original llevará el aviso. */
+  const unavailable = (error: unknown): undefined => void report("escritor o revisor", error);
 
   return async function personalizeRecommendation(input: PersonalizeRecommendationInput): Promise<Result<PersonalizedResult, NotFoundError | ValidationError>> {
     if (!isSupportedLocale(input.locale)) return err(new ValidationError("Locale is not supported"));
@@ -124,13 +131,15 @@ export function createPersonalizeRecommendation(deps: Dependencies) {
         report("tope diario de IA agotado");
         return ok({ ...curated, notice: "limit" });
       }
-      const draft = await withTimeout(writer.write(request), timeoutMs);
+      const draft = await withTimeout(writer.write(request), timeoutMs).catch(unavailable);
+      if (!draft) return ok({ ...curated, notice: "unavailable" });
       const safety = checkIdeaSafety(draft, request);
       if (!safety.safe) {
         report(`filtro: ${safety.reason}${"detail" in safety && safety.detail ? ` (${safety.detail})` : ""}`);
         return ok(curated);
       }
-      const review = await withTimeout(reviewer.review(draft, request), timeoutMs);
+      const review = await withTimeout(reviewer.review(draft, request), timeoutMs).catch(unavailable);
+      if (!review) return ok({ ...curated, notice: "unavailable" });
       if (!review.approved) {
         report(`revisión: ${review.reasons.join(", ")}`);
         return ok(curated);

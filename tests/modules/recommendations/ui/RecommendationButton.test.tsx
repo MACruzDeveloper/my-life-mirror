@@ -396,6 +396,19 @@ describe("RecommendationButton (RF-18)", () => {
       expect(within(dialog).queryByText("Personalizada con IA")).not.toBeInTheDocument();
     });
 
+    it("si la IA no está disponible, se ve la idea original, se dice, y al volver a abrirla se prueba otra vez", async () => {
+      const fetchMock = stubPersonalize(async () => ({ ok: true, json: async () => ({ source: "catalog", templateKey: "economia.1", notice: "unavailable" }) }));
+      renderPersonalized();
+
+      fireEvent.click(screen.getByRole("button", { name: /una idea para ti/i }));
+      expect(await within(screen.getByRole("dialog")).findByText(/no se ha podido personalizar/i)).toBeInTheDocument();
+      fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /cerrar/i }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      fireEvent.click(screen.getByRole("button", { name: /una idea para ti/i }));
+
+      await waitFor(() => expect(fetchMock.mock.calls.filter(([url]) => url === "/api/recommendations/personalize")).toHaveLength(2));
+    });
+
     it("si la petición falla, se ve la idea curada, sin error", async () => {
       stubPersonalize(async () => ({ ok: false, json: async () => ({ error: "caído" }) }));
       renderPersonalized();
