@@ -28,7 +28,7 @@ export function PresentationAudio() {
   const [transcriptOpen, setTranscriptOpen] = useState(false);
 
   return (
-    <Box sx={{ mb: { xs: 2, sm: 2.5 }, display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
+    <Box sx={{ mb: 1.25, display: "flex", flexDirection: "column", alignItems: "center", gap: 0.5 }}>
       <AudioPlayer
         source={AUDIO[i18n.language] ?? AUDIO.es}
         playLabel={t("landing.audio.escuchar")}

@@ -32,7 +32,7 @@ describe("PublicLayout (páginas de cuenta sin sesión)", () => {
   it("se puede pasar a inglés antes de tener cuenta (RNF-10)", async () => {
     renderPublic();
 
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    fireEvent.click(screen.getByRole("button", { name: "EN, English" }));
 
     expect(await screen.findByRole("link", { name: /create account/i })).toBeInTheDocument();
   });

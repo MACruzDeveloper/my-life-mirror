@@ -68,7 +68,7 @@ export function AdventureWishCard({ activity }: { activity: AdventureActivity })
         target="_blank"
         rel="noopener noreferrer"
         variant="body2"
-        aria-label={t("aficiones.buscarEtiqueta", { busqueda: search })}
+        aria-label={t("comun.buscarEnMaps", { texto: t("aventura.ventana.buscar"), busqueda: search })}
         sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}
       >
         <PlaceOutlinedIcon fontSize="small" aria-hidden />

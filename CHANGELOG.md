@@ -10,6 +10,11 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Gasto de IA en el panel de administración** ([ADM-07](docs/user-stories/ADM-07-gasto-de-ia.md)): pestaña nueva con el gasto del mes, en total y por función (escribir ideas, revisarlas, sugerencias del diario), y un saldo estimado: el que se apunta de la consola de Anthropic menos lo gastado desde entonces, con un aviso por debajo de 1 USD. Cada llamada real guarda sus tokens y su coste estimado, sin id de usuario ni nada de lo que se pidió (migración 0064); con el proveedor simulado, nada. En la función de administración que ya existía.
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
+### Cambiado (accesibilidad)
+
+- **Auditoría de accesibilidad** ([informe](docs/informe-accesibilidad.md)): de 128 avisos de axe a 2. Cada pantalla tiene ahora su `main` y un enlace «Saltar al contenido» al empezar a tabular; el selector de idioma, los enlaces a Google Maps y el menú del perfil en móvil se anuncian empezando por lo que se ve (WCAG 2.5.3); los botones de zoom del mapa de viajes, en el idioma de la app; los títulos de la entrevista, en orden; y los enlaces que abren otra pestaña lo dicen al lector de pantalla. El contraste de «Escuchar la presentación» sobre la imagen de la portada se deja como está, por decisión del autor.
+- **Portada:** menos espacio bajo el lema (0,2em) y bajo el audio (10 px).
+
 ### Corregido
 
 - **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.

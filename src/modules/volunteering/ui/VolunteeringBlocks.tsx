@@ -11,6 +11,7 @@ import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { InfoCard, InfoCardList } from "@modules/categories/ui/landing/InfoCards";
 import { type ExternalLink as ExternalSite, VOLUNTEERING_CONTENT } from "@modules/volunteering/domain/volunteeringContent";
 import { CHOOSING_CHARITY_ANCHOR } from "./volunteeringAnchors";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /** Un sitio de fuera, en otra pestaña. */
 function ExternalLink({ site, label }: { site: ExternalSite; label: string }) {
@@ -18,6 +19,7 @@ function ExternalLink({ site, label }: { site: ExternalSite; label: string }) {
     <Link href={site.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
       {label}
       <OpenInNewIcon fontSize="inherit" aria-hidden />
+      <NewTabNotice />
     </Link>
   );
 }

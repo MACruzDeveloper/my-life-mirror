@@ -5,6 +5,7 @@ import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
 import { PageLoader } from "./PageLoader";
+import { MAIN_CONTENT_ID, SkipLink } from "./SkipLink";
 import { useOptionalSession } from "../context/SessionContext";
 import { LAYOUT } from "../layout";
 
@@ -47,6 +48,7 @@ export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = fal
     // El pie, siempre al fondo de la pantalla: si iba justo después del contenido, saltaba cada vez que
     // llegaban datos (Lighthouse, 18 oct.). El contenido va en un bloque normal, no como hijo flex.
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
+      <SkipLink />
       <Box sx={{ flexGrow: 1 }}>
         {/* name (RF-03) tiene prioridad sobre el email en cuanto existe — ver api/sesion.ts. */}
         {/* UX-15: también en las páginas que se ven sin sesión (categorías, cómo funciona); ahí, la cabecera pública. */}
@@ -57,7 +59,10 @@ export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = fal
         )}
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} align="start" maxWidth={wide ? LAYOUT.wide : LAYOUT.page} /> : null}
         {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera y las migas se quedan. */}
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        {/* El contenido de la pantalla, sin la cabecera ni las migas: lo que anuncia el lector de pantalla como principal. */}
+        <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ outline: "none" }}>
+          <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        </Box>
       </Box>
       {/* RF-30: en toda pantalla protegida, igual para todo el mundo. */}
       <HelpFooter />

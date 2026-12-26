@@ -30,6 +30,7 @@ import { DREAM_JOBS, FUTURE_DIRECTIONS, type FutureDirection, type FuturePlan, H
 import { type WorkCard, WORK_CONTENT, workLink } from "@modules/work/domain/workContent";
 import { WORK_ANCHORS, workBlockOrder } from "./workAnchors";
 import type { WorkChoice } from "./workQueries";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /** Si una tarjeta es para esta situación: con trabajo, sin él, solo autónomos o para todo el mundo. */
 function isFor(card: WorkCard, status: WorkStatus | undefined): boolean {
@@ -52,6 +53,7 @@ function CardLinks({ keys }: { keys: readonly string[] }) {
         <Link key={link.key} href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
           {t(`trabajo.enlaces.${link.key}`)}
           <OpenInNewIcon fontSize="inherit" aria-hidden />
+          <NewTabNotice />
         </Link>
       ))}
     </Box>

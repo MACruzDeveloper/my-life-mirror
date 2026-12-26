@@ -9,7 +9,7 @@ test("Tus aficiones: marcar Leer como «Me gusta», cambiar a «Quiero probar» 
   const section = page.getByRole("region", { name: "Tus aficiones" });
   const reading = section.getByRole("listitem", { name: "Leer" });
 
-  await expect(reading.getByRole("link", { name: /Buscar «club de lectura» cerca de ti/ })).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=club%20de%20lectura");
+  await expect(reading.getByRole("link", { name: /Buscar cerca de ti: «club de lectura»/ })).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=club%20de%20lectura");
   await reading.getByRole("button", { name: "Me gusta" }).click();
   await expect(reading.getByRole("button", { name: "Me gusta" })).toHaveAttribute("aria-pressed", "true");
   // Antes de recargar, que el servidor haya guardado el cambio (las peticiones salen en orden).

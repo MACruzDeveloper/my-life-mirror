@@ -11,7 +11,10 @@
     "demasiadosIntentos": "Too many attempts. Wait a few minutes and try again.",
     "paginas": "Pages",
     "miCuenta": "My account",
-    "cerrar": "Close"
+    "cerrar": "Close",
+    "buscarEnMaps": "{{texto}}: “{{busqueda}}” on Google Maps (opens in a new tab)",
+    "saltarAlContenido": "Skip to content",
+    "nuevaPestana": "opens in a new tab"
   },
   "breadcrumbs": {
     "entrevista": "Interview",
@@ -401,7 +404,8 @@
     "resultados": "Results",
     "datos": "Privacy & data",
     "plegarMenu": "Collapse menu",
-    "desplegarMenu": "Expand menu"
+    "desplegarMenu": "Expand menu",
+    "menuSeccion": "{{seccion}}, my profile menu"
   },
   "ejemplos": {
     "economia": [
@@ -651,7 +655,7 @@
       "cancelar": "Cancel",
       "youtube": "YouTube",
       "acciones": "Actions",
-      "verEnYoutube": "Watch “{{titulo}}” on YouTube",
+      "verEnYoutube": "Watch “{{titulo}}” on YouTube (opens in a new tab)",
       "editar": "Edit “{{titulo}}”",
       "porPagina": "Per page",
       "mostrando": "{{from}}–{{to}} of {{count}}",
@@ -1237,7 +1241,9 @@
     "error": "We couldn't save that change. Please try again.",
     "noCambianNota": "Your trips are only yours: they don't change your score, they are not sent to the AI and they are not shared.",
     "avisoRueda": "Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map",
-    "avisoDosDedos": "Use two fingers to move the map"
+    "avisoDosDedos": "Use two fingers to move the map",
+    "acercar": "Zoom in",
+    "alejar": "Zoom out"
   },
   "ideasMomento": {
     "titulo": "An idea for…",
@@ -3431,8 +3437,7 @@
     "mascotasPlanesEnlace": "Find pet-friendly places",
     "protectoraEnlace": "Find a shelter nearby",
     "cuidadorEnlace": "Find boarding or a pet sitter",
-    "voluntariadoEnlace": "Help as a volunteer",
-    "buscarEtiqueta": "Search for “{{busqueda}}” near you on Google Maps (opens in a new tab)"
+    "voluntariadoEnlace": "Help as a volunteer"
   },
   "instrumentos": {
     "titulo": "Learn to play",
@@ -3571,7 +3576,6 @@
     "meGusta": "I like it",
     "quieroProbar": "Want to try",
     "buscar": "Search near you",
-    "buscarEtiqueta": "Search “{{busqueda}}” near you on Google Maps (opens in a new tab)",
     "verMas": "See all ({{total}})",
     "verMenos": "See less",
     "ninguna": "You haven't marked any with this filter yet.",
@@ -3768,7 +3772,6 @@
     "appsAbrir": "Open the {{app}} website (opens in a new tab)",
     "otrasFormasTitulo": "Other ways",
     "buscarCerca": "Search near you",
-    "buscarEtiqueta": "Search “{{busqueda}}” near you on Google Maps (opens in a new tab)",
     "verAficiones": "See your hobbies",
     "seguridadTitulo": "Meeting up safely",
     "seguridadIntro": "Romance scams are very common. A few simple rules avoid almost all problems.",

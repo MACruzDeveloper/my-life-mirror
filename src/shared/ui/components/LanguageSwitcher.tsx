@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 
 /**
  * Selector de idioma ES | EN (RNF-10), en la cabecera de toda la app (también la
- * pública, UX-15). Cada botón se anuncia con el nombre del idioma en ese idioma
- * ("English", con `lang="en"`), para que lo reconozca quien todavía no entiende el
- * actual. La elección se recuerda en el dispositivo (ver `i18n/index.ts`).
+ * pública, UX-15). Cada botón se anuncia con lo que se ve y el nombre del idioma en ese
+ * idioma («EN, English», con `lang="en"`), para que lo reconozca quien todavía no entiende
+ * el actual y para que el control por voz lo encuentre por lo que ve (WCAG 2.5.3). La elección se recuerda en el dispositivo (ver `i18n/index.ts`).
  */
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
@@ -17,7 +17,7 @@ export function LanguageSwitcher() {
     <ButtonBase
       onClick={() => choose(code)}
       aria-pressed={selected}
-      aria-label={name}
+      aria-label={`${short}, ${name}`}
       lang={code}
       sx={{ minWidth: 28, minHeight: 44, px: 0.5, typography: "body2", fontWeight: selected ? 700 : 400, opacity: selected ? 1 : 0.7, textDecoration: selected ? "underline" : "none", textUnderlineOffset: "4px" }}
     >

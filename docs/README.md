@@ -73,6 +73,7 @@ Una por funcionalidad, con criterios Given/When/Then, antes de programarla: `RF-
 - [Revisión de diseño](design-review.md): auditoría visual en móvil, tablet y escritorio (24 dic. 2026), propuesta de sistema de diseño completo y mejoras con su coste.
 - [Plan de la documentación de la API](plans/openapi-swagger.md): OpenAPI 3.1 generado desde los esquemas zod de los controladores (`npm run docs:api`) y Swagger UI en local (`npm run dev:local`, `/api-docs/`); decisiones y fases (22 dic. 2026). Resumen en ADR-03, apartado 3.4.1.
 - [Plan de la IA: coste, agente, MCP y skill](plans/ia-agentes-mcp.md): registrar el gasto de la API, endurecer la salida estructurada, y un agente y un servidor MCP solo locales (ADR-05, apartado 7.1); 23 dic. 2026.
+- [Informe de accesibilidad](informe-accesibilidad.md): auditoría del 26 dic. 2026 (axe, Lighthouse, teclado y contraste sobre imagen), lo corregido, lo que queda por decidir en la portada y la prueba con VoiceOver pendiente.
 - [Informe SEO](informe-seo.md): estado del SEO (20 dic. 2026), tareas propuestas, decisiones por tomar y cómo sacar a público la parte general de las páginas de categoría.
 - [Animaciones](animations.md): análisis del movimiento en la interfaz (21 dic. 2026), arreglos y mejoras propuestos por PR, y qué se descarta.
 - [Animaciones v2: la portada](animations-v2.md): revisión con el diseño primero (24 dic. 2026). La portada en su propio archivo (LCP de 4,0 a 2,0 s), un espejo en WebGL2 sin dependencias, por qué Three.js sigue fuera y el plan por PR.

@@ -15,6 +15,7 @@ import { InfoCard, InfoCardList } from "@modules/categories/ui/landing/InfoCards
 import { CAR_LABELS, type CarLabel, HABIT_AREAS, HABITS, HOME_RATINGS, type HomeRating } from "@modules/volunteering/domain/Footprint";
 import { VOLUNTEERING_CONTENT, footprintLink, webSearchUrl } from "@modules/volunteering/domain/volunteeringContent";
 import type { FootprintChoice } from "./footprintQueries";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 type Mark = "doing" | "wanted";
 
@@ -24,6 +25,7 @@ function OutLink({ href, label }: { href: string; label: string }) {
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
       {label}
       <OpenInNewIcon fontSize="inherit" aria-hidden />
+      <NewTabNotice />
     </Link>
   );
 }

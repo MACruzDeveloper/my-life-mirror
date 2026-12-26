@@ -4,6 +4,7 @@ import { Outlet } from "react-router";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
 import { PageLoader } from "./PageLoader";
+import { MAIN_CONTENT_ID, SkipLink } from "./SkipLink";
 
 /**
  * Envoltura de las páginas de cuenta sin sesión (registro, login, recuperar
@@ -16,10 +17,13 @@ import { PageLoader } from "./PageLoader";
 export function PublicLayout({ children }: { children?: ReactNode }) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
+      <SkipLink />
       <Box sx={{ flexGrow: 1 }}>
         <Header />
         {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera se queda. */}
-        <Suspense fallback={<PageLoader />}>{children ?? <Outlet />}</Suspense>
+        <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ outline: "none" }}>
+          <Suspense fallback={<PageLoader />}>{children ?? <Outlet />}</Suspense>
+        </Box>
       </Box>
       <HelpFooter />
     </Box>

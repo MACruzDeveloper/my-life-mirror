@@ -56,7 +56,7 @@ test.describe("UX-08: portada con imagen", () => {
       expect(box.height).toBe(viewport.height);
       await expect(hero.getByRole("heading", { level: 1 })).toBeInViewport();
       await expect(hero.getByRole("link", { name: "Crear cuenta" })).toBeInViewport();
-      await expect(page.getByRole("button", { name: "English" })).toBeInViewport();
+      await expect(page.getByRole("button", { name: "EN, English" })).toBeInViewport();
       const howItWorks = page.getByRole("link", { name: "Ver cómo funciona" });
       await expect(howItWorks).not.toBeInViewport();
 
@@ -65,7 +65,7 @@ test.describe("UX-08: portada con imagen", () => {
       await expect(howItWorks).toBeInViewport();
       await expect(howItWorks).toHaveAttribute("href", "/como-funciona");
       // La cabecera (con el idioma) y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
-      await expect(page.getByRole("button", { name: "English" })).toBeInViewport();
+      await expect(page.getByRole("button", { name: "EN, English" })).toBeInViewport();
       await expect(page.getByText("Imagen generada con IA")).toHaveCount(1);
       await expect(page.getByText("Imagen generada con IA")).toBeInViewport();
 
@@ -86,7 +86,7 @@ test.describe("Idioma en las páginas públicas (RNF-10)", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
 
-    await page.getByRole("button", { name: "English" }).click();
+    await page.getByRole("button", { name: "EN, English" }).click();
 
     await expect(page.getByRole("link", { name: "Create account" }).first()).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

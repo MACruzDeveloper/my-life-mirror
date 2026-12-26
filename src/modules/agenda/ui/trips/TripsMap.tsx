@@ -162,6 +162,15 @@ export function TripsMap({ trips, onCountryClick }: TripsMapProps) {
     };
   }, []);
 
+  // Los botones de zoom de Leaflet llegan en inglés («Zoom in»): su nombre, en el idioma de la app (RNF-10).
+  useEffect(() => {
+    for (const [selector, key] of [[".leaflet-control-zoom-in", "viajes.acercar"], [".leaflet-control-zoom-out", "viajes.alejar"]] as const) {
+      const button = containerRef.current?.querySelector(selector);
+      button?.setAttribute("title", t(key));
+      button?.setAttribute("aria-label", t(key));
+    }
+  }, [t]);
+
   // Pintar lo visitado y su información cada vez que cambian los viajes o el idioma.
   useEffect(() => {
     const layer = layerRef.current;

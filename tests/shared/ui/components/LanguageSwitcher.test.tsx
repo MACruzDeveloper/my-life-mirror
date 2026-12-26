@@ -13,15 +13,15 @@ describe("LanguageSwitcher (RNF-10)", () => {
   it("pulsar EN (que se llama «English» en cualquier idioma) pasa a inglés, también el atributo lang de la página; ES vuelve", async () => {
     render(<LanguageSwitcher />);
 
-    const english = screen.getByRole("button", { name: "English" });
+    const english = screen.getByRole("button", { name: "EN, English" });
     expect(english).toHaveAttribute("lang", "en");
     // El inglés se descarga al elegirlo: el idioma cambia cuando llega.
     fireEvent.click(english);
     await waitFor(() => expect(i18n.language).toBe("en"));
     expect(document.documentElement.lang).toBe("en");
-    expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "EN, English" })).toHaveAttribute("aria-pressed", "true");
 
-    fireEvent.click(screen.getByRole("button", { name: "Español" }));
+    fireEvent.click(screen.getByRole("button", { name: "ES, Español" }));
     await waitFor(() => expect(i18n.language).toBe("es"));
   });
 });

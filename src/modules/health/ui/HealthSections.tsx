@@ -18,6 +18,7 @@ import { HelpLink } from "@shared/ui/components/HelpLink";
 import { HEALTH_HABITS, type HabitKind } from "@modules/health/domain/HealthHabits";
 import { HEALTH_CONTENT, healthLink } from "@modules/health/domain/healthContent";
 import type { HealthHabitsChoice } from "./healthQueries";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 const START_ANCHOR = "salud-empezar";
 
@@ -31,6 +32,7 @@ function HealthLinks({ keys }: { keys: readonly string[] }) {
           <Link href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
             {t(`salud.enlaces.${link.key}`)}
             <OpenInNewIcon fontSize="inherit" aria-hidden />
+            <NewTabNotice />
           </Link>
           {link.phone && (
             <Link href={`tel:${link.phone}`} variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>

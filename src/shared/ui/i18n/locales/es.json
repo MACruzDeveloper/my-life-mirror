@@ -11,7 +11,10 @@
     "demasiadosIntentos": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
     "paginas": "Páginas",
     "miCuenta": "Mi cuenta",
-    "cerrar": "Cerrar"
+    "cerrar": "Cerrar",
+    "buscarEnMaps": "{{texto}}: «{{busqueda}}» en Google Maps (se abre en una pestaña nueva)",
+    "saltarAlContenido": "Saltar al contenido",
+    "nuevaPestana": "se abre en una pestaña nueva"
   },
   "breadcrumbs": {
     "entrevista": "Entrevista",
@@ -401,7 +404,8 @@
     "resultados": "Resultados",
     "datos": "Privacidad y datos",
     "plegarMenu": "Plegar menú",
-    "desplegarMenu": "Desplegar menú"
+    "desplegarMenu": "Desplegar menú",
+    "menuSeccion": "{{seccion}}, menú de mi perfil"
   },
   "ejemplos": {
     "economia": [
@@ -651,7 +655,7 @@
       "cancelar": "Cancelar",
       "youtube": "YouTube",
       "acciones": "Acciones",
-      "verEnYoutube": "Ver en YouTube «{{titulo}}»",
+      "verEnYoutube": "Ver en YouTube «{{titulo}}» (se abre en una pestaña nueva)",
       "editar": "Editar «{{titulo}}»",
       "porPagina": "Por página",
       "mostrando": "{{from}}–{{to}} de {{count}}",
@@ -1237,7 +1241,9 @@
     "error": "No se ha podido guardar el cambio. Inténtalo de nuevo.",
     "noCambianNota": "Tus viajes son solo tuyos: no cambian tu nota, no se envían a la IA y no se comparten.",
     "avisoRueda": "Usa Ctrl + rueda (⌘ + rueda en Mac) para acercar o alejar el mapa",
-    "avisoDosDedos": "Usa dos dedos para mover el mapa"
+    "avisoDosDedos": "Usa dos dedos para mover el mapa",
+    "acercar": "Acercar",
+    "alejar": "Alejar"
   },
   "ideasMomento": {
     "titulo": "Una idea para…",
@@ -3431,8 +3437,7 @@
     "mascotasPlanesEnlace": "Buscar sitios que admiten mascotas",
     "protectoraEnlace": "Buscar una protectora cerca",
     "cuidadorEnlace": "Buscar una residencia o un cuidador",
-    "voluntariadoEnlace": "Ayudar como voluntario",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)"
+    "voluntariadoEnlace": "Ayudar como voluntario"
   },
   "instrumentos": {
     "titulo": "Aprender a tocar",
@@ -3571,7 +3576,6 @@
     "meGusta": "Me gusta",
     "quieroProbar": "Quiero probar",
     "buscar": "Buscar cerca de ti",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
     "verMas": "Ver todas ({{total}})",
     "verMenos": "Ver menos",
     "ninguna": "Todavía no has marcado ninguna con este filtro.",
@@ -3768,7 +3772,6 @@
     "appsAbrir": "Abrir la web de {{app}} (se abre en una pestaña nueva)",
     "otrasFormasTitulo": "Otras formas",
     "buscarCerca": "Buscar cerca de ti",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
     "verAficiones": "Ver tus aficiones",
     "seguridadTitulo": "Para quedar con seguridad",
     "seguridadIntro": "Las estafas románticas son muy frecuentes. Unas reglas sencillas evitan casi todos los problemas.",

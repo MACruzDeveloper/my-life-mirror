@@ -60,7 +60,7 @@ export function Landing() {
           {/* La presentación en audio, encima del lema: voz generada con IA, solo al pulsar. */}
           <PresentationAudio />
           {/* UX-15: el lema, grande y en dos líneas, con una palabra de cada una en cursiva con serifa. */}
-          <Typography id="landing-title" variant="display" component="h1" gutterBottom>
+          <Typography id="landing-title" variant="display" component="h1" sx={{ mb: "0.2em" }}>
             <Trans i18nKey="landing.lema" components={{ em: <span className="mlm-serif-em" />, br: <br /> }} />
           </Typography>
           <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.narrow, mx: "auto" }}>

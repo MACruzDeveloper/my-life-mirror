@@ -54,6 +54,7 @@ import { scoreFeedback } from "./scoreFeedback";
 import type { LatestScoreDto } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 import { LAYOUT } from "@shared/ui/layout";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /**
  * Lleva a la pregunta de una categoría y la hace aparecer con un fundido, para
@@ -844,6 +845,7 @@ export function InterviewPage() {
         <DialogContentText>{t("categorias.modalTexto", { categoria: categoryAwaitingConsent ? categoryLabel(categoryAwaitingConsent.catalogId).name : "" })}</DialogContentText>
         <Link href="/politica-privacidad" target="_blank" rel="noopener noreferrer">
           {t("categorias.leerPolitica")}
+          <NewTabNotice />
         </Link>
       </DialogContent>
       <DialogActions>

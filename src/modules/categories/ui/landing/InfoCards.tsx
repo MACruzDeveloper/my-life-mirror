@@ -33,7 +33,7 @@ export function InfoCard({ title, children, footer }: { title: string; children:
 export function MapsLink({ query, label }: { query: string; label: string }) {
   const { t } = useTranslation();
   return (
-    <Link href={mapsSearchUrl(query)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("familia.buscarEtiqueta", { busqueda: query })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
+    <Link href={mapsSearchUrl(query)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("comun.buscarEnMaps", { texto: label, busqueda: query })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
       <PlaceOutlinedIcon fontSize="small" aria-hidden />
       {label}
     </Link>

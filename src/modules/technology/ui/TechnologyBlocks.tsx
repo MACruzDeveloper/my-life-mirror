@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { MapsLink } from "@modules/categories/ui/landing/InfoCards";
 import { TECHNOLOGY_CONTENT, technologyLink } from "@modules/technology/domain/technologyContent";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /** Una tarjeta con una franja de acento arriba, como las de "Lo que nunca le das a una IA". */
 const CARD_SX = { p: { xs: 2, md: 2.5 }, display: "flex", flexDirection: "column", gap: 1.5, bgcolor: "background.paper", border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main" } as const;
@@ -36,6 +37,7 @@ function ExternalLink({ url, label }: { url: string; label: string }) {
     <Link href={url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
       {label}
       <OpenInNewIcon fontSize="inherit" aria-hidden />
+      <NewTabNotice />
     </Link>
   );
 }

@@ -21,6 +21,7 @@ import { useMilestoneActions } from "@modules/agenda/ui/milestoneQueries";
 import { ActivityThumb } from "./activityThumbs";
 import { activityThumb } from "./activityThumbUrls";
 import { useToggleAdventureWish } from "./adventureQueries";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 const TIPS = ["1", "2", "3", "4"] as const;
 
@@ -93,6 +94,7 @@ export function ActivityDialog({ activity, index, wished, onClose }: { activity:
         </Box>
         <Button variant="contained" color="secondary" href={mapsSearchUrl(t(`${base}.buscar`))} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewIcon />}>
           {t("aventura.ventana.buscar")}
+          <NewTabNotice />
         </Button>
         <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5, mb: 2 }}>
           {t("aventura.ventana.buscarNota")}
