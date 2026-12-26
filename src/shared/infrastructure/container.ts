@@ -19,6 +19,10 @@ import type { RecommendationRepository } from "#modules/recommendations/domain/R
 import { InMemoryRecommendationRepository } from "#modules/recommendations/infrastructure/InMemoryRecommendationRepository.js";
 import { SupabaseRecommendationRepository } from "#modules/recommendations/infrastructure/SupabaseRecommendationRepository.js";
 import { createPersonalizeRecommendation } from "#modules/recommendations/application/PersonalizeRecommendation.js";
+import { createAiSpend } from "#modules/recommendations/application/AiSpend.js";
+import type { AiSpendRepository } from "#modules/recommendations/domain/aiSpend.js";
+import { InMemoryAiSpendRepository } from "#modules/recommendations/infrastructure/InMemoryAiSpendRepository.js";
+import { SupabaseAiSpendRepository } from "#modules/recommendations/infrastructure/SupabaseAiSpendRepository.js";
 import type { IdeaReviewer, IdeaWriter } from "#modules/recommendations/domain/IdeaWriter.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import { createListIdeaReactions, createSetIdeaReaction } from "#modules/recommendations/application/IdeaReactions.js";
@@ -28,7 +32,7 @@ import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain
 import { FakeIdeaReviewer, FakeIdeaWriter } from "#modules/recommendations/infrastructure/FakeIdeaWriter.js";
 import { FakeOptionSuggester } from "#modules/recommendations/infrastructure/FakeOptionSuggester.js";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "#modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider.js";
-import { createAnthropicModel, isOutOfCredit, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
+import { createAnthropicModel, estimateCostUsd, isOutOfCredit, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import { createAddEvent, createDeleteEvent, createListEvents } from "#modules/agenda/application/Events.js";
 import { InMemoryEventRepository } from "#modules/agenda/infrastructure/InMemoryEventRepository.js";
@@ -388,6 +392,12 @@ function createPersonalizedIdeaRepository(environment: Environment): Personalize
   return new SupabasePersonalizedIdeaRepository(url, serviceRoleKey);
 }
 
+function createAiSpendRepository(environment: Environment): AiSpendRepository {
+  if (environment === "test") return new InMemoryAiSpendRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseAiSpendRepository(url, serviceRoleKey);
+}
+
 interface IdeaProvider {
   writer?: IdeaWriter;
   reviewer: IdeaReviewer;
@@ -404,14 +414,23 @@ interface IdeaProvider {
  * - `anthropic` (RF-40b): el modelo real, con `ANTHROPIC_API_KEY` y un tope diario
  *   por usuario (`AI_DAILY_LIMIT`). Sin clave, apagado con un aviso en el log.
  */
-function createIdeaProvider(environment: Environment, clock: Clock): IdeaProvider {
+function createIdeaProvider(environment: Environment, clock: Clock, aiSpendRepository: AiSpendRepository): IdeaProvider {
   const provider = process.env.AI_IDEAS_PROVIDER?.trim();
   if (provider === "fake") return { writer: new FakeIdeaWriter(), reviewer: new FakeIdeaReviewer(), suggester: new FakeOptionSuggester() };
   if (provider === "anthropic") {
     const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
     if (apiKey) {
       // E0: cada llamada real deja una línea con tokens y coste (sin nada de la persona), para ver el gasto en los logs de Vercel.
-      const model = createAnthropicModel(apiKey, { onUsage: (usage) => logger.info("Uso de IA", usageLogFields(usage)) });
+      // ADM-07: y una fila para el panel. Si no se puede guardar, la idea sigue: solo queda un aviso.
+      const model = createAnthropicModel(apiKey, {
+        onUsage: async (usage) => {
+          logger.info("Uso de IA", usageLogFields(usage));
+          const { label = "other", ...tokens } = usage;
+          await aiSpendRepository
+            .record({ ...tokens, label, costUsd: estimateCostUsd(usage), createdAt: clock.now() })
+            .catch((error: unknown) => logger.warn("No se pudo guardar el gasto de IA (ADM-07)", { error: String(error) }));
+        },
+      });
       const limit = parseAiDailyLimit(process.env.AI_DAILY_LIMIT);
       const { url, serviceRoleKey } = environment === "test" ? { url: "", serviceRoleKey: "" } : supabaseCredentials();
       return {
@@ -549,6 +568,8 @@ export interface AppContext {
   listCatalog: ReturnType<typeof createListCatalog>;
   listInspirationVideos: ReturnType<typeof createListInspirationVideos>;
   listAllInspirationVideos: ReturnType<typeof createListAllInspirationVideos>;
+  /** ADM-07: el gasto de la IA y el saldo estimado. */
+  aiSpend: ReturnType<typeof createAiSpend>;
   getLandingContent: ReturnType<typeof createGetLandingContent>;
   listLandingContent: ReturnType<typeof createListLandingContent>;
   prepareLandingUpload: ReturnType<typeof createPrepareLandingUpload>;
@@ -681,7 +702,8 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const habitCounterRepository = createHabitCounterRepository(environment);
   const workProfileRepository = createWorkProfileRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
-  const ideaProvider = createIdeaProvider(environment, clock);
+  const aiSpendRepository = createAiSpendRepository(environment);
+  const ideaProvider = createIdeaProvider(environment, clock, aiSpendRepository);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
   const generateRecommendations = createGenerateRecommendations({
     recommendationRepository,
@@ -750,6 +772,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listCatalog: createListCatalog(categoryCatalogRepository, catalogUsageRepository),
     listInspirationVideos: createListInspirationVideos(inspirationVideoRepository),
     listAllInspirationVideos: createListAllInspirationVideos(inspirationVideoRepository),
+    aiSpend: createAiSpend({ repository: aiSpendRepository, clock }),
     getLandingContent: createGetLandingContent(landingContent),
     listLandingContent: createListLandingContent(landingContent),
     prepareLandingUpload: createPrepareLandingUpload(landingContent),

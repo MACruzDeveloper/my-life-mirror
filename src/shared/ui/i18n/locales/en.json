@@ -521,6 +521,7 @@
     "nuevoEmail": "New email",
     "nuevoNombre": "New name",
     "tuContrasena": "Your password (to confirm)",
+    "pestanaGastoIa": "AI spend",
     "pestanaAuditoria": "Audit",
     "dialogo": {
       "role": "Change the role of {{email}}",
@@ -679,7 +680,34 @@
     "recuperarCategoria": "Restore “{{nombre}}”",
     "verRetiradas": "Show retired ({{count}})",
     "ocultarRetiradas": "Hide retired ({{count}})",
-    "errorNombreRepetido": "A category with that name already exists."
+    "errorNombreRepetido": "A category with that name already exists.",
+    "gastoIa": {
+      "saldoTitulo": "Estimated balance",
+      "saldoDetalle": "You noted {{saldo}} on {{fecha}}; since then the app has spent {{gastado}}.",
+      "saldoBajo": "Less than 1 USD left: top up in the Anthropic console and note the new balance.",
+      "sinSaldo": "Note the balance shown at the top right of the Anthropic console (platform.claude.com) to estimate how much is left.",
+      "saldoCampo": "Balance in the console (USD)",
+      "apuntar": "Note",
+      "saldo": "Balance",
+      "ayuda": "This is an estimate: it only counts what the app spends, at the prices in the code. Local tools using the same account don't go through here; noting the balance again, when you top up or whenever you like, corrects it.",
+      "mesTitulo": "This month",
+      "mesTotal_one": "{{total}} in {{count}} call.",
+      "mesTotal_other": "{{total}} in {{count}} calls.",
+      "funcion": "Function",
+      "llamadas": "Calls",
+      "coste": "Cost",
+      "funciones": {
+        "writer": "Writing ideas",
+        "reviewer": "Reviewing ideas",
+        "suggester": "Journal suggestions",
+        "otras": "Other"
+      },
+      "apuntesTitulo": "Noted balances",
+      "borrarApunte": "Delete the balance noted on {{fecha}}",
+      "errorCarga": "Could not load the AI spend.",
+      "errorImporte": "Enter the balance in USD, for example 4.83.",
+      "errorBorrar": "Could not delete it. Please try again."
+    }
   },
   "datos": {
     "titulo": "Privacy & data",

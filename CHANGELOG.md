@@ -7,6 +7,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido
 
+- **Gasto de IA en el panel de administración** ([ADM-07](docs/user-stories/ADM-07-gasto-de-ia.md)): pestaña nueva con el gasto del mes, en total y por función (escribir ideas, revisarlas, sugerencias del diario), y un saldo estimado: el que se apunta de la consola de Anthropic menos lo gastado desde entonces, con un aviso por debajo de 1 USD. Cada llamada real guarda sus tokens y su coste estimado, sin id de usuario ni nada de lo que se pidió (migración 0064); con el proveedor simulado, nada. En la función de administración que ya existía.
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
 ### Corregido

@@ -521,6 +521,7 @@
     "nuevoEmail": "Nuevo email",
     "nuevoNombre": "Nuevo nombre",
     "tuContrasena": "Tu contraseña (para confirmar)",
+    "pestanaGastoIa": "Gasto de IA",
     "pestanaAuditoria": "Auditoría",
     "dialogo": {
       "role": "Cambiar el rol de {{email}}",
@@ -679,7 +680,34 @@
     "recuperarCategoria": "Recuperar «{{nombre}}»",
     "verRetiradas": "Ver las retiradas ({{count}})",
     "ocultarRetiradas": "Ocultar las retiradas ({{count}})",
-    "errorNombreRepetido": "Ya existe una categoría con ese nombre."
+    "errorNombreRepetido": "Ya existe una categoría con ese nombre.",
+    "gastoIa": {
+      "saldoTitulo": "Saldo estimado",
+      "saldoDetalle": "Apuntaste {{saldo}} el {{fecha}}; desde entonces la app ha gastado {{gastado}}.",
+      "saldoBajo": "Queda menos de 1 USD: recarga en la consola de Anthropic y apunta el saldo nuevo.",
+      "sinSaldo": "Apunta el saldo que ves arriba a la derecha en la consola de Anthropic (platform.claude.com) para estimar cuánto queda.",
+      "saldoCampo": "Saldo en la consola (USD)",
+      "apuntar": "Apuntar",
+      "saldo": "Saldo",
+      "ayuda": "Es una estimación: solo cuenta lo que gasta la app, con los precios del código. Las herramientas locales que usan la misma cuenta no pasan por aquí; apuntar el saldo de nuevo, al recargar o cuando quieras, lo corrige.",
+      "mesTitulo": "Este mes",
+      "mesTotal_one": "{{total}} en {{count}} llamada.",
+      "mesTotal_other": "{{total}} en {{count}} llamadas.",
+      "funcion": "Función",
+      "llamadas": "Llamadas",
+      "coste": "Coste",
+      "funciones": {
+        "writer": "Escribir ideas",
+        "reviewer": "Revisar ideas",
+        "suggester": "Sugerencias del diario",
+        "otras": "Otras"
+      },
+      "apuntesTitulo": "Saldos apuntados",
+      "borrarApunte": "Borrar el saldo apuntado el {{fecha}}",
+      "errorCarga": "No se pudo cargar el gasto de IA.",
+      "errorImporte": "Escribe el saldo en USD, por ejemplo 4,83.",
+      "errorBorrar": "No se ha podido borrar. Inténtalo de nuevo."
+    }
   },
   "datos": {
     "titulo": "Privacidad y datos",
