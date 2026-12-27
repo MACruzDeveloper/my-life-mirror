@@ -18,6 +18,8 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Portada:** menos espacio bajo el lema (0,2em) y bajo el audio (10 px).
 - **La portada ya no repite el lema al lector de pantalla:** la primera parte no se anuncia como región con su nombre; el lema queda solo en el h1.
 - **Inicio en móvil: «Tu equilibrio» va primero**, antes de las ideas, porque es el bloque más importante. En escritorio no cambia: el radar a la izquierda y las ideas a la derecha.
+- **Ideas de Salud revisadas:** la de estirar ya no fija una pauta por horas ni da por hecho que se puede poner de pie («Cuando lleves un rato sin moverte, haz una pausa de un minuto para estirarte o cambiar de postura»). La de salir a la luz del día ya no se le propone a quien marcó que salir de casa le cuesta, ni la de apuntar cómo se despierta a quien le cuesta apuntar cosas.
+- **E2E con la API, sin reintentos en GitHub:** tras la limpieza de los tests, las últimas ejecuciones pasaron todas a la primera; un fallo intermitente se ve en vez de esconderse.
 - **Icono de los avisos:** la cabecera usa un timbre de recepción (`RoomServiceOutlined`) en lugar de la campana.
 - **Inicio en móvil, más ligero:** los gráficos se dibujan al acercarse a la pantalla, no todos al cargar, y el pie ya no salta cuando llega el contenido (el indicador de carga ocupa una pantalla).
 
@@ -26,6 +28,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.
 - **Si la IA no responde, la idea lo dice** (RF-40): con el proveedor caído, sin saldo o tardando demasiado, la idea original lleva ahora un aviso («Ahora no se ha podido personalizar con IA») en lugar de caer sin decir nada; si el filtro o la revisión descartan el borrador, sigue sin aviso. Al volver a abrir esa idea se prueba otra vez, en vez de quedarse con la original hasta recargar la página. La cuenta sin saldo queda en el log como error, para recargarla.
 - **Diario de decisiones: «Cancelar» ya no dice «✓ Apuntada»** al cerrar el formulario sin guardar.
+- **Inicio ya no salta al llegar el nombre:** el saludo esperaba al perfil después de pintarse, y con el nombre podía pasar a dos líneas y empujar todo lo de debajo. Ahora Inicio espera al perfil, que se pide a la vez que las puntuaciones.
 - **Pareja y Salud confirman lo elegido nada más entrar:** si se elegía algo antes de que llegaran las categorías, se guardaba (1.6.0), pero no salía «Guardado» ni el enlace a lo que cambia, porque la sección decidía con lo que sabía al pulsar. Ahora lo decide el resultado del guardado.
 
 ## [1.6.0] - 2026-12-25
