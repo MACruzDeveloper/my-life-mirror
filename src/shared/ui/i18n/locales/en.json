@@ -211,7 +211,7 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. In Work, your situation, where you see yourself in 5, 10 and 20 years (with any note you write) and your dream job; never your company or your salary. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. In Work, your situation, where you see yourself in 5, 10 and 20 years (with any note you write) and your dream job; never your company or your salary. In Results, if you note down decisions, we store what you write, the day, the category if you choose one, your answers (what you took into account, how you decided, whether there were alternatives) and, when you review it, how it turned out and whether you'd do it again. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -2306,7 +2306,8 @@
     "revisar_one": "{{categoria}} hasn't been reviewed for {{count}} week. Is it still the same?",
     "revisar_other": "{{categoria}} hasn't been reviewed for {{count}} weeks. Is it still the same?",
     "perfil": "Complete your profile: choose an avatar and, if you like, your occupation and hobbies, so ideas fit you better.",
-    "quedar": "How about meeting {{nombre}}? You'd like to meet {{frecuencia}} and there's nothing in your calendar."
+    "quedar": "How about meeting {{nombre}}? You'd like to meet {{frecuencia}} and there's nothing in your calendar.",
+    "decision": "How did “{{titulo}}” turn out?"
   },
   "perfilIa": {
     "titulo": "How the AI sees you",
@@ -5547,5 +5548,107 @@
     "limites": "MyLifeMirror is not a professional or emergency service, and it doesn't replace anyone who can help you: not your doctor, a psychologist or an adviser. Nor does it assess how you are or detect risks.",
     "ayuda": "If you're going through a hard time, Help lists free, confidential phone lines available at any hour.",
     "revisado": "Content last reviewed: {{fecha}}."
+  },
+  "decisiones": {
+    "titulo": "Your decisions",
+    "descripcion": "Note down a decision, big or small, and review it later. Something turning out well doesn't always mean you decided well, or the other way round: that's why the two are asked separately.",
+    "privado": "Only you can see it: it isn't sent to the AI or shared.",
+    "nueva": "Note down a decision",
+    "campos": {
+      "titulo": "What did you decide?",
+      "fecha": "When you decided",
+      "categoria": "Category (optional)",
+      "sinCategoria": "None",
+      "influencias": "What or whom did you take into account?",
+      "sentimiento": "How did you decide?",
+      "alternativas": "Were there alternatives?",
+      "revision": "When will you review it?",
+      "fechaRevision": "Review date"
+    },
+    "alternativasOpciones": {
+      "yes": "Yes",
+      "no": "No",
+      "notThought": "I didn't think about it"
+    },
+    "plazos": {
+      "tomorrow": "Tomorrow",
+      "week": "In a week",
+      "month": "In a month",
+      "months3": "In 3 months",
+      "months6": "In 6 months",
+      "year": "In a year",
+      "custom": "Pick a date"
+    },
+    "apuntar": "Note it down",
+    "apuntada": "✓ Noted",
+    "tocaRevisar": "Time to review",
+    "masAdelante": "Later on",
+    "revisadas": "Reviewed",
+    "decididaEl": "Decided on {{fecha}}",
+    "seRevisaEl": "To review on {{fecha}}",
+    "revisar": "Review",
+    "cambiarRevision": "Change the review",
+    "comoSalio": "How did it turn out?",
+    "resultados": {
+      "good": "Well",
+      "mixed": "So-so",
+      "bad": "Badly",
+      "unknown": "Too early to tell"
+    },
+    "repetirPregunta": "Would you decide the same, knowing what you knew then?",
+    "repetir": {
+      "yes": "Yes",
+      "no": "No",
+      "unsure": "I'm not sure"
+    },
+    "guardarRevision": "Save the review",
+    "lecturas": {
+      "goodAndRight": "It turned out well and you'd do it again.",
+      "goodButLucky": "It turned out well, but you wouldn't do it again: sometimes things go well by luck.",
+      "badButRight": "It turned out badly, but you'd do it again: you can decide well and still have it go wrong.",
+      "badAndLearned": "It turned out badly and you wouldn't do it again: now you know something for next time.",
+      "noted": "Noted. Time usually makes it clearer."
+    },
+    "mirarNota": "Look at your {{categoria}} score",
+    "eliminar": "Delete",
+    "eliminarNombre": "Delete “{{titulo}}”",
+    "confirmarEliminar": "Delete “{{titulo}}”? This can't be undone.",
+    "cancelar": "Cancel",
+    "vacio": "You haven't noted down any decisions yet.",
+    "errorCarga": "Your decisions couldn't be loaded.",
+    "influenciasOpciones": {
+      "parents": "My parents",
+      "partner": "My partner",
+      "family": "My family",
+      "friends": "Friends",
+      "teachers": "Teachers",
+      "mentors": "Mentors",
+      "professional": "A professional",
+      "socialMedia": "Social media",
+      "data": "Data or information",
+      "meditating": "Meditating on it",
+      "intuition": "Gut feeling",
+      "nobody": "Nobody",
+      "coin": "Heads or tails",
+      "pillow": "I slept on it",
+      "horoscope": "My horoscope said so"
+    },
+    "sentimientos": {
+      "calm": "Calmly",
+      "rushed": "In a rush",
+      "afraid": "Afraid",
+      "excited": "Excited",
+      "pressured": "Under pressure",
+      "doubtful": "Full of doubts",
+      "impulsive": "Without much thought",
+      "dutiful": "Because I had to"
+    },
+    "inicioInvitar": "Made a decision lately? Note it down and review it later.",
+    "inicioPendientes_one": "You have {{count}} decision to review",
+    "inicioPendientes_other": "You have {{count}} decisions to review",
+    "enlaceCategoria_one": "{{count}} decision about {{categoria}}",
+    "enlaceCategoria_other": "{{count}} decisions about {{categoria}}",
+    "calendario": "Review “{{titulo}}”",
+    "errorGuardar": "It couldn't be saved. Please try again."
   }
 }

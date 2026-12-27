@@ -1,0 +1,29 @@
+{
+  "influences": [
+    {"key": "parents"},
+    {"key": "partner"},
+    {"key": "family"},
+    {"key": "friends"},
+    {"key": "teachers"},
+    {"key": "mentors"},
+    {"key": "professional"},
+    {"key": "socialMedia"},
+    {"key": "data"},
+    {"key": "meditating"},
+    {"key": "intuition"},
+    {"key": "nobody"},
+    {"key": "coin"},
+    {"key": "pillow"},
+    {"key": "horoscope"}
+  ],
+  "feelings": [
+    {"key": "calm"},
+    {"key": "rushed"},
+    {"key": "afraid"},
+    {"key": "excited"},
+    {"key": "pressured"},
+    {"key": "doubtful"},
+    {"key": "impulsive"},
+    {"key": "dutiful"}
+  ]
+}

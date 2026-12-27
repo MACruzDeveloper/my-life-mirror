@@ -34,4 +34,16 @@ describe("calendario: semanas de un mes (RF-48)", () => {
       ["event", "2026-10-24"],
     ]);
   });
+
+  it("añade el día de revisión de las decisiones sin revisar (RF-51); las revisadas ya no ocupan el calendario", () => {
+    const decisions = [
+      { id: "d1", title: "Ir al concierto", decidedOn: "2026-10-01", influences: [], reviewOn: "2026-10-22" },
+      { id: "d2", title: "Mudarme", decidedOn: "2026-09-01", influences: [], reviewOn: "2026-10-02", outcome: "good" as const, wouldRepeat: "yes" as const },
+    ];
+
+    expect(agendaItems([{ id: "e1", title: "Boda", day: "2026-10-24" }], [], decisions).map((item) => [item.kind, item.day])).toEqual([
+      ["decision", "2026-10-22"],
+      ["event", "2026-10-24"],
+    ]);
+  });
 });

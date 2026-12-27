@@ -1,0 +1,68 @@
+# Historia: Diario de decisiones (RF-51)
+
+**Nivel:** 2 — Spec Anchored ([10_Enfoque_SDD.md](../requirements-analysis/10_Enfoque_SDD.md))
+**Referencias:** RF-51 (Could), RF-44 (diario de experiencias), RF-48 (eventos y revisión de la nota), UX-10 (avisos), RF-05 (exportar y borrar), RES-09, RN-04 ("un espejo, no un examen"), propuesta del 16 dic. y decisiones del autor del 27 dic.
+
+Como persona que toma decisiones, grandes o pequeñas
+Quiero apuntarlas y, pasado un tiempo, revisar cómo salieron
+Para aprender a distinguir una buena decisión de un buen resultado
+
+## Contexto
+
+Que algo saliera bien no significa que se decidiera bien, ni al revés (el «resultismo», Annie Duke, *Thinking in Bets*). Por eso la revisión hace dos preguntas por separado: «¿cómo salió?» y «¿lo volverías a decidir igual con lo que sabías entonces?». Una decisión puede ser muy íntima o muy cotidiana (ir a un evento, apuntarse a un curso, cambiar de trabajo): el tono es cercano, con algo de humor en las opciones.
+
+## Alcance
+
+- **Apuntar una decisión**, con preguntas cerradas salvo el título:
+  - **Título:** texto libre y privado (hasta 120 caracteres). Nunca va a la IA ni se comparte.
+  - **Fecha** en que se decidió (hoy, por defecto; nunca del futuro).
+  - **Categoría**, opcional: una de las suyas.
+  - **¿Qué o a quién tuviste en cuenta?**, varias a la vez, opcional: padres, pareja, familia, amigos, profesores, mentores, un profesional, redes sociales, datos o información, meditándolo, la intuición, nadie, y algunas con humor (a cara o cruz con una moneda, lo consulté con la almohada, lo decidió el horóscopo).
+  - **¿Cómo decidiste?**, una, opcional: con calma, con prisa, con miedo, con ilusión, con presión, con dudas, sin pensarlo mucho, porque tocaba.
+  - **¿Había alternativas?**, opcional: sí, no, no lo pensé.
+  - **¿Cuándo la revisas?**: mañana, en una semana, en un mes, en 3 meses, en 6 meses, en un año o una fecha elegida (por ejemplo, el día después de un examen). Si no se elige, en un mes.
+- **Las listas de opciones** son contenido curado (CAT-01): claves en `decisions/domain/catalog/decisionOptions.json`, textos en las traducciones. Un test avisa si se edita mal.
+- **La revisión**, desde el día elegido:
+  - **¿Cómo salió?** Bien, regular, mal o «aún no se sabe» (entonces se vuelve a preguntar en un mes y no se guarda nada más).
+  - **¿Lo volverías a decidir igual, con lo que sabías entonces?** Sí, no, no lo sé.
+  - Una frase que describe, sin juzgar, lo que dicen las dos respuestas juntas (por ejemplo: «Salió mal, pero lo repetirías: se puede decidir bien y que salga mal»).
+  - Si la decisión tiene categoría, un enlace para mirar su nota. La nota nunca cambia sola (como tras un evento, RF-48).
+  - Se puede cambiar la revisión más tarde. La decisión en sí no se edita: se borra y se apunta otra.
+- **Dónde se ve:** en **Resultados** (Mi perfil), el apartado «Tus decisiones»: el formulario, las que esperan revisión primero y las revisadas después, con su fecha.
+- **Para que se descubra:**
+  - **Avisos de la cabecera:** «¿Cómo salió «título»?» desde el día de la revisión, hasta que se revisa.
+  - **Calendario:** el día de revisión de cada decisión pendiente, junto a los eventos y las ideas con fecha.
+  - **Inicio:** una línea que invita a apuntar una decisión o, si hay alguna esperando, cuántas. Va al final, junto al enlace a Resultados: arriba empujaría la página al llegar (CLS), y las pendientes ya avisan en la cabecera.
+  - **Página de la categoría:** en «Próximos planes», la revisión de las decisiones de esa categoría y un enlace a ellas.
+  - Todos llevan a `/perfil/resultados#decisiones`, que baja hasta el apartado.
+- **Borrar** una decisión, con confirmación (no se puede deshacer).
+- **Datos:** una tabla nueva, `decisions`, privada como el resto (solo la lee el servidor). Si se borra la categoría, la decisión se queda sin ella. Entra en la exportación y se borra con la cuenta (RF-05).
+- **API:** acción `decisions` en la función de categorías (`/api/categories/decisions`), junto al diario de experiencias: no quedan funciones libres.
+- **Sin IA y sin detección de nada** (RES-09): el aviso de privacidad es el del diario de experiencias.
+- **Fuera de alcance:** los patrones («aparece a menudo», a partir de 8 decisiones revisadas), que irán en otra PR; preguntas para reflexionar con IA (parte B, gasta saldo y necesita aprobarse como RF-37 y RF-40); la ayuda para decidir ahora (parte C); editar la decisión; compartirla.
+
+## Criterios de aceptación
+
+1. Given Resultados
+   When apunta una decisión con su título y «Mañana» como revisión
+   Then la ve en «Esperan revisión», con la fecha en que se revisará, y sigue ahí al recargar
+
+2. Given una decisión cuyo día de revisión ha llegado
+   When abre los avisos de la cabecera
+   Then ve «¿Cómo salió «título»?», que lleva a Resultados
+
+3. Given una decisión pendiente
+   When responde «Salió mal» y «Sí, lo repetiría»
+   Then pasa a las revisadas, con una frase que lo describe sin juzgar, y deja de avisar
+
+4. Given una decisión pendiente
+   When responde «Aún no se sabe»
+   Then sigue pendiente, con la revisión dentro de un mes
+
+5. Given una decisión con fecha de revisión
+   When abre el calendario
+   Then ve ese día marcado con la decisión
+
+6. Given decisiones guardadas
+   When exporta o borra su cuenta (RF-05)
+   Then salen en la exportación / se borran

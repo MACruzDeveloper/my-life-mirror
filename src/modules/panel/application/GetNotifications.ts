@@ -4,6 +4,7 @@ import type { ValidationError } from "#shared/domain/DomainError.js";
 import { isIsoDay, isoDayFrom } from "#shared/domain/isoDay.js";
 import { pendingFollowUps } from "#modules/agenda/domain/followUps.js";
 import { type MeetingContact, meetingStatus } from "#modules/agenda/domain/meetingReminders.js";
+import { isPendingReview } from "#modules/decisions/domain/Decision.js";
 import { IMPORTANT_DATE_NOTICE_DAYS, type ImportantDateKind, nextOccurrence } from "#modules/family/domain/ImportantDate.js";
 import type { AppNotification, CategoryRef } from "../domain/AppNotification.js";
 import { type ScoredCategory, staleCategories } from "../domain/staleCategories.js";
@@ -27,6 +28,12 @@ interface NotificationFavorite extends MeetingContact {
   id: string;
   kind: string;
 }
+interface NotificationDecision {
+  id: string;
+  title: string;
+  reviewOn: string;
+  outcome?: string;
+}
 interface NotificationDate {
   id: string;
   title: string;
@@ -49,6 +56,8 @@ interface NotificationSources {
   favorites?: readonly NotificationFavorite[];
   /** RF-49 (Familia): las fechas importantes. */
   importantDates?: readonly NotificationDate[];
+  /** RF-51: las decisiones del diario; avisan las que toca revisar. */
+  decisions?: readonly NotificationDecision[];
 }
 
 /** Sin avatar, profesión ni aficiones: lo que hace la app más suya (y las ideas, más a su medida) está sin descubrir. */
@@ -62,17 +71,23 @@ const categoryOf = (categories: Readonly<Record<string, CategoryRef>>, categoryI
 /**
  * Los avisos, en este orden: completar el perfil (si no tiene avatar,
  * profesión ni aficiones), revisar la nota tras un evento (RF-48), ideas
- * guardadas cuya fecha ha llegado (RF-47), fechas importantes que llegan esta
+ * guardadas cuya fecha ha llegado (RF-47), decisiones que toca revisar
+ * (RF-51), fechas importantes que llegan esta
  * semana (RF-49, Familia), contactos con los que apetecía quedar y sin nada en
  * el calendario (RF-49) y categorías sin revisar desde hace más de un mes (UX-10).
  * Las invitaciones de eventos cerradas en Inicio se guardan en el navegador:
  * las quita la interfaz (por `eventId`).
  */
-export function buildNotifications({ today, now, categories, events, reactions, latestScores, profile, favorites = [], importantDates = [] }: NotificationSources): AppNotification[] {
+export function buildNotifications({ today, now, categories, events, reactions, latestScores, profile, favorites = [], importantDates = [], decisions = [] }: NotificationSources): AppNotification[] {
   const afterEvents: AppNotification[] = pendingFollowUps(events, categories, [], today).map(({ event, categories: refs }) => ({ kind: "event", id: `event:${event.id}`, eventId: event.id, title: event.title, categories: refs, link: "/perfil/entrevista" }));
   const dueIdeas: AppNotification[] = reactions
     .filter((reaction) => reaction.reaction === "saved" && reaction.plannedFor !== undefined && reaction.plannedFor <= today)
     .map((reaction) => ({ kind: "idea", id: `idea:${reaction.categoryId}:${reaction.templateKey}`, category: categoryOf(categories, reaction.categoryId), day: reaction.plannedFor!, link: "/inicio" }));
+  // Con el día en el id: si se aplaza («aún no se sabe»), la próxima vez es un aviso nuevo.
+  const dueDecisions: AppNotification[] = decisions
+    .filter((decision) => isPendingReview(decision, today))
+    .sort((a, b) => a.reviewOn.localeCompare(b.reviewOn))
+    .map((decision) => ({ kind: "decision", id: `decision:${decision.id}:${decision.reviewOn}`, title: decision.title, link: "/perfil/resultados#decisiones" }));
   const meetings: AppNotification[] = favorites.flatMap((contact): AppNotification[] => {
     const { remind, dueOn } = meetingStatus(contact, events, today);
     // Con la fecha en el id: después de verse, la próxima vez es un aviso nuevo.
@@ -91,7 +106,7 @@ export function buildNotifications({ today, now, categories, events, reactions, 
     return { kind: "stale", id: `stale:${category.categoryId}:${stamp}`, category: categoryOf(categories, category.categoryId), weeks: category.weeks, link: "/perfil/entrevista" };
   });
   const completeProfile: AppNotification[] = isProfileBare(profile) ? [{ kind: "profile", id: "profile:complete", link: "/perfil" }] : [];
-  return [...completeProfile, ...afterEvents, ...dueIdeas, ...dates, ...meetings, ...stale];
+  return [...completeProfile, ...afterEvents, ...dueIdeas, ...dueDecisions, ...dates, ...meetings, ...stale];
 }
 
 type ListSource<T> = (userId: string) => Promise<Result<readonly T[], ValidationError>>;
@@ -101,6 +116,7 @@ interface Dependencies {
   listFavorites: ListSource<NotificationFavorite>;
   listImportantDates: ListSource<NotificationDate>;
   listIdeaReactions: ListSource<NotificationReaction>;
+  listDecisions: ListSource<NotificationDecision>;
   getLatestScores: ListSource<ScoredCategory>;
   /** Todas las categorías de la persona, también las inactivas (un evento puede llevar una). */
   findCategories: (userId: string) => Promise<readonly { id: string; catalogId?: string; name: string }[]>;
@@ -120,15 +136,16 @@ export interface GetNotificationsInput {
  * avisos. Lee lo de esa persona en paralelo y calcula los avisos con el día de su
  * navegador (las fechas se cuentan en su zona horaria; el servidor está en UTC).
  */
-export function createGetNotifications({ listEvents, listFavorites, listImportantDates, listIdeaReactions, getLatestScores, findCategories, getProfile, clock }: Dependencies) {
+export function createGetNotifications({ listEvents, listFavorites, listImportantDates, listIdeaReactions, listDecisions, getLatestScores, findCategories, getProfile, clock }: Dependencies) {
   return async function getNotifications({ userId, today }: GetNotificationsInput): Promise<Result<AppNotification[], ValidationError>> {
     const now = clock.now();
     const nearServer = today !== undefined && isIsoDay(today) && today >= isoDayFrom(now, -1) && today <= isoDayFrom(now, 1);
-    const [events, favorites, importantDates, reactions, latestScores, categories, profile] = await Promise.all([
+    const [events, favorites, importantDates, reactions, decisions, latestScores, categories, profile] = await Promise.all([
       listEvents(userId),
       listFavorites(userId),
       listImportantDates(userId),
       listIdeaReactions(userId),
+      listDecisions(userId),
       getLatestScores(userId),
       findCategories(userId),
       getProfile(userId),
@@ -137,6 +154,7 @@ export function createGetNotifications({ listEvents, listFavorites, listImportan
     if (!favorites.ok) return favorites;
     if (!importantDates.ok) return importantDates;
     if (!reactions.ok) return reactions;
+    if (!decisions.ok) return decisions;
     if (!latestScores.ok) return latestScores;
     if (!profile.ok) return profile;
 
@@ -149,6 +167,7 @@ export function createGetNotifications({ listEvents, listFavorites, listImportan
         favorites: favorites.value,
         importantDates: importantDates.value,
         reactions: reactions.value,
+        decisions: decisions.value,
         latestScores: latestScores.value,
         profile: profile.value ?? null,
       }),

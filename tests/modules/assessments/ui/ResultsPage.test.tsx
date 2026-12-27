@@ -21,7 +21,7 @@ function stub(ok: boolean, body: unknown, recommendations: unknown = []) {
         ? Promise.resolve({ ok: true, json: async () => recommendations })
         : url === "/api/assessments/history"
           ? Promise.resolve({ ok: true, json: async () => HISTORY })
-          : url === "/api/categories/diary"
+          : url === "/api/categories/diary" || url === "/api/categories/decisions"
             ? Promise.resolve({ ok: true, json: async () => [] })
         : url === "/api/categories/translations"
           ? Promise.resolve({ ok: true, json: async () => categoryLabelsFixture() })

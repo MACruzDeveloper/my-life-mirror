@@ -1,12 +1,15 @@
 import { type ReactNode, useId, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Link from "@mui/material/Link";
 import TextField from "@mui/material/TextField";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router";
+import { useDecisions } from "@modules/decisions/ui/queries";
 import { UpcomingList } from "@modules/agenda/ui/UpcomingList";
 import { agendaItems } from "@modules/agenda/ui/calendarMonth";
 import { useEventActions, useEvents } from "@modules/agenda/ui/queries";
@@ -138,9 +141,11 @@ function NextPlans({ categoryId, categoryName }: { categoryId?: string; category
   const titleId = useId();
   const events = useEvents().data;
   const reactions = useIdeaReactions().data;
+  // RF-51: las decisiones de esta categoría; sus revisiones pendientes cuentan como planes.
+  const decisions = (useDecisions().data ?? []).filter((decision) => categoryId !== undefined && decision.categoryId === categoryId);
   const today = dayFromToday(0);
-  const items = agendaItems(Array.isArray(events) ? events : [], Array.isArray(reactions) ? reactions : [])
-    .filter((item) => item.day >= today && categoryId !== undefined && (item.kind === "event" ? item.event.categoryIds?.includes(categoryId) : item.idea.categoryId === categoryId))
+  const items = agendaItems(Array.isArray(events) ? events : [], Array.isArray(reactions) ? reactions : [], decisions)
+    .filter((item) => item.day >= today && categoryId !== undefined && (item.kind === "event" ? item.event.categoryIds?.includes(categoryId) : item.kind === "decision" || item.idea.categoryId === categoryId))
     .slice(0, MAX_UPCOMING);
 
   return (
@@ -154,6 +159,11 @@ function NextPlans({ categoryId, categoryName }: { categoryId?: string; category
         </Typography>
       ) : (
         <UpcomingList items={items} categoryNameOf={() => categoryName} />
+      )}
+      {decisions.length > 0 && (
+        <Link component={RouterLink} to="/perfil/resultados#decisiones" variant="body2" sx={{ display: "block", mt: 1 }}>
+          {t("decisiones.enlaceCategoria", { count: decisions.length, categoria: categoryName })}
+        </Link>
       )}
     </Panel>
   );

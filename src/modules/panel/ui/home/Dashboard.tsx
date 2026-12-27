@@ -16,6 +16,7 @@ import { useRecommendations } from "@modules/recommendations/ui/queries";
 import { AgendaSummary } from "./AgendaSummary";
 import { CheckInReminder } from "./CheckInReminder";
 import { DashboardGuide } from "./DashboardGuide";
+import { DecisionsLine } from "./DecisionsLine";
 import { IdeasSummary } from "./IdeasSummary";
 import { LeisureIdeas } from "./LeisureIdeas";
 import { SavedIdeas } from "./SavedIdeas";
@@ -134,6 +135,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
       <Link component={RouterLink} to="/perfil/resultados">
         {t("evolucion.verDetalle")}
       </Link>
+      <DecisionsLine />
     </Box>
   );
 }

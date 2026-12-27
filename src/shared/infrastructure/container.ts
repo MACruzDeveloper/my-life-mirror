@@ -57,6 +57,10 @@ import { createAddFavorite, createDeleteFavorite, createListFavorites, createSet
 import { InMemoryMilestoneRepository } from "#modules/agenda/infrastructure/InMemoryMilestoneRepository.js";
 import { InMemoryFavoriteRepository } from "#modules/agenda/infrastructure/InMemoryFavoriteRepository.js";
 import { SupabaseMilestoneRepository } from "#modules/agenda/infrastructure/SupabaseMilestoneRepository.js";
+import type { DecisionRepository } from "#modules/decisions/domain/Decision.js";
+import { createAddDecision, createDeleteDecision, createListDecisions, createReviewDecision } from "#modules/decisions/application/Decisions.js";
+import { InMemoryDecisionRepository } from "#modules/decisions/infrastructure/InMemoryDecisionRepository.js";
+import { SupabaseDecisionRepository } from "#modules/decisions/infrastructure/SupabaseDecisionRepository.js";
 import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
 import { createAddFinanceEntry, createDeleteFinanceEntry, createListFinanceEntries, createUpdateFinanceEntry } from "#modules/finances/application/Finances.js";
 import { InMemoryFinanceRepository } from "#modules/finances/infrastructure/InMemoryFinanceRepository.js";
@@ -278,6 +282,12 @@ function createMilestoneRepository(environment: Environment): MilestoneRepositor
   if (environment === "test") return new InMemoryMilestoneRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseMilestoneRepository(url, serviceRoleKey);
+}
+
+function createDecisionRepository(environment: Environment): DecisionRepository {
+  if (environment === "test") return new InMemoryDecisionRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseDecisionRepository(url, serviceRoleKey);
 }
 
 function createFinanceRepository(environment: Environment): FinanceRepository {
@@ -611,6 +621,10 @@ export interface AppContext {
   addMilestone: ReturnType<typeof createAddMilestone>;
   listMilestones: ReturnType<typeof createListMilestones>;
   deleteMilestone: ReturnType<typeof createDeleteMilestone>;
+  addDecision: ReturnType<typeof createAddDecision>;
+  listDecisions: ReturnType<typeof createListDecisions>;
+  reviewDecision: ReturnType<typeof createReviewDecision>;
+  deleteDecision: ReturnType<typeof createDeleteDecision>;
   addFinanceEntry: ReturnType<typeof createAddFinanceEntry>;
   updateFinanceEntry: ReturnType<typeof createUpdateFinanceEntry>;
   listFinanceEntries: ReturnType<typeof createListFinanceEntries>;
@@ -686,6 +700,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const inspirationVideoRepository = createInspirationVideoRepository(environment);
   const landingContent = { ...createLandingContentDependencies(environment), catalog: categoryCatalogRepository };
   const milestoneRepository = createMilestoneRepository(environment);
+  const decisionRepository = createDecisionRepository(environment);
   const favoriteRepository = createFavoriteRepository(environment);
   const financeRepository = createFinanceRepository(environment);
   const learningGoalRepository = createLearningGoalRepository(environment);
@@ -750,15 +765,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       sleepRitualRepository,
       habitCounterRepository,
       workProfileRepository,
+      decisionRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -823,6 +839,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     addMilestone: createAddMilestone({ milestoneRepository, clock }),
     listMilestones: createListMilestones(milestoneRepository),
     deleteMilestone: createDeleteMilestone(milestoneRepository),
+    addDecision: createAddDecision({ decisionRepository, categoryRepository, clock }),
+    listDecisions: createListDecisions(decisionRepository),
+    reviewDecision: createReviewDecision({ decisionRepository, clock }),
+    deleteDecision: createDeleteDecision(decisionRepository),
     addFinanceEntry: createAddFinanceEntry({ financeRepository, clock }),
     updateFinanceEntry: createUpdateFinanceEntry(financeRepository),
     listFinanceEntries: createListFinanceEntries(financeRepository),
@@ -850,6 +870,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       listFavorites: createListFavorites(favoriteRepository),
       listImportantDates: createListImportantDates(importantDateRepository),
       listIdeaReactions: createListIdeaReactions(ideaReactionRepository),
+      listDecisions: createListDecisions(decisionRepository),
       getLatestScores: createGetLatestScores(assessmentRepository, categoryRepository),
       findCategories: (userId) => categoryRepository.findByUserId(userId),
       getProfile: createGetProfile(profileRepository),

@@ -5,7 +5,7 @@ import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
+import RoomServiceOutlinedIcon from "@mui/icons-material/RoomServiceOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
 import { readDismissedFollowUps } from "@modules/agenda/ui/followUps";
@@ -69,6 +69,7 @@ export function NotificationsBell() {
     if (item.kind === "event") return t("avisos.evento", { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories.map(name)) });
     if (item.kind === "meet") return t("avisos.quedar", { nombre: item.name, frecuencia: t(`contactos.frecuencias.${item.everyDays}`).toLocaleLowerCase(i18n.language) });
     if (item.kind === "profile") return t("avisos.perfil");
+    if (item.kind === "decision") return t("avisos.decision", { titulo: item.title });
     if (item.kind === "date") {
       const values = { tipo: t(`familia.fechas.tipos.${item.dateKind}`), titulo: item.title, count: item.daysUntil };
       return item.daysUntil === 0 ? t("avisos.fechaHoy", values) : item.daysUntil === 1 ? t("avisos.fechaManana", values) : t("avisos.fechaDias", values);
@@ -86,7 +87,7 @@ export function NotificationsBell() {
         sx={{ color: "inherit", borderRadius: 0, alignSelf: "stretch", px: 2 }}
       >
         <Badge badgeContent={unseen} color="error" max={9}>
-          <NotificationsNoneOutlinedIcon />
+          <RoomServiceOutlinedIcon />
         </Badge>
       </IconButton>
       <Popover

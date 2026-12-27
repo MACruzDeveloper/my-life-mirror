@@ -108,6 +108,7 @@ Prioridad **MoSCoW**: Must / Should / Could / Won't (esta fase).
 | RF-48 | El usuario podrá anotar eventos propios (un título, una fecha y, opcionalmente, una categoría) y verlos junto a sus ideas con fecha en un calendario. Pasado un evento con categoría, la app le invitará a revisar su puntuación; nunca la cambiará por él. | Could |
 | RF-49 | Cada categoría podrá tener su propia página, con lo que la persona ha vivido en ella: recuerdos y logros que no cambian su puntuación (sirven de memoria y de motivación). Como primer ejemplo, Aventura tendrá una sección de Viajes con un mapa en el que se añaden viajes de cualquier fecha. | Could |
 | RF-50 | Cuando todas las categorías activas tengan puntuación y estén en la banda alta (8 o más), con al menos tres, el sistema dejará de proponer mejoras y ofrecerá ideas de disfrute y descanso de un catálogo curado (ocio, autocuidado, incluso un descanso de la propia app). | Could |
+| RF-51 | El usuario podrá apuntar sus decisiones (un título privado y preguntas cerradas: qué tuvo en cuenta, cómo decidió, si había alternativas) y, en la fecha que elija, revisar por separado cómo salieron y si las volvería a tomar igual. Sin IA y sin valorar a la persona. | Could |
 
 ### 2.6 Notificaciones
 | ID | Descripción | Prioridad |

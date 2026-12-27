@@ -12,12 +12,14 @@ import { HistoryTimeline } from "./HistoryTimeline";
 import { ScoreBars } from "./ScoreBars";
 import { useLatestScores } from "./queries";
 import { PageLoader } from "@shared/ui/components/PageLoader";
+import { DecisionsSection } from "@modules/decisions/ui/DecisionsSection";
 
 /**
  * Resultados (dentro de Mi perfil): la última puntuación de cada categoría
  * activa en un gráfico de barras (UX-13) — número, banda y fecha — con el
  * botón de la recomendación si la hay, y el historial de cambios por día (UX-05). La vista
- * gráfica (evolución) está en Inicio (RF-16).
+ * gráfica (evolución) está en Inicio (RF-16). Al final, el diario de
+ * decisiones (RF-51).
  */
 export function ResultsPage() {
   const { t } = useTranslation();
@@ -80,6 +82,8 @@ export function ResultsPage() {
       </Link>
       {/* UX-05: el historial de cambios vive aquí; en la entrevista queda la última actualización de cada categoría. */}
       {hasAnswers && <HistoryTimeline />}
+      {/* RF-51: el diario de decisiones; también sin notas (una decisión no necesita categoría). */}
+      <DecisionsSection />
     </Box>
   );
 }

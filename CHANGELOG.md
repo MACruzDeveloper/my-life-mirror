@@ -7,6 +7,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Añadido
 
+- **Diario de decisiones** ([RF-51](docs/user-stories/RF-51-diario-de-decisiones.md)): en Resultados, «Tus decisiones». Se apunta qué se decidió, cuándo y, si se quiere, la categoría, qué o a quién se tuvo en cuenta (de los padres a «A cara o cruz»), cómo se decidió y si había alternativas; y cuándo revisarla, de «mañana» a «en un año» o un día concreto. Al llegar ese día, pregunta por separado cómo salió y si se volvería a decidir igual, y dice lo que significan juntas (salir bien no es haber decidido bien). «Aún no se sabe» la aplaza. Avisa en la cabecera, sale en el calendario y en los próximos planes de su categoría, y tiene una línea en Inicio. El título es privado: no va a la IA ni se comparte. Entra en la exportación y se borra con la cuenta. Tabla nueva `decisions` (**migración 0065: aplicarla en la base real antes de desplegar**), en la función de categorías. La política de privacidad lo cita entre los datos que se guardan.
 - **Gasto de IA en el panel de administración** ([ADM-07](docs/user-stories/ADM-07-gasto-de-ia.md)): pestaña nueva con el gasto del mes, en total y por función (escribir ideas, revisarlas, sugerencias del diario), y un saldo estimado: el que se apunta de la consola de Anthropic menos lo gastado desde entonces, con un aviso por debajo de 1 USD. Cada llamada real guarda sus tokens y su coste estimado, sin id de usuario ni nada de lo que se pidió (migración 0064); con el proveedor simulado, nada. En la función de administración que ya existía.
 - **Verificación de Google Search Console:** el archivo `public/googled23cc85697989405.html`, que Google pide para reconocer al autor como propietario del sitio y leer el sitemap. No se borra ([informe SEO](docs/informe-seo.md), «Estado»).
 
@@ -15,6 +16,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Auditoría de accesibilidad** ([informe](docs/informe-accesibilidad.md)): de 128 avisos de axe a 2. Cada pantalla tiene ahora su `main` y un enlace «Saltar al contenido» al empezar a tabular; el selector de idioma, los enlaces a Google Maps y el menú del perfil en móvil se anuncian empezando por lo que se ve (WCAG 2.5.3); los botones de zoom del mapa de viajes, en el idioma de la app; los títulos de la entrevista, en orden; y los enlaces que abren otra pestaña lo dicen al lector de pantalla. El contraste de «Escuchar la presentación» sobre la imagen de la portada se deja como está, por decisión del autor.
 - **Portada:** menos espacio bajo el lema (0,2em) y bajo el audio (10 px).
 - **La portada ya no repite el lema al lector de pantalla:** la primera parte no se anuncia como región con su nombre; el lema queda solo en el h1.
+- **Icono de los avisos:** la cabecera usa un timbre de recepción (`RoomServiceOutlined`) en lugar de la campana.
 - **Inicio en móvil, más ligero:** los gráficos se dibujan al acercarse a la pantalla, no todos al cargar, y el pie ya no salta cuando llega el contenido (el indicador de carga ocupa una pantalla).
 
 ### Corregido

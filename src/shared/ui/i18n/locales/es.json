@@ -211,7 +211,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. En Resultados, si apuntas decisiones, guardamos lo que escribas, el día, la categoría si la eliges, tus respuestas (qué tuviste en cuenta, cómo decidiste, si había alternativas) y, al revisarla, cómo salió y si lo repetirías. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -2306,7 +2306,8 @@
     "revisar_one": "{{categoria}} lleva {{count}} semana sin revisarse. ¿Sigue igual?",
     "revisar_other": "{{categoria}} lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
     "perfil": "Completa tu perfil: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
-    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario."
+    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario.",
+    "decision": "¿Cómo salió «{{titulo}}»?"
   },
   "perfilIa": {
     "titulo": "Así te ve la IA",
@@ -5547,5 +5548,107 @@
     "limites": "MyLifeMirror no es un servicio profesional ni de emergencias, y no sustituye a nadie que te pueda ayudar: ni a tu médico, ni a un psicólogo, ni a un asesor. Tampoco valora tu estado ni detecta riesgos.",
     "ayuda": "Si lo estás pasando mal, en Ayuda tienes teléfonos gratuitos y confidenciales a cualquier hora.",
     "revisado": "Última revisión del contenido: {{fecha}}."
+  },
+  "decisiones": {
+    "titulo": "Tus decisiones",
+    "descripcion": "Apunta una decisión, grande o pequeña, y revísala más adelante. Que algo salga bien no siempre significa haberlo decidido bien, ni al revés: por eso se pregunta por separado.",
+    "privado": "Solo lo ves tú: no se envía a la IA ni se comparte.",
+    "nueva": "Apuntar una decisión",
+    "campos": {
+      "titulo": "¿Qué decidiste?",
+      "fecha": "Cuándo lo decidiste",
+      "categoria": "Categoría (opcional)",
+      "sinCategoria": "Ninguna",
+      "influencias": "¿Qué o a quién tuviste en cuenta?",
+      "sentimiento": "¿Cómo decidiste?",
+      "alternativas": "¿Había alternativas?",
+      "revision": "¿Cuándo la revisas?",
+      "fechaRevision": "Fecha de la revisión"
+    },
+    "alternativasOpciones": {
+      "yes": "Sí",
+      "no": "No",
+      "notThought": "No lo pensé"
+    },
+    "plazos": {
+      "tomorrow": "Mañana",
+      "week": "En una semana",
+      "month": "En un mes",
+      "months3": "En 3 meses",
+      "months6": "En 6 meses",
+      "year": "En un año",
+      "custom": "Elegir fecha"
+    },
+    "apuntar": "Apuntar",
+    "apuntada": "✓ Apuntada",
+    "tocaRevisar": "Toca revisarlas",
+    "masAdelante": "Más adelante",
+    "revisadas": "Revisadas",
+    "decididaEl": "Decidida el {{fecha}}",
+    "seRevisaEl": "Se revisa el {{fecha}}",
+    "revisar": "Revisar",
+    "cambiarRevision": "Cambiar la revisión",
+    "comoSalio": "¿Cómo salió?",
+    "resultados": {
+      "good": "Bien",
+      "mixed": "Regular",
+      "bad": "Mal",
+      "unknown": "Aún no se sabe"
+    },
+    "repetirPregunta": "¿Lo volverías a decidir igual, con lo que sabías entonces?",
+    "repetir": {
+      "yes": "Sí",
+      "no": "No",
+      "unsure": "No lo sé"
+    },
+    "guardarRevision": "Guardar la revisión",
+    "lecturas": {
+      "goodAndRight": "Salió bien y lo repetirías.",
+      "goodButLucky": "Salió bien, pero no lo repetirías: a veces algo sale bien por suerte.",
+      "badButRight": "Salió mal, pero lo repetirías: se puede decidir bien y que salga mal.",
+      "badAndLearned": "Salió mal y no lo repetirías: ya sabes algo para la próxima.",
+      "noted": "Apuntado. Con el tiempo se ve más claro."
+    },
+    "mirarNota": "Mirar la nota de {{categoria}}",
+    "eliminar": "Eliminar",
+    "eliminarNombre": "Eliminar «{{titulo}}»",
+    "confirmarEliminar": "¿Eliminar «{{titulo}}»? No se puede deshacer.",
+    "cancelar": "Cancelar",
+    "vacio": "Todavía no has apuntado ninguna decisión.",
+    "errorCarga": "No se han podido cargar tus decisiones.",
+    "influenciasOpciones": {
+      "parents": "Mis padres",
+      "partner": "Mi pareja",
+      "family": "Mi familia",
+      "friends": "Amigos",
+      "teachers": "Profesores",
+      "mentors": "Mentores",
+      "professional": "Un profesional",
+      "socialMedia": "Redes sociales",
+      "data": "Datos o información",
+      "meditating": "Meditándolo",
+      "intuition": "La intuición",
+      "nobody": "Nadie",
+      "coin": "A cara o cruz",
+      "pillow": "Lo consulté con la almohada",
+      "horoscope": "Lo dijo el horóscopo"
+    },
+    "sentimientos": {
+      "calm": "Con calma",
+      "rushed": "Con prisa",
+      "afraid": "Con miedo",
+      "excited": "Con ilusión",
+      "pressured": "Con presión",
+      "doubtful": "Con dudas",
+      "impulsive": "Sin pensarlo mucho",
+      "dutiful": "Porque tocaba"
+    },
+    "inicioInvitar": "¿Has tomado alguna decisión? Apúntala y revísala más adelante.",
+    "inicioPendientes_one": "Tienes {{count}} decisión por revisar",
+    "inicioPendientes_other": "Tienes {{count}} decisiones por revisar",
+    "enlaceCategoria_one": "{{count}} decisión sobre {{categoria}}",
+    "enlaceCategoria_other": "{{count}} decisiones sobre {{categoria}}",
+    "calendario": "Revisar «{{titulo}}»",
+    "errorGuardar": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }
