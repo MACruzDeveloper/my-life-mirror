@@ -22,15 +22,16 @@ const toggleOne = (current: string | undefined, option: string) => (current === 
 /**
  * RF-51: apuntar una decisión. Solo el título es obligatorio (y la revisión,
  * que por defecto es en un mes); lo demás son respuestas cerradas. Los días se
- * cuentan en la zona horaria de quien escribe.
+ * cuentan en la zona horaria de quien escribe. Desde «Ayúdame a decidir» llega
+ * con el título ya escrito.
  */
-export function DecisionForm({ onDone }: { onDone: () => void }) {
+export function DecisionForm({ onSaved, onCancel, initialTitle = "" }: { onSaved: () => void; onCancel: () => void; initialTitle?: string }) {
   const { t } = useTranslation();
   const { addDecision } = useDecisionActions();
   const categories = (useCategories().data ?? []).filter((category) => category.status === "active");
   const { categoryLabel } = useCategoryLabel();
   const today = dayFromToday(0);
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState(initialTitle);
   const [decidedOn, setDecidedOn] = useState(today);
   const [categoryId, setCategoryId] = useState("");
   const [influences, setInfluences] = useState<string[]>([]);
@@ -57,7 +58,7 @@ export function DecisionForm({ onDone }: { onDone: () => void }) {
     });
     setSending(false);
     setFailed(!added);
-    if (added) onDone();
+    if (added) onSaved();
   }
 
   return (
@@ -91,7 +92,7 @@ export function DecisionForm({ onDone }: { onDone: () => void }) {
         <Button type="submit" variant="contained" color="secondary" disabled={sending}>
           {t("decisiones.apuntar")}
         </Button>
-        <Button type="button" onClick={onDone}>
+        <Button type="button" onClick={onCancel}>
           {t("decisiones.cancelar")}
         </Button>
       </Box>

@@ -39,7 +39,24 @@ Que algo saliera bien no significa que se decidiera bien, ni al revés (el «res
 - **Datos:** una tabla nueva, `decisions`, privada como el resto (solo la lee el servidor). Si se borra la categoría, la decisión se queda sin ella. Entra en la exportación y se borra con la cuenta (RF-05).
 - **API:** acción `decisions` en la función de categorías (`/api/categories/decisions`), junto al diario de experiencias: no quedan funciones libres.
 - **Sin IA y sin detección de nada** (RES-09): el aviso de privacidad es el del diario de experiencias.
-- **Fuera de alcance:** los patrones («aparece a menudo», a partir de 8 decisiones revisadas), que irán en otra PR; preguntas para reflexionar con IA (parte B, gasta saldo y necesita aprobarse como RF-37 y RF-40); la ayuda para decidir ahora (parte C); editar la decisión; compartirla.
+- **Fuera de alcance:** los patrones («aparece a menudo», a partir de 8 decisiones revisadas), que irán en otra PR; preguntas para reflexionar con IA (parte B, gasta saldo y necesita aprobarse como RF-37 y RF-40); editar la decisión; compartirla.
+
+### Parte C: «Ayúdame a decidir»
+
+Para una decisión que todavía no está tomada. Un recorrido corto, paso a paso y pensado primero para el móvil; se puede saltar cualquier paso salvo el primero:
+
+1. **¿Qué tienes que decidir?**
+2. **Las opciones**, de dos a cuatro. Sugiere «Esperar» y «No hacer nada», que también son opciones.
+3. **Pros y contras** de cada opción, cada uno con su peso (poco, bastante, mucho). Una balanza se inclina hacia lo que pesa más: cuenta el peso, no cuántos hay. La ilustración más trabajada queda para más adelante, con la animación de la portada.
+4. **10 minutos, 10 meses, 10 años:** cómo cree que se sentirá con la opción a la que se inclina.
+5. **Imagina que salió mal:** qué pasó y qué puede hacer hoy para que no pase.
+6. **Lo que te funcionó antes:** solo con al menos tres decisiones del diario que repetiría. Lo que tuvo en cuenta y cómo decidió en ellas, si aparece al menos dos veces («Amigos (2 de 3)»). Cuenta las que repetiría, no las que salieron bien (el resultismo), y lo dice como algo que aparece, no como un consejo.
+7. **¿Con qué te quedas?** Una opción o «Todavía no lo sé». Con una opción, «Apuntarla en el diario» abre el formulario con el título ya escrito.
+
+- **Nada se guarda ni se envía:** lo escrito vive en la pantalla y desaparece al cerrarla. Solo se guarda la decisión, si se apunta. Sin tabla, API ni datos nuevos.
+- **Sin IA:** plantillas fijas en los dos idiomas.
+- **Cuidado (RES-09):** al pie, siempre la misma línea, «Si una decisión te agobia mucho, hablarlo con alguien de confianza ayuda», con el enlace a las líneas de ayuda. No se detecta nada.
+- **Dónde:** en Resultados, junto a «Apuntar una decisión». En Inicio, una tarjeta «¿Tienes que decidir algo?» al lado de «Hace tiempo que no miras» o, si esa no se ve, en la columna de «Tu equilibrio». Lleva a `/perfil/resultados#decidir`, que abre el recorrido. No lee datos, así que no mueve la página al cargar.
 
 ## Criterios de aceptación
 
@@ -66,3 +83,15 @@ Que algo saliera bien no significa que se decidiera bien, ni al revés (el «res
 6. Given decisiones guardadas
    When exporta o borra su cuenta (RF-05)
    Then salen en la exportación / se borran
+
+7. Given «Ayúdame a decidir»
+   When escribe la decisión y sus opciones, y un contra que pesa mucho frente a un pro pequeño
+   Then la balanza se inclina hacia los contras, y no se ha enviado nada al servidor
+
+8. Given al menos tres decisiones revisadas que repetiría, con algo en común
+   When llega a «Lo que te funcionó antes»
+   Then ve lo que aparece a menudo, con cuántas veces; con menos, el paso no aparece
+
+9. Given el último paso
+   When elige una opción y pulsa «Apuntarla en el diario»
+   Then se abre el formulario con la decisión y la opción ya escritas en el título

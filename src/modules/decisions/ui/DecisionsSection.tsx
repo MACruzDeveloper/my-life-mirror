@@ -7,6 +7,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import BalanceOutlinedIcon from "@mui/icons-material/BalanceOutlined";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { isPendingReview } from "@modules/decisions/domain/Decision";
@@ -15,15 +16,20 @@ import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { dayFromToday } from "@shared/domain/localDays";
 import { DecisionForm } from "./DecisionForm";
 import { DecisionItem } from "./DecisionItem";
+import { DecisionHelper } from "./helper/DecisionHelper";
 import { type DecisionDto, useDecisionActions, useDecisions } from "./queries";
 
 /** El ancla de la sección: la usan la campana, el calendario, Inicio y las páginas de categoría. */
 export const DECISIONS_ANCHOR = "decisiones";
+/** Con este ancla (desde Inicio), la sección se abre con «Ayúdame a decidir». */
+export const DECIDE_ANCHOR = "decidir";
+
+type Mode = { kind: "idle" } | { kind: "adding"; title?: string } | { kind: "helping" };
 
 /**
  * RF-51: el diario de decisiones, en Resultados. Tres grupos: las que toca
  * revisar (con el formulario a la vista), las que se revisan más adelante y las
- * revisadas. El título es privado: no se envía a la IA ni se comparte.
+ * revisadas. Arriba, apuntar una decisión o «Ayúdame a decidir» (parte C). El título es privado: no se envía a la IA ni se comparte.
  */
 export function DecisionsSection() {
   const { t } = useTranslation();
@@ -33,14 +39,14 @@ export function DecisionsSection() {
   const { deleteDecision } = useDecisionActions();
   const categories = useCategories().data ?? [];
   const { categoryLabel } = useCategoryLabel();
-  const [adding, setAdding] = useState(false);
+  const [mode, setMode] = useState<Mode>(() => (hash === `#${DECIDE_ANCHOR}` ? { kind: "helping" } : { kind: "idle" }));
   const [toDelete, setToDelete] = useState<DecisionDto | null>(null);
   const [saved, setSaved] = useState(false);
   const list = decisions.data ?? [];
 
   // Desde la campana, el calendario, Inicio o una categoría: cuando ya hay lista, se baja hasta aquí.
   useEffect(() => {
-    if (hash === `#${DECISIONS_ANCHOR}` && !decisions.isPending) rootRef.current?.scrollIntoView?.({ block: "start" });
+    if ((hash === `#${DECISIONS_ANCHOR}` || hash === `#${DECIDE_ANCHOR}`) && !decisions.isPending) rootRef.current?.scrollIntoView?.({ block: "start" });
   }, [hash, decisions.isPending]);
   const today = dayFromToday(0);
   const due = list.filter((decision) => isPendingReview(decision, today)).sort((a, b) => a.reviewOn.localeCompare(b.reviewOn));
@@ -73,20 +79,43 @@ export function DecisionsSection() {
           {t("decisiones.privado")}
         </Typography>
       </Box>
-      {adding ? (
+      {mode.kind === "adding" ? (
         <DecisionForm
-          onDone={() => {
-            setAdding(false);
+          initialTitle={mode.title}
+          onSaved={() => {
+            setMode({ kind: "idle" });
             setSaved(true);
           }}
+          onCancel={() => setMode({ kind: "idle" })}
         />
+      ) : mode.kind === "helping" ? (
+        <DecisionHelper decisions={list} onClose={() => setMode({ kind: "idle" })} onNote={(title) => setMode({ kind: "adding", title })} />
       ) : (
-        <Button variant="outlined" startIcon={<AddOutlinedIcon />} onClick={() => setAdding(true)} sx={{ alignSelf: "flex-start" }}>
-          {t("decisiones.nueva")}
-        </Button>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
+          <Button
+            variant="outlined"
+            startIcon={<AddOutlinedIcon />}
+            onClick={() => {
+              setSaved(false);
+              setMode({ kind: "adding" });
+            }}
+          >
+            {t("decisiones.nueva")}
+          </Button>
+          <Button
+            variant="outlined"
+            startIcon={<BalanceOutlinedIcon />}
+            onClick={() => {
+              setSaved(false);
+              setMode({ kind: "helping" });
+            }}
+          >
+            {t("decisiones.ayuda.abrir")}
+          </Button>
+        </Box>
       )}
       <Box role="status">
-        {saved && !adding && (
+        {saved && mode.kind === "idle" && (
           <Typography variant="body2" sx={{ color: "success.dark" }}>
             {t("decisiones.apuntada")}
           </Typography>

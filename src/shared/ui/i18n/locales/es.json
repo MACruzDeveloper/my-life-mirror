@@ -5649,6 +5649,92 @@
     "enlaceCategoria_one": "{{count}} decisión sobre {{categoria}}",
     "enlaceCategoria_other": "{{count}} decisiones sobre {{categoria}}",
     "calendario": "Revisar «{{titulo}}»",
-    "errorGuardar": "No se ha podido guardar. Inténtalo de nuevo."
+    "errorGuardar": "No se ha podido guardar. Inténtalo de nuevo.",
+    "ayuda": {
+      "abrir": "Ayúdame a decidir",
+      "titulo": "Ayúdame a decidir",
+      "intro": "Unas preguntas para pensarlo con calma. Puedes saltarte cualquiera, salvo la primera.",
+      "paso": "Paso {{actual}} de {{total}}",
+      "siguiente": "Siguiente",
+      "atras": "Atrás",
+      "pregunta": {
+        "titulo": "¿Qué tienes que decidir?",
+        "ejemplo": "Por ejemplo: ¿me apunto al curso de cocina?"
+      },
+      "opciones": {
+        "titulo": "¿Qué opciones tienes?",
+        "descripcion": "Escribe de dos a cuatro.",
+        "opcion": "Opción {{numero}}",
+        "anadir": "Añadir otra opción",
+        "sugerencia": "Esperar o no hacer nada también son opciones:",
+        "esperar": "Esperar",
+        "nada": "No hacer nada"
+      },
+      "prosContras": {
+        "titulo": "Pros y contras",
+        "descripcion": "Escribe lo que te importa de cada opción y cuánto pesa: cuenta el peso, no cuántos hay.",
+        "sinOpciones": "Sin opciones no hay nada que pesar: puedes volver atrás o seguir.",
+        "deQueOpcion": "¿De qué opción?",
+        "pros": "Pros",
+        "contras": "Contras",
+        "pro": "Un pro",
+        "contra": "Un contra",
+        "pesoPro": "Cuánto pesa el pro",
+        "pesoContra": "Cuánto pesa el contra",
+        "anadirPro": "Añadir el pro",
+        "anadirContra": "Añadir el contra",
+        "quitar": "Quitar «{{texto}}»",
+        "pesos": {
+          "1": "Pesa poco",
+          "2": "Pesa bastante",
+          "3": "Pesa mucho"
+        },
+        "inclina": {
+          "pros": "Pesan más los pros",
+          "cons": "Pesan más los contras",
+          "even": "Están igualados"
+        },
+        "balanza": "Balanza de «{{opcion}}»: pros {{pros}}, contras {{contras}}. {{lectura}}",
+        "resumen": "{{opcion}}: {{lectura}}"
+      },
+      "diez": {
+        "titulo": "10 minutos, 10 meses, 10 años",
+        "descripcion": "Si eliges la opción a la que más te inclinas, ¿cómo crees que te sentirás…",
+        "inclinacion": "¿A cuál te inclinas?",
+        "minutos": "…dentro de 10 minutos?",
+        "meses": "…dentro de 10 meses?",
+        "anos": "…dentro de 10 años?"
+      },
+      "premortem": {
+        "titulo": "Imagina que salió mal",
+        "que": "Ha pasado un año y salió mal. ¿Qué pasó?",
+        "evitar": "¿Qué puedes hacer hoy para que no pase?"
+      },
+      "antes": {
+        "titulo": "Lo que te funcionó antes",
+        "descripcion_one": "En la decisión de tu diario que volverías a tomar igual aparece a menudo:",
+        "descripcion_other": "En las {{count}} decisiones de tu diario que volverías a tomar igual aparece a menudo:",
+        "tuvisteEnCuenta": "Lo que tuviste en cuenta",
+        "comoDecidiste": "Cómo decidiste",
+        "item": "{{nombre}} ({{count}} de {{total}})",
+        "nota": "Es lo que aparece, no un consejo: cada decisión es distinta."
+      },
+      "cierre": {
+        "titulo": "¿Con qué te quedas?",
+        "elige": "Elige una opción",
+        "noSe": "Todavía no lo sé",
+        "noSeTexto": "No pasa nada: puedes volver cuando quieras. Recuerda que lo que has escrito aquí no se guarda.",
+        "apuntar": "Apuntarla en el diario",
+        "tituloPropuesto": "{{pregunta}} — {{opcion}}"
+      },
+      "privado": "Lo que escribas aquí no se guarda ni se envía: desaparece al cerrar. Solo se guarda la decisión, si decides apuntarla.",
+      "cuidado": "Si una decisión te agobia mucho, hablarlo con alguien de confianza ayuda.",
+      "lineas": "Líneas de ayuda"
+    },
+    "inicioAyuda": {
+      "titulo": "¿Tienes que decidir algo?",
+      "texto": "Te acompañamos a pensarlo paso a paso: opciones, pros y contras, y lo que te funcionó antes. No se guarda nada.",
+      "boton": "Ayúdame a decidir"
+    }
   }
 }

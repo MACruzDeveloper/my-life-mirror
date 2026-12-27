@@ -5649,6 +5649,92 @@
     "enlaceCategoria_one": "{{count}} decision about {{categoria}}",
     "enlaceCategoria_other": "{{count}} decisions about {{categoria}}",
     "calendario": "Review “{{titulo}}”",
-    "errorGuardar": "It couldn't be saved. Please try again."
+    "errorGuardar": "It couldn't be saved. Please try again.",
+    "ayuda": {
+      "abrir": "Help me decide",
+      "titulo": "Help me decide",
+      "intro": "A few questions to think it through calmly. You can skip any of them except the first.",
+      "paso": "Step {{actual}} of {{total}}",
+      "siguiente": "Next",
+      "atras": "Back",
+      "pregunta": {
+        "titulo": "What do you need to decide?",
+        "ejemplo": "For example: should I sign up for the cookery course?"
+      },
+      "opciones": {
+        "titulo": "What are your options?",
+        "descripcion": "Write between two and four.",
+        "opcion": "Option {{numero}}",
+        "anadir": "Add another option",
+        "sugerencia": "Waiting or doing nothing are options too:",
+        "esperar": "Wait",
+        "nada": "Do nothing"
+      },
+      "prosContras": {
+        "titulo": "Pros and cons",
+        "descripcion": "Write down what matters to you about each option and how much it weighs: the weight counts, not how many there are.",
+        "sinOpciones": "Without options there is nothing to weigh: you can go back or carry on.",
+        "deQueOpcion": "Which option?",
+        "pros": "Pros",
+        "contras": "Cons",
+        "pro": "A pro",
+        "contra": "A con",
+        "pesoPro": "How much the pro weighs",
+        "pesoContra": "How much the con weighs",
+        "anadirPro": "Add the pro",
+        "anadirContra": "Add the con",
+        "quitar": "Remove “{{texto}}”",
+        "pesos": {
+          "1": "Weighs a little",
+          "2": "Weighs quite a bit",
+          "3": "Weighs a lot"
+        },
+        "inclina": {
+          "pros": "The pros weigh more",
+          "cons": "The cons weigh more",
+          "even": "They are even"
+        },
+        "balanza": "Scales for “{{opcion}}”: pros {{pros}}, cons {{contras}}. {{lectura}}",
+        "resumen": "{{opcion}}: {{lectura}}"
+      },
+      "diez": {
+        "titulo": "10 minutes, 10 months, 10 years",
+        "descripcion": "If you choose the option you lean towards, how do you think you will feel…",
+        "inclinacion": "Which way do you lean?",
+        "minutos": "…in 10 minutes?",
+        "meses": "…in 10 months?",
+        "anos": "…in 10 years?"
+      },
+      "premortem": {
+        "titulo": "Imagine it went wrong",
+        "que": "A year has passed and it went wrong. What happened?",
+        "evitar": "What can you do today so it doesn’t happen?"
+      },
+      "antes": {
+        "titulo": "What worked for you before",
+        "descripcion_one": "In the decision in your diary that you would make again, this comes up often:",
+        "descripcion_other": "In the {{count}} decisions in your diary that you would make again, this comes up often:",
+        "tuvisteEnCuenta": "What you took into account",
+        "comoDecidiste": "How you decided",
+        "item": "{{nombre}} ({{count}} of {{total}})",
+        "nota": "This is what comes up, not advice: every decision is different."
+      },
+      "cierre": {
+        "titulo": "Which do you go for?",
+        "elige": "Choose an option",
+        "noSe": "I don’t know yet",
+        "noSeTexto": "That’s fine: come back whenever you like. Remember that what you wrote here is not saved.",
+        "apuntar": "Note it in the diary",
+        "tituloPropuesto": "{{pregunta}} — {{opcion}}"
+      },
+      "privado": "What you write here is neither saved nor sent: it disappears when you close it. Only the decision is saved, if you choose to note it down.",
+      "cuidado": "If a decision is weighing on you a lot, talking it over with someone you trust helps.",
+      "lineas": "Helplines"
+    },
+    "inicioAyuda": {
+      "titulo": "Got a decision to make?",
+      "texto": "We’ll help you think it through step by step: options, pros and cons, and what worked for you before. Nothing is saved.",
+      "boton": "Help me decide"
+    }
   }
 }

@@ -61,4 +61,36 @@ describe("DecisionsSection (RF-51)", () => {
     expect(await screen.findByRole("status")).toHaveTextContent("Apuntada");
     expect(within(screen.getByRole("heading", { name: "Más adelante" }).parentElement!).getByText("Apuntarme a inglés")).toBeInTheDocument();
   });
+
+  it("«Ayúdame a decidir» acompaña paso a paso sin enviar nada y, al elegir, deja la decisión lista para apuntar", async () => {
+    const sent = fakeApi();
+    renderSection();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Ayúdame a decidir" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /qué tienes que decidir/i }), { target: { value: "¿Me mudo?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Opción 1" }), { target: { value: "Mudarme" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Opción 2" }), { target: { value: "Quedarme" } });
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+
+    // Pros y contras de «Mudarme»: un contra que pesa mucho puede más que un pro pequeño.
+    fireEvent.change(screen.getByRole("textbox", { name: "Un pro" }), { target: { value: "Más luz" } });
+    fireEvent.click(screen.getByRole("button", { name: "Añadir el pro" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Un contra" }), { target: { value: "Más caro" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Cuánto pesa el contra" }), { target: { value: "3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Añadir el contra" }));
+    expect(screen.getByRole("img", { name: /pros 1, contras 3\. pesan más los contras/i })).toBeInTheDocument();
+
+    // Los demás pasos se pueden saltar; con una sola decisión en el diario, no hay «lo que te funcionó antes».
+    while (!screen.queryByRole("heading", { name: /¿con qué te quedas\?/i })) fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+    expect(screen.queryByText(/te funcionó antes/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Mudarme" }));
+    fireEvent.click(screen.getByRole("button", { name: "Apuntarla en el diario" }));
+
+    expect(sent).toEqual([]);
+    expect(screen.getByRole("textbox", { name: /qué decidiste/i })).toHaveValue("¿Me mudo? — Mudarme");
+    // Cancelar no dice que se haya apuntado.
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("status")).not.toHaveTextContent("Apuntada");
+  });
 });
