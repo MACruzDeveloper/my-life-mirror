@@ -3,6 +3,7 @@ import { ok } from "#shared/domain/Result.js";
 import { MAX_EVENT_CATEGORIES, MAX_EVENT_TITLE_LENGTH } from "#modules/agenda/domain/UserEvent.js";
 import { MAX_ID_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 
 const AddEventSchema = z.object({
   title: z.string().min(1).max(MAX_EVENT_TITLE_LENGTH),
@@ -22,8 +23,9 @@ export default sessionHandler({
   POST: action({ summary: "Añadir un evento", schema: AddEventSchema, status: 201, execute: ({ context, user, body }) => context.addEvent({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Borrar un evento (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteEvent({ userId: user.id, eventId: query.get("id") ?? "" });
+      const result = await context.deleteEvent({ userId: user.id, eventId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

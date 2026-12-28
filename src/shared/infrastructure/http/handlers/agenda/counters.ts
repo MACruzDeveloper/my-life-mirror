@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { CatalogKeyParam } from "#shared/infrastructure/http/querySchemas.js";
 
 const StartSchema = z.object({
   habitKey: z.string().max(40),
@@ -23,8 +24,9 @@ export default sessionHandler({
   PATCH: action({ summary: "Apuntar una recaída", schema: SlipSchema, execute: ({ context, user, body }) => context.addCounterSlip({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Quitar un contador (`?habit=`)",
+    query: z.object({ habit: CatalogKeyParam }),
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteHabitCounter({ userId: user.id, habitKey: (query.get("habit") ?? "").slice(0, 40) });
+      const result = await context.deleteHabitCounter({ userId: user.id, habitKey: query.habit });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

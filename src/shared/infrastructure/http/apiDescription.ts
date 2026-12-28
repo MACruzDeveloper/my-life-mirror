@@ -13,6 +13,8 @@ export interface OperationDescription {
   readonly summary?: string;
   /** El esquema zod que valida el cuerpo, si la operación lo lee. */
   readonly body?: z.ZodTypeAny;
+  /** El esquema zod que valida los parámetros de la URL, si los lee. */
+  readonly query?: z.ZodTypeAny;
   readonly rateLimited?: boolean;
 }
 

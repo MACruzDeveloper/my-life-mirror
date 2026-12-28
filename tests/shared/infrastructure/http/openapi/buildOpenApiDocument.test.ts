@@ -8,7 +8,7 @@ import { ok } from "@shared/domain/Result";
 
 const execute = async () => ok(undefined);
 const Body = z.object({ name: z.string().max(10) });
-const things = sessionHandler({ route: "/api/x/things", GET: action({ summary: "Listar", execute }), POST: action({ schema: Body, status: 201, execute }) });
+const things = sessionHandler({ route: "/api/x/things", GET: action({ summary: "Listar", execute }), POST: action({ schema: Body, status: 201, execute }), DELETE: action({ query: z.object({ id: z.string().min(1).max(8) }), execute }) });
 const build = (modules: { file: string; handler: Parameters<typeof createRouter>[1][string] }[]) => buildOpenApiDocument({ modules, version: "1.0.0" });
 
 describe("buildOpenApiDocument: de las plantillas a OpenAPI 3.1", () => {
@@ -28,6 +28,9 @@ describe("buildOpenApiDocument: de las plantillas a OpenAPI 3.1", () => {
     // Entrada: zod quita las claves de más, no las rechaza (sin additionalProperties: false), y sin $schema.
     expect(add?.requestBody?.content["application/json"].schema).toEqual({ type: "object", properties: { name: { type: "string", maxLength: 10 } }, required: ["name"] });
     expect(Object.keys(add?.responses ?? {})).toEqual(["201", "400", "401", "403", "413", "500"]);
+
+    const remove = document.paths["/api/x/things"].delete;
+    expect(remove?.parameters).toEqual([{ name: "id", in: "query", required: true, schema: { type: "string", minLength: 1, maxLength: 8 } }]);
 
     const enter = document.paths["/api/x/login"].post;
     expect(enter?.security).toEqual([]);

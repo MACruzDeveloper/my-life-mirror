@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { MAX_ID_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 import { FAVORITE_KINDS, MAX_FAVORITE_NAME_LENGTH } from "#modules/agenda/domain/Favorite.js";
 
 const AddFavoriteSchema = z.object({
@@ -30,8 +31,9 @@ export default sessionHandler({
   PATCH: action({ summary: "Apuntar «Hemos quedado» o «Hecho hoy»", schema: SetLastMetSchema, execute: ({ context, user, body }) => context.setLastMet({ userId: user.id, favoriteId: body.id, lastMetOn: body.lastMetOn }) }),
   DELETE: action({
     summary: "Borrar un favorito (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteFavorite({ userId: user.id, favoriteId: query.get("id") ?? "" });
+      const result = await context.deleteFavorite({ userId: user.id, favoriteId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

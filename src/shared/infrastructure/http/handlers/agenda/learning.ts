@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 import { LEARNING_KINDS, LEARNING_STATUSES, MAX_LEARNING_TITLE_LENGTH } from "#modules/learning/domain/LearningGoal.js";
 
 /** La fecha real la comprueba el caso de uso; el día del logro lo pone el servidor, nunca el cliente. */
@@ -27,8 +28,9 @@ export default sessionHandler({
   PATCH: action({ summary: "Editar un reto o marcarlo como logrado", schema: UpdateLearningGoalSchema, execute: ({ context, user, body }) => context.updateLearningGoal({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Borrar un reto (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteLearningGoal({ userId: user.id, id: query.get("id") ?? "" });
+      const result = await context.deleteLearningGoal({ userId: user.id, id: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

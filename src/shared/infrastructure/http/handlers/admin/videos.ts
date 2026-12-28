@@ -4,6 +4,7 @@ import { ok } from "#shared/domain/Result.js";
 import { logger } from "#shared/infrastructure/logger.js";
 import { MAX_ID_LENGTH, MAX_TEXT_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 
 // Límites holgados: el caso de uso recorta y comprueba los suyos (título 120).
 const AddSchema = z.object({
@@ -30,8 +31,9 @@ export default sessionHandler({
   PATCH: action({ summary: "Editar un vídeo o podcast", schema: UpdateSchema, execute: ({ context, user, body: { id, ...fields } }) => context.updateInspirationVideo(user, id, fields) }),
   DELETE: action({
     summary: "Quitar un vídeo o podcast (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteInspirationVideo(user, query.get("id") ?? "");
+      const result = await context.deleteInspirationVideo(user, query.id);
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { HOBBY_MARKS } from "#modules/hobbies/domain/HobbyMark.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { CatalogKeyParam } from "#shared/infrastructure/http/querySchemas.js";
 
 const MarkSchema = z.object({ hobbyKey: z.string().max(40), mark: z.enum(HOBBY_MARKS) });
 
@@ -15,5 +16,5 @@ export default sessionHandler({
   route: "/api/agenda/hobbies",
   GET: action({ summary: "Las aficiones marcadas", execute: ({ context, user }) => context.listHobbyMarks(user.id) }),
   POST: action({ summary: "Marcar una afición («me gusta» o «quiero probar»)", schema: MarkSchema, execute: ({ context, user, body }) => context.setHobbyMark({ userId: user.id, hobbyKey: body.hobbyKey, mark: body.mark }) }),
-  DELETE: action({ summary: "Quitar la marca (`?hobby=`)", execute: ({ context, user, query }) => context.removeHobbyMark({ userId: user.id, hobbyKey: (query.get("hobby") ?? "").slice(0, 40) }) }),
+  DELETE: action({ summary: "Quitar la marca (`?hobby=`)", query: z.object({ hobby: CatalogKeyParam }), execute: ({ context, user, query }) => context.removeHobbyMark({ userId: user.id, hobbyKey: query.hobby }) }),
 });
