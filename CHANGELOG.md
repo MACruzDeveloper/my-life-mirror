@@ -3,7 +3,9 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta la `1.0.0` (primera entrega a producción, 29 sept. 2026) fue `0.x`, en desarrollo inicial. Desde entonces: MINOR = funcionalidad nueva, PATCH = corrección, MAJOR = un cambio que obligue a migrar datos o rompa lo existente.
 
-## [Sin publicar]
+## [1.7.0] - 2026-12-28
+
+El diario de decisiones (apuntar, revisar y lo que se repite) y «Ayúdame a decidir»; el gasto de IA en el panel de administración; la auditoría de accesibilidad y el espaciado en rem; la query de la API validada con Zod; i18next 27 y react-i18next 18. **Dos migraciones, 0064 (gasto de IA) y 0065 (decisiones), que tienen que estar en la base real antes de desplegar.** La política de privacidad añade las decisiones a los datos que se guardan; su versión (`CURRENT_POLICY_VERSION`) no cambia, por decisión del autor.
 
 ### Añadido
 
