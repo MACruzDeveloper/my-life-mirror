@@ -56,12 +56,16 @@ export function Landing() {
       {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). Sin nombre de región:
           el lector de pantalla repetía el lema al entrar en ella; basta con el h1 (auditoría de accesibilidad, 26 dic.). */}
       <Box component="section" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
-        <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight} />
+        <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight}>
+          {/* La línea de luz, sobre el canto del espejo: se enciende desde el centro al cargar (skin.css). */}
+          <Box className="mlm-seam" sx={{ left: { xs: seamLeft(HERO_SEAM.mobile), sm: seamLeft(HERO_SEAM.desktop) } }} />
+        </FixedBackdrop>
         <Box sx={{ maxWidth: LAYOUT.prose }}>
           {/* La presentación en audio, encima del lema: voz generada con IA, solo al pulsar. */}
           <PresentationAudio />
           {/* UX-15: el lema, grande y en dos líneas, con una palabra de cada una en cursiva con serifa. */}
-          <Typography variant="display" component="h1" sx={{ mb: "0.2em" }}>
+          {/* Entra como todos los títulos (tema), cuando la línea ya está encendida; la línea de debajo no se anima. */}
+          <Typography variant="display" component="h1" className="mlm-after-seam" sx={{ mb: "0.2em" }}>
             <Trans i18nKey="landing.lema" components={{ em: <span className="mlm-serif-em" />, br: <br /> }} />
           </Typography>
           <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.narrow, mx: "auto" }}>
@@ -109,6 +113,25 @@ export function Landing() {
 }
 
 const NEXT_ID = "seguir";
+
+/**
+ * Dónde está el canto izquierdo del espejo dentro de cada imagen de la primera parte (en píxeles de la
+ * imagen, medido): unos píxeles a la izquierda del centro. La línea de luz se enciende sobre él. Si se
+ * cambia la imagen, se vuelve a medir, y también hasta dónde se ve el canto (`.mlm-seam`, en skin.css).
+ */
+const HERO_SEAM = {
+  mobile: { x: 404, width: 828, height: 920 },
+  desktop: { x: 825.5, width: 1672, height: 941 },
+} as const;
+
+/**
+ * La posición de la línea en pantalla. Con `background-size: cover` la imagen se escala por el lado
+ * que la hace cubrir la pantalla entera, así que la distancia al centro crece con la mayor de las dos escalas.
+ */
+function seamLeft({ x, width, height }: { x: number; width: number; height: number }) {
+  const offset = x - width / 2;
+  return `calc(50% + max(${offset} * 100vw / ${width}, ${offset} * 100svh / ${height}))`;
+}
 
 /** El fondo del texto de la segunda parte: oscuro y translúcido, para leerse en cualquier zona de la imagen. */
 const CAPTION_BACKGROUND = alpha(PALETTE.richBlack, 0.6);

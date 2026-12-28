@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { findMovingElements } from "./support/motion";
 
 /**
  * Primer test E2E del proyecto (V&V apartado 1). Deliberadamente limitado a lo que
@@ -79,6 +80,27 @@ test.describe("UX-08: portada con imagen", () => {
       expect(await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")).toBe(true);
     });
   }
+});
+
+// Plan de la portada, fase 5: la línea de luz se enciende desde el centro y el lema sube, en CSS, sin JavaScript.
+test.describe("Portada: la línea de luz", () => {
+  test("al cargar, la línea y el lema tienen su entrada", async ({ page }) => {
+    await page.goto("/");
+    const seam = page.locator(".mlm-seam");
+    await expect(seam).toHaveCount(1);
+    await expect(seam).not.toHaveCSS("animation-name", "none");
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveCSS("animation-name", "none");
+  });
+
+  test.describe("con «reducir movimiento»", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("la línea está encendida y quieta, y nada se anima", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator(".mlm-seam")).toHaveCSS("opacity", "1");
+      expect(await findMovingElements(page)).toEqual([]);
+    });
+  });
 });
 
 test.describe("Idioma en las páginas públicas (RNF-10)", () => {

@@ -3,6 +3,17 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta la `1.0.0` (primera entrega a producción, 29 sept. 2026) fue `0.x`, en desarrollo inicial. Desde entonces: MINOR = funcionalidad nueva, PATCH = corrección, MAJOR = un cambio que obligue a migrar datos o rompa lo existente.
 
+## [Sin publicar]
+
+### Añadido
+
+- **La línea de luz de la portada** ([plan de la portada](docs/plans/portada-threejs.md), fase 5): al cargar, la línea entre los dos reflejos se enciende desde el centro con un destello que se queda en halo, y el lema entra de izquierda a derecha, solo con CSS y sin JavaScript. Los botones sobre una imagen (portada y cabeceras) crecen un poco al pasar el ratón, con un fundido lento del fondo. Con «reducir movimiento», la línea ya está encendida y quieta. La línea queda debajo del degradado, que pasa a una capa propia de `FixedBackdrop`, así que el contraste del texto no cambia; ahí irá también la escena de la fase 6.
+
+### Cambiado
+
+- **Imagen de la portada:** la figura, de espaldas en una sala fría y con lluvia, frente a un espejo en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa menos que la anterior (44 kB en escritorio y 24 en móvil, antes 56 y 31).
+
+
 ## [1.7.0] - 2026-12-28
 
 El diario de decisiones (apuntar, revisar y lo que se repite) y «Ayúdame a decidir»; el gasto de IA en el panel de administración; la auditoría de accesibilidad y el espaciado en rem; la query de la API validada con Zod; i18next 27 y react-i18next 18. **Dos migraciones, 0064 (gasto de IA) y 0065 (decisiones), que tienen que estar en la base real antes de desplegar.** La política de privacidad añade las decisiones a los datos que se guardan; su versión (`CURRENT_POLICY_VERSION`) no cambia, por decisión del autor.

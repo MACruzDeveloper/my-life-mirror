@@ -134,6 +134,22 @@ const focusRing = (color: string) => ({ "&.Mui-focusVisible": { outline: `2px so
 const buttonDefaults = { disableElevation: true } as const;
 const SUBMIT_IN_CAPITALS = { props: { type: "submit" }, style: { textTransform: "uppercase" } } as const;
 
+/**
+ * Los botones con fondo o contorno crecen un poco al pasar el ratón, con un fundido lento del fondo; al
+ * pulsarlos vuelven a su tamaño. Los de texto no (menús, enlaces). Solo en el tema claro: en la cabecera,
+ * el menú tiene su propia transición (skin.css). Con «reducir movimiento», solo cambia el color, de golpe.
+ */
+const BUTTON_MOTION = (variant: "contained" | "outlined" | "onImage") => ({
+  props: { variant },
+  style: {
+    "@media (prefers-reduced-motion: no-preference)": {
+      transition: `background-color 400ms ${MOTION.easing.standard}, border-color 400ms ${MOTION.easing.standard}, transform 400ms ${MOTION.easing.emphasized}`,
+      "&:hover": { transform: "scale(1.05)" },
+      "&:active": { transform: "scale(1)" },
+    },
+  },
+});
+
 /** Lo común a los dos temas: foco visible, áreas táctiles y botones planos. */
 const sharedComponents = (focusColor: string) => ({
   // Dos tamaños más para iconos de ilustración (miniaturas, reproducir sobre un vídeo); en el texto, `inherit` o `small`.
@@ -158,6 +174,14 @@ export function fluid(min: number, max: number) {
 }
 
 /**
+ * Los títulos de página (`h1` y `display`) entran de izquierda a derecha al llegar. La animación
+ * (`mlm-rise`) está en skin.css; con «reducir movimiento», aparecen quietos.
+ */
+const TITLE_ENTRANCE = {
+  "@media (prefers-reduced-motion: no-preference)": { animation: `mlm-rise 900ms ${MOTION.easing.emphasized} both` },
+} as const;
+
+/**
  * La fuente (`fonts.ts`) y la escala (docs/design.md, apartado 1.2). La jerarquía es fija:
  * - `display`: el titular de la portada y de cada cabecera de categoría.
  * - `h1`: el título de cada página. `h2`: el de un bloque. `h3`: el de una tarjeta.
@@ -171,8 +195,8 @@ const TYPOGRAPHY = {
   fontWeightRegular: FONT.weights.regular,
   fontWeightMedium: FONT.weights.medium,
   fontWeightBold: FONT.weights.bold,
-  display: { fontFamily: FONT.family, fontSize: fluid(2.5, 4.5), lineHeight: 0.9, letterSpacing: "-0.02em", fontWeight: FONT.weights.bold },
-  h1: { fontSize: fluid(1.75, 2.5), lineHeight: 1.15, letterSpacing: "-0.01em", fontWeight: FONT.weights.bold },
+  display: { fontFamily: FONT.family, fontSize: fluid(2.5, 4.5), lineHeight: 0.9, letterSpacing: "-0.02em", fontWeight: FONT.weights.bold, ...TITLE_ENTRANCE },
+  h1: { fontSize: fluid(1.75, 2.5), lineHeight: 1.15, letterSpacing: "-0.01em", fontWeight: FONT.weights.bold, ...TITLE_ENTRANCE },
   h2: { fontSize: fluid(1.375, 1.75), lineHeight: 1.25, letterSpacing: "0", fontWeight: FONT.weights.medium },
   h3: { fontSize: fluid(1.125, 1.25), lineHeight: 1.35, letterSpacing: "0", fontWeight: FONT.weights.medium },
   subtitle1: { fontSize: "1rem", lineHeight: 1.5 },
@@ -271,6 +295,9 @@ export const theme = createTheme({
                 "&:active": { backgroundColor: alpha(PALETTE.richBlack, 0.9) },
               },
             },
+            BUTTON_MOTION("contained"),
+            BUTTON_MOTION("outlined"),
+            BUTTON_MOTION("onImage"),
             // La acción destacada sobre la imagen («Crear cuenta»): el acento translúcido. Sin borde visible (transparente,
             // con el fondo debajo): el claro sobre el acento parecía otro tamaño junto al botón oscuro, aunque miden lo mismo.
             {
