@@ -67,6 +67,13 @@ const GROUP_BORDER = alpha(PALETTE.antiFlash, 0.28);
  */
 const FULL_HEIGHT_SX = { alignSelf: "stretch", borderRadius: 0, px: 2, minWidth: 0 };
 
+/**
+ * El logo cede sitio si no cabe todo (letra grande en el navegador, pantallas de
+ * 320 px): se corta con «…» antes que dejar fuera el menú o los avisos. El nombre
+ * completo sigue en el texto del enlace para el lector de pantalla.
+ */
+const LOGO_SX = { alignSelf: "center", fontWeight: "fontWeightBold", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } as const;
+
 /** La página en la que se está: el mismo fondo que al pasar el ratón (el de los botones de texto de MUI). */
 const CURRENT_PAGE_SX = { "&[aria-current='page']": { bgcolor: (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.action.hoverOpacity) } };
 /** Sobre la imagen de una landing, el fondo no queda bien: solo negrita. */
@@ -180,16 +187,16 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
         <Toolbar sx={{ justifyContent: "space-between", alignItems: "stretch", gap: 1, pr: { xs: 0, sm: 0 }, minHeight: { xs: isCompact ? 48 : 56, sm: isCompact ? 48 : 64 }, transition: "min-height 200ms ease", ...NO_TRANSITION_IF_REDUCED }}>
           {/* El logo lleva a la portada; en la propia portada, no es un enlace (UX-15). */}
           {pathname === "/" ? (
-            <Typography variant="h3" component="span" sx={{ alignSelf: "center", fontWeight: "fontWeightBold" }}>
+            <Typography variant="h3" component="span" sx={LOGO_SX}>
               MyLifeMirror
             </Typography>
           ) : (
-            <Typography variant="h3" component={RouterLink} to="/" sx={{ alignSelf: "center", fontWeight: "fontWeightBold", color: "inherit", textDecoration: "none" }}>
+            <Typography variant="h3" component={RouterLink} to="/" sx={{ ...LOGO_SX, color: "inherit", textDecoration: "none" }}>
               MyLifeMirror
             </Typography>
           )}
           {isMobile ? (
-            <Box sx={{ display: "flex", alignItems: "stretch" }}>
+            <Box sx={{ display: "flex", alignItems: "stretch", flexShrink: 0 }}>
               <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
                 <LanguageSwitcher />
               </Box>
@@ -199,7 +206,7 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
                 aria-haspopup="menu"
                 aria-expanded={menuAnchor ? "true" : undefined}
                 onClick={(event) => setMenuAnchor(event.currentTarget)}
-                sx={{ ...FULL_HEIGHT_SX, color: "inherit" }}
+                sx={{ ...FULL_HEIGHT_SX, px: 1.5, color: "inherit" }}
               >
                 <MenuIcon />
               </IconButton>

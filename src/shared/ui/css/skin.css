@@ -62,7 +62,7 @@
 }
 .mlm-activity__info {
   display: block;
-  padding: 10px 12px 12px;
+  padding: 0.625em 0.75em 0.75em;
 }
 .mlm-activity__overlay {
   position: absolute;
@@ -101,10 +101,10 @@
 }
 .mlm-activity__star {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 0.5rem;
+  right: 0.5rem;
   display: flex;
-  padding: 4px;
+  padding: 0.25em;
   border-radius: 50%;
   background: var(--mlm-accent);
   color: #fff;
@@ -154,7 +154,7 @@
 .mlm-bento,
 .mlm-bento-side {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   align-content: start;
 }
 .mlm-bento-side:empty {
@@ -163,7 +163,7 @@
 @media (min-width: 900px) {
   .mlm-bento {
     grid-template-columns: 7fr 5fr;
-    gap: 24px;
+    gap: 1.5rem;
   }
   .mlm-bento-main {
     grid-column: 1;
@@ -177,12 +177,12 @@
 /* Inicio: dos tarjetas lado a lado en escritorio («Hace tiempo que no miras» y «¿Tienes que decidir algo?»). */
 .mlm-pair {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
 }
 @media (min-width: 900px) {
   .mlm-pair {
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 1.5rem;
   }
 }
 

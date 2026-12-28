@@ -22,6 +22,7 @@ Reglas visuales de las páginas, para que todas se vean de la misma familia. Lo 
 - Una tarjeta que es un enlace lleva la clase `mlm-card-link`: al pasar el ratón o con el foco, borde en acento, sombra y 2 px hacia arriba, en un fundido de un segundo (sin moverse con «reducir movimiento»). Una que solo informa, quieta.
 - **Dónde va cada estilo:** los valores (colores, tamaños, tipografía, estados) en el tema; el `sx`, solo para colocar con tokens; `css/skin.css`, para lo que el CSS hace mejor (`:has`, `prefers-reduced-motion`, efectos, la rejilla de Inicio). Los colores que necesite el CSS los publica `StyleProviders` como variables (`--mlm-accent-text`, `--mlm-accent-soft`).
 - Anchos con `LAYOUT` (`page` 1100, `wide` 1440, `form` 440, `narrow` 560, `prose` 640), no escritos a mano.
+- **Espaciado en rem** (28 dic. 2026): la escala del tema (`p: 2`, `gap: 1`…) va en rem, medio rem por paso (8 px con la letra por defecto), así que los márgenes crecen con el tamaño de letra que cada persona elige en su navegador, igual que el texto. Regla: el espacio entre bloques, con la escala del tema; el que va pegado al texto en el CSS propio, en `em`; los tamaños de letra, en rem. Bordes, sombras, anchos de imagen y los puntos de corte siguen en px. En la cabecera del móvil, el logo se corta con «…» antes que dejar fuera el menú.
 
 ### 1.2 Tipografía
 
