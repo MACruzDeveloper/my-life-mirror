@@ -36,7 +36,7 @@
     "verify": "npm run lint && npm run test:coverage && npm run build && npm run check:api && npm run test:e2e"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.133.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource/titillium-web": "^5.3.1",
