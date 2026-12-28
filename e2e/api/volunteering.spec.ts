@@ -5,6 +5,14 @@ import { newUser } from "./pages/users";
 // RF-49 (Voluntariado): "Cómo quieres ayudar" se guarda (migración 0052) y ordena la página.
 test("Voluntariado: animales y «Con dinero» siguen tras recargar; las ideas empiezan por animales y donar sube arriba", async ({ page }) => {
   await new AccountPages(page).register(newUser());
+  // Lo que cambió administración (el vídeo del medio) llega tarde a propósito, después de bajar a las ideas:
+  // su bloque tiene que guardar el sitio, o al llegar empujaría las ideas fuera de la vista (falló así en GitHub).
+  let releaseLanding = () => {};
+  const landingHeld = new Promise<void>((resolve) => (releaseLanding = resolve));
+  await page.route("**/api/categories/landing?**", async (route) => {
+    await landingHeld;
+    await route.continue();
+  });
   await page.goto("/categorias/voluntariado");
   const helping = page.getByRole("region", { name: "Cómo quieres ayudar" });
   const isSaved = (fragment: string) => page.waitForResponse((response) => response.url().endsWith("/api/agenda/volunteering") && response.request().method() === "POST" && response.request().postData()?.includes(fragment) === true);
@@ -15,6 +23,10 @@ test("Voluntariado: animales y «Con dinero» siguen tras recargar; las ideas em
   // La respuesta dice qué ha cambiado y lleva hasta allí.
   await expect(helping.getByRole("status")).toContainText("Las ideas para ayudar empiezan ahora por Animales.");
   await helping.getByRole("button", { name: "Ver las ideas" }).click();
+  await expect(page.getByRole("region", { name: "Ideas para ayudar" })).toBeInViewport();
+  const landingArrived = page.waitForResponse((response) => response.url().includes("/api/categories/landing?"));
+  releaseLanding();
+  await landingArrived;
   await expect(page.getByRole("region", { name: "Ideas para ayudar" })).toBeInViewport();
   saved = isSaved('"money"');
   await helping.getByRole("button", { name: "Con dinero" }).click();

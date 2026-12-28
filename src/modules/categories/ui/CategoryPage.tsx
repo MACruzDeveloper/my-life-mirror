@@ -61,7 +61,7 @@ import { CreatedCategoryPage } from "./CreatedCategoryPage";
 import { AllCategoriesButton, CategoryHeader } from "./landing/CategoryHeader";
 import { BrandNotice } from "./landing/BrandNotice";
 import { LandingSection } from "./landing/LandingSection";
-import { MediaBanner } from "./landing/MediaBanner";
+import { MediaBanner, MediaBannerPlaceholder } from "./landing/MediaBanner";
 import { COMPLETE_PAGES } from "./completePages";
 import { EvolutionSection } from "./landing/EvolutionSection";
 import { HeroSong } from "./landing/HeroSong";
@@ -141,6 +141,9 @@ export function CategoryPage() {
   // En Familia, la imagen depende de "Tu familia" (y cambia en cuanto se responde).
   const appMedia = key === "familia" ? (family.isPending ? undefined : familyMedia(family.choice)) : CATEGORY_MEDIA[key];
   const media: CategoryMedia | undefined = landing.isPending ? undefined : (landing.data?.media ?? appMedia);
+  // Mientras llega, su hueco, si la página tiene uno seguro (el de la app): si apareciera después, empujaría lo de debajo.
+  const mediaPending = landing.isPending || (key === "familia" && family.isPending);
+  const reserveMedia = mediaPending && (key === "familia" || CATEGORY_MEDIA[key] !== undefined);
   const song = landing.isPending ? undefined : (landing.data?.songUrl ?? categorySong(key, new Date()));
   const phrase = landing.data?.phrases?.[i18n.language as Locale] ?? t(`mediaCategoria.frases.${key}`, { defaultValue: "" });
   // La copia de la categoría de esta persona (activa o no): con ella se piden las experiencias compartidas.
@@ -209,7 +212,7 @@ export function CategoryPage() {
       </>
     )}
     {/* Con `key`: si cambia el archivo, el vídeo empieza de nuevo. */}
-    {media && <MediaBanner key={media.url} media={media} text={phrase} />}
+    {reserveMedia ? <MediaBannerPlaceholder /> : media && <MediaBanner key={media.url} media={media} text={phrase} />}
     {key === "pareja" && <RelationshipBlocks status={relationship.choice?.status} sinceYear={relationship.choice?.sinceYear} />}
     {key === "familia" && (
       <>
