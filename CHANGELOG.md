@@ -20,6 +20,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Inicio en móvil: «Tu equilibrio» va primero**, antes de las ideas, porque es el bloque más importante. En escritorio no cambia: el radar a la izquierda y las ideas a la derecha.
 - **Ideas de Salud revisadas:** la de estirar ya no fija una pauta por horas ni da por hecho que se puede poner de pie («Cuando lleves un rato sin moverte, haz una pausa de un minuto para estirarte o cambiar de postura»). La de salir a la luz del día ya no se le propone a quien marcó que salir de casa le cuesta, ni la de apuntar cómo se despierta a quien le cuesta apuntar cosas.
 - **E2E con la API, sin reintentos en GitHub:** tras la limpieza de los tests, las últimas ejecuciones pasaron todas a la primera; un fallo intermitente se ve en vez de esconderse.
+- **i18next 27 y react-i18next 18**, juntas: react-i18next 18 necesita i18next 27, y por separado (las PR #101 y #103 de Dependabot) no se podían instalar o no compilaban. El único cambio en el código: i18next 27 ya no acepta opciones vacías (`undefined`) al traducir (calculadora de Finanzas).
 - **Icono de los avisos:** la cabecera usa un timbre de recepción (`RoomServiceOutlined`) en lugar de la campana.
 - **Inicio en móvil, más ligero:** los gráficos se dibujan al acercarse a la pantalla, no todos al cargar, y el pie ya no salta cuando llega el contenido (el indicador de carga ocupa una pantalla).
 
