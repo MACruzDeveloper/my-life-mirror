@@ -5735,6 +5735,21 @@
       "titulo": "Got a decision to make?",
       "texto": "We’ll help you think it through step by step: options, pros and cons, and what worked for you before. Nothing is saved.",
       "boton": "Help me decide"
+    },
+    "patrones": {
+      "titulo": "What comes up again",
+      "nota": "This is what often comes up in your diary, not advice: every decision is different.",
+      "progreso_one": "Once you have {{min}} reviewed decisions, you’ll see here what comes up again. You have {{count}}.",
+      "progreso_other": "Once you have {{min}} reviewed decisions, you’ll see here what comes up again. You have {{count}}.",
+      "grupos": {
+        "good": "Of your {{total}} decisions that went well",
+        "repeat": "Of the {{total}} you would make the same way again"
+      },
+      "frases": {
+        "influence": "{{grupo}}, in {{count}} you took “{{nombre}}” into account.",
+        "feeling": "{{grupo}}, in {{count}} you decided “{{nombre}}”.",
+        "alternatives": "{{grupo}}, in {{count}} there were alternatives."
+      }
     }
   }
 }

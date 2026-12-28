@@ -10,14 +10,14 @@ import { withClient } from "../../../helpers/queryClient";
 const DUE = { id: "d1", title: "Ir al concierto", decidedOn: dayFromToday(-1), influences: ["friends"], reviewOn: dayFromToday(0) };
 
 /** La API, en pequeño: responde según la dirección y el método, y guarda lo que se le envía. */
-function fakeApi() {
+function fakeApi(list: unknown[] = [DUE]) {
   const sent: { method: string; body: Record<string, unknown> }[] = [];
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     const method = init?.method ?? "GET";
     const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
     if (method !== "GET") sent.push({ method, body });
     let json: unknown = [];
-    if (url === "/api/categories/decisions" && method === "GET") json = [DUE];
+    if (url === "/api/categories/decisions" && method === "GET") json = list;
     if (method === "POST") json = { id: "d2", influences: [], ...body };
     if (method === "PATCH") json = { ...DUE, outcome: body.outcome, wouldRepeat: body.wouldRepeat, reviewedAt: new Date().toISOString() };
     return { ok: true, status: 200, json: async () => json };
@@ -92,5 +92,18 @@ describe("DecisionsSection (RF-51)", () => {
     // Cancelar no dice que se haya apuntado.
     fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
     expect(screen.getByRole("status")).not.toHaveTextContent("Apuntada");
+  });
+
+  it("desde 8 revisadas dice lo que se repite, contado y como algo que aparece, no como consejo", async () => {
+    const reviewed = (index: number, outcome: string, wouldRepeat: string, influences: string[]) => ({ id: `r${index}`, title: `Decisión ${index}`, decidedOn: dayFromToday(-30), influences, reviewOn: dayFromToday(-1), outcome, wouldRepeat, feeling: "rushed", reviewedAt: new Date().toISOString() });
+    fakeApi([
+      ...[0, 1, 2].map((index) => reviewed(index, "good", "no", ["friends"])),
+      ...[3, 4, 5, 6, 7].map((index) => reviewed(index, "bad", "no", ["coin"])),
+    ]);
+    renderSection();
+
+    const patterns = await screen.findByRole("region", { name: "Lo que se repite" });
+    expect(patterns).toHaveTextContent("De tus 3 decisiones que salieron bien, en 3 tuviste en cuenta «Amigos».");
+    expect(patterns).toHaveTextContent("no un consejo");
   });
 });

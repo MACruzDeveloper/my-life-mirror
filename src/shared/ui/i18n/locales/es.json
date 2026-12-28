@@ -5735,6 +5735,21 @@
       "titulo": "¿Tienes que decidir algo?",
       "texto": "Te acompañamos a pensarlo paso a paso: opciones, pros y contras, y lo que te funcionó antes. No se guarda nada.",
       "boton": "Ayúdame a decidir"
+    },
+    "patrones": {
+      "titulo": "Lo que se repite",
+      "nota": "Es lo que aparece a menudo en tu diario, no un consejo: cada decisión es distinta.",
+      "progreso_one": "Cuando tengas {{min}} decisiones revisadas, aquí verás lo que se repite. Llevas {{count}}.",
+      "progreso_other": "Cuando tengas {{min}} decisiones revisadas, aquí verás lo que se repite. Llevas {{count}}.",
+      "grupos": {
+        "good": "De tus {{total}} decisiones que salieron bien",
+        "repeat": "De las {{total}} que volverías a decidir igual"
+      },
+      "frases": {
+        "influence": "{{grupo}}, en {{count}} tuviste en cuenta «{{nombre}}».",
+        "feeling": "{{grupo}}, en {{count}} decidiste «{{nombre}}».",
+        "alternatives": "{{grupo}}, en {{count}} había alternativas."
+      }
     }
   }
 }
