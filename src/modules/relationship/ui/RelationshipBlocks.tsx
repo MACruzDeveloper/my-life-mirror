@@ -121,7 +121,7 @@ function MapsLink({ query, label }: { query: string; label?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       variant="body2"
-      aria-label={t("relacion.buscarEtiqueta", { busqueda: query })}
+      aria-label={t("comun.buscarEnMaps", { texto: label ?? t("relacion.buscarCerca"), busqueda: query })}
       sx={{
         display: "inline-flex",
         alignItems: "center",

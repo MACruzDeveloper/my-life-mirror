@@ -15,7 +15,7 @@ describe("AboutPage (GEO: quién hace la app y cómo se revisa)", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "Sobre el proyecto" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: `Perfil de ${AUTHOR.name} en GitHub` })).toHaveAttribute("href", AUTHOR.url);
+    expect(screen.getByRole("link", { name: `Perfil de ${AUTHOR.name} en GitHub (se abre en una pestaña nueva)` })).toHaveAttribute("href", AUTHOR.url);
     expect(screen.getByRole("link", { name: "Ayuda" })).toHaveAttribute("href", "/ayuda");
     expect(screen.getByText(/Última revisión del contenido: 25 de diciembre de 2026/)).toBeInTheDocument();
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/sobre-el-proyecto`);

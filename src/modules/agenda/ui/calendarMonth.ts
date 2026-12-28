@@ -1,4 +1,5 @@
 import type { IdeaReactionDto } from "@modules/recommendations/ui/ideaReactions";
+import type { DecisionDto } from "@modules/decisions/ui/queries";
 
 /** RF-48: lo que la pantalla necesita de un evento. */
 export interface EventDto {
@@ -45,13 +46,14 @@ export function monthOf(isoDay: string): YearMonth {
 
 export { localDate } from "@shared/domain/localDays";
 
-/** Lo que cabe en un día del calendario: un evento propio o una idea guardada con fecha (RF-47). */
-export type AgendaItem = { kind: "event"; day: string; event: EventDto } | { kind: "idea"; day: string; idea: IdeaReactionDto };
+/** Lo que cabe en un día del calendario: un evento propio, una idea guardada con fecha (RF-47) o la revisión de una decisión (RF-51). */
+export type AgendaItem = { kind: "event"; day: string; event: EventDto } | { kind: "idea"; day: string; idea: IdeaReactionDto } | { kind: "decision"; day: string; decision: DecisionDto };
 
-/** Eventos e ideas guardadas con fecha, juntos y por día. */
-export function agendaItems(events: readonly EventDto[], reactions: readonly IdeaReactionDto[]): AgendaItem[] {
+/** Eventos, ideas guardadas con fecha y revisiones pendientes de decisiones, juntos y por día. */
+export function agendaItems(events: readonly EventDto[], reactions: readonly IdeaReactionDto[], decisions: readonly DecisionDto[] = []): AgendaItem[] {
   const ideas: AgendaItem[] = reactions.flatMap((idea) => (idea.reaction === "saved" && idea.plannedFor ? [{ kind: "idea" as const, day: idea.plannedFor, idea }] : []));
   // Solo eventos con su día: una respuesta inesperada del servidor no rompe la pantalla.
   const dated = events.filter((event) => typeof event.day === "string");
-  return [...dated.map((event): AgendaItem => ({ kind: "event", day: event.day, event })), ...ideas].sort((a, b) => a.day.localeCompare(b.day));
+  const reviews: AgendaItem[] = decisions.flatMap((decision) => (decision.outcome === undefined ? [{ kind: "decision" as const, day: decision.reviewOn, decision }] : []));
+  return [...dated.map((event): AgendaItem => ({ kind: "event", day: event.day, event })), ...ideas, ...reviews].sort((a, b) => a.day.localeCompare(b.day));
 }

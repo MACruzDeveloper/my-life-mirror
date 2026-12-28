@@ -3,14 +3,18 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import IconButton from "@mui/material/IconButton";
+import Link from "@mui/material/Link";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router";
+import { useDecisions } from "@modules/decisions/ui/queries";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { useCategories } from "@modules/categories/ui/queries";
 import { MAX_EVENT_CATEGORIES, MAX_EVENT_TITLE_LENGTH } from "@modules/agenda/domain/UserEvent";
@@ -46,6 +50,7 @@ export function CalendarPage() {
   const [visibleMonth, setVisibleMonth] = useState<YearMonth>(monthOf(today));
   const events = useEvents();
   const reactions = useIdeaReactions();
+  const decisions = useDecisions();
   const categories = useCategories();
   const { categoryLabel, isPending: labelsPending } = useCategoryLabel();
   const { addEvent, deleteEvent } = useEventActions();
@@ -58,7 +63,7 @@ export function CalendarPage() {
     );
   }
 
-  const items = agendaItems(Array.isArray(events.data) ? events.data : [], Array.isArray(reactions.data) ? reactions.data : []);
+  const items = agendaItems(Array.isArray(events.data) ? events.data : [], Array.isArray(reactions.data) ? reactions.data : [], Array.isArray(decisions.data) ? decisions.data : []);
   const countByDay = items.reduce<Record<string, number>>((counts, item) => ({ ...counts, [item.day]: (counts[item.day] ?? 0) + 1 }), {});
   const allCategories = Array.isArray(categories.data) ? categories.data : [];
   const categoryName = (categoryId: string | undefined) => {
@@ -209,6 +214,14 @@ function DayItems({ items, categoryName, onDelete }: { items: AgendaItem[]; cate
             <IconButton size="small" aria-label={t("calendario.borrar", { titulo: item.event.title })} onClick={() => onDelete(item.event.id)}>
               <DeleteOutlineIcon fontSize="small" />
             </IconButton>
+          </Box>
+        ) : item.kind === "decision" ? (
+          // RF-51: el día de revisar una decisión; se revisa en Resultados.
+          <Box component="li" key={`decision-${item.decision.id}`} sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
+            <AltRouteOutlinedIcon fontSize="small" color="primary" sx={{ mt: 0.25 }} />
+            <Link component={RouterLink} to="/perfil/resultados#decisiones" variant="body1" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
+              {t("decisiones.calendario", { titulo: item.decision.title })}
+            </Link>
           </Box>
         ) : (
           <Box component="li" key={`${item.idea.categoryId}-${item.idea.templateKey}`} sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>

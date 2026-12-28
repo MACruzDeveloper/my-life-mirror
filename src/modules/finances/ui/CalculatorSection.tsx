@@ -138,7 +138,7 @@ export function CalculatorSection() {
             {results.map((result) => (
               <Box key={result.key} sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 1, borderLeft: 3, borderColor: result.strong ? "secondary.main" : "divider", pl: 1.5 }}>
                 <Typography component="dt" variant="body2">
-                  {t(`finanzas.calculadora.resultados.${result.key}`, result.values)}
+                  {t(`finanzas.calculadora.resultados.${result.key}`, result.values ?? {})}
                 </Typography>
                 <Typography component="dd" variant={result.strong ? "h6" : "body1"} sx={{ m: 0, fontWeight: 600, whiteSpace: "nowrap" }}>
                   {result.value}

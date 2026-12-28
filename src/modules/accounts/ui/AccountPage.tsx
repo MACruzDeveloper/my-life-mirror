@@ -148,7 +148,7 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
           variant="outlined"
           size="small"
           startIcon={<MenuIcon />}
-          aria-label={t("cuenta.menu")}
+          aria-label={t("cuenta.menuSeccion", { seccion: t(currentSection.labelKey) })}
           onClick={() => setIsMobileOpen(true)}
           sx={{ display: { md: "none" }, mb: 1.5, borderRadius: "999px" }}
         >

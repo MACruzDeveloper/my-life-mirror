@@ -9,6 +9,7 @@ import { SessionProvider, useSession } from "@shared/ui/context/SessionContext";
 import { getCrisisHelplines } from "../application/getCrisisHelplines";
 import { LAYOUT } from "@shared/ui/layout";
 import { PageMeta } from "@shared/ui/components/PageMeta";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /**
  * RF-30: "¿Necesitas ayuda ahora?". Pública (con y sin sesión) y estática: no
@@ -21,7 +22,7 @@ export function HelpPage() {
   const [international] = getCrisisHelplines("INTL");
 
   return (
-    <Box component="main" sx={{ maxWidth: LAYOUT.narrow, mx: "auto", px: 2, py: { xs: 2, sm: 4 }, display: "flex", flexDirection: "column", gap: 2.5 }}>
+    <Box sx={{ maxWidth: LAYOUT.narrow, mx: "auto", px: 2, py: { xs: 2, sm: 4 }, display: "flex", flexDirection: "column", gap: 2.5 }}>
       <PageMeta title={t("breadcrumbs.ayuda")} description={t("seo.ayuda")} path="/ayuda" />
       <Typography variant="h1">
         {t("ayuda.titulo")}
@@ -60,6 +61,7 @@ export function HelpPage() {
           <Typography variant="body2">
             <Link href={international.url} target="_blank" rel="noopener noreferrer">
               {t(`ayuda.lineas.${international.key}.nombre`)}
+              <NewTabNotice />
             </Link>
             {" — "}
             {t(`ayuda.lineas.${international.key}.disponibilidad`)}

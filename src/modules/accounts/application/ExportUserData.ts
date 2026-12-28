@@ -20,6 +20,7 @@ import type { HealthHabitsRepository } from "#modules/health/domain/HealthHabits
 import type { SleepRitualRepository } from "#modules/health/domain/SleepRitual.js";
 import type { HabitCounterRepository } from "#modules/health/domain/HabitCounter.js";
 import type { FuturePlan, WorkProfileRepository } from "#modules/work/domain/WorkProfile.js";
+import type { DecisionRepository } from "#modules/decisions/domain/Decision.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain/PersonalizedIdea.js";
 import type { ExperienceRepository } from "#modules/assessments/domain/Experience.js";
@@ -69,6 +70,8 @@ export interface UserDataExport {
   /** RF-49 (Salud, fase 2): los contadores de «Días sin». */
   /** RF-49 (Trabajo): la situación, dónde se ve y el trabajo soñado; `null` si no respondió. */
   work: { status?: string; future: Record<string, FuturePlan>; dreamJob?: string } | null;
+  /** RF-51: el diario de decisiones, de la más antigua a la más reciente; las respuestas, con sus claves. */
+  decisions: { title: string; decidedOn: string; category?: string; influences: string[]; feeling?: string; alternatives?: string; reviewOn: string; outcome?: string; wouldRepeat?: string; reviewedAt?: string }[];
   habitCounters: { habitKey: string; startedOn: string; dailyCostCents?: number; slips: string[] }[];
   learningGoals: { kind: string; title: string; status: string; dueOn?: string; achievedOn?: string }[];
   finances: { kind: string; name: string; amountCents: number; period?: string; monthlyPaymentCents?: number; savedCents?: number; dueOn?: string }[];
@@ -103,6 +106,7 @@ interface Dependencies {
   sleepRitualRepository: SleepRitualRepository;
   habitCounterRepository: HabitCounterRepository;
   workProfileRepository: WorkProfileRepository;
+  decisionRepository: DecisionRepository;
   clock: Clock;
 }
 
@@ -114,9 +118,9 @@ interface Dependencies {
  * que `ActivateCategory` con el consentimiento.
  * Ver docs/user-stories/RF-05-exportar-eliminar-datos.md.
  */
-export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
+export function createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository, personalizedIdeaRepository, experienceRepository, clock }: Dependencies) {
   return async function exportUserData(user: { id: string; email: string }): Promise<Result<UserDataExport, never>> {
-    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering, footprint, health, sleepRitual, habitCounters, work] = await Promise.all([
+    const [profile, categories, consents, assessments, recommendations, personalizedIdeas, experiences, ideaReactions, events, trips, milestones, favorites, finances, learningGoals, sportProfile, adventureWishes, hobbyMarks, relationship, family, importantDates, volunteering, footprint, health, sleepRitual, habitCounters, work, decisions] = await Promise.all([
       profileRepository.findByUserId(user.id),
       categoryRepository.findByUserId(user.id),
       consentRepository.findByUser(user.id),
@@ -143,6 +147,7 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       sleepRitualRepository.findByUserId(user.id),
       habitCounterRepository.findByUserId(user.id),
       workProfileRepository.findByUserId(user.id),
+      decisionRepository.findByUserId(user.id),
     ]);
     const names = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -180,6 +185,20 @@ export function createExportUserData({ profileRepository, categoryRepository, co
       milestones: [...milestones]
         .sort((a, b) => a.year - b.year || (a.month ?? 0) - (b.month ?? 0))
         .map(({ categoryKey, title, year, month }) => ({ category: categoryKey, title, year, ...(month !== undefined ? { month } : {}) })),
+      decisions: [...decisions]
+        .sort((a, b) => a.decidedOn.localeCompare(b.decidedOn) || a.createdAt.getTime() - b.createdAt.getTime())
+        .map((decision) => ({
+          title: decision.title,
+          decidedOn: decision.decidedOn,
+          ...(decision.categoryId && names.has(decision.categoryId) ? { category: names.get(decision.categoryId) } : {}),
+          influences: [...decision.influences],
+          ...(decision.feeling ? { feeling: decision.feeling } : {}),
+          ...(decision.alternatives ? { alternatives: decision.alternatives } : {}),
+          reviewOn: decision.reviewOn,
+          ...(decision.outcome ? { outcome: decision.outcome } : {}),
+          ...(decision.wouldRepeat ? { wouldRepeat: decision.wouldRepeat } : {}),
+          ...(decision.reviewedAt ? { reviewedAt: decision.reviewedAt.toISOString() } : {}),
+        })),
       favorites: [...favorites]
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
         .map(({ categoryKey, kind, name, everyDays, lastMetOn }) => ({ category: categoryKey, kind, name, ...(everyDays ? { everyDays } : {}), ...(lastMetOn ? { lastMetOn } : {}) })),

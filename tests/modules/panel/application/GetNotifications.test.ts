@@ -65,6 +65,16 @@ describe("avisos de la campana, calculados en el servidor", () => {
       { kind: "date", id: "date:d2:2026-10-21", title: "Toby", dateKind: "pet", daysUntil: 7, link: "/categorias/familia#fechas" },
     ]);
   });
+
+  it("pide revisar una decisión desde su día y hasta que se revisa; si se aplaza, es un aviso nuevo (RF-51)", () => {
+    const decisions = [
+      { id: "dc1", title: "Ir al concierto", reviewOn: "2026-10-14" },
+      { id: "dc2", title: "Apuntarme al curso", reviewOn: "2026-10-15" },
+      { id: "dc3", title: "Cambiar de piso", reviewOn: "2026-10-01", outcome: "good" },
+    ];
+
+    expect(buildNotifications({ ...base, decisions })).toEqual([{ kind: "decision", id: "decision:dc1:2026-10-14", title: "Ir al concierto", link: "/perfil/resultados#decisiones" }]);
+  });
 });
 
 describe("GetNotifications (una sola llamada para la campana)", () => {
@@ -75,6 +85,7 @@ describe("GetNotifications (una sola llamada para la campana)", () => {
     listFavorites: only([]),
     listImportantDates: only([{ id: "d1", title: "Abuela", kind: "birthday" as const, month: 10, day: 15 }]),
     listIdeaReactions: only([]),
+    listDecisions: only([{ id: "dc1", title: "Ir al concierto", reviewOn: "2026-10-15" }]),
     getLatestScores: only([]),
     findCategories: async (userId: string) => (userId === "u1" ? [{ id: "c1", catalogId: "k-social", name: "Vida social" }] : []),
     getProfile: async (userId: string) => ok(userId === "u1" ? { avatarKey: "roundGlasses" } : undefined),
@@ -85,8 +96,8 @@ describe("GetNotifications (una sola llamada para la campana)", () => {
   it("calcula los avisos de esa persona con el día de su navegador (su zona horaria)", async () => {
     const result = await getNotifications({ userId: "u1", today: "2026-10-15" });
 
-    expect(result.ok && result.value.map((item) => item.id)).toEqual(["event:e1", "date:d1:2026-10-15"]);
-    expect(result.ok && result.value[1]).toMatchObject({ daysUntil: 0 });
+    expect(result.ok && result.value.map((item) => item.id)).toEqual(["event:e1", "decision:dc1:2026-10-15", "date:d1:2026-10-15"]);
+    expect(result.ok && result.value[2]).toMatchObject({ daysUntil: 0 });
   });
 
   it("un día que no es real, o a más de un día del servidor, no vale: usa el del servidor", async () => {

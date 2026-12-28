@@ -83,7 +83,7 @@ export function InstrumentsSection() {
           </Box>
         ))}
       </Box>
-      <Link href={mapsSearchUrl(school)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("aficiones.buscarEtiqueta", { busqueda: school })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mt: 1.5 }}>
+      <Link href={mapsSearchUrl(school)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("comun.buscarEnMaps", { texto: t("instrumentos.buscarEscuelaEnlace"), busqueda: school })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mt: 1.5 }}>
         <PlaceOutlinedIcon fontSize="small" aria-hidden />
         {t("instrumentos.buscarEscuelaEnlace")}
       </Link>
@@ -138,7 +138,7 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
             {t("instrumentos.apuntar")}
           </Button>
         )}
-        <Link href={mapsSearchUrl(search)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("aficiones.buscarEtiqueta", { busqueda: search })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
+        <Link href={mapsSearchUrl(search)} target="_blank" rel="noopener noreferrer" variant="body2" aria-label={t("comun.buscarEnMaps", { texto: t("instrumentos.buscarClases"), busqueda: search })} sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
           <PlaceOutlinedIcon fontSize="small" aria-hidden />
           {t("instrumentos.buscarClases")}
         </Link>

@@ -15,10 +15,13 @@ import { RecommendationButton } from "@modules/recommendations/ui/Recommendation
 import { useRecommendations } from "@modules/recommendations/ui/queries";
 import { AgendaSummary } from "./AgendaSummary";
 import { CheckInReminder } from "./CheckInReminder";
+import { DecideInvite } from "./DecideInvite";
 import { DashboardGuide } from "./DashboardGuide";
+import { DecisionsLine } from "./DecisionsLine";
 import { IdeasSummary } from "./IdeasSummary";
 import { LeisureIdeas } from "./LeisureIdeas";
 import { SavedIdeas } from "./SavedIdeas";
+import { staleCategories } from "./staleCategories";
 import { useAiIdeasActive, useProfile } from "@modules/accounts/ui/queries";
 import { LAYOUT } from "@shared/ui/layout";
 
@@ -59,6 +62,8 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
   const displayedScores = latestScores.map((latestScore) => ({ ...latestScore, categoryName: categoryLabel(latestScore.catalogId).name }));
 
   if (labelsPending) return <ChartsFallback />;
+  // «¿Tienes que decidir algo?» va junto a «Hace tiempo que no miras» si se ve; si no, junto al radar.
+  const hasReminder = staleCategories(displayedScores, new Date()).length > 0;
   const categoryNames = Object.fromEntries(displayedScores.map((latestScore) => [latestScore.categoryId, latestScore.categoryName]));
 
   return (
@@ -79,12 +84,27 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
       </Box>
       <DashboardGuide />
       <AgendaSummary categoryNames={categoryNames} />
-      <CheckInReminder latestScores={displayedScores} />
+      {hasReminder && (
+        <Box className="mlm-pair">
+          <CheckInReminder latestScores={displayedScores} />
+          <DecideInvite />
+        </Box>
+      )}
       {/*
-        Rejilla «bento» (skin.css): en escritorio, el radar a la izquierda y las ideas a la derecha; si no hay
-        ideas, el radar ocupa todo. El radar espera a las ideas: si llegaran después, lo encogerían (CLS).
+        Rejilla «bento» (skin.css): en móvil, el radar primero (es lo más importante) y las ideas debajo; en
+        escritorio, el radar a la izquierda y las ideas a la derecha; si no hay ideas, el radar ocupa todo.
+        El radar espera a las ideas: si llegaran después, lo encogerían (CLS).
       */}
       <Box className="mlm-bento">
+        <Box className="mlm-bento-main">
+          {recommendationsQuery.isPending ? (
+            <ChartsFallback />
+          ) : (
+            <Suspense fallback={<ChartsFallback />}>
+              <BalanceCard latestScores={displayedScores} sessions={history.data} />
+            </Suspense>
+          )}
+        </Box>
         <Box className="mlm-bento-side">
           <SavedIdeas categoryNames={categoryNames} />
           {/* RF-50: con todo en verde, ideas para disfrutar en lugar de mejoras. */}
@@ -99,15 +119,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
               categoryName: categoryLabel(recommendation.catalogId).name,
             }))}
           />
-        </Box>
-        <Box className="mlm-bento-main">
-          {recommendationsQuery.isPending ? (
-            <ChartsFallback />
-          ) : (
-            <Suspense fallback={<ChartsFallback />}>
-              <BalanceCard latestScores={displayedScores} sessions={history.data} />
-            </Suspense>
-          )}
+          {!hasReminder && <DecideInvite />}
         </Box>
       </Box>
       <Box sx={{ mt: 1 }}>
@@ -134,6 +146,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
       <Link component={RouterLink} to="/perfil/resultados">
         {t("evolucion.verDetalle")}
       </Link>
+      <DecisionsLine />
     </Box>
   );
 }

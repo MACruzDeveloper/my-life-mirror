@@ -10,6 +10,7 @@ import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { LAYOUT } from "@shared/ui/layout";
 import { AUTHOR, CONTENT_REVIEWED } from "@shared/ui/seo";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /** La ruta `/sobre-el-proyecto`, con o sin sesión; sin ella, las migas vuelven a la portada. */
 export function AboutRoute() {
@@ -52,6 +53,7 @@ export function AboutPage() {
               <Link href={AUTHOR.url} target="_blank" rel="me noopener noreferrer" color="secondary" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5 }}>
                 {t("sobreProyecto.perfil", { autor: AUTHOR.name })}
                 <OpenInNewIcon fontSize="inherit" aria-hidden />
+                <NewTabNotice />
               </Link>
             </Typography>
           )}

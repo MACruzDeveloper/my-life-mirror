@@ -19,6 +19,7 @@ import { BreathingCircle } from "@modules/categories/ui/landing/BreathingCircle"
 import { InfoCard, InfoCardList } from "@modules/categories/ui/landing/InfoCards";
 import { HEALTH_CONTENT, healthLink } from "@modules/health/domain/healthContent";
 import { PALETTE } from "@shared/ui/theme";
+import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
 /** Los enlaces de fuera de una tarjeta, en otra pestaña. */
 function SourceLinks({ keys }: { keys: readonly string[] }) {
@@ -29,6 +30,7 @@ function SourceLinks({ keys }: { keys: readonly string[] }) {
         <Link key={link.key} href={link.url} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, alignSelf: "flex-start" }}>
           {t(`salud.enlaces.${link.key}`)}
           <OpenInNewIcon fontSize="inherit" aria-hidden />
+          <NewTabNotice />
         </Link>
       ))}
     </>
@@ -161,6 +163,7 @@ export function TherapiesSection() {
         {t("salud.terapias.pseudo")}{" "}
         <Link href={healthLink("conprueba").url} target="_blank" rel="noopener noreferrer" color="inherit">
           {t("salud.enlaces.conprueba")}
+          <NewTabNotice />
         </Link>
       </Alert>
     </LandingSection>
