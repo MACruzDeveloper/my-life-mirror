@@ -24,6 +24,10 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 - **Icono de los avisos:** la cabecera usa un timbre de recepción (`RoomServiceOutlined`) en lugar de la campana.
 - **Inicio en móvil, más ligero:** los gráficos se dibujan al acercarse a la pantalla, no todos al cargar, y el pie ya no salta cuando llega el contenido (el indicador de carga ocupa una pantalla).
 
+### Cambiado (seguridad)
+
+- **La query de la API se valida con Zod** (seguridad): los 19 sitios que leían `?id=`, `?category=`, `?habit=`… a mano declaran ahora su esquema, con su `.max()`, y la plantilla responde 400 si falta o no encaja, antes de llegar al caso de uso (antes, un `id` vacío o demasiado largo llegaba hasta él y solía ser un 404). La interfaz siempre los manda bien, así que no cambia nada para quien usa la app. La documentación OpenAPI recoge ahora esos parámetros.
+
 ### Corregido
 
 - **Iniciar sesión con el servidor caído ya no dice «Email o contraseña incorrectos»:** si Supabase no responde (sin conexión, caído o con la base pausada), el inicio de sesión responde 503 y la pantalla dice que no se puede conectar y que no es la contraseña. Con credenciales que no valen, el mismo mensaje sin pistas de siempre (SEC-01). El *smoke* de producción, que daba por buena la conexión con Supabase con ese 401, avisa ahora de una base pausada.

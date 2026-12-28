@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { MAX_ID_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { LocaleParam } from "#shared/infrastructure/http/querySchemas.js";
 
 const ReportSchema = z.object({ id: z.string().min(1).max(MAX_ID_LENGTH) });
 
@@ -14,7 +15,8 @@ export default sessionHandler({
   route: "/api/categories/shared",
   GET: action({
     summary: "Lo que comparten otras personas en una categoría (`?categoryId=&locale=`)",
-    execute: ({ context, user, query }) => context.listSharedExperiences({ userId: user.id, categoryId: query.get("categoryId") ?? "", locale: query.get("locale") ?? "" }),
+    query: z.object({ categoryId: z.string().min(1).max(MAX_ID_LENGTH), locale: LocaleParam }),
+    execute: ({ context, user, query }) => context.listSharedExperiences({ userId: user.id, ...query }),
   }),
   POST: action({
     summary: "Reportar una experiencia compartida (deja de verse al momento)",

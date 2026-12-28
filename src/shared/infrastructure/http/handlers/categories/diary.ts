@@ -3,6 +3,7 @@ import { type Result, ok } from "#shared/domain/Result.js";
 import type { Experience } from "#modules/assessments/domain/Experience.js";
 import { MAX_ID_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 
 const AddExperienceSchema = z.object({
   categoryId: z.string().min(1).max(MAX_ID_LENGTH),
@@ -47,8 +48,9 @@ export default sessionHandler({
   POST: action({ summary: "Añadir una experiencia", schema: AddExperienceSchema, status: 201, execute: async ({ context, user, body }) => asDto(await context.addExperience({ userId: user.id, ...body })) }),
   DELETE: action({
     summary: "Borrar una experiencia (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteExperience({ userId: user.id, experienceId: query.get("id") ?? "" });
+      const result = await context.deleteExperience({ userId: user.id, experienceId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

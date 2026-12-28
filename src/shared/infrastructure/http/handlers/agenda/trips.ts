@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 
 const AddTripSchema = z.object({
   /** ISO de dos letras; el caso de uso comprueba que esté en la lista cerrada. */
@@ -20,8 +21,9 @@ export default sessionHandler({
   POST: action({ summary: "Añadir un viaje", schema: AddTripSchema, status: 201, execute: ({ context, user, body }) => context.addTrip({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Borrar un viaje (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteTrip({ userId: user.id, tripId: query.get("id") ?? "" });
+      const result = await context.deleteTrip({ userId: user.id, tripId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

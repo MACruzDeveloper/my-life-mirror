@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { MAX_ID_LENGTH } from "#shared/infrastructure/http/authLimits.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 import { ALTERNATIVES_ANSWERS, MAX_DECISION_INFLUENCES, MAX_DECISION_TITLE_LENGTH, REPEAT_ANSWERS, REVIEW_OUTCOMES } from "#modules/decisions/domain/Decision.js";
 
 /** "AAAA-MM-DD": el caso de uso comprueba que sea un día real y su rango. */
@@ -43,8 +44,9 @@ export default sessionHandler({
   }),
   DELETE: action({
     summary: "Borrar una decisión (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteDecision({ userId: user.id, decisionId: query.get("id") ?? "" });
+      const result = await context.deleteDecision({ userId: user.id, decisionId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

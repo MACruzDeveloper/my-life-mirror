@@ -17,6 +17,7 @@ interface Operation {
   summary: string;
   tags: string[];
   security: Record<string, string[]>[];
+  parameters?: { name: string; in: "query"; required: boolean; schema: JsonSchema }[];
   requestBody?: { required: true; content: { "application/json": { schema: JsonSchema } } };
   responses: Record<string, unknown>;
 }
@@ -89,6 +90,12 @@ function toSchema(schema: z.ZodTypeAny, where: string): JsonSchema {
   return json;
 }
 
+/** Cada propiedad del esquema de la query, un parámetro `in: query`. */
+function parametersOf(schema: z.ZodTypeAny, where: string): NonNullable<Operation["parameters"]> {
+  const json = toSchema(schema, where) as { properties?: Record<string, JsonSchema>; required?: string[] };
+  return Object.entries(json.properties ?? {}).map(([name, property]) => ({ name, in: "query" as const, required: json.required?.includes(name) ?? false, schema: property }));
+}
+
 function responsesOf(operation: OperationDescription): Record<string, unknown> {
   const ref = (name: keyof typeof COMMON_RESPONSES) => ({ $ref: `#/components/responses/${name}` });
   const responses: Record<string, unknown> = {
@@ -112,6 +119,7 @@ function toOperation(route: string, operation: OperationDescription): Operation 
     summary: operation.summary ?? `${operation.method} ${route}`,
     tags: [tag],
     security: SECURITY[operation.access].map((entry) => ({ ...entry })),
+    ...(operation.query && { parameters: parametersOf(operation.query, `la query de ${operation.method} ${route}`) }),
     ...(operation.body && { requestBody: { required: true as const, content: { "application/json": { schema: toSchema(operation.body, `${operation.method} ${route}`) } } } }),
     responses: responsesOf(operation),
   };

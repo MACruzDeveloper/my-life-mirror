@@ -1,6 +1,6 @@
 # Plan: documentación OpenAPI (Swagger) de la API
 
-> Generado el 22 dic. 2026 y revisado el mismo día con el autor. Estado: **D0, D1 y D2 hechos** (22 y 23 dic.; 60 rutas, 105 operaciones, válido con `@redocly/cli lint`; la página comprobada con Playwright: sin peticiones externas ni avisos de la política de contenido). Queda «Más adelante»: la fase 2b y publicarla.
+> Generado el 22 dic. 2026 y revisado el mismo día con el autor. Estado: **D0, D1 y D2 hechos** (22 y 23 dic.; 60 rutas, 105 operaciones, válido con `@redocly/cli lint`; la página comprobada con Playwright: sin peticiones externas ni avisos de la política de contenido). **La fase 2b, hecha el 28 dic.** (rama `fix/query-validation`). Queda «Más adelante»: publicarla.
 > Tres PR a `develop`, en este orden: **D0** (seguridad de `logout` y `session`, rama `fix/handwritten-auth-handlers`), **D1** (fases 1 a 4: generar la documentación, rama `feature/openapi-docs`) y **D2** (fases 5 a 7: la página y los documentos, rama `feature/api-docs-page`). Un commit por fase. La fase 2b va aparte, más adelante.
 
 ## Cambios tras la revisión (22 dic.)
@@ -324,6 +324,8 @@ y no debe devolver nada.
 
 #### Fase 2b (más adelante, PR propia). Query con Zod
 
+> **Hecha el 28 dic.**, con un cambio sobre lo previsto: `query` ya no es un `URLSearchParams`, sino el objeto que deja pasar el esquema (sin esquema, `undefined`). Así no se puede volver a leer la query a mano: el compilador lo impide. Son 19 operaciones (salieron dos nuevas desde el plan: `ai-spend` y `decisions`), en `sessionHandler` y en `publicReadHandler`; los parámetros comunes, en `querySchemas.ts`. El cliente nunca manda un `id` vacío (comprobado con el `grep` de abajo y con `npm run test:e2e:api`). La lista de abajo queda como registro.
+
 **Archivos:** `sessionHandler.ts`, `tests/shared/infrastructure/http/sessionHandler.test.ts`, y los 16 controladores con `query.get`.
 
 - [ ] Test: un `action({ query: z.object({ id: z.string().min(1).max(100) }), execute })` con `?id=` vacío da 400 "Petición mal formada", y con `?id=abc` el `execute` recibe `params.id === "abc"`.
@@ -576,7 +578,7 @@ Publicar la documentación en producción y el acceso protegido. El día que se 
 
 ## Riesgos y cosas por confirmar
 
-- **Por confirmar: el cliente nunca manda un `id` vacío ni una query rara** (decisión 6). Si la fase 2b pasa a 400 lo que hoy es 404, la interfaz tiene que seguir funcionando. Se cubre con `npm run test:e2e:api`.
+- **Comprobado el 28 dic.: el cliente nunca manda un `id` vacío ni una query rara** (decisión 6). Si la fase 2b pasa a 400 lo que hoy es 404, la interfaz tiene que seguir funcionando. Se cubre con `npm run test:e2e:api`.
 - **Por confirmar: el cuerpo en DELETE.** `admin/categories` y `retire` llevan cuerpo en DELETE. OpenAPI 3.1 lo permite. Hay que comprobar en la página que Swagger UI 5 deja escribirlo.
 - **Por confirmar: el tipo de `DREAM_JOBS`** antes de cambiar el `.refine` por `z.enum` (fase 1).
 - **`session.ts` responde a cualquier método** y **`logout.ts` no comprueba el origen**: un POST de otra web puede cerrar la sesión de alguien. No es un riesgo de datos, pero contradice la regla "nunca un `handler` escrito a mano". **Se arregla en D0**, antes de la fase 2: pasarlos a plantilla (o, si no encaja, con la misma comprobación de origen y de método), con su test.

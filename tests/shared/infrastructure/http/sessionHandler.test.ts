@@ -81,14 +81,27 @@ describe("sessionHandler: la plantilla común de los controladores con sesión",
     expect(res.body).toEqual({ error: "Petición mal formada" });
   });
 
-  it("ejecuta con el usuario de la sesión (nunca del cuerpo), el cuerpo validado y la query", async () => {
-    const execute = vi.fn(async ({ user, body, query }: { user: { id: string }; body: { name: string }; query: URLSearchParams }) => ok({ userId: user.id, name: body.name, q: query.get("q") }));
-    const handler = sessionHandler({ route: "/api/x", getContext: () => context, POST: action({ schema: Schema, status: 201, execute }) });
+  it("ejecuta con el usuario de la sesión (nunca del cuerpo), el cuerpo validado y la query validada", async () => {
+    const execute = vi.fn(async ({ user, body, query }: { user: { id: string }; body: { name: string }; query: { q: string } }) => ok({ userId: user.id, name: body.name, q: query.q }));
+    const handler = sessionHandler({ route: "/api/x", getContext: () => context, POST: action({ schema: Schema, query: z.object({ q: z.string().max(5) }), status: 201, execute }) });
 
-    const res = await call(handler, request("POST", { body: { name: "Ana", userId: "otro" }, url: "/api/x?q=1" }));
+    const res = await call(handler, request("POST", { body: { name: "Ana", userId: "otro" }, url: "/api/x?q=1&otra=2" }));
 
     expect(res.statusCode).toBe(201);
     expect(res.body).toEqual({ userId: "u1", name: "Ana", q: "1" });
+  });
+
+  it("valida la query con su esquema, también en GET y DELETE → 400 si falta o no encaja, sin ejecutar nada", async () => {
+    const execute = vi.fn(async () => ok({}));
+    const IdQuery = z.object({ id: z.string().min(1).max(8) });
+    const handler = sessionHandler({ route: "/api/x", getContext: () => context, GET: action({ query: IdQuery, execute }), DELETE: action({ query: IdQuery, execute }) });
+
+    for (const url of ["/api/x", "/api/x?id=", "/api/x?id=demasiado-largo"]) {
+      expect((await call(handler, request("GET", { url }))).statusCode).toBe(400);
+      expect((await call(handler, request("DELETE", { url }))).statusCode).toBe(400);
+    }
+    expect(execute).not.toHaveBeenCalled();
+    expect((await call(handler, request("DELETE", { url: "/api/x?id=abc" }))).statusCode).toBe(200);
   });
 
   it("un null a propósito se devuelve como null (p. ej. 'aún no hay perfil'); sin valor, { ok: true }", async () => {
