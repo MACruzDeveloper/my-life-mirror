@@ -39,7 +39,8 @@ Que algo saliera bien no significa que se decidiera bien, ni al revés (el «res
 - **Datos:** una tabla nueva, `decisions`, privada como el resto (solo la lee el servidor). Si se borra la categoría, la decisión se queda sin ella. Entra en la exportación y se borra con la cuenta (RF-05).
 - **API:** acción `decisions` en la función de categorías (`/api/categories/decisions`), junto al diario de experiencias: no quedan funciones libres.
 - **Sin IA y sin detección de nada** (RES-09): el aviso de privacidad es el del diario de experiencias.
-- **Fuera de alcance:** los patrones («aparece a menudo», a partir de 8 decisiones revisadas), que irán en otra PR; preguntas para reflexionar con IA (parte B, gasta saldo y necesita aprobarse como RF-37 y RF-40); editar la decisión; compartirla.
+- **Lo que se repite** (patrones, por reglas fijas y sin IA): desde 8 decisiones revisadas, en «Tus decisiones», como mucho dos frases sobre las que salieron bien y dos sobre las que repetiría, contadas («De tus 7 decisiones que salieron bien, en 5 tuviste en cuenta «Amigos»»). Cuenta lo que tuvo en cuenta, cómo decidió y si había alternativas, solo si aparece en al menos la mitad del grupo y dos veces, y en grupos de al menos tres. Siempre como algo que aparece, con la nota «no un consejo». Antes de 8, cuántas lleva.
+- **Fuera de alcance:** preguntas para reflexionar con IA (parte B, gasta saldo y necesita aprobarse como RF-37 y RF-40); editar la decisión; compartirla.
 
 ### Parte C: «Ayúdame a decidir»
 
@@ -95,3 +96,7 @@ Para una decisión que todavía no está tomada. Un recorrido corto, paso a paso
 9. Given el último paso
    When elige una opción y pulsa «Apuntarla en el diario»
    Then se abre el formulario con la decisión y la opción ya escritas en el título
+
+10. Given 8 decisiones revisadas, 3 que salieron bien y en las 3 tuvo en cuenta a sus amigos
+    When abre «Tus decisiones»
+    Then lee «De tus 3 decisiones que salieron bien, en 3 tuviste en cuenta «Amigos»», como algo que aparece y no como un consejo; con menos de 8, cuántas lleva

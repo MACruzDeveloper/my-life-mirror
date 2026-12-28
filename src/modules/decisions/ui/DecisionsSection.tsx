@@ -16,6 +16,7 @@ import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
 import { dayFromToday } from "@shared/domain/localDays";
 import { DecisionForm } from "./DecisionForm";
 import { DecisionItem } from "./DecisionItem";
+import { DecisionPatterns } from "./DecisionPatterns";
 import { DecisionHelper } from "./helper/DecisionHelper";
 import { type DecisionDto, useDecisionActions, useDecisions } from "./queries";
 
@@ -149,6 +150,7 @@ export function DecisionsSection() {
           </Box>
         ))
       )}
+      {!decisions.isPending && !decisions.isError && <DecisionPatterns decisions={list} />}
       <Dialog open={toDelete !== null} onClose={() => setToDelete(null)}>
         <DialogTitle>{t("decisiones.confirmarEliminar", { titulo: toDelete?.title ?? "" })}</DialogTitle>
         <DialogActions>
