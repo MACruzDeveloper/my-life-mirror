@@ -216,7 +216,16 @@ export const TEXT_SECONDARY = "#4A5A63";
  * en main.tsx), el `color-scheme: light` de index.css y los componentes de
  * MUI podían quedar desincronizados con el modo oscuro del navegador.
  */
+/**
+ * La escala de espaciado (`p: 2`, `gap: 1`…), en rem y no en px: medio rem por
+ * paso (8 px con la letra por defecto). Así los márgenes crecen con el tamaño de
+ * letra que cada persona elige en su navegador, como el texto (WCAG 1.4.4).
+ * Bordes, sombras y anchos de imagen siguen en px.
+ */
+const SPACING = (factor: number) => `${factor * 0.5}rem`;
+
 export const theme = createTheme({
+  spacing: SPACING,
   // Fundidos, despliegues y la onda de los botones, quietos con «reducir movimiento» (MUI 9 lo trae en "never").
   motion: { reducedMotion: "system" },
   transitions: TRANSITIONS,
@@ -300,6 +309,7 @@ export const theme = createTheme({
  * hereda este tema) toman los colores de aquí, sin estilos sueltos por componente.
  */
 export const headerTheme = createTheme({
+  spacing: SPACING,
   motion: { reducedMotion: "system" },
   transitions: TRANSITIONS,
   shape: { borderRadius: 0 },

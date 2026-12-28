@@ -14,6 +14,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Cambiado (accesibilidad)
 
+- **Espaciado en rem:** los márgenes y huecos de toda la app crecen con el tamaño de letra que cada persona elige en su navegador, igual que el texto (WCAG 1.4.4). Con la letra por defecto no cambia nada (comprobado píxel a píxel en Inicio, Resultados, Categorías, una página de categoría y la entrevista, en móvil y escritorio). En la cabecera del móvil, con letra grande, el logo se corta con «…» en vez de dejar fuera el menú, que ya se salía antes del cambio.
 - **Auditoría de accesibilidad** ([informe](docs/informe-accesibilidad.md)): de 128 avisos de axe a 2. Cada pantalla tiene ahora su `main` y un enlace «Saltar al contenido» al empezar a tabular; el selector de idioma, los enlaces a Google Maps y el menú del perfil en móvil se anuncian empezando por lo que se ve (WCAG 2.5.3); los botones de zoom del mapa de viajes, en el idioma de la app; los títulos de la entrevista, en orden; y los enlaces que abren otra pestaña lo dicen al lector de pantalla. El contraste de «Escuchar la presentación» sobre la imagen de la portada se deja como está, por decisión del autor.
 - **Portada:** menos espacio bajo el lema (0,2em) y bajo el audio (10 px).
 - **La portada ya no repite el lema al lector de pantalla:** la primera parte no se anuncia como región con su nombre; el lema queda solo en el h1.
