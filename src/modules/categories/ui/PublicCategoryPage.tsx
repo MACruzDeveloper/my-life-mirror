@@ -21,7 +21,7 @@ import { ExploreSection } from "./landing/ExploreSection";
 import { HeroSong } from "./landing/HeroSong";
 import { HeroPlaceholder } from "./landing/HeroPlaceholder";
 import { LandingSection } from "./landing/LandingSection";
-import { MediaBanner } from "./landing/MediaBanner";
+import { MediaBanner, MediaBannerPlaceholder } from "./landing/MediaBanner";
 import { VideosSection } from "./landing/VideosSection";
 import { useCategoryLabelsQuery, useLandingContent } from "./queries";
 import { PageMeta } from "@shared/ui/components/PageMeta";
@@ -86,7 +86,8 @@ export function PublicCategoryPage() {
           {t("paginasPublicas.comunes")}
         </Typography>
       </LandingSection>
-      {media && <MediaBanner key={media.url} media={media} text={phrase} />}
+      {/* Mientras llega, su hueco, si la página tiene uno seguro: si apareciera después, empujaría lo de debajo. */}
+      {landing.isPending && appMedia ? <MediaBannerPlaceholder /> : media && <MediaBanner key={media.url} media={media} text={phrase} />}
       <VideosSection categoryKey={key} kind="video" />
       {standard && <ExploreSection categoryKey={key} />}
       <VideosSection categoryKey={key} kind="podcast" />

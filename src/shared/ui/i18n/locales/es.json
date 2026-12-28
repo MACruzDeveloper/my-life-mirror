@@ -11,7 +11,10 @@
     "demasiadosIntentos": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
     "paginas": "Páginas",
     "miCuenta": "Mi cuenta",
-    "cerrar": "Cerrar"
+    "cerrar": "Cerrar",
+    "buscarEnMaps": "{{texto}}: «{{busqueda}}» en Google Maps (se abre en una pestaña nueva)",
+    "saltarAlContenido": "Saltar al contenido",
+    "nuevaPestana": "se abre en una pestaña nueva"
   },
   "breadcrumbs": {
     "entrevista": "Entrevista",
@@ -74,7 +77,8 @@
     "botonEnviando": "Iniciando sesión…",
     "olvideContrasena": "¿Olvidaste tu contraseña?",
     "errorGenerico": "No se pudo iniciar sesión",
-    "errorCredenciales": "Email o contraseña incorrectos"
+    "errorCredenciales": "Email o contraseña incorrectos",
+    "servicioNoDisponible": "Ahora mismo no podemos conectar con el servidor. No es tu contraseña: vuelve a probar en unos minutos."
   },
   "contrasena": {
     "verRequisitos": "Requisitos de la contraseña",
@@ -207,7 +211,7 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. En Resultados, si apuntas decisiones, guardamos lo que escribas, el día, la categoría si la eliges, tus respuestas (qué tuviste en cuenta, cómo decidiste, si había alternativas) y, al revisarla, cómo salió y si lo repetirías. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -400,7 +404,8 @@
     "resultados": "Resultados",
     "datos": "Privacidad y datos",
     "plegarMenu": "Plegar menú",
-    "desplegarMenu": "Desplegar menú"
+    "desplegarMenu": "Desplegar menú",
+    "menuSeccion": "{{seccion}}, menú de mi perfil"
   },
   "ejemplos": {
     "economia": [
@@ -520,6 +525,7 @@
     "nuevoEmail": "Nuevo email",
     "nuevoNombre": "Nuevo nombre",
     "tuContrasena": "Tu contraseña (para confirmar)",
+    "pestanaGastoIa": "Gasto de IA",
     "pestanaAuditoria": "Auditoría",
     "dialogo": {
       "role": "Cambiar el rol de {{email}}",
@@ -649,7 +655,7 @@
       "cancelar": "Cancelar",
       "youtube": "YouTube",
       "acciones": "Acciones",
-      "verEnYoutube": "Ver en YouTube «{{titulo}}»",
+      "verEnYoutube": "Ver en YouTube «{{titulo}}» (se abre en una pestaña nueva)",
       "editar": "Editar «{{titulo}}»",
       "porPagina": "Por página",
       "mostrando": "{{from}}–{{to}} de {{count}}",
@@ -678,7 +684,34 @@
     "recuperarCategoria": "Recuperar «{{nombre}}»",
     "verRetiradas": "Ver las retiradas ({{count}})",
     "ocultarRetiradas": "Ocultar las retiradas ({{count}})",
-    "errorNombreRepetido": "Ya existe una categoría con ese nombre."
+    "errorNombreRepetido": "Ya existe una categoría con ese nombre.",
+    "gastoIa": {
+      "saldoTitulo": "Saldo estimado",
+      "saldoDetalle": "Apuntaste {{saldo}} el {{fecha}}; desde entonces la app ha gastado {{gastado}}.",
+      "saldoBajo": "Queda menos de 1 USD: recarga en la consola de Anthropic y apunta el saldo nuevo.",
+      "sinSaldo": "Apunta el saldo que ves arriba a la derecha en la consola de Anthropic (platform.claude.com) para estimar cuánto queda.",
+      "saldoCampo": "Saldo en la consola (USD)",
+      "apuntar": "Apuntar",
+      "saldo": "Saldo",
+      "ayuda": "Es una estimación: solo cuenta lo que gasta la app, con los precios del código. Las herramientas locales que usan la misma cuenta no pasan por aquí; apuntar el saldo de nuevo, al recargar o cuando quieras, lo corrige.",
+      "mesTitulo": "Este mes",
+      "mesTotal_one": "{{total}} en {{count}} llamada.",
+      "mesTotal_other": "{{total}} en {{count}} llamadas.",
+      "funcion": "Función",
+      "llamadas": "Llamadas",
+      "coste": "Coste",
+      "funciones": {
+        "writer": "Escribir ideas",
+        "reviewer": "Revisar ideas",
+        "suggester": "Sugerencias del diario",
+        "otras": "Otras"
+      },
+      "apuntesTitulo": "Saldos apuntados",
+      "borrarApunte": "Borrar el saldo apuntado el {{fecha}}",
+      "errorCarga": "No se pudo cargar el gasto de IA.",
+      "errorImporte": "Escribe el saldo en USD, por ejemplo 4,83.",
+      "errorBorrar": "No se ha podido borrar. Inténtalo de nuevo."
+    }
   },
   "datos": {
     "titulo": "Privacidad y datos",
@@ -811,7 +844,7 @@
         "1": "Esta semana, acuéstate media hora antes una noche y mira cómo te levantas.",
         "2": "Sal diez minutos a que te dé la luz del día, sin prisa y sin móvil.",
         "3": "Deja una botella de agua a la vista en el sitio donde pasas más horas.",
-        "4": "Por cada hora que pases sentado, levántate y estira un minuto.",
+        "4": "Cuando lleves un rato sin moverte, haz una pausa de un minuto para estirarte o cambiar de postura.",
         "5": "Durante tres días, apunta con una sola palabra cómo te encuentras al despertar."
       },
       "tecnologia": {
@@ -859,6 +892,7 @@
     "reportarAyuda": "«Reportar» oculta esa experiencia al momento para todo el mundo. Úsalo si no es respetuosa, da datos de alguien o no tiene que ver con la categoría; nadie sabrá que fuiste tú.",
     "avisoOtros": "Experiencias de otras personas: no son consejo profesional. Si alguna no te parece adecuada, repórtala.",
     "limiteIa": "Has llegado al máximo de usos de IA por hoy: esta es la idea original. Mañana puedes volver a probar.",
+    "iaNoDisponible": "Ahora no se ha podido personalizar con IA: esta es la idea original. Prueba más tarde.",
     "meGusta": "Me gusta",
     "noMeGusta": "No me gusta",
     "ideaGuardada": "Se ha guardado la idea. La tienes en Inicio.",
@@ -1207,7 +1241,9 @@
     "error": "No se ha podido guardar el cambio. Inténtalo de nuevo.",
     "noCambianNota": "Tus viajes son solo tuyos: no cambian tu nota, no se envían a la IA y no se comparten.",
     "avisoRueda": "Usa Ctrl + rueda (⌘ + rueda en Mac) para acercar o alejar el mapa",
-    "avisoDosDedos": "Usa dos dedos para mover el mapa"
+    "avisoDosDedos": "Usa dos dedos para mover el mapa",
+    "acercar": "Acercar",
+    "alejar": "Alejar"
   },
   "ideasMomento": {
     "titulo": "Una idea para…",
@@ -2270,7 +2306,8 @@
     "revisar_one": "{{categoria}} lleva {{count}} semana sin revisarse. ¿Sigue igual?",
     "revisar_other": "{{categoria}} lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
     "perfil": "Completa tu perfil: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
-    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario."
+    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario.",
+    "decision": "¿Cómo salió «{{titulo}}»?"
   },
   "perfilIa": {
     "titulo": "Así te ve la IA",
@@ -3401,8 +3438,7 @@
     "mascotasPlanesEnlace": "Buscar sitios que admiten mascotas",
     "protectoraEnlace": "Buscar una protectora cerca",
     "cuidadorEnlace": "Buscar una residencia o un cuidador",
-    "voluntariadoEnlace": "Ayudar como voluntario",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)"
+    "voluntariadoEnlace": "Ayudar como voluntario"
   },
   "instrumentos": {
     "titulo": "Aprender a tocar",
@@ -3541,7 +3577,6 @@
     "meGusta": "Me gusta",
     "quieroProbar": "Quiero probar",
     "buscar": "Buscar cerca de ti",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
     "verMas": "Ver todas ({{total}})",
     "verMenos": "Ver menos",
     "ninguna": "Todavía no has marcado ninguna con este filtro.",
@@ -3738,7 +3773,6 @@
     "appsAbrir": "Abrir la web de {{app}} (se abre en una pestaña nueva)",
     "otrasFormasTitulo": "Otras formas",
     "buscarCerca": "Buscar cerca de ti",
-    "buscarEtiqueta": "Buscar «{{busqueda}}» cerca de ti en Google Maps (se abre en una pestaña nueva)",
     "verAficiones": "Ver tus aficiones",
     "seguridadTitulo": "Para quedar con seguridad",
     "seguridadIntro": "Las estafas románticas son muy frecuentes. Unas reglas sencillas evitan casi todos los problemas.",
@@ -5514,5 +5548,208 @@
     "limites": "MyLifeMirror no es un servicio profesional ni de emergencias, y no sustituye a nadie que te pueda ayudar: ni a tu médico, ni a un psicólogo, ni a un asesor. Tampoco valora tu estado ni detecta riesgos.",
     "ayuda": "Si lo estás pasando mal, en Ayuda tienes teléfonos gratuitos y confidenciales a cualquier hora.",
     "revisado": "Última revisión del contenido: {{fecha}}."
+  },
+  "decisiones": {
+    "titulo": "Tus decisiones",
+    "descripcion": "Apunta una decisión, grande o pequeña, y revísala más adelante. Que algo salga bien no siempre significa haberlo decidido bien, ni al revés: por eso se pregunta por separado.",
+    "privado": "Solo lo ves tú: no se envía a la IA ni se comparte.",
+    "nueva": "Apuntar una decisión",
+    "campos": {
+      "titulo": "¿Qué decidiste?",
+      "fecha": "Cuándo lo decidiste",
+      "categoria": "Categoría (opcional)",
+      "sinCategoria": "Ninguna",
+      "influencias": "¿Qué o a quién tuviste en cuenta?",
+      "sentimiento": "¿Cómo decidiste?",
+      "alternativas": "¿Había alternativas?",
+      "revision": "¿Cuándo la revisas?",
+      "fechaRevision": "Fecha de la revisión"
+    },
+    "alternativasOpciones": {
+      "yes": "Sí",
+      "no": "No",
+      "notThought": "No lo pensé"
+    },
+    "plazos": {
+      "tomorrow": "Mañana",
+      "week": "En una semana",
+      "month": "En un mes",
+      "months3": "En 3 meses",
+      "months6": "En 6 meses",
+      "year": "En un año",
+      "custom": "Elegir fecha"
+    },
+    "apuntar": "Apuntar",
+    "apuntada": "✓ Apuntada",
+    "tocaRevisar": "Toca revisarlas",
+    "masAdelante": "Más adelante",
+    "revisadas": "Revisadas",
+    "decididaEl": "Decidida el {{fecha}}",
+    "seRevisaEl": "Se revisa el {{fecha}}",
+    "revisar": "Revisar",
+    "cambiarRevision": "Cambiar la revisión",
+    "comoSalio": "¿Cómo salió?",
+    "resultados": {
+      "good": "Bien",
+      "mixed": "Regular",
+      "bad": "Mal",
+      "unknown": "Aún no se sabe"
+    },
+    "repetirPregunta": "¿Lo volverías a decidir igual, con lo que sabías entonces?",
+    "repetir": {
+      "yes": "Sí",
+      "no": "No",
+      "unsure": "No lo sé"
+    },
+    "guardarRevision": "Guardar la revisión",
+    "lecturas": {
+      "goodAndRight": "Salió bien y lo repetirías.",
+      "goodButLucky": "Salió bien, pero no lo repetirías: a veces algo sale bien por suerte.",
+      "badButRight": "Salió mal, pero lo repetirías: se puede decidir bien y que salga mal.",
+      "badAndLearned": "Salió mal y no lo repetirías: ya sabes algo para la próxima.",
+      "noted": "Apuntado. Con el tiempo se ve más claro."
+    },
+    "mirarNota": "Mirar la nota de {{categoria}}",
+    "eliminar": "Eliminar",
+    "eliminarNombre": "Eliminar «{{titulo}}»",
+    "confirmarEliminar": "¿Eliminar «{{titulo}}»? No se puede deshacer.",
+    "cancelar": "Cancelar",
+    "vacio": "Todavía no has apuntado ninguna decisión.",
+    "errorCarga": "No se han podido cargar tus decisiones.",
+    "influenciasOpciones": {
+      "parents": "Mis padres",
+      "partner": "Mi pareja",
+      "family": "Mi familia",
+      "friends": "Amigos",
+      "teachers": "Profesores",
+      "mentors": "Mentores",
+      "professional": "Un profesional",
+      "socialMedia": "Redes sociales",
+      "data": "Datos o información",
+      "meditating": "Meditándolo",
+      "intuition": "La intuición",
+      "nobody": "Nadie",
+      "coin": "A cara o cruz",
+      "pillow": "Lo consulté con la almohada",
+      "horoscope": "Lo dijo el horóscopo"
+    },
+    "sentimientos": {
+      "calm": "Con calma",
+      "rushed": "Con prisa",
+      "afraid": "Con miedo",
+      "excited": "Con ilusión",
+      "pressured": "Con presión",
+      "doubtful": "Con dudas",
+      "impulsive": "Sin pensarlo mucho",
+      "dutiful": "Porque tocaba"
+    },
+    "inicioInvitar": "¿Has tomado alguna decisión? Apúntala y revísala más adelante.",
+    "inicioPendientes_one": "Tienes {{count}} decisión por revisar",
+    "inicioPendientes_other": "Tienes {{count}} decisiones por revisar",
+    "enlaceCategoria_one": "{{count}} decisión sobre {{categoria}}",
+    "enlaceCategoria_other": "{{count}} decisiones sobre {{categoria}}",
+    "calendario": "Revisar «{{titulo}}»",
+    "errorGuardar": "No se ha podido guardar. Inténtalo de nuevo.",
+    "ayuda": {
+      "abrir": "Ayúdame a decidir",
+      "titulo": "Ayúdame a decidir",
+      "intro": "Unas preguntas para pensarlo con calma. Puedes saltarte cualquiera, salvo la primera.",
+      "paso": "Paso {{actual}} de {{total}}",
+      "siguiente": "Siguiente",
+      "atras": "Atrás",
+      "pregunta": {
+        "titulo": "¿Qué tienes que decidir?",
+        "ejemplo": "Por ejemplo: ¿me apunto al curso de cocina?"
+      },
+      "opciones": {
+        "titulo": "¿Qué opciones tienes?",
+        "descripcion": "Escribe de dos a cuatro.",
+        "opcion": "Opción {{numero}}",
+        "anadir": "Añadir otra opción",
+        "sugerencia": "Esperar o no hacer nada también son opciones:",
+        "esperar": "Esperar",
+        "nada": "No hacer nada"
+      },
+      "prosContras": {
+        "titulo": "Pros y contras",
+        "descripcion": "Escribe lo que te importa de cada opción y cuánto pesa: cuenta el peso, no cuántos hay.",
+        "sinOpciones": "Sin opciones no hay nada que pesar: puedes volver atrás o seguir.",
+        "deQueOpcion": "¿De qué opción?",
+        "pros": "Pros",
+        "contras": "Contras",
+        "pro": "Un pro",
+        "contra": "Un contra",
+        "pesoPro": "Cuánto pesa el pro",
+        "pesoContra": "Cuánto pesa el contra",
+        "anadirPro": "Añadir el pro",
+        "anadirContra": "Añadir el contra",
+        "quitar": "Quitar «{{texto}}»",
+        "pesos": {
+          "1": "Pesa poco",
+          "2": "Pesa bastante",
+          "3": "Pesa mucho"
+        },
+        "inclina": {
+          "pros": "Pesan más los pros",
+          "cons": "Pesan más los contras",
+          "even": "Están igualados"
+        },
+        "balanza": "Balanza de «{{opcion}}»: pros {{pros}}, contras {{contras}}. {{lectura}}",
+        "resumen": "{{opcion}}: {{lectura}}"
+      },
+      "diez": {
+        "titulo": "10 minutos, 10 meses, 10 años",
+        "descripcion": "Si eliges la opción a la que más te inclinas, ¿cómo crees que te sentirás…",
+        "inclinacion": "¿A cuál te inclinas?",
+        "minutos": "…dentro de 10 minutos?",
+        "meses": "…dentro de 10 meses?",
+        "anos": "…dentro de 10 años?"
+      },
+      "premortem": {
+        "titulo": "Imagina que salió mal",
+        "que": "Ha pasado un año y salió mal. ¿Qué pasó?",
+        "evitar": "¿Qué puedes hacer hoy para que no pase?"
+      },
+      "antes": {
+        "titulo": "Lo que te funcionó antes",
+        "descripcion_one": "En la decisión de tu diario que volverías a tomar igual aparece a menudo:",
+        "descripcion_other": "En las {{count}} decisiones de tu diario que volverías a tomar igual aparece a menudo:",
+        "tuvisteEnCuenta": "Lo que tuviste en cuenta",
+        "comoDecidiste": "Cómo decidiste",
+        "item": "{{nombre}} ({{count}} de {{total}})",
+        "nota": "Es lo que aparece, no un consejo: cada decisión es distinta."
+      },
+      "cierre": {
+        "titulo": "¿Con qué te quedas?",
+        "elige": "Elige una opción",
+        "noSe": "Todavía no lo sé",
+        "noSeTexto": "No pasa nada: puedes volver cuando quieras. Recuerda que lo que has escrito aquí no se guarda.",
+        "apuntar": "Apuntarla en el diario",
+        "tituloPropuesto": "{{pregunta}} — {{opcion}}"
+      },
+      "privado": "Lo que escribas aquí no se guarda ni se envía: desaparece al cerrar. Solo se guarda la decisión, si decides apuntarla.",
+      "cuidado": "Si una decisión te agobia mucho, hablarlo con alguien de confianza ayuda.",
+      "lineas": "Líneas de ayuda"
+    },
+    "inicioAyuda": {
+      "titulo": "¿Tienes que decidir algo?",
+      "texto": "Te acompañamos a pensarlo paso a paso: opciones, pros y contras, y lo que te funcionó antes. No se guarda nada.",
+      "boton": "Ayúdame a decidir"
+    },
+    "patrones": {
+      "titulo": "Lo que se repite",
+      "nota": "Es lo que aparece a menudo en tu diario, no un consejo: cada decisión es distinta.",
+      "progreso_one": "Cuando tengas {{min}} decisiones revisadas, aquí verás lo que se repite. Llevas {{count}}.",
+      "progreso_other": "Cuando tengas {{min}} decisiones revisadas, aquí verás lo que se repite. Llevas {{count}}.",
+      "grupos": {
+        "good": "De tus {{total}} decisiones que salieron bien",
+        "repeat": "De las {{total}} que volverías a decidir igual"
+      },
+      "frases": {
+        "influence": "{{grupo}}, en {{count}} tuviste en cuenta «{{nombre}}».",
+        "feeling": "{{grupo}}, en {{count}} decidiste «{{nombre}}».",
+        "alternatives": "{{grupo}}, en {{count}} había alternativas."
+      }
+    }
   }
 }

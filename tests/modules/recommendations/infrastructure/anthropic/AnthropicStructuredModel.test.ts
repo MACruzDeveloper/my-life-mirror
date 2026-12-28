@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { ANTHROPIC_MODEL, AnthropicStructuredModel, estimateCostUsd, usageLogFields } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
+import { APIError } from "@anthropic-ai/sdk";
+import { ANTHROPIC_MODEL, AnthropicStructuredModel, estimateCostUsd, isOutOfCredit, usageLogFields } from "@modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel";
 
 const Schema = z.object({ text: z.string() });
 
@@ -59,7 +60,7 @@ describe("AnthropicStructuredModel (RF-40b)", () => {
     const { client } = fakeClient({ stop_reason: "end_turn", parsed_output: { text: "hola" }, usage: { ...usage, cache_read_input_tokens: 1000 } });
     const seen: unknown[] = [];
 
-    await new AnthropicStructuredModel(client, { onUsage: (tokens) => seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema, label: "writer" });
+    await new AnthropicStructuredModel(client, { onUsage: (tokens) => void seen.push(tokens) }).ask({ system: "s", user: "u", schema: Schema, label: "writer" });
 
     expect(seen).toEqual([{ inputTokens: 120, outputTokens: 40, cacheReadTokens: 1000, cacheWriteTokens: 0, model: "claude-haiku-5-5", label: "writer" }]);
   });
@@ -69,5 +70,20 @@ describe("AnthropicStructuredModel (RF-40b)", () => {
 
     expect(estimateCostUsd(tokens)).toBeCloseTo(0.1 + 0.5 + 0.01 + 0.125);
     expect(Object.keys(usageLogFields(tokens)).sort()).toEqual(["cacheReadTokens", "cacheWriteTokens", "costUsd", "inputTokens", "label", "model", "outputTokens"]);
+  });
+});
+
+describe("isOutOfCredit: reconoce la cuenta sin saldo, para que el log lo diga claro", () => {
+  const apiError = (status: number, type: string, message: string) => APIError.generate(status, { type: "error", error: { type, message } }, message, new Headers());
+
+  it("sí: el 400 de saldo insuficiente y el error de facturación", () => {
+    expect(isOutOfCredit(apiError(400, "invalid_request_error", "Your credit balance is too low to access the Anthropic API."))).toBe(true);
+    expect(isOutOfCredit(apiError(402, "billing_error", "Billing issue"))).toBe(true);
+  });
+
+  it("no: el servicio saturado, otra petición mal formada o un fallo que no es de la API", () => {
+    expect(isOutOfCredit(apiError(529, "overloaded_error", "Overloaded"))).toBe(false);
+    expect(isOutOfCredit(apiError(400, "invalid_request_error", "max_tokens: too large"))).toBe(false);
+    expect(isOutOfCredit(new Error("credit balance"))).toBe(false);
   });
 });

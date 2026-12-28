@@ -42,28 +42,49 @@ export const reply = (status: number, body: unknown, headers?: Headers, format?:
 
 export type Outcome = Result<unknown, ErrorWithCode> | Reply;
 
-export interface ActionInput<B> {
+export interface ActionInput<B, Q = undefined> {
   context: AppContext;
   /** Siempre de la sesión verificada en el servidor, nunca del cuerpo. */
   user: AuthenticatedUser;
   body: B;
-  query: URLSearchParams;
+  /** La query, validada con el esquema `query` de la acción; sin esquema, no hay. */
+  query: Q;
   req: HttpRequest;
 }
 
-/** Lo que hace un método del controlador: su esquema (si lee cuerpo), su estado de éxito y el caso de uso. */
+/** Lo que deja pasar un esquema opcional: sin esquema, nada. */
+type Parsed<T> = T extends z.ZodTypeAny ? z.infer<T> : undefined;
+
+/** Lo que hace un método del controlador: sus esquemas (si lee cuerpo o query), su estado de éxito y el caso de uso. */
 export interface SessionAction {
   readonly schema?: z.ZodTypeAny;
+  /** Los parámetros de la URL (`?id=`): un objeto zod con un `.max()` en cada texto. */
+  readonly query?: z.ZodTypeAny;
   readonly status: number;
   /** Una línea para la documentación de la API (OpenAPI). */
   readonly summary?: string;
-  readonly execute: (input: ActionInput<unknown>) => Promise<Outcome>;
+  readonly execute: (input: ActionInput<unknown, unknown>) => Promise<Outcome>;
 }
 
-export function action<S extends z.ZodTypeAny>(definition: { schema: S; status?: number; summary?: string; execute: (input: ActionInput<z.infer<S>>) => Promise<Outcome> }): SessionAction;
-export function action(definition: { status?: number; summary?: string; execute: (input: ActionInput<undefined>) => Promise<Outcome> }): SessionAction;
-export function action(definition: { schema?: z.ZodTypeAny; status?: number; summary?: string; execute: (input: ActionInput<never>) => Promise<Outcome> }): SessionAction {
-  return { schema: definition.schema, status: definition.status ?? 200, summary: definition.summary, execute: definition.execute as SessionAction["execute"] };
+export function action<S extends z.ZodTypeAny | undefined = undefined, Q extends z.ZodTypeAny | undefined = undefined>(definition: {
+  schema?: S;
+  query?: Q;
+  status?: number;
+  summary?: string;
+  execute: (input: ActionInput<Parsed<S>, Parsed<Q>>) => Promise<Outcome>;
+}): SessionAction {
+  return { schema: definition.schema, query: definition.query, status: definition.status ?? 200, summary: definition.summary, execute: definition.execute as SessionAction["execute"] };
+}
+
+/**
+ * Valida la query de la URL con su esquema. `undefined` si no hay esquema; `null` si no encaja.
+ * Exportada para `publicReadHandler`.
+ */
+export function parseQuery(url: string | undefined, schema: z.ZodTypeAny | undefined): unknown {
+  if (!schema) return undefined;
+  const raw = Object.fromEntries(new URL(url ?? "", "http://localhost").searchParams);
+  const parsed = schema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
 }
 
 const METHODS = ["GET", "POST", "PATCH", "DELETE"] as const;
@@ -78,6 +99,7 @@ export const STATUS_BY_CODE: Record<string, number> = {
   // 403, no 401: la sesión es válida; lo que falla es la confirmación con la contraseña.
   AUTHENTICATION_ERROR: 403,
   NOT_SHAREABLE: 422,
+  SERVICE_UNAVAILABLE: 503,
 };
 
 /** Estado y cuerpo de un error de dominio: una sola tabla para todos los controladores. */
@@ -96,7 +118,7 @@ interface SessionHandlerOptions extends Partial<Record<Method, SessionAction>> {
 
 /**
  * Plantilla de los controladores con sesión: método (405), sesión (401), cuerpo
- * con zod (400), caso de uso con el usuario de la sesión, y traducción del
+ * y query con zod (400), caso de uso con el usuario de la sesión, y traducción del
  * Result a un estado HTTP con una sola tabla (404, 409, 403, 422…). Un error
  * inesperado es un 500 genérico y queda en el log. Sustituye a la misma
  * secuencia copiada en cada controlador. Además (SEC-03): nada se guarda en
@@ -133,7 +155,8 @@ export function sessionHandler(options: SessionHandlerOptions): HttpHandler {
         body = data.data;
       }
 
-      const query = new URL(req.url ?? "", "http://localhost").searchParams;
+      const query = parseQuery(req.url, handlerAction.query);
+      if (query === null) return send(res, 400, { error: "Petición mal formada" }, renewed);
       const outcome = await handlerAction.execute({ context, user, body, query, req });
       // Las cabeceras propias de la acción mandan (borrar la cuenta borra las cookies aunque se acabaran de renovar).
       if (outcome instanceof Reply) return send(res, outcome.status, outcome.body, { ...renewed, ...outcome.headers }, outcome.pretty);
@@ -152,7 +175,7 @@ export function sessionHandler(options: SessionHandlerOptions): HttpHandler {
   // El cuerpo no se lee en GET: no se documenta.
   const operations = METHODS.flatMap((method) => {
     const definition = options[method];
-    return definition ? [{ method, access: "session" as const, status: definition.status, summary: definition.summary, body: method === "GET" ? undefined : definition.schema }] : [];
+    return definition ? [{ method, access: "session" as const, status: definition.status, summary: definition.summary, body: method === "GET" ? undefined : definition.schema, query: definition.query }] : [];
   });
   return documentHandler(handler, { kind: "endpoint", route: options.route, operations });
 }

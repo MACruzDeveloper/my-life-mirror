@@ -1,4 +1,5 @@
 import { createRouter } from "#shared/infrastructure/http/router.js";
+import aiSpend from "#shared/infrastructure/http/handlers/admin/aiSpend.js";
 import audit from "#shared/infrastructure/http/handlers/admin/audit.js";
 import landings from "#shared/infrastructure/http/handlers/admin/landings.js";
 import users from "#shared/infrastructure/http/handlers/admin/users.js";
@@ -22,6 +23,7 @@ import {
 export default createRouter("/api/admin/", {
   users,
   audit,
+  "ai-spend": aiSpend,
   videos,
   landings,
   "user-role": changeRole,

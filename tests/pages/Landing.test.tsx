@@ -17,7 +17,9 @@ describe("Landing (RF-39)", () => {
       </MemoryRouter>,
     );
 
-    const hero = screen.getByRole("region", { name: /un espejo honesto/i });
+    // La primera parte de la portada: sin nombre de región, para que el lector de pantalla no repita el lema (solo el h1).
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(hero).not.toHaveAttribute("aria-labelledby");
     expect(within(hero).getByRole("heading", { level: 1, name: /un espejo honesto.*no un examen/i })).toBeInTheDocument();
     expect(within(hero).getByRole("link", { name: /crear cuenta/i })).toHaveAttribute("href", "/registro");
     expect(within(hero).getByRole("link", { name: /iniciar sesión/i })).toHaveAttribute("href", "/login");
@@ -104,7 +106,9 @@ describe("Landing: presentación en audio", () => {
       </MemoryRouter>,
     );
 
-    const hero = screen.getByRole("region", { name: /un espejo honesto/i });
+    // La primera parte de la portada: sin nombre de región, para que el lector de pantalla no repita el lema (solo el h1).
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(hero).not.toHaveAttribute("aria-labelledby");
     expect(play).not.toHaveBeenCalled();
     // Antes de pulsar, solo el botón: el aviso de IA y la transcripción aparecen con el resto del reproductor.
     expect(within(hero).queryByText(/voz generada con ia/i)).not.toBeInTheDocument();

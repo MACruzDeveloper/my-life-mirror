@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 import { FINANCE_KINDS, FINANCE_PERIODS, MAX_FINANCE_NAME_LENGTH } from "#modules/finances/domain/FinanceEntry.js";
 
 const amount = z.number().int().nonnegative();
@@ -32,8 +33,9 @@ export default sessionHandler({
   PATCH: action({ summary: "Editar una fila", schema: UpdateFinanceEntrySchema, execute: ({ context, user, body }) => context.updateFinanceEntry({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Borrar una fila (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteFinanceEntry({ userId: user.id, id: query.get("id") ?? "" });
+      const result = await context.deleteFinanceEntry({ userId: user.id, id: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

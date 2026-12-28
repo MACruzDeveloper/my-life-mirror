@@ -11,6 +11,19 @@ import { PALETTE } from "@shared/ui/theme";
 import type { CategoryMedia } from "../categoryMedia";
 import { LAYOUT } from "@shared/ui/layout";
 
+/** El tamaño del bloque: lo comparten el bloque y su hueco mientras carga. */
+const BANNER_SX = { position: "relative", height: { xs: 420, md: 600 }, my: { xs: 3, md: 4 }, overflow: "hidden", bgcolor: "primary.main" } as const;
+
+/**
+ * El hueco del bloque mientras se sabe qué vídeo o imagen lleva (lo que cambió
+ * administración llega de la API). Sin él, el bloque aparecía después y empujaba
+ * todo lo de debajo: quien ya había bajado (o un enlace que lleva a un bloque,
+ * `revealSection`) lo perdía de vista.
+ */
+export function MediaBannerPlaceholder() {
+  return <Box aria-hidden sx={BANNER_SX} />;
+}
+
 /**
  * RF-49: un respiro a todo lo ancho, con una frase encima. El vídeo no se
  * descarga hasta llegar al bloque; se reproduce solo (sin sonido y en
@@ -49,7 +62,7 @@ export function MediaBanner({ media, text }: { media: CategoryMedia; text?: stri
 
   const fill = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } as const;
   return (
-    <Box sx={{ position: "relative", height: { xs: 420, md: 600 }, my: { xs: 3, md: 4 }, overflow: "hidden", bgcolor: "primary.main" }}>
+    <Box sx={BANNER_SX}>
       {media.kind === "video" ? (
         <Box component="video" ref={videoRef} src={media.url} poster={media.poster} muted loop playsInline preload={media.poster ? "none" : "metadata"} aria-hidden tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} sx={fill} />
       ) : (

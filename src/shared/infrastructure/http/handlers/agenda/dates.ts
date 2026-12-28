@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ok } from "#shared/domain/Result.js";
 import { IMPORTANT_DATE_KINDS, MAX_IMPORTANT_DATE_TITLE_LENGTH } from "#modules/family/domain/ImportantDate.js";
 import { action, sessionHandler } from "#shared/infrastructure/http/sessionHandler.js";
+import { IdQuery } from "#shared/infrastructure/http/querySchemas.js";
 
 const AddDateSchema = z.object({
   /** El caso de uso recorta espacios y comprueba la longitud de nuevo. */
@@ -22,8 +23,9 @@ export default sessionHandler({
   POST: action({ summary: "Añadir una fecha importante", schema: AddDateSchema, status: 201, execute: ({ context, user, body }) => context.addImportantDate({ userId: user.id, ...body }) }),
   DELETE: action({
     summary: "Borrar una fecha importante (`?id=`)",
+    query: IdQuery,
     execute: async ({ context, user, query }) => {
-      const result = await context.deleteImportantDate({ userId: user.id, dateId: (query.get("id") ?? "").slice(0, 40) });
+      const result = await context.deleteImportantDate({ userId: user.id, dateId: query.id });
       return result.ok ? ok({ deleted: true }) : result;
     },
   }),

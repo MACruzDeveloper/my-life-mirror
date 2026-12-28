@@ -62,7 +62,7 @@
 }
 .mlm-activity__info {
   display: block;
-  padding: 10px 12px 12px;
+  padding: 0.625em 0.75em 0.75em;
 }
 .mlm-activity__overlay {
   position: absolute;
@@ -101,10 +101,10 @@
 }
 .mlm-activity__star {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 0.5rem;
+  right: 0.5rem;
   display: flex;
-  padding: 4px;
+  padding: 0.25em;
   border-radius: 50%;
   background: var(--mlm-accent);
   color: #fff;
@@ -148,13 +148,13 @@
   vertical-align: -0.42em;
 }
 
-/* Inicio (Dashboard.tsx): rejilla «bento». En móvil, una columna (las ideas primero, como antes);
+/* Inicio (Dashboard.tsx): rejilla «bento». En móvil, una columna (el radar primero, desde el 27 dic.);
    desde 900 px (md), el radar en 7 columnas a la izquierda y las ideas en 5 a la derecha, con la
    misma altura. Si no hay ideas (la columna queda vacía), el radar ocupa todo el ancho. */
 .mlm-bento,
 .mlm-bento-side {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   align-content: start;
 }
 .mlm-bento-side:empty {
@@ -163,7 +163,7 @@
 @media (min-width: 900px) {
   .mlm-bento {
     grid-template-columns: 7fr 5fr;
-    gap: 24px;
+    gap: 1.5rem;
   }
   .mlm-bento-main {
     grid-column: 1;
@@ -171,6 +171,33 @@
   }
   .mlm-bento:has(> .mlm-bento-side:empty) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Inicio: dos tarjetas lado a lado en escritorio («Hace tiempo que no miras» y «¿Tienes que decidir algo?»). */
+.mlm-pair {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .mlm-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* RF-51, «Ayúdame a decidir»: la balanza se inclina con `--mlm-tilt` y los platillos se quedan rectos.
+   Se mueve con un pequeño rebote; con «reducir movimiento», cambia de golpe. */
+.mlm-scale-beam {
+  transform: rotate(var(--mlm-tilt, 0deg));
+}
+.mlm-scale-pan {
+  transform: rotate(calc(-1 * var(--mlm-tilt, 0deg)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-scale-beam,
+  .mlm-scale-pan {
+    transition: transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
   }
 }
 

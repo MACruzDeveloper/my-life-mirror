@@ -40,3 +40,12 @@ export class ConsentRequiredError extends DomainError {
 export class ForbiddenError extends DomainError {
   readonly code = "FORBIDDEN";
 }
+
+/**
+ * Un servicio del que depende la acción no responde (la base de datos pausada, sin conexión):
+ * no es culpa de quien la pide, que puede volver a probar en unos minutos. Distinto de
+ * AuthenticationError, para no decir «contraseña incorrecta» cuando lo que falla es el servidor.
+ */
+export class ServiceUnavailableError extends DomainError {
+  readonly code = "SERVICE_UNAVAILABLE";
+}

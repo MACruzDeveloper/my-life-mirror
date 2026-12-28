@@ -19,6 +19,10 @@ import type { RecommendationRepository } from "#modules/recommendations/domain/R
 import { InMemoryRecommendationRepository } from "#modules/recommendations/infrastructure/InMemoryRecommendationRepository.js";
 import { SupabaseRecommendationRepository } from "#modules/recommendations/infrastructure/SupabaseRecommendationRepository.js";
 import { createPersonalizeRecommendation } from "#modules/recommendations/application/PersonalizeRecommendation.js";
+import { createAiSpend } from "#modules/recommendations/application/AiSpend.js";
+import type { AiSpendRepository } from "#modules/recommendations/domain/aiSpend.js";
+import { InMemoryAiSpendRepository } from "#modules/recommendations/infrastructure/InMemoryAiSpendRepository.js";
+import { SupabaseAiSpendRepository } from "#modules/recommendations/infrastructure/SupabaseAiSpendRepository.js";
 import type { IdeaReviewer, IdeaWriter } from "#modules/recommendations/domain/IdeaWriter.js";
 import type { IdeaReactionRepository } from "#modules/recommendations/domain/IdeaReaction.js";
 import { createListIdeaReactions, createSetIdeaReaction } from "#modules/recommendations/application/IdeaReactions.js";
@@ -28,7 +32,7 @@ import type { PersonalizedIdeaRepository } from "#modules/recommendations/domain
 import { FakeIdeaReviewer, FakeIdeaWriter } from "#modules/recommendations/infrastructure/FakeIdeaWriter.js";
 import { FakeOptionSuggester } from "#modules/recommendations/infrastructure/FakeOptionSuggester.js";
 import { AnthropicIdeaReviewer, AnthropicIdeaWriter, AnthropicOptionSuggester } from "#modules/recommendations/infrastructure/anthropic/AnthropicIdeaProvider.js";
-import { createAnthropicModel, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
+import { createAnthropicModel, estimateCostUsd, isOutOfCredit, usageLogFields } from "#modules/recommendations/infrastructure/anthropic/AnthropicStructuredModel.js";
 import type { EventRepository } from "#modules/agenda/domain/UserEvent.js";
 import { createAddEvent, createDeleteEvent, createListEvents } from "#modules/agenda/application/Events.js";
 import { InMemoryEventRepository } from "#modules/agenda/infrastructure/InMemoryEventRepository.js";
@@ -53,6 +57,10 @@ import { createAddFavorite, createDeleteFavorite, createListFavorites, createSet
 import { InMemoryMilestoneRepository } from "#modules/agenda/infrastructure/InMemoryMilestoneRepository.js";
 import { InMemoryFavoriteRepository } from "#modules/agenda/infrastructure/InMemoryFavoriteRepository.js";
 import { SupabaseMilestoneRepository } from "#modules/agenda/infrastructure/SupabaseMilestoneRepository.js";
+import type { DecisionRepository } from "#modules/decisions/domain/Decision.js";
+import { createAddDecision, createDeleteDecision, createListDecisions, createReviewDecision } from "#modules/decisions/application/Decisions.js";
+import { InMemoryDecisionRepository } from "#modules/decisions/infrastructure/InMemoryDecisionRepository.js";
+import { SupabaseDecisionRepository } from "#modules/decisions/infrastructure/SupabaseDecisionRepository.js";
 import type { FinanceRepository } from "#modules/finances/domain/FinanceEntry.js";
 import { createAddFinanceEntry, createDeleteFinanceEntry, createListFinanceEntries, createUpdateFinanceEntry } from "#modules/finances/application/Finances.js";
 import { InMemoryFinanceRepository } from "#modules/finances/infrastructure/InMemoryFinanceRepository.js";
@@ -190,6 +198,17 @@ import { createGetNotifications } from "#modules/panel/application/GetNotificati
 export const ENVIRONMENTS = ["dev", "test", "production"] as const;
 export type Environment = (typeof ENVIRONMENTS)[number];
 
+/**
+ * Un fallo de la IA (RF-40, RF-45) va al log como aviso: la persona ve el texto curado con su aviso.
+ * Sin saldo en la API, como error, para que se vea y se recargue (ninguna API dice el saldo que queda).
+ */
+function aiFailureReporter(message: string) {
+  return (reason: string, error?: unknown) => {
+    if (isOutOfCredit(error)) return logger.error("La API de Anthropic no tiene saldo: la IA cae al texto curado hasta recargarlo", error, { reason });
+    logger.warn(message, { reason, ...(error ? { error: String(error) } : {}) });
+  };
+}
+
 function detectEnvironment(): Environment {
   const value = process.env.APP_ENV ?? process.env.NODE_ENV ?? "dev";
   return value === "test" || value === "production" ? value : "dev";
@@ -263,6 +282,12 @@ function createMilestoneRepository(environment: Environment): MilestoneRepositor
   if (environment === "test") return new InMemoryMilestoneRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
   return new SupabaseMilestoneRepository(url, serviceRoleKey);
+}
+
+function createDecisionRepository(environment: Environment): DecisionRepository {
+  if (environment === "test") return new InMemoryDecisionRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseDecisionRepository(url, serviceRoleKey);
 }
 
 function createFinanceRepository(environment: Environment): FinanceRepository {
@@ -377,6 +402,12 @@ function createPersonalizedIdeaRepository(environment: Environment): Personalize
   return new SupabasePersonalizedIdeaRepository(url, serviceRoleKey);
 }
 
+function createAiSpendRepository(environment: Environment): AiSpendRepository {
+  if (environment === "test") return new InMemoryAiSpendRepository();
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseAiSpendRepository(url, serviceRoleKey);
+}
+
 interface IdeaProvider {
   writer?: IdeaWriter;
   reviewer: IdeaReviewer;
@@ -393,14 +424,23 @@ interface IdeaProvider {
  * - `anthropic` (RF-40b): el modelo real, con `ANTHROPIC_API_KEY` y un tope diario
  *   por usuario (`AI_DAILY_LIMIT`). Sin clave, apagado con un aviso en el log.
  */
-function createIdeaProvider(environment: Environment, clock: Clock): IdeaProvider {
+function createIdeaProvider(environment: Environment, clock: Clock, aiSpendRepository: AiSpendRepository): IdeaProvider {
   const provider = process.env.AI_IDEAS_PROVIDER?.trim();
   if (provider === "fake") return { writer: new FakeIdeaWriter(), reviewer: new FakeIdeaReviewer(), suggester: new FakeOptionSuggester() };
   if (provider === "anthropic") {
     const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
     if (apiKey) {
       // E0: cada llamada real deja una línea con tokens y coste (sin nada de la persona), para ver el gasto en los logs de Vercel.
-      const model = createAnthropicModel(apiKey, { onUsage: (usage) => logger.info("Uso de IA", usageLogFields(usage)) });
+      // ADM-07: y una fila para el panel. Si no se puede guardar, la idea sigue: solo queda un aviso.
+      const model = createAnthropicModel(apiKey, {
+        onUsage: async (usage) => {
+          logger.info("Uso de IA", usageLogFields(usage));
+          const { label = "other", ...tokens } = usage;
+          await aiSpendRepository
+            .record({ ...tokens, label, costUsd: estimateCostUsd(usage), createdAt: clock.now() })
+            .catch((error: unknown) => logger.warn("No se pudo guardar el gasto de IA (ADM-07)", { error: String(error) }));
+        },
+      });
       const limit = parseAiDailyLimit(process.env.AI_DAILY_LIMIT);
       const { url, serviceRoleKey } = environment === "test" ? { url: "", serviceRoleKey: "" } : supabaseCredentials();
       return {
@@ -538,6 +578,8 @@ export interface AppContext {
   listCatalog: ReturnType<typeof createListCatalog>;
   listInspirationVideos: ReturnType<typeof createListInspirationVideos>;
   listAllInspirationVideos: ReturnType<typeof createListAllInspirationVideos>;
+  /** ADM-07: el gasto de la IA y el saldo estimado. */
+  aiSpend: ReturnType<typeof createAiSpend>;
   getLandingContent: ReturnType<typeof createGetLandingContent>;
   listLandingContent: ReturnType<typeof createListLandingContent>;
   prepareLandingUpload: ReturnType<typeof createPrepareLandingUpload>;
@@ -579,6 +621,10 @@ export interface AppContext {
   addMilestone: ReturnType<typeof createAddMilestone>;
   listMilestones: ReturnType<typeof createListMilestones>;
   deleteMilestone: ReturnType<typeof createDeleteMilestone>;
+  addDecision: ReturnType<typeof createAddDecision>;
+  listDecisions: ReturnType<typeof createListDecisions>;
+  reviewDecision: ReturnType<typeof createReviewDecision>;
+  deleteDecision: ReturnType<typeof createDeleteDecision>;
   addFinanceEntry: ReturnType<typeof createAddFinanceEntry>;
   updateFinanceEntry: ReturnType<typeof createUpdateFinanceEntry>;
   listFinanceEntries: ReturnType<typeof createListFinanceEntries>;
@@ -654,6 +700,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const inspirationVideoRepository = createInspirationVideoRepository(environment);
   const landingContent = { ...createLandingContentDependencies(environment), catalog: categoryCatalogRepository };
   const milestoneRepository = createMilestoneRepository(environment);
+  const decisionRepository = createDecisionRepository(environment);
   const favoriteRepository = createFavoriteRepository(environment);
   const financeRepository = createFinanceRepository(environment);
   const learningGoalRepository = createLearningGoalRepository(environment);
@@ -670,7 +717,8 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const habitCounterRepository = createHabitCounterRepository(environment);
   const workProfileRepository = createWorkProfileRepository(environment);
   const experienceRepository = createExperienceRepository(environment);
-  const ideaProvider = createIdeaProvider(environment, clock);
+  const aiSpendRepository = createAiSpendRepository(environment);
+  const ideaProvider = createIdeaProvider(environment, clock, aiSpendRepository);
   // Umbral configurable (RF-18): variable de entorno, con el 5 por defecto si falta o no es válida.
   const generateRecommendations = createGenerateRecommendations({
     recommendationRepository,
@@ -717,15 +765,16 @@ export function createAppContext(environment: Environment = detectEnvironment())
       sleepRitualRepository,
       habitCounterRepository,
       workProfileRepository,
+      decisionRepository,
       experienceRepository,
       auditRepository: createAdminAuditRepository(environment),
       registerUser,
       updateProfile,
       clock,
     }),
-    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, clock }),
-    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
-    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository }),
+    exportUserData: createExportUserData({ profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository, clock }),
+    deleteAccount: createDeleteAccount({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository, protectedEmail: process.env.DEMO_USER_EMAIL }),
+    eraseUser: createEraseUser({ authProvider, profileRepository, categoryRepository, consentRepository, assessmentRepository, recommendationRepository, personalizedIdeaRepository, experienceRepository, ideaReactionRepository, eventRepository, tripRepository, milestoneRepository, favoriteRepository, financeRepository, learningGoalRepository, sportProfileRepository, adventureWishRepository, hobbyMarkRepository, relationshipProfileRepository, familyProfileRepository, importantDateRepository, volunteerProfileRepository, footprintRepository, healthHabitsRepository, sleepRitualRepository, habitCounterRepository, workProfileRepository, decisionRepository }),
     requestPasswordReset: createRequestPasswordReset(authProvider),
     resetPassword: createResetPassword(authProvider),
     consentRepository,
@@ -739,6 +788,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
     listCatalog: createListCatalog(categoryCatalogRepository, catalogUsageRepository),
     listInspirationVideos: createListInspirationVideos(inspirationVideoRepository),
     listAllInspirationVideos: createListAllInspirationVideos(inspirationVideoRepository),
+    aiSpend: createAiSpend({ repository: aiSpendRepository, clock }),
     getLandingContent: createGetLandingContent(landingContent),
     listLandingContent: createListLandingContent(landingContent),
     prepareLandingUpload: createPrepareLandingUpload(landingContent),
@@ -789,6 +839,10 @@ export function createAppContext(environment: Environment = detectEnvironment())
     addMilestone: createAddMilestone({ milestoneRepository, clock }),
     listMilestones: createListMilestones(milestoneRepository),
     deleteMilestone: createDeleteMilestone(milestoneRepository),
+    addDecision: createAddDecision({ decisionRepository, categoryRepository, clock }),
+    listDecisions: createListDecisions(decisionRepository),
+    reviewDecision: createReviewDecision({ decisionRepository, clock }),
+    deleteDecision: createDeleteDecision(decisionRepository),
     addFinanceEntry: createAddFinanceEntry({ financeRepository, clock }),
     updateFinanceEntry: createUpdateFinanceEntry(financeRepository),
     listFinanceEntries: createListFinanceEntries(financeRepository),
@@ -816,6 +870,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       listFavorites: createListFavorites(favoriteRepository),
       listImportantDates: createListImportantDates(importantDateRepository),
       listIdeaReactions: createListIdeaReactions(ideaReactionRepository),
+      listDecisions: createListDecisions(decisionRepository),
       getLatestScores: createGetLatestScores(assessmentRepository, categoryRepository),
       findCategories: (userId) => categoryRepository.findByUserId(userId),
       getProfile: createGetProfile(profileRepository),
@@ -854,7 +909,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       ideaTexts: new JsonIdeaTexts(),
       suggester: ideaProvider.suggester,
       usageLimiter: ideaProvider.usageLimiter,
-      report: (reason, error) => logger.warn("Sin sugerencias de la IA (RF-45)", { reason, ...(error ? { error: String(error) } : {}) }),
+      report: aiFailureReporter("Sin sugerencias de la IA (RF-45)"),
     }),
     personalizeRecommendation: createPersonalizeRecommendation({
       recommendationRepository,
@@ -868,7 +923,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
       reviewer: ideaProvider.reviewer,
       usageLimiter: ideaProvider.usageLimiter,
       clock,
-      report: (reason, error) => logger.warn("Idea personalizada descartada: se muestra el texto curado", { reason, ...(error ? { error: String(error) } : {}) }),
+      report: aiFailureReporter("Idea personalizada descartada: se muestra el texto curado"),
     }),
     setAiIdeas: createSetAiIdeas({ profileRepository, personalizedIdeaRepository, clock }),
   };

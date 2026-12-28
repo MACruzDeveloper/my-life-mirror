@@ -86,6 +86,16 @@ describe("LoginForm (RF-01)", () => {
     expect(await screen.findByText(/demasiados intentos/i)).toBeInTheDocument();
   });
 
+  it("si el servidor no está disponible, lo dice y no culpa a la contraseña", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503, json: async () => ({ error: "x", code: "SERVICE_UNAVAILABLE" }) }));
+
+    renderWithRoutes();
+    fillAndSubmit();
+
+    expect(await screen.findByText(/no es tu contraseña/i)).toBeInTheDocument();
+    expect(screen.queryByText(/email o contraseña incorrectos/i)).not.toBeInTheDocument();
+  });
+
   it("al iniciar sesión vacía la caché de datos: otro usuario en el mismo navegador nunca ve los del anterior", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: "1", email: "ana@ejemplo.com" }) }));
     const client = createTestClient();

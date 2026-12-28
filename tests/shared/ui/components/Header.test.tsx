@@ -105,7 +105,7 @@ describe("Header", () => {
       renderHeader({ isAdmin: true });
 
       expect(screen.getByText("MyLifeMirror")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "English" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "EN, English" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /abrir menú/i })).toBeInTheDocument();
       expect(screen.queryByRole("link", { name: /inicio/i })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: /cerrar sesión/i })).not.toBeInTheDocument();

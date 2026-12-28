@@ -17,5 +17,6 @@ export type AppNotification =
   | { kind: "idea"; id: string; category: CategoryRef; day: string; link: string }
   | { kind: "stale"; id: string; category: CategoryRef; weeks: number; link: string }
   | { kind: "meet"; id: string; name: string; everyDays: number; link: string }
+  | { kind: "decision"; id: string; title: string; link: string }
   | { kind: "date"; id: string; title: string; dateKind: ImportantDateKind; daysUntil: number; link: string }
   | { kind: "profile"; id: string; link: string };
