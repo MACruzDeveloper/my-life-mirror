@@ -59,7 +59,17 @@
     "lema": "Un espejo <em>honesto</em>,<br/>no un <em>examen</em>.",
     "subtitulo": "Mira cómo va tu vida por áreas, a tu ritmo, y da el siguiente paso.",
     "seguir": "Seguir",
-    "verCategorias": "Ver las categorías"
+    "verCategorias": "Ver las categorías",
+    "quejas": {
+      "estres": "No hay manera de quitarme este estrés",
+      "noLlego": "No llego a todo",
+      "manana": "Siempre lo dejo para mañana"
+    },
+    "sonido": {
+      "activar": "Sonido del recorrido",
+      "vozIa": "Voces y música generadas con IA (ElevenLabs)",
+      "musicaIa": "Música generada con IA (ElevenLabs)"
+    }
   },
   "registro": {
     "titulo": "Crear cuenta",

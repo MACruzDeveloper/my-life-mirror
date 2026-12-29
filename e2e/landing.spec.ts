@@ -64,7 +64,8 @@ test.describe("UX-08: portada con imagen", () => {
 
       // La flecha lleva a la segunda parte, que sube sobre su propia imagen de fondo.
       await hero.getByRole("link", { name: "Seguir" }).click();
-      await expect(howItWorks).toBeInViewport();
+      // En escritorio, la bajada atraviesa el túnel del espejo (fase 7): hasta 8 s.
+      await expect(howItWorks).toBeInViewport({ timeout: 12_000 });
       await expect(howItWorks).toHaveAttribute("href", "/como-funciona");
       // La cabecera (con el idioma) y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
       await expect(page.getByRole("button", { name: "EN, English" })).toBeInViewport();
@@ -84,14 +85,14 @@ test.describe("UX-08: portada con imagen", () => {
   }
 });
 
-// Plan de la portada, fase 5: la línea de luz se enciende desde el centro y el lema sube, en CSS, sin JavaScript.
+// Plan de la portada, fase 5: la línea de luz se enciende desde el centro, en CSS, sin JavaScript. El lema, quieto: se veía entrar dos veces.
 test.describe("Portada: la línea de luz", () => {
-  test("al cargar, la línea y el lema tienen su entrada", async ({ page }) => {
+  test("al cargar, la línea tiene su entrada y el lema no", async ({ page }) => {
     await page.goto("/");
     const seam = page.locator(".mlm-seam");
     await expect(seam).toHaveCount(1);
     await expect(seam).not.toHaveCSS("animation-name", "none");
-    await expect(page.getByRole("heading", { level: 1 })).not.toHaveCSS("animation-name", "none");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
   });
 
   test.describe("con «reducir movimiento»", () => {
@@ -146,9 +147,12 @@ test.describe("Portada: la escena del espejo", () => {
   test.describe("con «reducir movimiento»", () => {
     test.use({ reducedMotion: "reduce" });
 
-    test("no se descarga", async ({ page }) => {
+    test("no se descarga, ni hay túnel al bajar: la segunda parte sigue a la primera", async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       expect(await loadsScene(page)).toBe(false);
+      // Fase 7: sin el tramo del túnel, la segunda parte empieza justo al acabar la primera (la cortina de siempre).
+      // Sin haber bajado: su posición en la pantalla es su posición en la página.
+      expect(await page.locator("#seguir").evaluate((element) => element.getBoundingClientRect().top)).toBe(900);
     });
   });
 });

@@ -38,7 +38,8 @@ export function useMirrorAllowed(): boolean {
   return allowed;
 }
 
-function readEnvironment(): MirrorEnvironment {
+/** Lo que decide si se ve la escena, leído del navegador. */
+export function readEnvironment(): MirrorEnvironment {
   const matches = (query: string) => window.matchMedia?.(query).matches ?? false;
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return {
@@ -50,4 +51,15 @@ function readEnvironment(): MirrorEnvironment {
     // el navegador no lo da, la escena falla al arrancar y se queda la foto.
     webgl2: typeof WebGL2RenderingContext !== "undefined",
   };
+}
+
+/**
+ * Si la portada lleva el túnel del espejo al bajar (fase 7): en las mismas condiciones que la escena, pero
+ * sin esperar al ratón, porque el tramo tiene que estar en su sitio antes de bajar. Three.js no se pide
+ * hasta acercarse a él (`MirrorTunnel`).
+ */
+export function useTunnelAllowed(): boolean {
+  // La app se pinta solo en el navegador (`createRoot`), así que se puede leer al crear el estado.
+  const [allowed] = useState(() => canShowMirror(readEnvironment()));
+  return allowed;
 }

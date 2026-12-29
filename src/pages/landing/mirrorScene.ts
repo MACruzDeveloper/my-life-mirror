@@ -139,8 +139,6 @@ export interface MirrorSceneHandle {
   dispose(): void;
 }
 
-/** Cuánto dura el destello de bienvenida, al llegar la escena: recorre el cristal de arriba abajo una vez. */
-const INTRO_MS = 1800;
 /** Cuánto sigue vivo el espejo después de que el ratón se pare. */
 const IDLE_MS = 1200;
 /**
@@ -149,8 +147,12 @@ const IDLE_MS = 1200;
  */
 const RAIN_HOLD_MS = 1500;
 const RAIN_FADE_S = 2.5;
-/** Hasta qué distancia del espejo (px de pantalla) responde al puntero. */
-const REACH_PX = 160;
+/**
+ * Cuánto se apaga el brillo al salir el puntero del cristal (px de pantalla): solo responde dentro. Antes
+ * respondía hasta 160 px fuera y tenía un destello de bienvenida, que salía al primer movimiento del
+ * ratón (cuando llega la escena) aunque el puntero estuviera lejos del espejo (corregido el 29 dic.).
+ */
+const REACH_PX = 24;
 
 export async function createMirrorScene(container: HTMLElement, imageUrl: string): Promise<MirrorSceneHandle> {
   const loader = new TextureLoader();
@@ -236,7 +238,6 @@ export async function createMirrorScene(container: HTMLElement, imageUrl: string
   let strength = 0;
   let rain = 0;
   let lastMove = -Infinity;
-  const introStart = performance.now();
   let running = false;
   let visible = true;
   let previous = 0;
@@ -250,14 +251,7 @@ export async function createMirrorScene(container: HTMLElement, imageUrl: string
   function frame(now: number) {
     const dt = Math.min(0.05, (now - (previous || now)) / 1000);
     previous = now;
-    const intro = (now - introStart) / INTRO_MS;
-    let goal = now - lastMove < IDLE_MS ? reach() : 0;
-    if (intro < 1) {
-      // El destello de bienvenida: el brillo baja por el cristal y se apaga.
-      target.x = screenRect.x + screenRect.width * 0.55;
-      target.y = screenRect.y + screenRect.height * (0.1 + 0.6 * intro);
-      goal = Math.max(goal, 0.7 * Math.sin(Math.PI * intro));
-    }
+    const goal = now - lastMove < IDLE_MS ? reach() : 0;
     strength += (goal - strength) * Math.min(1, dt * 4);
     // La lluvia arrecia deprisa y amaina despacio, a ritmo constante, hasta parar.
     const rainGoal = now - lastMove < IDLE_MS + RAIN_HOLD_MS ? rainLevel(target.x, screenRect.x) : 0;
@@ -274,7 +268,7 @@ export async function createMirrorScene(container: HTMLElement, imageUrl: string
     rainMaterial.uniforms.uTime.value += dt;
     renderer.render(scene, camera);
 
-    if (intro >= 1 && goal === 0 && strength < 0.002 && rainGoal === 0 && rain < 0.002) stop();
+    if (goal === 0 && strength < 0.002 && rainGoal === 0 && rain < 0.002) stop();
   }
 
   function start() {

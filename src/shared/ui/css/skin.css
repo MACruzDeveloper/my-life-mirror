@@ -277,9 +277,61 @@ a.mlm-card-link:focus-visible {
   .mlm-seam::after {
     animation: mlm-seam-flare 2.6s ease-out both;
   }
-  /* En la portada, el lema espera a que la línea esté encendida. */
-  .mlm-after-seam {
-    animation-delay: 0.5s;
+}
+/* Portada: el botón de la presentación en audio crece un poco al pasar el ratón, con un fundido lento del
+   fondo, como los botones sobre una imagen (tema, `BUTTON_MOTION`: mismos tiempos y curvas). */
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-hover-grow {
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mlm-hover-grow .mlm-play {
+    transition: background-color 400ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .mlm-hover-grow:hover {
+    transform: scale(1.05);
+  }
+  .mlm-hover-grow:active {
+    transform: scale(1);
+  }
+}
+/* Portada: la flecha «Seguir» parpadea suave y baja un poco, para que se vea que se puede pulsar. Empieza
+   a los 1,5 s y sigue hasta que la persona pasa el ratón por ella, llega con el teclado o baja: la clase la
+   quita `Landing` (WCAG 2.2.2 pide poder parar lo que se mueve más de 5 s). Con «reducir movimiento», quieta. */
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-nudge {
+    animation: mlm-nudge 1.6s ease-in-out 1.5s infinite;
+  }
+}
+@keyframes mlm-nudge {
+  0%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 0.35;
+    translate: 0 5px;
+  }
+}
+/* Un título sin la entrada del tema (el lema de la portada). */
+.mlm-still {
+  animation: none;
+}
+/* Portada, «Cómo funciona» (fase 7): al llegar a la segunda parte, las palabras de la descripción entran
+   una tras otra, subiendo un poco. Con «reducir movimiento», el texto está quieto desde el principio. */
+.mlm-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-word {
+    transition:
+      opacity 600ms ease-out,
+      translate 600ms ease-out;
+    transition-delay: calc(250ms + var(--word-index) * 40ms);
+  }
+  [data-docked="false"] .mlm-word {
+    opacity: 0;
+    translate: 0 0.4em;
   }
 }
 /* Cabeceras de categoría: la imagen en cinco franjas diagonales (StripedHero). Al entrar en la página,

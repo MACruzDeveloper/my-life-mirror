@@ -78,6 +78,17 @@ export const HERO_MIRROR = {
   plant: { x: 0, y: 335, width: 130, height: 143 },
 } as const;
 
+/**
+ * Dónde está el canto izquierdo del espejo dentro de cada imagen de la primera parte (en píxeles de la
+ * imagen, medido): casi en el centro. La línea de luz se enciende sobre él (en CSS en la portada y en el
+ * shader del túnel, que la repite al empezar). Si se cambia la imagen, se vuelve a medir, y también hasta
+ * dónde se ve el canto (`.mlm-seam`, en skin.css).
+ */
+export const HERO_SEAM = {
+  mobile: { x: 412, width: 828, height: 920 },
+  desktop: { x: 850, width: 1672, height: 941 },
+} as const;
+
 /** Lo poco que llueve con el ratón junto al espejo o al otro lado: la tormenta no se para del todo. */
 const RAIN_FLOOR = 0.25;
 
