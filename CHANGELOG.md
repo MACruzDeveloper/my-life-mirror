@@ -25,7 +25,7 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **Espiritualidad, vídeo en lugar de imagen:** el bloque a todo lo ancho de la página pasa de la imagen generada con IA a un vídeo de unos pies descalzos caminando despacio por un campo al atardecer (Mixkit 47673, licencia libre de Mixkit), sin meditar, que ya sale en la página. Recortado a 14 s, a 720p y sin audio (1,9 MB, como los demás).
 
-- **Imagen de la portada:** en plano abierto, la figura, de espaldas en una sala fría y con lluvia, frente a un espejo entero en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa 60 kB en escritorio y 28 en móvil (antes 56 y 31).
+- **Imagen de la portada:** en plano abierto, la figura, de espaldas en una sala fría y con lluvia, frente a un espejo entero en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa 60 kB en escritorio y 28 en móvil (antes 56 y 31). La imagen para compartir en redes (`og-image.jpg`, 1200×630) es ahora un recorte de esta, centrado en la figura y el espejo.
 
 
 ### Corregido
