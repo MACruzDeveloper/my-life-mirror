@@ -15,8 +15,22 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ### Cambiado
 
+- **Formación y Trabajo, vídeos nuevos:** en Formación, un vídeo en lugar de la imagen generada con IA: una chica explica un esquema en un rotafolio a dos compañeros (Pexels 9034414); en Trabajo, una línea de montaje de motores, para variar de los vídeos de oficina (Pexels 29351001). Los dos con Pexels License, de 8 s, a 720p y sin audio (1,6 y 2,1 MB).
+
+- **«Respira», en Salud, con foto de fondo:** alguien sentada en el suelo mirando por un ventanal a un jardín (Pexels 20584389, Pexels License), recortada para dejar fuera una cámara con logotipo, un ventilador con etiqueta y una escultura, con un velo oscuro como el de «Medita ahora». El texto se lee a 7,4:1 o más.
+
+- **Cabeceras de categoría más claras:** el velo oscuro deja ver más la imagen en el centro y sigue más denso donde va el texto. Contraste medido en las doce, en móvil y escritorio, en la zona más clara: el título y la descripción, a 4,5:1 o más.
+
+- **Bloque de vídeo o imagen, sin frase en móvil:** a ese tamaño no se leía bien sobre casi ningún vídeo (de 2,8 a 3,2:1); queda la imagen con su botón de pausa. En escritorio, igual que antes.
+
+- **Espiritualidad, vídeo en lugar de imagen:** el bloque a todo lo ancho de la página pasa de la imagen generada con IA a un vídeo de unos pies descalzos caminando despacio por un campo al atardecer (Mixkit 47673, licencia libre de Mixkit), sin meditar, que ya sale en la página. Recortado a 14 s, a 720p y sin audio (1,9 MB, como los demás).
+
 - **Imagen de la portada:** en plano abierto, la figura, de espaldas en una sala fría y con lluvia, frente a un espejo entero en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa 60 kB en escritorio y 28 en móvil (antes 56 y 31).
 
+
+### Corregido
+
+- **Scroll horizontal en Trabajo** (y en cualquier página con muchos enlaces externos): el aviso oculto «se abre en una pestaña nueva» tenía `width: 1`, que en MUI es el 100 % y no 1 px, así que cada aviso ocupaba todo el ancho fuera de la pantalla. Ahora todos los textos solo para lectores de pantalla usan `VISUALLY_HIDDEN` (`shared/ui/visuallyHidden.ts`).
 
 ## [1.7.0] - 2026-12-28
 

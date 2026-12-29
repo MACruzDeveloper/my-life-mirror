@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
+import { VISUALLY_HIDDEN } from "@shared/ui/visuallyHidden";
 
 interface ExpandToggleProps {
   icon: ReactNode;
@@ -39,7 +40,7 @@ export function ExpandToggle({ icon, open, onToggle, children, status }: ExpandT
       {status ? (
         <>
           {/* El título sigue siendo el nombre del botón para el lector de pantalla; la confirmación es solo visual. */}
-          <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>
+          <Box component="span" sx={VISUALLY_HIDDEN}>
             {children}
           </Box>
           {status}

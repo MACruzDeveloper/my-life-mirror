@@ -81,7 +81,8 @@ export function MediaBanner({ media, text }: { media: CategoryMedia; text?: stri
             {playing ? <PauseIcon /> : <PlayArrowIcon />}
           </IconButton>
         )}
-        <Typography variant="h2" component="p" sx={{ color: "common.white", fontWeight: "fontWeightRegular", maxWidth: { md: "50%" }, pr: { xs: 7, md: 0 } }}>
+        {/* En móvil no se lee bien sobre el vídeo (no llega a 4,5:1 en casi ninguno): solo la imagen, con su botón. */}
+        <Typography variant="h2" component="p" sx={{ display: { xs: "none", sm: "block" }, color: "common.white", fontWeight: "fontWeightRegular", maxWidth: { md: "50%" }, pr: { sm: 7, md: 0 } }}>
           {text}
         </Typography>
       </Box>

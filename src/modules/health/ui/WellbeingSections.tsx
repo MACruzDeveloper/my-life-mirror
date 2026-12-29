@@ -18,6 +18,7 @@ import { LandingSection } from "@modules/categories/ui/landing/LandingSection";
 import { BreathingCircle } from "@modules/categories/ui/landing/BreathingCircle";
 import { InfoCard, InfoCardList } from "@modules/categories/ui/landing/InfoCards";
 import { HEALTH_CONTENT, healthLink } from "@modules/health/domain/healthContent";
+import { BREATHE_IMAGE } from "@modules/categories/ui/categoryMedia";
 import { PALETTE } from "@shared/ui/theme";
 import { NewTabNotice } from "@shared/ui/components/NewTabNotice";
 
@@ -91,7 +92,10 @@ export function BreatheSection() {
 
   return (
     <LandingSection icon={AirOutlinedIcon} title={t("salud.respira.titulo")} intro={t("salud.respira.intro")}>
-      <Box sx={{ minHeight: 340, p: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2.5, textAlign: "center", color: "common.white", bgcolor: PALETTE.midnight }}>
+      <Box sx={{ position: "relative", overflow: "hidden", minHeight: 340, p: 3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2.5, textAlign: "center", color: "common.white", bgcolor: PALETTE.midnight, "& > :not([data-backdrop])": { position: "relative" } }}>
+        {/* Como en «Medita ahora»: la foto de fondo y un velo oscuro, más denso en el centro, donde van el texto y el círculo. */}
+        <Box data-backdrop component="img" src={BREATHE_IMAGE.url} srcSet={BREATHE_IMAGE.srcSet} sizes="100vw" alt="" loading="lazy" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <Box data-backdrop aria-hidden sx={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 50%, ${alpha(PALETTE.midnight, 0.72)} 0%, ${alpha(PALETTE.midnight, 0.6)} 100%)` }} />
         {phase === "idle" && (
           <>
             <ToggleButtonGroup
