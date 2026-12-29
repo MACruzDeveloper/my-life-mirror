@@ -11,6 +11,7 @@ import { PALE_TINT, PALETTE } from "@shared/ui/theme";
 import type { CategoryHero } from "../categoryHeroes";
 import { useCategories } from "../queries";
 import { HERO_HEIGHT, SECTION_SPACING } from "./landingLayout";
+import { StripedHero } from "./StripedHero";
 import { LAYOUT } from "@shared/ui/layout";
 
 /** La altura de la imagen de cabecera (pedida por el autor: 740 px en escritorio). */
@@ -54,11 +55,15 @@ export function CategoryHeader({ catalogId, title, description, hero, song, pers
   return (
     <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: HERO_HEIGHT, pb: personal ? SECTION_SPACING : 0 }}>
       <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: HERO_HEIGHT, bgcolor: "primary.main" }}>
-        {hero && (
-          <picture>
-            <source media="(min-width: 600px)" srcSet={hero.desktop} />
-            <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-          </picture>
+        {hero?.strips ? (
+          <StripedHero hero={hero} strips={hero.strips} />
+        ) : (
+          hero && (
+            <picture>
+              <source media="(min-width: 600px)" srcSet={hero.desktop} />
+              <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            </picture>
+          )
         )}
         <Box aria-hidden sx={{ position: "absolute", inset: 0, background: personal ? HERO_VEIL : PUBLIC_HERO_VEIL }} />
         {/*
