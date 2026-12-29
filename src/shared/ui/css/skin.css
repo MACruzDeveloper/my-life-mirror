@@ -245,12 +245,12 @@ a.mlm-card-link:focus-visible {
 }
 
 /* Portada (plan de la portada, fase 5): la línea de luz sobre el canto del espejo, debajo del degradado
-   (FixedBackdrop), así que el contraste del texto no cambia. Se apaga donde el hombro de la figura tapa
-   el canto (al 58 % del alto, medido en la imagen). Al cargar se enciende desde el centro hacia los
+   (FixedBackdrop), así que el contraste del texto no cambia. Va solo donde se ve el canto,
+   del borde de arriba del espejo (14 % del alto) a la mano de la figura (51 %), medido en la imagen. Al cargar se enciende desde el centro hacia los
    extremos y suelta un destello ancho y suave que se queda en un halo; con «reducir movimiento»,
    encendida y quieta. */
 .mlm-seam {
-  --mlm-seam-fade: linear-gradient(transparent, #000 8%, #000 46%, transparent 57%);
+  --mlm-seam-fade: linear-gradient(transparent 13%, #000 18%, #000 47%, transparent 51%);
   position: absolute;
   top: 0;
   bottom: 0;

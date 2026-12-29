@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
@@ -20,6 +20,19 @@ import secondDesktop from "../assets/backgrounds/portada-b-1672.webp";
 import secondMobile from "../assets/backgrounds/portada-b-828.webp";
 import { LAYOUT } from "@shared/ui/layout";
 import { PageMeta } from "@shared/ui/components/PageMeta";
+import { useMirrorAllowed } from "./landing/useMirrorAllowed";
+
+/**
+ * La escena del espejo (Three.js), en su propio archivo: solo la descarga quien la va a ver. Es
+ * decorativa: si el archivo no llega, se queda la foto en vez de romper la portada.
+ */
+const MirrorCanvas = lazy(async (): Promise<{ default: ComponentType<{ image: string }> }> => {
+  try {
+    return { default: (await import("./landing/MirrorCanvas")).MirrorCanvas };
+  } catch {
+    return { default: () => null };
+  }
+});
 
 /**
  * La capa oscura sobre las imágenes: ligera arriba, donde están las figuras, y más densa
@@ -37,6 +50,7 @@ const OVERLAY = "linear-gradient(rgba(8, 14, 20, 0.18) 0%, rgba(8, 14, 20, 0.3) 
 export function Landing() {
   const { t } = useTranslation();
   const signedIn = useOptionalSession()?.authenticated === true;
+  const mirrorAllowed = useMirrorAllowed();
 
   // La portada se recorre con la flecha, la rueda, el dedo o el teclado, pero sin barra a la vista
   // (decisión del autor). Solo aquí: al salir de la portada vuelve.
@@ -57,6 +71,12 @@ export function Landing() {
           el lector de pantalla repetía el lema al entrar en ella; basta con el h1 (auditoría de accesibilidad, 26 dic.). */}
       <Box component="section" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
         <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight}>
+          {/* Plan de la portada, fase 6: el espejo responde al ratón. Solo en escritorio y después de cargar. */}
+          {mirrorAllowed && (
+            <Suspense fallback={null}>
+              <MirrorCanvas image={heroDesktop} />
+            </Suspense>
+          )}
           {/* La línea de luz, sobre el canto del espejo: se enciende desde el centro al cargar (skin.css). */}
           <Box className="mlm-seam" sx={{ left: { xs: seamLeft(HERO_SEAM.mobile), sm: seamLeft(HERO_SEAM.desktop) } }} />
         </FixedBackdrop>
@@ -116,12 +136,12 @@ const NEXT_ID = "seguir";
 
 /**
  * Dónde está el canto izquierdo del espejo dentro de cada imagen de la primera parte (en píxeles de la
- * imagen, medido): unos píxeles a la izquierda del centro. La línea de luz se enciende sobre él. Si se
+ * imagen, medido): casi en el centro. La línea de luz se enciende sobre él. Si se
  * cambia la imagen, se vuelve a medir, y también hasta dónde se ve el canto (`.mlm-seam`, en skin.css).
  */
 const HERO_SEAM = {
-  mobile: { x: 404, width: 828, height: 920 },
-  desktop: { x: 825.5, width: 1672, height: 941 },
+  mobile: { x: 412, width: 828, height: 920 },
+  desktop: { x: 850, width: 1672, height: 941 },
 } as const;
 
 /**

@@ -9,9 +9,11 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 - **La línea de luz de la portada** ([plan de la portada](docs/plans/portada-threejs.md), fase 5): al cargar, la línea entre los dos reflejos se enciende desde el centro con un destello que se queda en halo, y el lema entra de izquierda a derecha, solo con CSS y sin JavaScript. Los botones sobre una imagen (portada y cabeceras) crecen un poco al pasar el ratón, con un fundido lento del fondo. Con «reducir movimiento», la línea ya está encendida y quieta. La línea queda debajo del degradado, que pasa a una capa propia de `FixedBackdrop`, así que el contraste del texto no cambia; ahí irá también la escena de la fase 6.
 
+- **El espejo de la portada responde al ratón** ([plan de la portada](docs/plans/portada-threejs.md), fase 6; prototipo): en escritorio, al mover el ratón, un brillo frío recorre el cristal y el reflejo se ondula un poco alrededor del puntero; la figura, delante del espejo, no se deforma. A la vez llueve en el ventanal, más fuerte con el ratón a la izquierda y más suave junto al espejo, sin mojar a la figura ni la planta; al pararse el ratón, vuelve la foto. Three.js (MIT), en un archivo aparte de 138 kB con gzip que solo se descarga al primer movimiento del ratón, nunca en móvil ni con «reducir movimiento». Si no llega, se queda la foto.
+
 ### Cambiado
 
-- **Imagen de la portada:** la figura, de espaldas en una sala fría y con lluvia, frente a un espejo en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa menos que la anterior (44 kB en escritorio y 24 en móvil, antes 56 y 31).
+- **Imagen de la portada:** en plano abierto, la figura, de espaldas en una sala fría y con lluvia, frente a un espejo entero en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. Provisionalmente es también la de la segunda pantalla, hasta tener la del otro lado del espejo. Pesa 60 kB en escritorio y 28 en móvil (antes 56 y 31).
 
 
 ## [1.7.0] - 2026-12-28
