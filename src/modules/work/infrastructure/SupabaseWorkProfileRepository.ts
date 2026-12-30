@@ -6,7 +6,8 @@ import type { FuturePlan, Horizon, WorkProfile, WorkProfileRepository, WorkStatu
 interface WorkProfileRow {
   user_id: string;
   status: WorkStatus | null;
-  future: Partial<Record<Horizon, FuturePlan>>;
+  /** Cifrado entero (SEC-06, migración 0067): lleva una nota libre por horizonte. Antes de cifrarlo, JSON en claro. */
+  future: string;
   /** Cifrado (SEC-06). */
   dream_job: string | null;
   updated_at: string;
@@ -32,7 +33,7 @@ export class SupabaseWorkProfileRepository implements WorkProfileRepository {
     return {
       userId: row.user_id,
       ...(row.status ? { status: row.status } : {}),
-      future: row.future,
+      future: this.cipher.decryptJson<Partial<Record<Horizon, FuturePlan>>>(row.future),
       ...(row.dream_job ? { dreamJob: this.cipher.decrypt(row.dream_job) } : {}),
       updatedAt: new Date(row.updated_at),
     };
@@ -42,7 +43,7 @@ export class SupabaseWorkProfileRepository implements WorkProfileRepository {
     const row = {
       user_id: profile.userId,
       status: profile.status ?? null,
-      future: profile.future,
+      future: this.cipher.encryptJson(profile.future),
       dream_job: profile.dreamJob ? this.cipher.encrypt(profile.dreamJob) : null,
       updated_at: profile.updatedAt.toISOString(),
     };
