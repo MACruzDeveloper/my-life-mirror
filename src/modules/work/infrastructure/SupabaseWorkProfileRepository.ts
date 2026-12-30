@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { FuturePlan, Horizon, WorkProfile, WorkProfileRepository, WorkStatus } from "../domain/WorkProfile.js";
 
 interface WorkProfileRow {
   user_id: string;
   status: WorkStatus | null;
   future: Partial<Record<Horizon, FuturePlan>>;
+  /** Cifrado (SEC-06). */
   dream_job: string | null;
   updated_at: string;
 }
@@ -14,8 +16,12 @@ interface WorkProfileRow {
 export class SupabaseWorkProfileRepository implements WorkProfileRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<WorkProfile | undefined> {
@@ -23,11 +29,23 @@ export class SupabaseWorkProfileRepository implements WorkProfileRepository {
     if (error) throw new Error(`No se pudo leer el perfil de trabajo: ${error.message}`);
     if (!data) return undefined;
     const row = data as WorkProfileRow;
-    return { userId: row.user_id, ...(row.status ? { status: row.status } : {}), future: row.future, ...(row.dream_job ? { dreamJob: row.dream_job } : {}), updatedAt: new Date(row.updated_at) };
+    return {
+      userId: row.user_id,
+      ...(row.status ? { status: row.status } : {}),
+      future: row.future,
+      ...(row.dream_job ? { dreamJob: this.cipher.decrypt(row.dream_job) } : {}),
+      updatedAt: new Date(row.updated_at),
+    };
   }
 
   async save(profile: WorkProfile): Promise<void> {
-    const row = { user_id: profile.userId, status: profile.status ?? null, future: profile.future, dream_job: profile.dreamJob ?? null, updated_at: profile.updatedAt.toISOString() };
+    const row = {
+      user_id: profile.userId,
+      status: profile.status ?? null,
+      future: profile.future,
+      dream_job: profile.dreamJob ? this.cipher.encrypt(profile.dreamJob) : null,
+      updated_at: profile.updatedAt.toISOString(),
+    };
     const { error } = await this.client.from("work_profiles").upsert(row, { onConflict: "user_id" });
     if (error) throw new Error(`No se pudo guardar el perfil de trabajo: ${error.message}`);
   }

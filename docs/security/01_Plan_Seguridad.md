@@ -29,6 +29,7 @@ Comprobado en el código y en producción el 11 de octubre.
 | IA | Opcional y desactivada por defecto; salida con esquema; filtro determinista y segunda revisión; tope de uso por usuario; crédito de prepago. | ADR-05, apartado 4.3.4 |
 | Entornos | Desarrollo y tests contra un Supabase local; los tests se niegan a arrancar contra la base real. | plan de V&V |
 | Cuenta | Exportación y borrado completos de los datos (RF-05). | RF-05 |
+| Datos íntimos | Cifrados por la app antes de guardarlos (texto libre, puntuaciones, categorías sensibles, finanzas y perfil), con una clave que no está en la base: una copia de la base, sola, no se puede leer. Desde el 30 dic. 2026. | [SEC-06](../user-stories/SEC-06-cifrado-de-datos-intimos.md) |
 
 ## 2. Respuestas a las preguntas del autor
 
@@ -269,7 +270,6 @@ En `src/` y en `api/`, el código que se ejecuta en producción, **cero avisos**
 
 - **Segundo factor para los usuarios de la app.** Supabase lo permite, pero añade fricción a una app de uso personal. Se valorará solo para administradores.
 - **Vigilancia tipo GuardDuty o Sentinel, e infraestructura como código.** No hay servidores ni nube propia que vigilar o definir.
-- **Cifrado propio de datos en la base.** Supabase cifra en reposo y en tránsito; cifrar además las experiencias pediría gestionar claves, con poco beneficio aquí.
 - **Cortafuegos de aplicación de pago.** Fuera del plan gratuito.
 
 Estas decisiones se revisan si la app pasa de ser un TFM a un producto con usuarios reales.

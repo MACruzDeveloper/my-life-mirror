@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { LearningGoal, LearningGoalRepository, LearningKind, LearningStatus } from "../domain/LearningGoal.js";
 
 interface LearningGoalRow {
   id: string;
   user_id: string;
   kind: LearningKind;
+  /** Cifrado (SEC-06). */
   title: string;
   status: LearningStatus;
   due_on: string | null;
@@ -17,8 +19,12 @@ interface LearningGoalRow {
 export class SupabaseLearningGoalRepository implements LearningGoalRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<LearningGoal[]> {
@@ -32,7 +38,7 @@ export class SupabaseLearningGoalRepository implements LearningGoalRepository {
       id: row.id,
       userId: row.user_id,
       kind: row.kind,
-      title: row.title,
+      title: this.cipher.decrypt(row.title),
       status: row.status,
       ...(row.due_on !== null ? { dueOn: row.due_on } : {}),
       ...(row.achieved_on !== null ? { achievedOn: row.achieved_on } : {}),
@@ -45,7 +51,7 @@ export class SupabaseLearningGoalRepository implements LearningGoalRepository {
       id: goal.id,
       user_id: goal.userId,
       kind: goal.kind,
-      title: goal.title,
+      title: this.cipher.encrypt(goal.title),
       status: goal.status,
       due_on: goal.dueOn ?? null,
       achieved_on: goal.achievedOn ?? null,

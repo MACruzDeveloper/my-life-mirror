@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { RelationshipProfile, RelationshipProfileRepository, RelationshipStatus } from "../domain/RelationshipProfile.js";
 
 interface RelationshipProfileRow {
   user_id: string;
-  status: RelationshipStatus;
-  since_year: number | null;
+  /** Cifrados (SEC-06). */
+  status: string;
+  since_year: string | null;
   updated_at: string;
 }
 
@@ -13,8 +15,12 @@ interface RelationshipProfileRow {
 export class SupabaseRelationshipProfileRepository implements RelationshipProfileRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<RelationshipProfile | undefined> {
@@ -22,13 +28,26 @@ export class SupabaseRelationshipProfileRepository implements RelationshipProfil
     if (error) throw new Error(`No se pudo leer la situación: ${error.message}`);
     if (!data) return undefined;
     const row = data as RelationshipProfileRow;
-    return { userId: row.user_id, status: row.status, ...(row.since_year !== null ? { sinceYear: row.since_year } : {}), updatedAt: new Date(row.updated_at) };
+    return {
+      userId: row.user_id,
+      status: this.cipher.decrypt(row.status) as RelationshipStatus,
+      ...(row.since_year !== null ? { sinceYear: this.cipher.decryptJson<number>(row.since_year) } : {}),
+      updatedAt: new Date(row.updated_at),
+    };
   }
 
   async save(profile: RelationshipProfile): Promise<void> {
     const { error } = await this.client
       .from("relationship_profiles")
-      .upsert({ user_id: profile.userId, status: profile.status, since_year: profile.sinceYear ?? null, updated_at: profile.updatedAt.toISOString() }, { onConflict: "user_id" });
+      .upsert(
+        {
+          user_id: profile.userId,
+          status: this.cipher.encrypt(profile.status),
+          since_year: profile.sinceYear !== undefined ? this.cipher.encryptJson(profile.sinceYear) : null,
+          updated_at: profile.updatedAt.toISOString(),
+        },
+        { onConflict: "user_id" },
+      );
     if (error) throw new Error(`No se pudo guardar la situación: ${error.message}`);
   }
 

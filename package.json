@@ -2,7 +2,7 @@
   "name": "my-life-mirror",
   "private": true,
   "license": "UNLICENSED",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "type": "module",
   "imports": {
     "#shared/*": "./src/shared/*",
@@ -13,6 +13,7 @@
     "dev:full": "(sleep 2 && open http://localhost:3000) & npx -y vercel dev",
     "dev:local": "node scripts/dev-local.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
+    "encrypt:existing": "node scripts/encrypt-existing.mjs",
     "agent:catalog": "node scripts/catalog-audit.mjs",
     "agent:ideas": "node scripts/rag-ideas.mjs",
     "rag:fetch": "node scripts/rag-ideas.mjs fetch",

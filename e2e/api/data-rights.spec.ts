@@ -1,12 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { AccountPages } from "./pages/AccountPages";
+import { rawRows } from "./pages/admin";
 import { DataPrivacyPage } from "./pages/DataPrivacyPage";
 import { InterviewPage } from "./pages/InterviewPage";
 import { newUser } from "./pages/users";
 
 test.describe("RF-05: exportar y eliminar mis datos", () => {
-  test("la exportación incluye la cuenta y las puntuaciones guardadas", async ({ page }) => {
+  // SEC-06: lo íntimo, cifrado en la base; en la app y en la exportación, tal cual.
+  test("la exportación incluye la cuenta y las puntuaciones guardadas, que en la base están cifradas", async ({ page }) => {
     const user = newUser();
     await new AccountPages(page).register(user);
     const interview = new InterviewPage(page);
@@ -23,6 +25,12 @@ test.describe("RF-05: exportar y eliminar mis datos", () => {
     expect(exported).toContain(user.email);
     expect(exported).toContain("Finanzas");
     expect(exported).toMatch(/"score":\s*4/);
+
+    const [profile] = await rawRows(user.email, "profiles");
+    const [assessment] = await rawRows(user.email, "assessments");
+    expect(profile.name).toMatch(/^v1\./);
+    expect(profile.name).not.toContain(user.name);
+    expect(assessment.score).toMatch(/^v1\./);
   });
 
   test("eliminar la cuenta (con la contraseña) borra el acceso: no se puede volver a entrar", async ({ page }) => {

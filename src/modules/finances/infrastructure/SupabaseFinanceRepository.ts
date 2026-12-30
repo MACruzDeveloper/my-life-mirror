@@ -1,16 +1,18 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { FinanceEntry, FinanceKind, FinancePeriod, FinanceRepository } from "../domain/FinanceEntry.js";
 
 interface FinanceRow {
   id: string;
   user_id: string;
   kind: FinanceKind;
+  /** El nombre y las cantidades, cifrados (SEC-06). */
   name: string;
-  amount_cents: number;
+  amount_cents: string;
   period: FinancePeriod | null;
-  monthly_payment_cents: number | null;
-  saved_cents: number | null;
+  monthly_payment_cents: string | null;
+  saved_cents: string | null;
   due_on: string | null;
   created_at: string;
 }
@@ -19,8 +21,12 @@ interface FinanceRow {
 export class SupabaseFinanceRepository implements FinanceRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<FinanceEntry[]> {
@@ -34,12 +40,11 @@ export class SupabaseFinanceRepository implements FinanceRepository {
       id: row.id,
       userId: row.user_id,
       kind: row.kind,
-      name: row.name,
-      // bigint llega como número mientras quepa (el máximo está muy por debajo).
-      amountCents: Number(row.amount_cents),
+      name: this.cipher.decrypt(row.name),
+      amountCents: this.cipher.decryptJson<number>(row.amount_cents),
       ...(row.period !== null ? { period: row.period } : {}),
-      ...(row.monthly_payment_cents !== null ? { monthlyPaymentCents: Number(row.monthly_payment_cents) } : {}),
-      ...(row.saved_cents !== null ? { savedCents: Number(row.saved_cents) } : {}),
+      ...(row.monthly_payment_cents !== null ? { monthlyPaymentCents: this.cipher.decryptJson<number>(row.monthly_payment_cents) } : {}),
+      ...(row.saved_cents !== null ? { savedCents: this.cipher.decryptJson<number>(row.saved_cents) } : {}),
       ...(row.due_on !== null ? { dueOn: row.due_on } : {}),
       createdAt: new Date(row.created_at),
     }));
@@ -50,11 +55,11 @@ export class SupabaseFinanceRepository implements FinanceRepository {
       id: entry.id,
       user_id: entry.userId,
       kind: entry.kind,
-      name: entry.name,
-      amount_cents: entry.amountCents,
+      name: this.cipher.encrypt(entry.name),
+      amount_cents: this.cipher.encryptJson(entry.amountCents),
       period: entry.period ?? null,
-      monthly_payment_cents: entry.monthlyPaymentCents ?? null,
-      saved_cents: entry.savedCents ?? null,
+      monthly_payment_cents: entry.monthlyPaymentCents !== undefined ? this.cipher.encryptJson(entry.monthlyPaymentCents) : null,
+      saved_cents: entry.savedCents !== undefined ? this.cipher.encryptJson(entry.savedCents) : null,
       due_on: entry.dueOn ?? null,
       created_at: entry.createdAt.toISOString(),
     });
