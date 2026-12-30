@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 
 /**
@@ -10,10 +11,12 @@ import Box from "@mui/material/Box";
  * iOS, donde `background-attachment: fixed` no funciona. Sin ese contenedor,
  * ocupa toda la pantalla detrás de la página.
  *
+ * `children` va entre la imagen y el degradado (la línea de luz de la portada).
+ *
  * Quien pide menos movimiento en su dispositivo ve la imagen desplazarse con la
  * página, sin el efecto.
  */
-export function FixedBackdrop({ mobile, desktop, overlay, fallbackColor }: { mobile: string; desktop: string; overlay: string; fallbackColor: string }) {
+export function FixedBackdrop({ mobile, desktop, overlay, fallbackColor, children }: { mobile: string; desktop: string; overlay: string; fallbackColor: string; children?: ReactNode }) {
   return (
     <Box
       aria-hidden
@@ -22,11 +25,16 @@ export function FixedBackdrop({ mobile, desktop, overlay, fallbackColor }: { mob
         inset: 0,
         zIndex: -1,
         backgroundColor: fallbackColor,
-        backgroundImage: { xs: `${overlay}, url(${mobile})`, sm: `${overlay}, url(${desktop})` },
+        backgroundImage: { xs: `url(${mobile})`, sm: `url(${desktop})` },
         backgroundSize: "cover",
         backgroundPosition: "center",
         "@media (prefers-reduced-motion: reduce)": { position: "absolute" },
       }}
-    />
+    >
+      {children}
+      {/* El degradado, en su propia capa: encima de la imagen y de lo que vaya entre las dos (la línea de luz
+          de la portada), para que el texto de delante no pierda contraste. */}
+      <Box sx={{ position: "absolute", inset: 0, backgroundImage: overlay }} />
+    </Box>
   );
 }

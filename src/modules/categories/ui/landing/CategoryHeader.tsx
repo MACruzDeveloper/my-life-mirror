@@ -11,6 +11,7 @@ import { PALE_TINT, PALETTE } from "@shared/ui/theme";
 import type { CategoryHero } from "../categoryHeroes";
 import { useCategories } from "../queries";
 import { HERO_HEIGHT, SECTION_SPACING } from "./landingLayout";
+import { StripedHero } from "./StripedHero";
 import { LAYOUT } from "@shared/ui/layout";
 
 /** La altura de la imagen de cabecera (pedida por el autor: 740 px en escritorio). */
@@ -22,10 +23,15 @@ const PUBLIC_TITLE_HEIGHT = HERO_HEIGHT;
 const SONG_TOP = { xs: 208, md: 290 };
 const PUBLIC_SONG_TOP = { xs: 272, md: 402 };
 
-/** Velo sobre la imagen: el azul noche de la paleta, más denso donde va el texto (arriba) que donde lo tapan las tarjetas (abajo). */
-const HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.6)} 0%, ${alpha(PALETTE.midnight, 0.6)} 60%, ${alpha(PALETTE.midnight, 0.3)} 100%)`;
-/** Sin tarjetas, el texto va abajo: ahí el velo es el más denso. */
-const PUBLIC_HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.45)} 0%, ${alpha(PALETTE.midnight, 0.6)} 55%, ${alpha(PALETTE.midnight, 0.75)} 100%)`;
+/**
+ * Velo sobre la imagen, con el azul noche de la paleta: denso solo donde hay texto. Arriba, una franja
+ * para la barra de navegación; debajo, más claro, para que se vea la imagen; donde van el título y la
+ * descripción, lo justo para leerlos en la parte más clara de las doce imágenes (medido el 29 dic.: el
+ * peor caso, la descripción de Economía en móvil, a 4,5:1); abajo, donde la tapan las tarjetas, claro.
+ */
+const HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.62)} 0%, ${alpha(PALETTE.midnight, 0.6)} 10%, ${alpha(PALETTE.midnight, 0.36)} 22%, ${alpha(PALETTE.midnight, 0.6)} 48%, ${alpha(PALETTE.midnight, 0.6)} 60%, ${alpha(PALETTE.midnight, 0.3)} 100%)`;
+/** Sin tarjetas, el texto va abajo: ahí el velo es el más denso (título a 4,5:1 y descripción a 5,3:1 en el peor caso). */
+const PUBLIC_HERO_VEIL = `linear-gradient(180deg, ${alpha(PALETTE.midnight, 0.62)} 0%, ${alpha(PALETTE.midnight, 0.6)} 10%, ${alpha(PALETTE.midnight, 0.3)} 22%, ${alpha(PALETTE.midnight, 0.48)} 55%, ${alpha(PALETTE.midnight, 0.6)} 100%)`;
 
 /** Las dos tarjetas de arriba (nota y experiencias), en un gris suave de la paleta en lugar de blanco (decisión del autor). */
 const SECTION_SX = { p: 2, borderRadius: 0, border: 1, borderColor: "divider", bgcolor: PALE_TINT };
@@ -54,11 +60,15 @@ export function CategoryHeader({ catalogId, title, description, hero, song, pers
   return (
     <Box data-testid="category-hero" sx={{ position: "relative", overflow: "hidden", boxSizing: "border-box", minHeight: HERO_HEIGHT, pb: personal ? SECTION_SPACING : 0 }}>
       <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: HERO_HEIGHT, bgcolor: "primary.main" }}>
-        {hero && (
-          <picture>
-            <source media="(min-width: 600px)" srcSet={hero.desktop} />
-            <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-          </picture>
+        {hero?.strips ? (
+          <StripedHero hero={hero} strips={hero.strips} />
+        ) : (
+          hero && (
+            <picture>
+              <source media="(min-width: 600px)" srcSet={hero.desktop} />
+              <Box component="img" src={hero.mobile} alt="" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            </picture>
+          )
         )}
         <Box aria-hidden sx={{ position: "absolute", inset: 0, background: personal ? HERO_VEIL : PUBLIC_HERO_VEIL }} />
         {/*

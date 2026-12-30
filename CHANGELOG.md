@@ -3,6 +3,41 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta la `1.0.0` (primera entrega a producción, 29 sept. 2026) fue `0.x`, en desarrollo inicial. Desde entonces: MINOR = funcionalidad nueva, PATCH = corrección, MAJOR = un cambio que obligue a migrar datos o rompa lo existente.
 
+## [Sin publicar]
+
+## [1.8.0] - 2026-12-29
+
+La portada nueva: la línea de luz, el espejo que responde al ratón y, al bajar, el cruce del espejo por un túnel de reflejos hasta la segunda imagen, con música opcional; las cabeceras de categoría entran por franjas; vídeos e imágenes nuevos en Formación, Trabajo, Espiritualidad y Respira. Sin migraciones ni variables nuevas en Vercel.
+
+### Añadido
+
+- **La línea de luz de la portada** ([plan de la portada](docs/plans/portada-threejs.md), fase 5): al cargar, la línea entre los dos reflejos se enciende desde el centro con un destello que se queda en halo, solo con CSS y sin JavaScript. El lema, quieto: con la entrada de los títulos se veía dos veces (al cargar y al montarse la app sobre el HTML ya pintado). Los botones sobre una imagen (portada y cabeceras) crecen un poco al pasar el ratón, con un fundido lento del fondo; también el play de «Escuchar la presentación». Con «reducir movimiento», la línea ya está encendida y quieta. La línea queda debajo del degradado, que pasa a una capa propia de `FixedBackdrop`, así que el contraste del texto no cambia; ahí irá también la escena de la fase 6.
+
+- **El espejo de la portada responde al ratón** ([plan de la portada](docs/plans/portada-threejs.md), fase 6; prototipo): en escritorio, con el ratón sobre el espejo, un brillo frío recorre el cristal y el reflejo se ondula un poco alrededor del puntero; la figura, delante del espejo, no se deforma. A la vez llueve en el ventanal, más fuerte con el ratón a la izquierda y más suave junto al espejo, sin mojar a la figura ni la planta; al pararse el ratón, vuelve la foto. Three.js (MIT), en un archivo aparte de 138 kB con gzip que solo se descarga al primer movimiento del ratón, nunca en móvil ni con «reducir movimiento». Si no llega, se queda la foto.
+
+- **Cruzar el espejo al bajar por la portada** ([plan de la portada](docs/plans/portada-threejs.md), fase 7): en escritorio, entre las dos partes, la cámara se acerca al espejo y entra en un túnel de reflejos: el espejo dentro del espejo, cada vez más pequeño y más frío, con pensamientos en bocadillos repartidos por la pantalla, cada uno junto a un reflejo y con la punta hacia la figura más cercana («No llego a todo», textos de prueba). Con el sonido activado (abajo a la izquierda, apagado al entrar), suena un piano con órgano de fondo, en bucle de 16 s sin cortes, todo el rato hasta que se desactiva, con el aviso «Música generada con IA (ElevenLabs)». Preparadas, pero apagadas hasta tener las seis (`TUNNEL_VOICES_ON`), las voces susurradas de cada pensamiento al aparecer su bocadillo, solo al bajar y una a la vez. Al fondo se abre una luz cálida y un anillo líquido deja ver el amanecer de la segunda parte, mientras sube su descripción. Lo mueve solo el desplazamiento (unas cuatro pantallas), suavizado para que la rueda del ratón no vaya a saltos; empieza en la foto y acaba en la segunda imagen, sin que se note el paso. La flecha parpadea suave para que se vea que se puede pulsar, hasta que se pasa el ratón por ella, se llega con el teclado o se baja; baja despacio (hasta 8 s) y se para si se toca la rueda, una tecla o la pantalla. Al llegar, la descripción entra palabra a palabra. Usa el Three.js de la fase 6 (el túnel suma 2,9 kB gzip) y se pide al primer gesto; en móvil, con «reducir movimiento» o sin WebGL2, la cortina de siempre. Sin GSAP: no hacía falta.
+
+- **Las cabeceras de las páginas de categoría entran por franjas:** al abrir la página, las cinco escenas diagonales de la imagen llegan deslizándose por su inclinación, por turnos desde abajo y desde arriba, y encajan en algo más de 2 s, una sola vez. Solo CSS: las cinco franjas son la misma imagen recortada (`clip-path`), que se descarga una vez; las líneas entre ellas se midieron en cada imagen (`strips` en `categoryHeroes.ts`). Con «reducir movimiento», la imagen quieta; las imágenes subidas desde administración, también.
+
+### Cambiado
+
+- **Formación y Trabajo, vídeos nuevos:** en Formación, un vídeo en lugar de la imagen generada con IA: una chica explica un esquema en un rotafolio a dos compañeros (Pexels 9034414); en Trabajo, una línea de montaje de motores, para variar de los vídeos de oficina (Pexels 29351001). Los dos con Pexels License, de 8 s, a 720p y sin audio (1,6 y 2,1 MB).
+
+- **«Respira», en Salud, con foto de fondo:** alguien sentada en el suelo mirando por un ventanal a un jardín (Pexels 20584389, Pexels License), recortada para dejar fuera una cámara con logotipo, un ventilador con etiqueta y una escultura, con un velo oscuro como el de «Medita ahora». El texto se lee a 7,4:1 o más.
+
+- **Cabeceras de categoría más claras:** el velo oscuro deja ver más la imagen en el centro y sigue más denso donde va el texto. Contraste medido en las doce, en móvil y escritorio, en la zona más clara: el título y la descripción, a 4,5:1 o más.
+
+- **Bloque de vídeo o imagen, sin frase en móvil:** a ese tamaño no se leía bien sobre casi ningún vídeo (de 2,8 a 3,2:1); queda la imagen con su botón de pausa. En escritorio, igual que antes.
+
+- **Espiritualidad, vídeo en lugar de imagen:** el bloque a todo lo ancho de la página pasa de la imagen generada con IA a un vídeo de unos pies descalzos caminando despacio por un campo al atardecer (Mixkit 47673, licencia libre de Mixkit), sin meditar, que ya sale en la página. Recortado a 14 s, a 720p y sin audio (1,9 MB, como los demás).
+
+- **Imagen de la portada:** en plano abierto, la figura, de espaldas en una sala fría y con lluvia, frente a un espejo entero en el que su reflejo, sereno, está en la misma sala al amanecer (ruido y claridad, hacia «cruzar el espejo» del [plan de la portada](docs/plans/portada-threejs.md)). La línea de luz se enciende sobre el canto del espejo. La segunda pantalla tiene ya la suya, el otro lado del espejo: la misma sala, invertida como un reflejo y al amanecer, con ella de espaldas mirando la ciudad (33 kB en escritorio y 25 en móvil, recortada hacia ella). Con un velo algo más oscuro arriba, para que la cabecera se lea sobre el cielo (5,3:1 o más). Pesa 60 kB en escritorio y 28 en móvil (antes 56 y 31). La imagen para compartir en redes (`og-image.jpg`, 1200×630) es ahora un recorte de esta, centrado en la figura y el espejo.
+
+
+### Corregido
+
+- **Scroll horizontal en Trabajo** (y en cualquier página con muchos enlaces externos): el aviso oculto «se abre en una pestaña nueva» tenía `width: 1`, que en MUI es el 100 % y no 1 px, así que cada aviso ocupaba todo el ancho fuera de la pantalla. Ahora todos los textos solo para lectores de pantalla usan `VISUALLY_HIDDEN` (`shared/ui/visuallyHidden.ts`).
+
 ## [1.7.0] - 2026-12-28
 
 El diario de decisiones (apuntar, revisar y lo que se repite) y «Ayúdame a decidir»; el gasto de IA en el panel de administración; la auditoría de accesibilidad y el espaciado en rem; la query de la API validada con Zod; i18next 27 y react-i18next 18. **Dos migraciones, 0064 (gasto de IA) y 0065 (decisiones), que tienen que estar en la base real antes de desplegar.** La política de privacidad añade las decisiones a los datos que se guardan; su versión (`CURRENT_POLICY_VERSION`) no cambia, por decisión del autor.

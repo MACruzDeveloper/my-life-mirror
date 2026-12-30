@@ -1,9 +1,9 @@
 import meditationImage from "../../../assets/categories/meditation-corner.webp";
 import meditationMusic from "../../../assets/audio/meditation-kalimba.m4a";
 import spiritualitySong from "../../../assets/audio/espiritualidad-space-ambience.m4a";
-import spiritualityImage from "../../../assets/categories/espiritualidad-energia.webp";
 import financesImage from "../../../assets/categories/economia-pizarra.webp";
-import learningImage from "../../../assets/categories/formacion-academia.webp";
+import learningPoster from "../../../assets/categories/formacion-flipchart.webp";
+import learningVideo from "../../../assets/categories/formacion-flipchart.mp4";
 import socialPoster from "../../../assets/categories/vidaSocial-friends.webp";
 import socialVideo from "../../../assets/categories/vidaSocial-friends.mp4";
 import socialSong from "../../../assets/audio/vidaSocial-ukulele.mp3";
@@ -31,8 +31,12 @@ import technologyPoster from "../../../assets/categories/tecnologia-robot-hand.w
 import technologyVideo from "../../../assets/categories/tecnologia-robot-hand.mp4";
 import healthPoster from "../../../assets/categories/salud-forest-breath.webp";
 import healthVideo from "../../../assets/categories/salud-forest-breath.mp4";
-import workPoster from "../../../assets/categories/trabajo-riverside.webp";
-import workVideo from "../../../assets/categories/trabajo-riverside.mp4";
+import spiritualityPoster from "../../../assets/categories/espiritualidad-field.webp";
+import spiritualityVideo from "../../../assets/categories/espiritualidad-field.mp4";
+import workPoster from "../../../assets/categories/trabajo-assembly.webp";
+import workVideo from "../../../assets/categories/trabajo-assembly.mp4";
+import breatheImage from "../../../assets/categories/salud-respira-1672.webp";
+import breatheImageSmall from "../../../assets/categories/salud-respira-828.webp";
 import type { CategoryPageKey } from "./categoryPages";
 import { type MonthDay, isInSeason } from "./songSeason";
 
@@ -56,8 +60,8 @@ export type CategoryMedia =
  *
  * Procedencia: "Group of friends talking sitting in a garden" (Mixkit 42722, Mixkit Stock
  * Video Free License), recortado y comprimido; el de Deporte, una clase de estiramientos en grupo de Pexels
- * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio; el de Voluntariado, un grupo limpiando la orilla de un río (Mixkit 33076, la misma licencia), recortado a 14 s y a 720p; el de Tecnología, unos niños probando una mano robótica de cartón (Mixkit 23120, la misma licencia), recortado a 14 s, a 720p y sin audio; el de Salud, una persona respirando hondo en un bosque con sol (Mixkit 46062, la misma licencia), de 8 s, a 720p y sin audio. Solo vídeos con esa licencia: los
- * "Restricted" no se pueden usar en un producto comercial. Las imágenes de Espiritualidad, Finanzas y Formación las generó
+ * (vídeo 6326956, Pexels License: uso comercial sin atribución), comprimido y sin audio; el de Aventura, un grupo haciendo rafting en un río (Pexels 11970398, la misma licencia), a 720p y sin audio: a ese tamaño no se leen las etiquetas de la balsa ni de los chalecos; el de Pareja, un pícnic al atardecer en el campo, en plano general (Mixkit 46805, Mixkit Stock Video Free License), a 720p y sin audio; el de Voluntariado, un grupo limpiando la orilla de un río (Mixkit 33076, la misma licencia), recortado a 14 s y a 720p; el de Tecnología, unos niños probando una mano robótica de cartón (Mixkit 23120, la misma licencia), recortado a 14 s, a 720p y sin audio; el de Salud, una persona respirando hondo en un bosque con sol (Mixkit 46062, la misma licencia), de 8 s, a 720p y sin audio; el de Espiritualidad, unos pies descalzos caminando despacio por un campo dorado al atardecer (Mixkit 47673, la misma licencia), recortado a 14 s y a 720p, sin audio; el de Trabajo, una línea de montaje de motores (Pexels 29351001, Pexels License), de 8 s, a 720p y sin audio; el de Formación, una chica explicando un esquema en un rotafolio a dos compañeros (Pexels 9034414, la misma licencia), de 8 s, a 720p y sin audio. Solo vídeos con esa licencia: los
+ * "Restricted" no se pueden usar en un producto comercial. La imagen de Finanzas la generó
  * el autor con ChatGPT (en la de Finanzas se tapó un reflejo con forma de logotipo en el portátil).
  */
 export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
@@ -68,13 +72,13 @@ export const CATEGORY_MEDIA: Partial<Record<CategoryPageKey, CategoryMedia>> = {
   voluntariado: { kind: "video", url: volunteeringVideo, poster: volunteeringPoster },
   tecnologia: { kind: "video", url: technologyVideo, poster: technologyPoster },
   salud: { kind: "video", url: healthVideo, poster: healthPoster },
-  // Cierra el portátil junto al río y se queda (Mixkit 16996, del segundo 30 al 39).
+  // Un operario en una línea de montaje: para variar de los de oficina.
   trabajo: { kind: "video", url: workVideo, poster: workPoster },
-  espiritualidad: { kind: "image", url: spiritualityImage, aiGenerated: true, position: "66% 30%" },
+  // Sin meditar, que ya sale en la página: caminar descalza, despacio, por un campo al atardecer.
+  espiritualidad: { kind: "video", url: spiritualityVideo, poster: spiritualityPoster },
   // Una pareja ante una pizarra con sus cuentas (ChatGPT). En móvil se recorta hacia ellos y la pizarra.
   economia: { kind: "image", url: financesImage, aiGenerated: true, position: "72% 40%" },
-  // Una clase en una academia informal, con la pizarra «¿Cómo aprende una IA?» (ChatGPT). En móvil, la profesora y la pizarra.
-  formacion: { kind: "image", url: learningImage, aiGenerated: true, position: "60% 40%" },
+  formacion: { kind: "video", url: learningVideo, poster: learningPoster },
 };
 
 /**
@@ -114,3 +118,10 @@ export const MEDITATION_MUSIC = meditationMusic;
 
 /** El fondo de "Medita ahora": un rincón preparado para meditar, sin nadie. Generada con IA por el autor (ChatGPT). */
 export const MEDITATION_IMAGE = meditationImage;
+
+/**
+ * El fondo de «Respira», en Salud: alguien sentada en el suelo mirando por un ventanal a un jardín. Foto de
+ * Cao Duck Long en Pexels (20584389, Pexels License), recortada para dejar fuera la cámara y su correa (con logotipo), un ventilador
+ * con etiqueta y una escultura. Dos tamaños, para no bajar la grande en móvil.
+ */
+export const BREATHE_IMAGE = { url: breatheImage, srcSet: `${breatheImageSmall} 828w, ${breatheImage} 1672w` };

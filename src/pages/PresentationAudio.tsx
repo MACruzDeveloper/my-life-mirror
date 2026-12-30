@@ -65,7 +65,8 @@ export function PresentationAudio() {
 function StartButton({ onPlay }: { onPlay: () => void }) {
   const { t } = useTranslation();
   return (
-    <ButtonBase onClick={onPlay} sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, px: 1, py: 0.5, borderRadius: "999px", color: "common.white", "&:hover .mlm-play, &:focus-visible .mlm-play": { bgcolor: "rgba(107, 158, 168, 0.25)" } }}>
+    // Crece al pasar el ratón, como los botones sobre la imagen (skin.css, `.mlm-hover-grow`).
+    <ButtonBase onClick={onPlay} className="mlm-hover-grow" sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, px: 1, py: 0.5, borderRadius: "999px", color: "common.white", "&:hover .mlm-play, &:focus-visible .mlm-play": { bgcolor: "rgba(107, 158, 168, 0.25)" } }}>
       <Box className="mlm-play" sx={{ ...ROUND_BUTTON_SX, display: "inline-flex", p: 0.75, borderRadius: "50%" }}>
         <PlayArrowRoundedIcon fontSize="small" />
       </Box>

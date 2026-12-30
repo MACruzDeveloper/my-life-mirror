@@ -15,9 +15,7 @@ import { ADVENTURE_ACTIVITIES, type AdventureActivity } from "@modules/adventure
 import { ActivityThumb } from "./activityThumbs";
 import { ActivityDialog } from "./ActivityDialog";
 import { useAdventureWishes } from "./adventureQueries";
-
-/** Oculto a la vista, pero lo lee un lector de pantalla. */
-const VISUALLY_HIDDEN = { position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } as const;
+import { VISUALLY_HIDDEN } from "@shared/ui/visuallyHidden";
 
 const FILTERS = ["todas", "favoritas", "air", "water", "land", "snow", "calm", "high"] as const;
 type Filter = (typeof FILTERS)[number];
