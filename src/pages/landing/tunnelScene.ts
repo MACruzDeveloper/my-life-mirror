@@ -1,6 +1,6 @@
 import { LinearFilter, LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NoColorSpace, OrthographicCamera, PlaneGeometry, Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, Vector4, WebGLRenderer, type Texture } from "three";
-import { HERO_MIRROR, HERO_SEAM, coverLayout } from "./mirrorGeometry";
-import { HERO_VEILS, TUNNEL, TUNNEL_GLASS, VEIL_RGB, tunnelCamera, type TunnelState } from "./tunnelGeometry";
+import { coverLayout } from "./mirrorGeometry";
+import { HERO_VEILS, TUNNEL, VEIL_RGB, tunnelCamera, type TunnelFrame, type TunnelState } from "./tunnelGeometry";
 
 /**
  * El túnel del espejo (plan de la portada, fase 7): al bajar, la cámara se acerca al espejo de la primera
@@ -124,8 +124,11 @@ export interface TunnelSceneHandle {
   dispose(): void;
 }
 
-/** Crea la escena dentro de `container`. Falla (y se queda la imagen de debajo) sin WebGL o sin las imágenes. */
-export async function createTunnelScene(container: HTMLElement, images: { first: string; second: string }): Promise<TunnelSceneHandle> {
+/**
+ * Crea la escena dentro de `container`, con las imágenes de un encuadre (`frame`: la ancha o la del móvil).
+ * Falla (y se queda la imagen de debajo) sin WebGL o sin las imágenes.
+ */
+export async function createTunnelScene(container: HTMLElement, images: { first: string; second: string }, frame: TunnelFrame): Promise<TunnelSceneHandle> {
   const loader = new TextureLoader();
   const [first, second] = await Promise.all([loader.loadAsync(images.first), loader.loadAsync(images.second)]);
   // La primera, con mipmaps: los reflejos del fondo la dibujan muy pequeña, y sin ellos parpadearía al bajar.
@@ -142,7 +145,7 @@ export async function createTunnelScene(container: HTMLElement, images: { first:
   // A pantalla completa: con 1,5 basta para un desenfoque en movimiento, y cuesta la mitad que 2.
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-  const { image } = HERO_MIRROR;
+  const { image, glass } = frame;
   const material = new ShaderMaterial({
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
@@ -152,7 +155,7 @@ export async function createTunnelScene(container: HTMLElement, images: { first:
       uImageSize: { value: new Vector2(image.width, image.height) },
       uViewport: { value: new Vector2() },
       uCover: { value: new Vector3() },
-      uGlass: { value: new Vector4(TUNNEL_GLASS.center.x, TUNNEL_GLASS.center.y, TUNNEL_GLASS.half.x, TUNNEL_GLASS.half.y) },
+      uGlass: { value: new Vector4(glass.center.x, glass.center.y, glass.half.x, glass.half.y) },
       uPivot: { value: new Vector2() },
       uCenter: { value: new Vector2() },
       uZoom: { value: 1 },
@@ -164,7 +167,7 @@ export async function createTunnelScene(container: HTMLElement, images: { first:
       uVeilFirst: { value: new Vector3(...HERO_VEILS.first) },
       uVeilSecond: { value: new Vector3(...HERO_VEILS.second) },
       uVeilColor: { value: new Vector3(...VEIL_RGB.map((channel) => channel / 255)) },
-      uSeamX: { value: HERO_SEAM.desktop.x },
+      uSeamX: { value: frame.seamX },
     },
   });
   const geometry = new PlaneGeometry(1, 1);
@@ -174,12 +177,19 @@ export async function createTunnelScene(container: HTMLElement, images: { first:
   scene.add(mesh);
   const camera = new OrthographicCamera(0, 1, 0, -1, -1, 1);
 
+  let size = "";
   return {
     render(state) {
-      const viewport = { width: window.innerWidth, height: window.innerHeight };
-      renderer.setSize(viewport.width, viewport.height, false);
+      // El tamaño de su capa (alta como la pantalla con la barra del navegador escondida), no el de la ventana:
+      // en el móvil, la ventana cambia al esconderse la barra, y la foto de CSS que continúa no.
+      const viewport = { width: container.clientWidth, height: container.clientHeight };
+      // Cambiar el tamaño vacía el lienzo: solo si ha cambiado.
+      if (size !== `${viewport.width}x${viewport.height}`) {
+        size = `${viewport.width}x${viewport.height}`;
+        renderer.setSize(viewport.width, viewport.height, false);
+      }
       const cover = coverLayout(image, viewport);
-      const view = tunnelCamera(state.depth, cover, viewport);
+      const view = tunnelCamera(state.depth, frame, cover, viewport);
       const uniforms = material.uniforms;
       uniforms.uViewport.value.set(viewport.width, viewport.height);
       uniforms.uCover.value.set(cover.scale, cover.offsetX, cover.offsetY);

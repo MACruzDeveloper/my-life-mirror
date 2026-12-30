@@ -1,17 +1,18 @@
 import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { alpha } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { alpha, type Theme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { PALETTE } from "@shared/ui/theme";
-import { HERO_MIRROR, coverLayout } from "./mirrorGeometry";
-import { TUNNEL, TUNNEL_COMPLAINTS, complaintAnchor, complaintGaze, smoothstep, tunnelCamera, tunnelProgress, tunnelState } from "./tunnelGeometry";
+import { coverLayout } from "./mirrorGeometry";
+import { TUNNEL, TUNNEL_FRAMES, complaintAnchor, complaintGaze, smoothstep, tunnelCamera, tunnelProgress, tunnelState, type TunnelFrame } from "./tunnelGeometry";
 import type { TunnelSceneHandle } from "./tunnelScene";
 import type { Point } from "./tunnelGeometry";
 import thoughtStressEs from "../../assets/audio/pensamiento-estres-es.mp3";
 import ambience from "../../assets/audio/tunel-ambiente.m4a";
 
-/** Los pensamientos de la figura, en el orden de `TUNNEL_COMPLAINTS` (textos de prueba, decisión del autor). */
+/** Los pensamientos de la figura, en el orden de `complaints` de cada encuadre (textos de prueba, decisión del autor). */
 const COMPLAINT_KEYS = ["estres", "noLlego", "manana"] as const;
 type ComplaintKey = (typeof COMPLAINT_KEYS)[number];
 
@@ -43,6 +44,15 @@ const AMBIENCE_FADE_S = 0.6;
 const FOLLOW_RATE = 7;
 
 /**
+ * Hasta qué profundidad se ve la primera pantalla de verdad (la foto de CSS, su línea de luz y su velo) a
+ * través del lienzo, que aparece con un fundido corto. El shader reproduce la foto exacta, pero la línea de
+ * luz de CSS (con sus sombras) cambia con la pantalla y la densidad de píxeles: copiada, dejaba un corte
+ * donde acababa la primera pantalla (29 dic., en una pantalla de densidad 2). A esta profundidad, el zoom
+ * es de un 3 %: el fundido no se nota.
+ */
+const ENTRY_DEPTH = 0.06;
+
+/**
  * El fondo de los bocadillos, opaco: la punta se monta sobre el borde y lo tapa; con un fondo translúcido,
  * el borde se veía a través de ella.
  */
@@ -71,7 +81,14 @@ function bubbleTail(gaze: Point) {
   const position = { left: { left: 0, top: "50%" }, right: { right: 0, top: "50%" }, top: { top: 0, ...near }, bottom: { top: "100%", ...near } }[side];
   return { path: `M ${corner(-1)} L ${tip.x} ${tip.y} L ${corner(1)}`, position };
 }
-const TAILS = TUNNEL_COMPLAINTS.map((complaint) => bubbleTail(complaintGaze(complaint)));
+const tailsOf = (frame: TunnelFrame) => frame.complaints.map((complaint) => bubbleTail(complaintGaze(frame, complaint)));
+const TAILS = { desktop: tailsOf(TUNNEL_FRAMES.desktop), mobile: tailsOf(TUNNEL_FRAMES.mobile) };
+
+/** Una imagen en sus dos tamaños, como en `FixedBackdrop`. */
+interface Responsive {
+  mobile: string;
+  desktop: string;
+}
 
 /**
  * El tramo del túnel (plan de la portada, fase 7), entre las dos partes de la portada: mide
@@ -83,9 +100,17 @@ const TAILS = TUNNEL_COMPLAINTS.map((complaint) => bubbleTail(complaintGaze(comp
  * Su capa es fija y la recorta el propio tramo, como las imágenes de la portada. Debajo del lienzo, la
  * segunda imagen con su velo: es lo que se ve si la escena no llega (la cortina de siempre, más larga).
  * Three.js no se pide hasta el primer gesto, y con el tramo a una pantalla de distancia.
+ *
+ * En el móvil, con sus imágenes y su encuadre (`TUNNEL_FRAMES.mobile`), por debajo de `sm`, como `FixedBackdrop`:
+ * así el túnel empieza justo en la foto de la primera pantalla. Si se cruza ese ancho, la escena se rehace.
  */
-export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: string; second: string; secondOverlay: string; sound: boolean }) {
+export function MirrorTunnel({ first: firstImages, second: secondImages, secondOverlay, sound }: { first: Responsive; second: Responsive; secondOverlay: string; sound: boolean }) {
   const { t, i18n } = useTranslation();
+  // Leído al pintar (`noSsr`): con el valor por defecto, la primera vez sería el del móvil y la escena se haría dos veces.
+  const layout = useMediaQuery((theme: Theme) => theme.breakpoints.up("sm"), { noSsr: true }) ? "desktop" : "mobile";
+  const frame = TUNNEL_FRAMES[layout];
+  const first = firstImages[layout];
+  const second = secondImages[layout];
   const voicesRef = useRef<Partial<Record<ComplaintKey, HTMLAudioElement>>>({});
   const language = i18n.resolvedLanguage?.startsWith("en") ? "en" : "es";
 
@@ -129,33 +154,36 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
   }, [sound, language]);
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
   const complaintRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    if (!section || !stage) return;
+    const layer = layerRef.current;
+    if (!section || !stage || !layer) return;
     let scene: TunnelSceneHandle | undefined;
     let cancelled = false;
-    // El lienzo solo aparece donde coincide con lo que hay detrás: fuera de la vista, o al final del todo.
+    // El lienzo solo aparece donde coincide con lo que hay detrás: fuera de la vista, o al final del todo. Desde
+    // entonces, la segunda imagen de reserva sobra: debajo queda la primera pantalla, que se ve al empezar.
     let shown = false;
-    let frame = 0;
+    let pending = 0;
     let drawn = -1;
     let previous = 0;
     // Qué bocadillos se han oído en esta bajada: vuelven a sonar si se sube y se vuelve a bajar, nunca al subir.
     const spoken = COMPLAINT_KEYS.map(() => false);
 
     function draw(now: number) {
-      frame = 0;
+      pending = 0;
       const rect = section!.getBoundingClientRect();
-      const viewport = { width: window.innerWidth, height: window.innerHeight };
-      const target = tunnelProgress(rect.top, rect.height, viewport.height);
-      if (scene && !shown && (rect.top >= viewport.height || rect.bottom <= 0 || target >= 1)) {
+      const windowHeight = window.innerHeight;
+      const target = tunnelProgress(rect.top, rect.height, windowHeight);
+      if (scene && !shown && (rect.top >= windowHeight || rect.bottom <= 0 || target >= 1)) {
         shown = true;
         drawn = target;
-        stage!.style.opacity = "1";
+        layer!.style.backgroundImage = "none";
       }
-      if (!scene || !shown || rect.bottom <= 0 || rect.top >= viewport.height) {
+      if (!scene || !shown || rect.bottom <= 0 || rect.top >= windowHeight) {
         drawn = target;
         previous = 0;
         return;
@@ -168,11 +196,14 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
 
       const state = tunnelState(drawn);
       scene.render(state);
-      const view = tunnelCamera(state.depth, coverLayout(HERO_MIRROR.image, viewport), viewport);
-      TUNNEL_COMPLAINTS.forEach((complaint, index) => {
+      stage!.style.opacity = String(smoothstep(0, ENTRY_DEPTH, state.depth));
+      // Como la escena: con el tamaño de la capa, no el de la ventana.
+      const viewport = { width: layer!.clientWidth, height: layer!.clientHeight };
+      const view = tunnelCamera(state.depth, frame, coverLayout(frame.image, viewport), viewport);
+      frame.complaints.forEach((complaint, index) => {
         const element = complaintRefs.current[index];
         if (!element) return;
-        const { point, size } = complaintAnchor(complaint);
+        const { point, size } = complaintAnchor(frame, complaint);
         const anchor = view.toScreen(point);
         const scale = view.scale * size;
         // Se lee al pasar por su reflejo, solo dentro del túnel: aparece al acercarse y se va al crecer.
@@ -196,7 +227,7 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
       if (drawn !== target) request();
     }
     function request() {
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (!pending) pending = requestAnimationFrame(draw);
     }
 
     const observer = new IntersectionObserver(
@@ -204,7 +235,7 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
         if (!entry.isIntersecting || scene) return;
         observer.disconnect();
         import("./tunnelScene")
-          .then(({ createTunnelScene }) => createTunnelScene(stage, { first, second }))
+          .then(({ createTunnelScene }) => createTunnelScene(stage, { first, second }, frame))
           .then((created) => {
             if (cancelled) created.dispose();
             else {
@@ -217,9 +248,9 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
       },
       { rootMargin: "100% 0px" },
     );
-    // Como la escena de la fase 6: nada hasta el primer gesto (mover el ratón, la rueda, una tecla o bajar).
+    // Como la escena de la fase 6: nada hasta el primer gesto (mover el ratón, la rueda, una tecla, tocar o bajar).
     // Interpretar Three.js bloquea el navegador más de 100 ms, y así no coincide con la carga.
-    const gestures = ["pointermove", "wheel", "keydown", "scroll"] as const;
+    const gestures = ["pointermove", "wheel", "keydown", "touchstart", "scroll"] as const;
     const watch = () => {
       gestures.forEach((type) => window.removeEventListener(type, watch));
       if (!cancelled) observer.observe(section);
@@ -233,17 +264,31 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
       observer.disconnect();
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
-      if (frame) cancelAnimationFrame(frame);
+      if (pending) cancelAnimationFrame(pending);
       scene?.dispose();
     };
-  }, [first, second]);
+  }, [first, second, frame]);
 
   return (
     <Box ref={sectionRef} aria-hidden sx={{ position: "relative", height: `${(TUNNEL.travel + 1) * 100}vh`, clipPath: "inset(0)" }}>
-      <Box sx={{ position: "fixed", inset: 0, zIndex: -1, backgroundImage: `${secondOverlay}, url(${second})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+      {/* Alta como la pantalla con la barra del navegador escondida (`100vh`), como `FixedBackdrop`: en el móvil, no cambia al bajar. */}
+      <Box
+        ref={layerRef}
+        sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100vh",
+          zIndex: -1,
+          backgroundImage: `${secondOverlay}, url(${second})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <Box ref={stageRef} sx={{ position: "absolute", inset: 0, opacity: 0 }} />
         {COMPLAINT_KEYS.map((key, index) => (
-          // Un bocadillo, encima y a la derecha de su punto de anclaje; la punta, hacia la figura.
+          // Un bocadillo, encima de su punto de anclaje y abierto hacia un lado; la punta, hacia la figura.
           <Box
             key={key}
             ref={(element: HTMLDivElement | null) => {
@@ -252,13 +297,15 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
             sx={{ position: "absolute", left: 0, top: 0, width: 0, height: 0, opacity: 0, transformOrigin: "0 0", willChange: "transform, opacity" }}
           >
             <Typography
-              variant="body1"
+              variant="bubble"
               component="span"
               sx={{
                 position: "absolute",
-                left: -26,
+                [frame.complaints[index].opens === "right" ? "left" : "right"]: -26,
                 bottom: 7,
-                whiteSpace: "nowrap",
+                // En el móvil, en dos líneas si hace falta: en una sola se salía de la pantalla.
+                width: "max-content",
+                maxWidth: { xs: 210, sm: "none" },
                 color: "common.white",
                 bgcolor: BUBBLE_BACKGROUND,
                 border: 1,
@@ -269,8 +316,8 @@ export function MirrorTunnel({ first, second, secondOverlay, sound }: { first: s
               }}
             >
               {t(`landing.quejas.${key}`)}
-              <Box component="svg" sx={{ position: "absolute", ...TAILS[index].position, width: 1, height: 1, overflow: "visible" }}>
-                <path d={TAILS[index].path} fill={BUBBLE_BACKGROUND} stroke={BUBBLE_BORDER} strokeWidth={1} strokeLinejoin="round" />
+              <Box component="svg" sx={{ position: "absolute", ...TAILS[layout][index].position, width: 1, height: 1, overflow: "visible" }}>
+                <path d={TAILS[layout][index].path} fill={BUBBLE_BACKGROUND} stroke={BUBBLE_BORDER} strokeWidth={1} strokeLinejoin="round" />
               </Box>
             </Typography>
           </Box>

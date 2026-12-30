@@ -5,6 +5,28 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.9.0] - 2026-12-30
+
+La portada en el móvil: el túnel del espejo también en móvil y tableta, con su imagen y los bocadillos recolocados; sin él, la foto se acerca al cristal solo con CSS. Flecha para volver al principio, segunda imagen con la mujer en el centro, y arreglos de saltos, cortes, pie de página y avisos de IA. Sin migraciones ni variables nuevas en Vercel.
+
+### Añadido
+
+- **Portada, flecha de vuelta:** en la segunda parte, «Volver al principio», abajo en el centro: la misma flecha hacia arriba, que parpadea igual y sube igual de despacio (en escritorio, por el túnel al revés).
+- **Portada en móvil y tableta, el túnel del espejo:** como en escritorio, al bajar se cruza el espejo, con la imagen del móvil y los bocadillos recolocados para la pantalla en vertical. No se carga con «reducir movimiento», con ahorro de datos, sin WebGL2 o en un móvil con poca memoria.
+- **Portada sin túnel, cruzar el espejo con CSS:** en esos casos, al bajar la foto se acerca al cristal del espejo y se oscurece mientras sube el amanecer, que llega un poco grande y se asienta (animaciones ligadas al desplazamiento, sin WebGL); en los navegadores que no las tienen, la cortina de siempre.
+
+### Cambiado
+
+- **Portada, segunda imagen:** la mujer, ahora en el centro, mirando al amanecer: al salir del túnel, la mirada va al centro y ahí está ella, como si saliera del reflejo (antes aparecía a la derecha). Generada con IA por el autor. El velo de arriba, algo más denso (0,4): el cielo es más claro y la cabecera se queda en 5,4:1 en escritorio y 5,7:1 en móvil.
+
+### Corregido
+
+- **Portada en móvil:** al bajar, la imagen de la primera pantalla daba un salto al esconderse la barra del navegador y su velo dejaba un corte. El fondo fijo mide ahora siempre la pantalla con la barra escondida, así que ni cambia de tamaño ni se reencuadra.
+- **Portada en escritorio, corte al empezar a bajar:** donde acababa la primera pantalla y empezaba el túnel se veía una línea, sobre todo junto a la línea de luz del espejo y en pantallas de alta densidad: el túnel la dibujaba con más resplandor que el CSS. Ahora, hasta que el túnel empieza a moverse, se ve la propia primera pantalla a través de él, y el túnel aparece con un fundido corto.
+- **Portada, pie de página en escritorio:** había perdido su fondo blanco y dejaba ver la foto de la primera pantalla: su fondo fijo, que ahora se ve a través del túnel, queda recortado a la portada.
+- **Portada, avisos de IA en móvil:** la flecha de volver al principio quedaba 22 px a la derecha del centro (el parpadeo pisaba su centrado) y se montaba en el aviso «Imagen generada con IA» en pantallas estrechas. Y con el sonido activado, el aviso de la música va junto al de la imagen, en un solo texto: al lado del altavoz cruzaba la flecha.
+- **Portada, flechas:** al pasar el ratón crecen un poco, como los demás botones sobre una imagen, y siguen parpadeando. Dejan de parpadear al moverse en su dirección o al llegar con el teclado, y vuelven a su sitio suavemente (antes, de un salto).
+
 ## [1.8.0] - 2026-12-29
 
 La portada nueva: la línea de luz, el espejo que responde al ratón y, al bajar, el cruce del espejo por un túnel de reflejos hasta la segunda imagen, con música opcional; las cabeceras de categoría entran por franjas; vídeos e imágenes nuevos en Formación, Trabajo, Espiritualidad y Respira. Sin migraciones ni variables nuevas en Vercel.
