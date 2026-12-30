@@ -50,11 +50,25 @@ export interface MirrorEnvironment {
   reducedMotion: boolean;
   saveData: boolean;
   webgl2: boolean;
+  /** La memoria del aparato en GB (`navigator.deviceMemory`, solo en Chrome y los basados en él). */
+  memory?: number;
 }
 
 /** Solo en escritorio y con ratón, sin «reducir movimiento» ni ahorro de datos, y si el navegador tiene WebGL2. */
 export function canShowMirror(env: MirrorEnvironment): boolean {
   return env.width >= MIRROR_MIN_WIDTH && env.finePointer && !env.reducedMotion && !env.saveData && env.webgl2;
+}
+
+/** Por debajo de esta memoria (GB), sin túnel: un móvil sencillo no lo movería con soltura. */
+const TUNNEL_MIN_MEMORY = 4;
+
+/**
+ * El túnel (fase 7), en cualquier pantalla, también táctil: no responde al ratón, solo al desplazamiento.
+ * Nunca con «reducir movimiento», ahorro de datos, sin WebGL2 o con poca memoria (si el navegador no la
+ * dice, se da por buena).
+ */
+export function canShowTunnel(env: MirrorEnvironment): boolean {
+  return !env.reducedMotion && !env.saveData && env.webgl2 && (env.memory === undefined || env.memory >= TUNNEL_MIN_MEMORY);
 }
 
 /**
@@ -87,6 +101,12 @@ export const HERO_MIRROR = {
 export const HERO_SEAM = {
   mobile: { x: 412, width: 828, height: 920 },
   desktop: { x: 850, width: 1672, height: 941 },
+} as const;
+
+/** El centro del cristal en cada imagen de la portada (px), hacia donde se acerca la foto al bajar sin túnel. */
+export const HERO_GLASS_CENTER = {
+  mobile: { x: 546, y: 364, width: 828, height: 920 },
+  desktop: { x: 986, y: 375, width: 1672, height: 941 },
 } as const;
 
 /** Lo poco que llueve con el ratón junto al espejo o al otro lado: la tormenta no se para del todo. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canShowMirror, coverLayout, rainLevel, toScreenRect } from "@pages/landing/mirrorGeometry";
+import { canShowMirror, canShowTunnel, coverLayout, rainLevel, toScreenRect } from "@pages/landing/mirrorGeometry";
 
 const IMAGE = { width: 1672, height: 941 };
 
@@ -32,6 +32,18 @@ describe("La escena del espejo (plan de la portada, fase 6)", () => {
     expect(canShowMirror({ ...desktop, reducedMotion: true })).toBe(false);
     expect(canShowMirror({ ...desktop, saveData: true })).toBe(false);
     expect(canShowMirror({ ...desktop, webgl2: false })).toBe(false);
+  });
+
+  it("el túnel, también en el móvil y la tableta, pero no con «reducir movimiento», ahorro de datos, sin WebGL2 o con poca memoria", () => {
+    const phone = { width: 390, finePointer: false, reducedMotion: false, saveData: false, webgl2: true, memory: 8 };
+    expect(canShowTunnel(phone)).toBe(true);
+    // Safari y Firefox no dicen la memoria: se da por buena.
+    expect(canShowTunnel({ ...phone, memory: undefined })).toBe(true);
+
+    expect(canShowTunnel({ ...phone, memory: 2 })).toBe(false);
+    expect(canShowTunnel({ ...phone, reducedMotion: true })).toBe(false);
+    expect(canShowTunnel({ ...phone, saveData: true })).toBe(false);
+    expect(canShowTunnel({ ...phone, webgl2: false })).toBe(false);
   });
 
   it("la lluvia arrecia con el ratón a la izquierda y se calma al acercarse al espejo, sin llegar a pararse", () => {

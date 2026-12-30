@@ -68,8 +68,11 @@
     "sonido": {
       "activar": "Journey sound",
       "vozIa": "Voices and music generated with AI (ElevenLabs)",
-      "musicaIa": "Music generated with AI (ElevenLabs)"
-    }
+      "musicaIa": "Music generated with AI (ElevenLabs)",
+      "imagenMusicaIa": "Image and music generated with AI (ElevenLabs)",
+      "imagenVozIa": "Image, voices and music generated with AI (ElevenLabs)"
+    },
+    "volverArriba": "Back to the top"
   },
   "registro": {
     "titulo": "Create account",

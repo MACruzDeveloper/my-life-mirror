@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { coverLayout } from "../../../src/pages/landing/mirrorGeometry";
-import { TUNNEL_GLASS, tunnelCamera, tunnelProgress, tunnelState } from "../../../src/pages/landing/tunnelGeometry";
-
-const viewport = { width: 1440, height: 900 };
-const cover = coverLayout({ width: 1672, height: 941 }, viewport);
+import { TUNNEL_FRAMES, tunnelCamera, tunnelProgress, tunnelState } from "../../../src/pages/landing/tunnelGeometry";
 
 describe("el túnel del espejo (plan de la portada, fase 7)", () => {
   it("avanza solo mientras se baja por su tramo: antes, la foto; después, la imagen del amanecer entera", () => {
@@ -19,18 +16,23 @@ describe("el túnel del espejo (plan de la portada, fase 7)", () => {
     expect(tunnelState(1).reveal).toBe(1);
   });
 
-  it("la cámara parte del encuadre de la foto y acaba con el espejo en el centro de la pantalla", () => {
-    const glassCenter = { x: TUNNEL_GLASS.center.x, y: TUNNEL_GLASS.center.y };
+  // En el móvil, con su imagen (828 × 920) y en vertical; en la tableta y el escritorio, con la ancha.
+  it.each([
+    ["desktop", { width: 1440, height: 900 }],
+    ["mobile", { width: 390, height: 844 }],
+  ] as const)("la cámara parte del encuadre de la foto y acaba con el espejo en el centro de la pantalla (%s)", (name, viewport) => {
+    const frame = TUNNEL_FRAMES[name];
+    const cover = coverLayout(frame.image, viewport);
     const corner = { x: 100, y: 50 };
-    const atStart = tunnelCamera(0, cover, viewport);
+    const atStart = tunnelCamera(0, frame, cover, viewport);
     expect(atStart.toScreen(corner).x).toBeCloseTo(cover.offsetX + corner.x * cover.scale);
     expect(atStart.toScreen(corner).y).toBeCloseTo(cover.offsetY + corner.y * cover.scale);
     expect(atStart.scale).toBe(1);
 
-    const inside = tunnelCamera(2, cover, viewport);
-    expect(inside.toScreen(glassCenter).x).toBeCloseTo(viewport.width / 2);
-    expect(inside.toScreen(glassCenter).y).toBeCloseTo(viewport.height / 2);
+    const inside = tunnelCamera(2, frame, cover, viewport);
+    expect(inside.toScreen(frame.glass.center).x).toBeCloseTo(viewport.width / 2);
+    expect(inside.toScreen(frame.glass.center).y).toBeCloseTo(viewport.height / 2);
     // Cada nivel del túnel, más cerca: lo de dentro crece.
-    expect(inside.scale).toBeGreaterThan(tunnelCamera(1, cover, viewport).scale);
+    expect(inside.scale).toBeGreaterThan(tunnelCamera(1, frame, cover, viewport).scale);
   });
 });
