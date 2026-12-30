@@ -6,7 +6,7 @@ import Link from "@mui/material/Link";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import RoomServiceOutlinedIcon from "@mui/icons-material/RoomServiceOutlined";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
 import { readDismissedFollowUps } from "@modules/agenda/ui/followUps";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
@@ -65,17 +65,19 @@ export function NotificationsBell() {
     saveSeen(next);
   }
 
-  function text(item: AppNotification): string {
-    if (item.kind === "event") return t("avisos.evento", { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories.map(name)) });
-    if (item.kind === "meet") return t("avisos.quedar", { nombre: item.name, frecuencia: t(`contactos.frecuencias.${item.everyDays}`).toLocaleLowerCase(i18n.language) });
-    if (item.kind === "profile") return t("avisos.perfil");
-    if (item.kind === "decision") return t("avisos.decision", { titulo: item.title });
+  /** La clave y sus valores: el texto lo pinta `Trans`, que marca en negrita lo importante (`<strong>`) y escapa lo escrito por el usuario. */
+  function message(item: AppNotification): { key: string; values?: Record<string, string | number> } {
+    if (item.kind === "event")
+      return { key: "avisos.evento", values: { titulo: item.title, categorias: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(item.categories.map(name)) } };
+    if (item.kind === "meet") return { key: "avisos.quedar", values: { nombre: item.name, frecuencia: t(`contactos.frecuencias.${item.everyDays}`).toLocaleLowerCase(i18n.language) } };
+    if (item.kind === "profile") return { key: "avisos.perfil" };
+    if (item.kind === "decision") return { key: "avisos.decision", values: { titulo: item.title } };
     if (item.kind === "date") {
       const values = { tipo: t(`familia.fechas.tipos.${item.dateKind}`), titulo: item.title, count: item.daysUntil };
-      return item.daysUntil === 0 ? t("avisos.fechaHoy", values) : item.daysUntil === 1 ? t("avisos.fechaManana", values) : t("avisos.fechaDias", values);
+      return { key: item.daysUntil === 0 ? "avisos.fechaHoy" : item.daysUntil === 1 ? "avisos.fechaManana" : "avisos.fechaDias", values };
     }
-    if (item.kind === "idea") return t("avisos.idea", { categoria: name(item.category), fecha: formatDay(item.day, i18n.language) });
-    return t("avisos.revisar", { categoria: name(item.category), count: item.weeks });
+    if (item.kind === "idea") return { key: "avisos.idea", values: { categoria: name(item.category), fecha: formatDay(item.day, i18n.language) } };
+    return { key: "avisos.revisar", values: { categoria: name(item.category), count: item.weeks } };
   }
 
   return (
@@ -96,7 +98,7 @@ export function NotificationsBell() {
         onClose={() => setAnchor(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
-        slotProps={{ paper: { role: "dialog", "aria-labelledby": titleId, sx: { width: { xs: "calc(100vw - 32px)", sm: 360 }, maxHeight: 420 } } }}
+        slotProps={{ paper: { role: "dialog", "aria-labelledby": titleId, className: "mlm-soft-scrollbar", sx: { width: { xs: "calc(100vw - 32px)", sm: 360 }, maxHeight: 420 } } }}
       >
         <Box sx={{ p: 2 }}>
           <Typography id={titleId} variant="h3" component="h2" sx={{ mb: 1 }}>
@@ -110,8 +112,8 @@ export function NotificationsBell() {
             <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column" }}>
               {items.map((item) => (
                 <Box component="li" key={item.id} sx={{ py: 1.25, borderTop: 1, borderColor: "divider", "&:first-of-type": { borderTop: 0 } }}>
-                  <Link component={RouterLink} to={item.link} onClick={() => setAnchor(null)} underline="hover" color="text.primary" variant="body2">
-                    {text(item)}
+                  <Link component={RouterLink} to={item.link} onClick={() => setAnchor(null)} underline="hover" color="text.primary" variant="compact">
+                    <Trans i18nKey={message(item).key} values={message(item).values} components={{ strong: <strong /> }} />
                   </Link>
                 </Box>
               ))}

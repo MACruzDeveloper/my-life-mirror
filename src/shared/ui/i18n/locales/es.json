@@ -224,7 +224,26 @@
     "titulo": "Política de privacidad",
     "version": "Versión {{version}} — borrador para el TFM, no redactado por asesoría legal.",
     "queDatosTitulo": "Qué datos recopilamos",
-    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría). Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores. Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo. En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste). En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco. En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido. En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud. En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son. En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste. En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación. En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento. Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año). En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas. En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección. En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades. En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo. En Resultados, si apuntas decisiones, guardamos lo que escribas, el día, la categoría si la eliges, tus respuestas (qué tuviste en cuenta, cómo decidiste, si había alternativas) y, al revisarla, cómo salió y si lo repetirías. Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
+    "queDatosTexto": "Tu email, el nombre que nos das al registrarte, y las respuestas que registras en las categorías que actives (fecha de nacimiento, género, profesión y aficiones si los indicas, zona horaria, y tus evaluaciones por categoría).",
+    "queDatosLista": [
+      "Si añades viajes en la página de Aventura, guardamos el país, el año y, si lo indicas, el mes. El mapa está incluido en la app: no pide nada a otros servidores.",
+      "Si añades sitios, planes o contactos en la página de una categoría, guardamos el nombre o apodo que escribas, cada cuánto te gustaría veros y el último día que os visteis: puede ser información de otras personas, así que pon lo mínimo.",
+      "En Espiritualidad, si la activas y das tu consentimiento, también tus momentos de calma (qué te sienta bien, cada cuánto y el último día que lo hiciste).",
+      "En Finanzas, si rellenas Tu dinero, guardamos los nombres y las cantidades que escribas (ingresos, gastos, lo que tienes, lo que debes y tus objetivos): nunca números de cuenta ni claves del banco.",
+      "En Formación, si apuntas tus retos de aprendizaje, guardamos lo que escribas, el tipo, la fecha y si lo has conseguido.",
+      "En Deporte, si respondes a «Tu punto de partida», guardamos tus respuestas (si haces deporte, cuántos días podrías, cómo lo prefieres y qué buscas): son preferencias, nunca preguntamos por tu salud.",
+      "En Aventura, si marcas experiencias con «Quiero probarlo», guardamos cuáles son.",
+      "En Vida social, si marcas aficiones con «Me gusta» o «Quiero probar», guardamos cuáles y cómo las marcaste.",
+      "En Pareja, si la activas y das tu consentimiento, tu situación (sin pareja, con pareja o prefiero no decirlo) y, si tienes pareja, el año en que empezasteis; nunca el género de tu pareja ni tu orientación.",
+      "En Familia, si respondes a «Tu familia», guardamos si tienes hijos, sus edades por tramos y si hay mascotas en casa; nunca nombres ni fechas de nacimiento.",
+      "Si apuntas fechas importantes, guardamos lo que escribas, el tipo, el día y el mes (nunca el año).",
+      "En Voluntariado, si respondes a «Cómo quieres ayudar», guardamos las causas que marques y cómo prefieres ayudar; nunca a qué organizaciones perteneces o donas.",
+      "En «Tu huella», los hábitos que marques, la letra de tu casa y la etiqueta de tu coche; nunca la matrícula ni la dirección.",
+      "En Salud, si la activas y das tu consentimiento, los hábitos que marques en «Tus hábitos» (lo que ya haces bien y lo que quieres cambiar) los pasos y las horas de «Tu ritual para dormir» y tus contadores de «Días sin» (desde qué día, lo que gastabas y los días de recaída); nunca diagnósticos, medicación ni enfermedades.",
+      "En Trabajo, tu situación, hacia dónde te ves en 5, 10 y 20 años (con la nota que escribas) y tu trabajo soñado; nunca tu empresa ni tu sueldo.",
+      "En Resultados, si apuntas decisiones, guardamos lo que escribas, el día, la categoría si la eliges, tus respuestas (qué tuviste en cuenta, cómo decidiste, si había alternativas) y, al revisarla, cómo salió y si lo repetirías."
+    ],
+    "queDatosCierre": "Todo eso solo lo ves tú, no se envía a la IA y se borra con tu cuenta. Si pones una canción tuya en una página, el archivo se queda en tu navegador: no lo recibimos.",
     "datosSensiblesTitulo": "Categorías de datos especialmente protegidas",
     "datosSensiblesTexto": "Algunas categorías (pareja, que incluye la intimidad, espiritualidad y salud) se consideran datos de categoría especial según el RGPD (art. 9). Solo se activan y registran con tu consentimiento explícito, que puedes retirar en cualquier momento desactivando la categoría.",
     "paraQueTitulo": "Para qué los usamos",
@@ -232,7 +251,7 @@
     "tusDerechosTitulo": "Tus derechos",
     "tusDerechosTexto": "Puedes acceder, corregir o eliminar tus datos en cualquier momento desde tu perfil. Desactivar una categoría no borra tu historial — usa la exportación/eliminación de datos si quieres borrarlo todo.",
     "contactoTitulo": "Contacto",
-    "contactoTexto": "Este es un proyecto académico (TFM) — para cualquier duda sobre tus datos, contacta directamente con quien desarrolla el proyecto.",
+    "contactoTexto": "Para cualquier duda sobre tus datos, escribe a <email>{{email}}</email>.",
     "iaTitulo": "Ideas personalizadas con IA",
     "iaTexto": "Es opcional y está desactivado por defecto. Si lo activas en Privacidad y datos, al abrir una idea para una categoría no sensible se envían a Anthropic, que actúa como encargado del tratamiento: la categoría, tu última puntuación y si va a mejor o a peor, las opciones que hayas marcado en \"¿Qué te ayuda?\", la profesión y las aficiones de tu perfil si las has indicado (siempre opciones de una lista, nunca texto tuyo) y las ideas de la app para esa categoría. Para estas ideas, nunca se envían tu nombre, tu email, tus experiencias privadas ni las categorías sensibles. La idea resultante se guarda en tu cuenta para no volver a pedirla. Puedes desactivarlo cuando quieras y se borran las ideas personalizadas.",
     "iaSugerenciasTitulo": "Sugerencias de la IA a partir de tus experiencias",
@@ -241,7 +260,9 @@
     "compartidasTexto": "Si tu última puntuación en una categoría es de 8 o más, puedes compartir de forma anónima una experiencia de tu diario para ayudar a otras personas. Solo se comparte la que tú elijas, después de ver cómo la verán. Las demás personas usuarias de la app leen solo el texto, entre las ideas de esa categoría y en tu mismo idioma: nunca tu nombre, tu email, la fecha ni tu puntuación. Antes de publicarla comprobamos que no lleve datos de contacto, consejos de salud o de dinero ni insultos. Nunca se comparten experiencias de las categorías sensibles ni de Pareja. Ten en cuenta que, si cuentas detalles muy personales, alguien que te conozca podría reconocerte. Puedes dejar de compartirla cuando quieras, en tu diario o en Privacidad y datos; si alguien la reporta, deja de verse. Se borra al borrar la experiencia o tu cuenta.",
     "iaLimiteTexto": "Para evitar abusos, contamos cuántas veces al día usas estas funciones de IA (solo el número, no lo que pides ni lo que se responde) y hay un máximo diario por persona. Si lo superas, verás las ideas originales de la app hasta el día siguiente. Ese contador se borra con tu cuenta.",
     "videosTitulo": "Vídeos de YouTube",
-    "videosTexto": "En algunas páginas de categoría hay vídeos de YouTube elegidos por quien hace la app. Sus miniaturas se cargan desde los servidores de YouTube (Google) al abrir la página, y el vídeo solo cuando pulsas reproducir, en su modo sin cookies de seguimiento. Al cargarlos, YouTube recibe tu dirección IP y los datos técnicos de tu navegador, según su propia política de privacidad. La app no le envía ningún dato tuyo."
+    "videosTexto": "En algunas páginas de categoría hay vídeos de YouTube elegidos por quien hace la app. Sus miniaturas se cargan desde los servidores de YouTube (Google) al abrir la página, y el vídeo solo cuando pulsas reproducir, en su modo sin cookies de seguimiento. Al cargarlos, YouTube recibe tu dirección IP y los datos técnicos de tu navegador, según su propia política de privacidad. La app no le envía ningún dato tuyo.",
+    "dondeTitulo": "Dónde se guardan y cómo se protegen",
+    "dondeTexto": "Tus datos se guardan en la Unión Europea: la base de datos (Supabase) está en Irlanda y la app funciona en servidores de Vercel en Dublín. Tu diario, tus puntuaciones y notas, lo que guardes en Pareja, Salud, Espiritualidad y Finanzas, tus fechas, decisiones y retos, los nombres de tus sitios y contactos, y los datos de tu perfil se guardan cifrados (AES-256) con una clave que no está en la base de datos: quien consiguiera una copia de ella solo vería texto ilegible. Tu contraseña la gestiona el servicio de cuentas y nunca se guarda tal cual. No usamos publicidad, analítica ni rastreadores."
   },
   "entrevista": {
     "titulo": "Tu entrevista",
@@ -2311,16 +2332,16 @@
     "botonNuevos_one": "Avisos: {{count}} nuevo",
     "botonNuevos_other": "Avisos: {{count}} nuevos",
     "ninguno": "No tienes avisos.",
-    "fechaHoy": "{{tipo}}: «{{titulo}}», hoy.",
-    "fechaManana": "{{tipo}}: «{{titulo}}», mañana.",
-    "fechaDias": "{{tipo}}: «{{titulo}}», dentro de {{count}} días.",
-    "evento": "¿Cómo fue «{{titulo}}»? Si quieres, revisa tu nota en {{categorias}}.",
-    "idea": "Tenías pensado probar una idea de {{categoria}} para el {{fecha}}.",
-    "revisar_one": "{{categoria}} lleva {{count}} semana sin revisarse. ¿Sigue igual?",
-    "revisar_other": "{{categoria}} lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
-    "perfil": "Completa tu perfil: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
-    "quedar": "¿Y si quedas con {{nombre}}? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario.",
-    "decision": "¿Cómo salió «{{titulo}}»?"
+    "fechaHoy": "{{tipo}}: «<strong>{{titulo}}</strong>», <strong>hoy</strong>.",
+    "fechaManana": "{{tipo}}: «<strong>{{titulo}}</strong>», <strong>mañana</strong>.",
+    "fechaDias": "{{tipo}}: «<strong>{{titulo}}</strong>», dentro de <strong>{{count}} días</strong>.",
+    "evento": "¿Cómo fue «<strong>{{titulo}}</strong>»? Si quieres, revisa tu nota en <strong>{{categorias}}</strong>.",
+    "idea": "Tenías pensado probar una idea de <strong>{{categoria}}</strong> para el <strong>{{fecha}}</strong>.",
+    "revisar_one": "<strong>{{categoria}}</strong> lleva {{count}} semana sin revisarse. ¿Sigue igual?",
+    "revisar_other": "<strong>{{categoria}}</strong> lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
+    "perfil": "<strong>Completa tu perfil</strong>: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
+    "quedar": "¿Y si quedas con <strong>{{nombre}}</strong>? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario.",
+    "decision": "¿Cómo salió «<strong>{{titulo}}</strong>»?"
   },
   "perfilIa": {
     "titulo": "Así te ve la IA",
@@ -5764,5 +5785,37 @@
         "alternatives": "{{grupo}}, en {{count}} había alternativas."
       }
     }
+  },
+  "confianza": {
+    "titulo": "Tu privacidad en 5 segundos",
+    "puntos": {
+      "soloTu": {
+        "titulo": "Solo lo ves tú",
+        "texto": "No vendemos ni compartimos tus datos, y no hay publicidad ni rastreadores."
+      },
+      "cifrado": {
+        "titulo": "Lo íntimo, cifrado",
+        "texto": "Tu diario, tus puntuaciones, Pareja, Salud, Espiritualidad, tus finanzas y tu perfil se guardan cifrados, con una clave que no está en la base de datos."
+      },
+      "ue": {
+        "titulo": "En la Unión Europea",
+        "texto": "Tus datos se guardan en servidores de Irlanda."
+      },
+      "nuncaPedimos": {
+        "titulo": "Lo que nunca te pedimos",
+        "texto": "Diagnósticos, el nombre de tu pareja, tu orientación, números de cuenta ni tu dirección."
+      },
+      "ia": {
+        "titulo": "La IA, solo si quieres",
+        "texto": "Está desactivada por defecto. Nunca recibe tu nombre, tu email ni nada de Pareja, Salud o Espiritualidad."
+      },
+      "control": {
+        "titulo": "Tú decides",
+        "texto": "Lo descargas o lo borras todo cuando quieras, desde tu perfil."
+      }
+    },
+    "portada": "Privado por defecto · Tus datos, en la UE · Lo íntimo, cifrado · Lo borras cuando quieras",
+    "registro": "Lo que cuentes aquí solo lo ves tú: no lo vendemos ni lo compartimos, lo íntimo se guarda cifrado y puedes borrarlo todo cuando quieras.",
+    "entrevista": "Tus respuestas solo las ves tú. Pareja, Salud y Espiritualidad te piden permiso aparte y nunca pasan por la IA."
   }
 }

@@ -12,5 +12,8 @@ export const SITE_URL = "https://my-life-mirror.vercel.app";
  */
 export const AUTHOR = { name: "MACruzDeveloper", url: "https://github.com/MACruzDeveloper" } as const;
 
+/** Dónde escribir por los datos personales (Contacto de la política de privacidad). */
+export const CONTACT_EMAIL = "txikicruz@gmail.com";
+
 /** Última revisión del contenido general (fecha ISO): se ve en «Sobre el proyecto» y va en sus datos estructurados. Actualizarla al revisarlo. */
 export const CONTENT_REVIEWED = "2026-12-25";

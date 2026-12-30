@@ -22,6 +22,26 @@
   display: none;
 }
 
+/* Barra de desplazamiento discreta: fina y semitransparente, más visible al pasar el ratón
+   (la columna de la entrevista, la caja de avisos). */
+.mlm-soft-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+.mlm-soft-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.mlm-soft-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.mlm-soft-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+}
+.mlm-soft-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.32);
+}
+
 /* RF-49 (Aventura): el masonry de "Experiencias para probar" (ActivitiesSection.tsx).
    Sin hueco entre tarjetas; al pasar el ratón (o llegar con el teclado), un velo
    oscuro con el "+" de ver más. `--mlm-accent` lo pone el componente desde el tema. */

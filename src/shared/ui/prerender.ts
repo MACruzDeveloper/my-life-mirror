@@ -2,7 +2,7 @@ import { STANDARD_CATEGORIES } from "#modules/categories/domain/standardCategori
 import { connectionsOf } from "#modules/categories/domain/categoryConnections.js";
 import helplines from "#modules/wellbeing/domain/catalog/helplines.json" with { type: "json" };
 import es from "./i18n/locales/es.json" with { type: "json" };
-import { AUTHOR, CONTENT_REVIEWED, SITE_URL } from "./seo.js";
+import { AUTHOR, CONTACT_EMAIL, CONTENT_REVIEWED, SITE_URL } from "./seo.js";
 
 /**
  * SEO y GEO: el HTML de cada página pública con su contenido general ya escrito, para quien
@@ -56,7 +56,21 @@ const signUp = `<h2>${plain(es.paginasPublicas.ctaTitulo)}</h2>${paragraph(es.pa
 /** Los textos con `{{autor}}` ya sustituido. */
 const aboutText = (text: string) => text.replace("{{autor}}", AUTHOR.name);
 
-const PRIVACY_SECTIONS = ["queDatos", "datosSensibles", "paraQue", "ia", "iaSugerencias", "compartidas", "videos", "tusDerechos", "contacto"] as const;
+/** "Tu privacidad en 5 segundos" (`PrivacyAtAGlance`), igual que en la página. */
+const privacyAtAGlance = `<h2>${plain(es.confianza.titulo)}</h2><ul>${Object.values(es.confianza.puntos).map(({ titulo, texto }) => `<li>${plain(titulo)}: ${plain(texto)}</li>`).join("")}</ul>`;
+
+/** El texto de un apartado de la política: "Qué datos" lleva su lista y su cierre; "Contacto", el email con su enlace. */
+function policyText(section: (typeof PRIVACY_SECTIONS)[number]): string {
+  const policy = es.politicaPrivacidad;
+  if (section === "queDatos") return `${paragraph(policy.queDatosTexto)}${list(policy.queDatosLista)}${paragraph(policy.queDatosCierre)}`;
+  if (section === "contacto") {
+    const [before, after = ""] = policy.contactoTexto.split("<email>{{email}}</email>");
+    return `<p>${plain(before)}<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${plain(after)}</p>`;
+  }
+  return paragraph(policy[`${section}Texto`]);
+}
+
+const PRIVACY_SECTIONS = ["queDatos", "datosSensibles", "paraQue", "donde", "ia", "iaSugerencias", "compartidas", "videos", "tusDerechos", "contacto"] as const;
 
 function pages(): Record<string, PublicPage> {
   const result: Record<string, PublicPage> = {
@@ -79,7 +93,7 @@ function pages(): Record<string, PublicPage> {
     "/como-funciona": {
       title: `${es.guia.comoFunciona} · ${BRAND}`,
       description: es.seo.comoFunciona,
-      body: `<h1>${plain(es.guia.comoFunciona)}</h1>${paragraph(es.landing.descripcion)}${list(es.guia.pasos)}<h2>${plain(es.comoFunciona.privacidadTitulo)}</h2>${paragraph(es.comoFunciona.privacidad)}<h2>${plain(es.comoFunciona.preguntasTitulo)}</h2>${faq
+      body: `<h1>${plain(es.guia.comoFunciona)}</h1>${paragraph(es.landing.descripcion)}${list(es.guia.pasos)}<h2>${plain(es.comoFunciona.privacidadTitulo)}</h2>${paragraph(es.comoFunciona.privacidad)}${privacyAtAGlance}<h2>${plain(es.comoFunciona.preguntasTitulo)}</h2>${faq
         .map(({ pregunta, respuesta }) => `<h3>${plain(pregunta)}</h3>${paragraph(respuesta)}`)
         .join("")}<p>${link("/categorias", es.paginasCategoria.titulo)} · ${link("/sobre-el-proyecto", es.sobreProyecto.titulo)} · ${link("/registro", es.landing.crearCuenta)}</p>`,
       structuredData: {
@@ -107,7 +121,7 @@ function pages(): Record<string, PublicPage> {
     "/politica-privacidad": {
       title: `${es.breadcrumbs.politicaPrivacidad} · ${BRAND}`,
       description: es.seo.privacidad,
-      body: `<h1>${plain(es.politicaPrivacidad.titulo)}</h1>${PRIVACY_SECTIONS.map((section) => `<h2>${plain(es.politicaPrivacidad[`${section}Titulo`])}</h2>${paragraph(es.politicaPrivacidad[`${section}Texto`])}`).join("")}`,
+      body: `<h1>${plain(es.politicaPrivacidad.titulo)}</h1>${privacyAtAGlance}${PRIVACY_SECTIONS.map((section) => `<h2>${plain(es.politicaPrivacidad[`${section}Titulo`])}</h2>${policyText(section)}`).join("")}`,
     },
   };
   const possibilities: Record<string, readonly string[]> = es.paginasPublicas.posibilidades;

@@ -16,7 +16,7 @@ Lo que **no** cubre: quien entre en la cuenta de Vercel o en el código del serv
 ## Alcance
 
 - **Qué se cifra:**
-  - **Todo lo que la persona escribe con sus palabras:** notas de cada puntuación, experiencias, decisiones (título, en qué se fijó y cómo se sintió), eventos, fechas importantes, personas, sitios, planes y prácticas, hitos, retos de aprendizaje, el trabajo soñado y los nombres de las finanzas.
+  - **Todo lo que la persona escribe con sus palabras:** notas de cada puntuación, experiencias, decisiones (título, en qué se fijó y cómo se sintió), eventos, fechas importantes, personas, sitios, planes y prácticas, hitos, retos de aprendizaje, el trabajo soñado, «¿Dónde te ves?» de Trabajo con sus notas (migración 0067: se quedó fuera al principio) y los nombres de las finanzas.
   - **Cómo está:** la puntuación de cada categoría, en todas (es lo que dice cómo está la persona, y cifrarlas todas es más simple que distinguir).
   - **Lo de las categorías sensibles** (Pareja, Salud, Espiritualidad): la situación de pareja y el año, los hábitos de salud, el ritual de sueño y los contadores de hábitos (también qué hábito es: «dejar de fumar» ya dice mucho).
   - **Las cantidades de las finanzas.**

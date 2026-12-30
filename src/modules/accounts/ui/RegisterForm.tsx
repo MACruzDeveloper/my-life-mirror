@@ -134,6 +134,9 @@ export function RegisterForm() {
           <Button type="submit" variant="contained" disabled={formState.kind === "enviando"} fullWidth>
             {formState.kind === "enviando" ? t("registro.botonEnviando") : t("registro.boton")}
           </Button>
+          <Typography variant="caption" color="text.secondary">
+            {t("confianza.registro")}
+          </Typography>
         </Stack>
       </PublicFormBox>
     </>

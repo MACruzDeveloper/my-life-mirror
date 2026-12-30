@@ -189,6 +189,7 @@ const TITLE_ENTRANCE = {
  * - `stat`: una cifra grande (la nota de una categoría, los días, un temporizador).
  * - `quote`: el texto de una idea, con voz propia (`FONT_QUOTE`).
  * - `bubble`: un pensamiento en un bocadillo (el túnel de la portada): pequeño y con las líneas juntas.
+ * - `compact`: el texto de una lista densa (los avisos de la campana): como `body2`, con las líneas más juntas.
  * La etiqueta HTML va aparte, en `component`: la variante es solo el aspecto.
  */
 const TYPOGRAPHY = {
@@ -205,6 +206,7 @@ const TYPOGRAPHY = {
   stat: { fontFamily: FONT.family, fontSize: fluid(2.25, 3), lineHeight: 1, fontWeight: FONT.weights.bold, fontVariantNumeric: "tabular-nums" },
   quote: { fontFamily: FONT_QUOTE, fontSize: fluid(1.125, 1.3), lineHeight: 1.4 },
   bubble: { fontSize: "0.875rem", letterSpacing: FONT.body.letterSpacing, lineHeight: 1.25 },
+  compact: { fontSize: "0.9375rem", letterSpacing: FONT.body.letterSpacing, lineHeight: 1.35 },
   body1: { ...FONT.body, lineHeight: 1.6 },
   body2: { fontSize: "0.9375rem", letterSpacing: FONT.body.letterSpacing, lineHeight: 1.55 },
   caption: { fontSize: "0.8125rem", lineHeight: 1.45, letterSpacing: "0.01em" },
@@ -218,12 +220,14 @@ declare module "@mui/material/styles" {
     stat: React.CSSProperties;
     quote: React.CSSProperties;
     bubble: React.CSSProperties;
+    compact: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     display?: React.CSSProperties;
     stat?: React.CSSProperties;
     quote?: React.CSSProperties;
     bubble?: React.CSSProperties;
+    compact?: React.CSSProperties;
   }
   interface Palette {
     accent: typeof ACCENT_SCALE & { text: string };
@@ -364,6 +368,7 @@ declare module "@mui/material/Typography" {
     stat: true;
     quote: true;
     bubble: true;
+    compact: true;
   }
 }
 

@@ -49,6 +49,16 @@ describe("NotificationsBell", () => {
     expect(await screen.findByRole("button", { name: "Avisos" })).toBeInTheDocument();
   });
 
+  it("marca en negrita lo importante, y lo que escribe el usuario se ve como texto aunque lleve etiquetas", async () => {
+    serve([{ ...BODA, title: "<strong>Cena</strong> <0>x</0>" }]);
+    renderBell();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Avisos: 1 nuevo" }));
+
+    const link = within(screen.getByRole("dialog", { name: "Avisos" })).getByRole("link");
+    expect([...link.querySelectorAll("strong")].map((bold) => bold.textContent)).toEqual(["<strong>Cena</strong> <0>x</0>", "Vida social"]);
+  });
+
   it("no repite la invitación de un evento que ya se cerró en Inicio (se guarda en este navegador); sin avisos, lo dice", async () => {
     window.localStorage.setItem("mlm.eventFollowUpsDismissed", JSON.stringify(["e1"]));
     serve([BODA]);

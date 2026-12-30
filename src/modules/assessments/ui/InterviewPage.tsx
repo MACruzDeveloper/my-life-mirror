@@ -73,16 +73,6 @@ function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
   return rest;
 }
 
-/** Barra de desplazamiento discreta: fina y semitransparente, más visible al pasar el ratón. */
-const SOFT_SCROLLBAR = {
-  scrollbarWidth: "thin",
-  scrollbarColor: "rgba(0, 0, 0, 0.18) transparent",
-  "&::-webkit-scrollbar": { width: 6 },
-  "&::-webkit-scrollbar-track": { background: "transparent" },
-  "&::-webkit-scrollbar-thumb": { backgroundColor: "rgba(0, 0, 0, 0.18)", borderRadius: 3 },
-  "&::-webkit-scrollbar-thumb:hover": { backgroundColor: "rgba(0, 0, 0, 0.32)" },
-} as const;
-
 /** Cada bloque de la columna principal (introducción, preguntas): mismo marco, distinto fondo. */
 const MODULE_STYLES = { p: { xs: 2, sm: 4 }, borderRadius: 0, display: "flex", flexDirection: "column", gap: 3 } as const;
 
@@ -661,6 +651,9 @@ export function InterviewPage() {
       <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
         {t("entrevista.escala")}
       </Typography>
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+        {t("confianza.entrevista")}
+      </Typography>
     </Bubble>
   );
 
@@ -860,7 +853,7 @@ export function InterviewPage() {
         desplazarse, bajo la cabecera compacta (48 px); si no cabe en la pantalla, se desplaza por dentro. */}
     {showQuestions && (
     <Box sx={{ display: { xs: "none", lg: "block" }, alignSelf: "stretch" }}>
-      <Box sx={{ position: "sticky", top: 64, maxHeight: "calc(100vh - 80px)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 2, ...SOFT_SCROLLBAR }}>
+      <Box sx={{ position: "sticky", top: 64, maxHeight: "calc(100vh - 80px)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }} className="mlm-soft-scrollbar">
         {selectionInAside && categorySelection}
         {activeCategories.length > 0 && (
           <InterviewProgress
