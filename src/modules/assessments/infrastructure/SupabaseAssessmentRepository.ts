@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { Assessment } from "../domain/Assessment.js";
 import type { AssessmentRepository } from "../domain/AssessmentRepository.js";
 
@@ -7,18 +8,19 @@ interface AssessmentRow {
   id: string;
   user_id: string;
   category_id: string;
-  score: number;
+  /** Cifrada (SEC-06). */
+  score: string;
   note: string | null;
   recorded_at: string;
 }
 
-function toAssessment(row: AssessmentRow): Assessment {
+function toAssessment(row: AssessmentRow, cipher: FieldCipher): Assessment {
   return {
     id: row.id,
     userId: row.user_id,
     categoryId: row.category_id,
-    score: row.score,
-    ...(row.note ? { note: row.note } : {}),
+    score: cipher.decryptJson<number>(row.score),
+    ...(row.note ? { note: cipher.decrypt(row.note) } : {}),
     recordedAt: new Date(row.recorded_at),
   };
 }
@@ -32,8 +34,12 @@ function toAssessment(row: AssessmentRow): Assessment {
 export class SupabaseAssessmentRepository implements AssessmentRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async saveMany(assessments: Assessment[]): Promise<void> {
@@ -43,8 +49,8 @@ export class SupabaseAssessmentRepository implements AssessmentRepository {
         id: a.id,
         user_id: a.userId,
         category_id: a.categoryId,
-        score: a.score,
-        note: a.note ?? null,
+        score: this.cipher.encryptJson(a.score),
+        note: a.note ? this.cipher.encrypt(a.note) : null,
         recorded_at: a.recordedAt.toISOString(),
       })),
     );
@@ -58,7 +64,7 @@ export class SupabaseAssessmentRepository implements AssessmentRepository {
       .eq("user_id", userId)
       .order("recorded_at", { ascending: false });
     if (error) throw new Error(`No se pudieron leer las evaluaciones: ${error.message}`);
-    return (data as AssessmentRow[]).map(toAssessment);
+    return (data as AssessmentRow[]).map((row) => toAssessment(row, this.cipher));
   }
 
   async clearNote(userId: string, assessmentId: string): Promise<void> {

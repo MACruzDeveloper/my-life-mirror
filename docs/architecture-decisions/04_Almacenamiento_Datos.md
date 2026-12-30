@@ -38,7 +38,7 @@ Sobre el coste económico: el tier gratuito de Supabase se autopausa tras ~1 sem
 | **RF-34** (filtros combinados estado/categoría/fecha) | Una consulta SQL indexada, sin las limitaciones de Firestore ni el modelado manual de MongoDB. |
 | **Autorización** (sustituye la ausencia de RLS de MongoDB) | Row-Level Security de Postgres, nativo de Supabase — refuerza, no sustituye, la autorización ya prevista en la capa de Casos de Uso. |
 | **Auditoría** (RNF-11) | Igual que en la decisión anterior: un caso de uso `RegistrarAuditoria` explícito vía evento de dominio/Outbox ([03_Arquitectura_Software.md](03_Arquitectura_Software.md) apartado 3.4) — Supabase no cambia esta pieza. |
-| **Cifrado de campos sensibles** (RES-04, RD-06) | Cifrado a nivel de aplicación para los campos marcados como sensibles, igual que antes — no se implementa nada adicional específico de Postgres todavía (YAGNI). |
+| **Cifrado de campos sensibles** (RES-04, RD-06) | Cifrado a nivel de aplicación, hecho el 30 dic. 2026 ([SEC-06](../user-stories/SEC-06-cifrado-de-datos-intimos.md)): los repositorios de Supabase cifran con AES-256-GCM, antes de guardar, el texto libre, las puntuaciones, lo de las categorías sensibles, las finanzas y el perfil; la clave (`DATA_ENCRYPTION_KEY`) vive en el servidor, no en la base. Qué columnas, en `ENCRYPTED_COLUMNS` (`shared/infrastructure/crypto/`). La base ya no puede buscar ni comprobar esas columnas: se busca por usuario, id y fechas, y valida el servidor. |
 | **Exportación de datos** (RNF-12) | SQL → JSON/CSV es tooling estándar. |
 
 ## 5. Detalle de implementación

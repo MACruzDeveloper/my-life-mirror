@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.10.0] - 2026-12-30
+
+Los datos íntimos, cifrados en la base con una clave que vive en el servidor. Migración `0066`; variable nueva en Vercel: `DATA_ENCRYPTION_KEY`.
+
+### Seguridad
+
+- **Datos íntimos cifrados (SEC-06):** el texto libre (notas, experiencias, decisiones, eventos, personas, fechas, retos, hitos, el trabajo soñado), las puntuaciones, todo lo de Pareja, Salud y Espiritualidad, las finanzas y el perfil se guardan cifrados (AES-256-GCM) con una clave que vive en el servidor, no en la base: una copia de la base, sola, no se puede leer. En la app y en la exportación se ven igual que antes. Migración `0066` y `npm run encrypt:existing` para lo que ya había. **Antes de desplegar:** crear `DATA_ENCRYPTION_KEY` en Vercel (y guardarla también fuera), aplicar la migración, y después cifrar lo existente.
+
 ## [1.9.0] - 2026-12-30
 
 La portada en el móvil: el túnel del espejo también en móvil y tableta, con su imagen y los bocadillos recolocados; sin él, la foto se acerca al cristal solo con CSS. Flecha para volver al principio, segunda imagen con la mujer en el centro, y arreglos de saltos, cortes, pie de página y avisos de IA. Sin migraciones ni variables nuevas en Vercel.

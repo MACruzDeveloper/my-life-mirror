@@ -94,7 +94,7 @@ Cierra sesión y vuelve a entrar: aparecerá **Administración** en la cabecera 
 
 ### Ver los gráficos con meses de historial
 
-Una cuenta nueva solo tiene las respuestas de hoy. Para ver la evolución (y el radar) como si llevaras un año usando la app: activa algunas categorías, contesta la entrevista una vez y ejecuta [scripts/sql/simulated-history.sql](scripts/sql/simulated-history.sql) en el *SQL Editor* de Studio, con tu email. Añade una entrevista simulada al mes durante los 12 meses anteriores, sin tocar tus respuestas reales; el final del archivo trae la consulta para borrarlas.
+Una cuenta nueva solo tiene las respuestas de hoy. Para ver la evolución (y el radar) como si llevaras un año usando la app: activa algunas categorías, contesta la entrevista una vez y ejecuta [scripts/sql/simulated-history.sql](scripts/sql/simulated-history.sql) en el *SQL Editor* de Studio, con tu email. Añade una entrevista simulada al mes durante los 12 meses anteriores, sin tocar tus respuestas reales; el final del archivo trae la consulta para borrarlas. Esas puntuaciones entran sin cifrar (el SQL no tiene la clave): `npm run encrypt:existing -- --local` las cifra.
 
 ### Idioma
 
@@ -190,7 +190,7 @@ En GitHub, cada PR a `main` ejecuta `test:e2e:api` automáticamente (workflow **
 
 Solo para quien tenga acceso a los proyectos de Vercel y Supabase del autor.
 
-1. Copia `.env.example` a `.env` y rellena los valores (nunca se sube al repositorio).
+1. Copia `.env.example` a `.env` y rellena los valores (nunca se sube al repositorio). `DATA_ENCRYPTION_KEY` tiene que ser la misma que en Vercel: con otra, no se pueden leer los datos cifrados.
 2. `npx vercel link` una vez, con tu cuenta de Vercel.
 3. `npm run dev:full` — frontend y `api/` juntos (`vercel dev`) contra la base **real**.
 
@@ -202,7 +202,7 @@ Solo para quien tenga acceso a los proyectos de Vercel y Supabase del autor.
 
 - **Dónde:** [Vercel](https://vercel.com) sirve la interfaz y las funciones de `api/` (región de Dublín); [Supabase](https://supabase.com) aloja la base de datos y las cuentas. Los dos en su plan gratuito.
 - **Cómo:** cada fusión en `main` despliega producción. Cada entrega es una versión con su etiqueta (`v1.4.0`…) y su sección en el [CHANGELOG](CHANGELOG.md).
-- **Variables de entorno** (en Vercel; los nombres están en [.env.example](.env.example)): la URL y la clave de servicio de Supabase, la URL de la app y, para la IA, el proveedor y la clave de Anthropic. Las claves solo se usan en el servidor, nunca llegan al navegador.
+- **Variables de entorno** (en Vercel; los nombres están en [.env.example](.env.example)): la URL y la clave de servicio de Supabase, la clave de cifrado de los datos íntimos (`DATA_ENCRYPTION_KEY`, guardada también fuera de Vercel: si se pierde, se pierden esos datos), la URL de la app y, para la IA, el proveedor y la clave de Anthropic. Las claves solo se usan en el servidor, nunca llegan al navegador.
 - **Base de datos:** las migraciones de `supabase/migrations/` se ejecutan a mano, en orden, antes de desplegar el código que las necesita. El plan gratuito no guarda copias: `npm run backup:db` hace una en local.
 - **Límites del plan gratuito:** 12 funciones como máximo (de ahí una función por capacidad, hoy 11) y pausa de Supabase tras 7 días sin uso (un workflow la evita).
 
@@ -214,7 +214,7 @@ Revisada contra OWASP Top 10:2025, el OWASP Top 10 para aplicaciones con LLM y M
 
 - **Cuentas:** las contraseñas las guarda Supabase Auth, nunca la app. Las nuevas deben ser fuertes (12 caracteres o más, variadas, sin secuencias ni palabras comunes, sin el nombre ni el email) y el formulario explica qué falta. El inicio de sesión no da pistas y los intentos están contados por IP y por cuenta.
 - **Sesión:** cookie `HttpOnly`, `Secure` y `SameSite=Lax` de una hora; el usuario sale siempre de la sesión verificada en el servidor.
-- **Datos:** todas las tablas con seguridad por filas y sin políticas: solo el servidor accede. Entradas validadas con esquemas, con longitudes máximas.
+- **Datos:** todas las tablas con seguridad por filas y sin políticas: solo el servidor accede. Entradas validadas con esquemas, con longitudes máximas. Lo íntimo (texto libre, puntuaciones, categorías sensibles, finanzas y perfil) se guarda cifrado con una clave que no está en la base ([SEC-06](docs/user-stories/SEC-06-cifrado-de-datos-intimos.md)).
 - **Navegador:** política de contenido (CSP) y demás cabeceras de seguridad; las acciones que cambian datos rechazan peticiones de otras webs.
 - **IA:** opcional, con salida cerrada y validada, tope de uso, y sin obedecer órdenes escritas en el texto del usuario.
 - **Código y dependencias:** secretos fuera del repositorio; `npm audit`, CodeQL y Dependabot en GitHub. Se probó además Snyk, que encontró un fallo sin corregir en una dependencia, ya mitigado.

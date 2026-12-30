@@ -1,14 +1,16 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { AlternativesAnswer, Decision, DecisionOutcome, DecisionRepository, RepeatAnswer } from "../domain/Decision.js";
 
 interface DecisionRow {
   id: string;
   user_id: string;
+  /** Título, influencias y sentimiento, cifrados (SEC-06). */
   title: string;
   decided_on: string;
   category_id: string | null;
-  influences: string[];
+  influences: string;
   feeling: string | null;
   alternatives: AlternativesAnswer | null;
   review_on: string;
@@ -20,15 +22,15 @@ interface DecisionRow {
 
 const COLUMNS = "id, user_id, title, decided_on, category_id, influences, feeling, alternatives, review_on, outcome, would_repeat, reviewed_at, created_at";
 
-function toDecision(row: DecisionRow): Decision {
+function toDecision(row: DecisionRow, cipher: FieldCipher): Decision {
   return {
     id: row.id,
     userId: row.user_id,
-    title: row.title,
+    title: cipher.decrypt(row.title),
     decidedOn: row.decided_on,
     ...(row.category_id !== null ? { categoryId: row.category_id } : {}),
-    influences: row.influences,
-    ...(row.feeling !== null ? { feeling: row.feeling } : {}),
+    influences: cipher.decryptJson<string[]>(row.influences),
+    ...(row.feeling !== null ? { feeling: cipher.decrypt(row.feeling) } : {}),
     ...(row.alternatives !== null ? { alternatives: row.alternatives } : {}),
     reviewOn: row.review_on,
     ...(row.outcome !== null ? { outcome: row.outcome } : {}),
@@ -42,31 +44,35 @@ function toDecision(row: DecisionRow): Decision {
 export class SupabaseDecisionRepository implements DecisionRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<Decision[]> {
     const { data, error } = await this.client.from("decisions").select(COLUMNS).eq("user_id", userId);
     if (error) throw new Error(`No se pudieron leer las decisiones: ${error.message}`);
-    return (data as DecisionRow[]).map(toDecision);
+    return (data as DecisionRow[]).map((row) => toDecision(row, this.cipher));
   }
 
   async findById(userId: string, decisionId: string): Promise<Decision | undefined> {
     const { data, error } = await this.client.from("decisions").select(COLUMNS).eq("user_id", userId).eq("id", decisionId).maybeSingle();
     if (error) throw new Error(`No se pudo leer la decisión: ${error.message}`);
-    return data ? toDecision(data as DecisionRow) : undefined;
+    return data ? toDecision(data as DecisionRow, this.cipher) : undefined;
   }
 
   async save(decision: Decision): Promise<void> {
     const { error } = await this.client.from("decisions").upsert({
       id: decision.id,
       user_id: decision.userId,
-      title: decision.title,
+      title: this.cipher.encrypt(decision.title),
       decided_on: decision.decidedOn,
       category_id: decision.categoryId ?? null,
-      influences: [...decision.influences],
-      feeling: decision.feeling ?? null,
+      influences: this.cipher.encryptJson(decision.influences),
+      feeling: decision.feeling ? this.cipher.encrypt(decision.feeling) : null,
       alternatives: decision.alternatives ?? null,
       review_on: decision.reviewOn,
       outcome: decision.outcome ?? null,

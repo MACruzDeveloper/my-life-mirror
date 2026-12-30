@@ -48,6 +48,8 @@ export function ensureLocalSupabase({ appUrl }) {
     SUPABASE_SERVICE_ROLE_KEY: status.SERVICE_ROLE_KEY,
     APP_URL: appUrl,
     APP_ENV: "dev",
+    // SEC-06: una clave de cifrado solo para la base local (pública a propósito: aquí no hay datos reales).
+    DATA_ENCRYPTION_KEY: "+Um2n0Cp9gb1TE0S/+lliOkBC8Au0vcMCNQQrGBauB0=",
     // RF-40a: en local y en los E2E, ideas personalizadas con el escritor *Fake*.
     AI_IDEAS_PROVIDER: "fake",
     studioUrl: status.STUDIO_URL,
