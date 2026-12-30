@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { findMovingElements } from "./support/motion";
 
 /**
  * Primer test E2E del proyecto (V&V apartado 1). Deliberadamente limitado a lo que
@@ -45,7 +46,8 @@ test.describe("UX-08: portada con imagen", () => {
       await page.setViewportSize(viewport);
       const images: string[] = [];
       // Solo las descargas de imagen: en desarrollo, Vite sirve además cada import como un módulo.
-      page.on("response", (response) => /portada-[ab]-/.test(response.url()) && (response.headers()["content-type"] ?? "").startsWith("image/") && images.push(response.url()));
+      // Solo los fondos, por su tamaño: la máscara de la figura (escena del espejo) no cuenta.
+      page.on("response", (response) => /portada-[ab]-\d+\./.test(response.url()) && (response.headers()["content-type"] ?? "").startsWith("image/") && images.push(response.url()));
       await page.goto("/");
 
       // Primera vista: la imagen ocupa exactamente la pantalla, desde arriba del todo.
@@ -62,7 +64,8 @@ test.describe("UX-08: portada con imagen", () => {
 
       // La flecha lleva a la segunda parte, que sube sobre su propia imagen de fondo.
       await hero.getByRole("link", { name: "Seguir" }).click();
-      await expect(howItWorks).toBeInViewport();
+      // En escritorio, la bajada atraviesa el túnel del espejo (fase 7): hasta 8 s.
+      await expect(howItWorks).toBeInViewport({ timeout: 12_000 });
       await expect(howItWorks).toHaveAttribute("href", "/como-funciona");
       // La cabecera (con el idioma) y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
       await expect(page.getByRole("button", { name: "EN, English" })).toBeInViewport();
@@ -70,7 +73,8 @@ test.describe("UX-08: portada con imagen", () => {
       await expect(page.getByText("Imagen generada con IA")).toBeInViewport();
 
       // Las dos imágenes, cada una en el tamaño de esta pantalla y no en el otro.
-      await expect.poll(() => images.length).toBe(2);
+      // Distintas: en escritorio, la escena del espejo vuelve a pedir la primera como textura (de la caché).
+      await expect.poll(() => new Set(images).size).toBe(2);
       for (const url of images) {
         expect(url).toContain(`-${size}`);
         expect(url).not.toContain(`-${otherSize}`);
@@ -79,6 +83,78 @@ test.describe("UX-08: portada con imagen", () => {
       expect(await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")).toBe(true);
     });
   }
+});
+
+// Plan de la portada, fase 5: la línea de luz se enciende desde el centro, en CSS, sin JavaScript. El lema, quieto: se veía entrar dos veces.
+test.describe("Portada: la línea de luz", () => {
+  test("al cargar, la línea tiene su entrada y el lema no", async ({ page }) => {
+    await page.goto("/");
+    const seam = page.locator(".mlm-seam");
+    await expect(seam).toHaveCount(1);
+    await expect(seam).not.toHaveCSS("animation-name", "none");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
+  });
+
+  test.describe("con «reducir movimiento»", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("la línea está encendida y quieta, y nada se anima", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator(".mlm-seam")).toHaveCSS("opacity", "1");
+      expect(await findMovingElements(page)).toEqual([]);
+    });
+  });
+});
+
+// Plan de la portada, fase 6: la escena del espejo (Three.js) llega después de cargar, solo en escritorio.
+test.describe("Portada: la escena del espejo", () => {
+  /** Si el navegador ha pedido el código de la escena (Three.js), que va en su propio archivo. */
+  async function loadsScene(page: import("@playwright/test").Page) {
+    let requested = false;
+    page.on("request", (request) => /MirrorCanvas|mirrorScene|\/three/.test(request.url()) && (requested = true));
+    await page.goto("/");
+    await page.waitForLoadState("load");
+    await page.waitForTimeout(1500);
+    return requested;
+  }
+
+  // Su primera ejecución bloquea el navegador entre 120 y 170 ms (medido, CPU 4× más lenta): por eso
+  // espera al primer movimiento del ratón, y una carga sin ratón (Lighthouse) no la pide nunca.
+  test("en escritorio, llega al mover el ratón, no antes, y su lienzo no se anuncia", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await loadsScene(page)).toBe(false);
+
+    const requested = page.waitForRequest(/MirrorCanvas|mirrorScene|\/three/);
+    await page.mouse.move(900, 300);
+    await requested;
+    await expect(page.locator("canvas")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  // Es decorativa: si su archivo no llega (sin red, un despliegue a medias), se queda la foto.
+  test("si no llega, la portada sigue entera", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.route(/MirrorCanvas|mirrorScene|\/three/, (route) => route.abort());
+    await page.goto("/");
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole("heading", { level: 1, name: /Un espejo honesto/ })).toBeVisible();
+  });
+
+  test("en móvil no se descarga", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await loadsScene(page)).toBe(false);
+  });
+
+  test.describe("con «reducir movimiento»", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("no se descarga, ni hay túnel al bajar: la segunda parte sigue a la primera", async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      expect(await loadsScene(page)).toBe(false);
+      // Fase 7: sin el tramo del túnel, la segunda parte empieza justo al acabar la primera (la cortina de siempre).
+      // Sin haber bajado: su posición en la pantalla es su posición en la página.
+      expect(await page.locator("#seguir").evaluate((element) => element.getBoundingClientRect().top)).toBe(900);
+    });
+  });
 });
 
 test.describe("Idioma en las páginas públicas (RNF-10)", () => {

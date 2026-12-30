@@ -59,7 +59,17 @@
     "lema": "An <em>honest</em> mirror,<br/>not an <em>exam</em>.",
     "subtitulo": "See how your life is going, area by area, at your own pace, and take the next step.",
     "seguir": "Continue",
-    "verCategorias": "See the categories"
+    "verCategorias": "See the categories",
+    "quejas": {
+      "estres": "There's no way to shake off this stress",
+      "noLlego": "I can't keep up with everything",
+      "manana": "I always leave it for tomorrow"
+    },
+    "sonido": {
+      "activar": "Journey sound",
+      "vozIa": "Voices and music generated with AI (ElevenLabs)",
+      "musicaIa": "Music generated with AI (ElevenLabs)"
+    }
   },
   "registro": {
     "titulo": "Create account",
@@ -2263,7 +2273,7 @@
     "pausar": "Pause the video",
     "reproducir": "Play the video",
     "frases": {
-      "familia": "Family is whoever is there when it counts, whatever shape it takes.",
+      "familia": "Family is whoever is there when it counts, whoever they are.",
       "vidaSocial": "Good times start with “how are you?”.",
       "espiritualidad": "Only you can release all your energy and discover what you're capable of.",
       "economia": "Money isn't everything, but deciding where it goes gives you freedom.",

@@ -5,9 +5,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import { ExpandToggle } from "./ExpandToggle";
-
-/** Oculto a la vista pero leído por el lector de pantalla. */
-const VISUALLY_HIDDEN = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } as const;
+import { VISUALLY_HIDDEN } from "@shared/ui/visuallyHidden";
 
 interface ToggleRowProps {
   icon: ReactNode;
