@@ -68,8 +68,11 @@
     "sonido": {
       "activar": "Sonido del recorrido",
       "vozIa": "Voces y música generadas con IA (ElevenLabs)",
-      "musicaIa": "Música generada con IA (ElevenLabs)"
-    }
+      "musicaIa": "Música generada con IA (ElevenLabs)",
+      "imagenMusicaIa": "Imagen y música generadas con IA (ElevenLabs)",
+      "imagenVozIa": "Imagen, voces y música generadas con IA (ElevenLabs)"
+    },
+    "volverArriba": "Volver al principio"
   },
   "registro": {
     "titulo": "Crear cuenta",

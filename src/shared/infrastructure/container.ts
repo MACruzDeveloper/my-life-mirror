@@ -183,6 +183,7 @@ import { createSetCategoryDifficulties } from "#modules/recommendations/applicat
 import type { AssessmentRepository } from "#modules/assessments/domain/AssessmentRepository.js";
 import { InMemoryAssessmentRepository } from "#modules/assessments/infrastructure/InMemoryAssessmentRepository.js";
 import { SupabaseAssessmentRepository } from "#modules/assessments/infrastructure/SupabaseAssessmentRepository.js";
+import { createFieldCipher, type FieldCipher } from "./crypto/fieldCipher.js";
 import { createRecordAssessments } from "#modules/assessments/application/RecordAssessments.js";
 import { createGetAssessmentHistory } from "#modules/assessments/application/GetAssessmentHistory.js";
 import { createGetLatestScores } from "#modules/assessments/application/GetLatestScores.js";
@@ -223,6 +224,14 @@ function supabaseCredentials(): { url: string; serviceRoleKey: string } {
   return { url, serviceRoleKey };
 }
 
+/**
+ * SEC-06: la clave con la que los repositorios cifran los datos íntimos antes de guardarlos. Sin ella no se
+ * arranca: guardar sin cifrar sería peor que fallar.
+ */
+function fieldCipher(): FieldCipher {
+  return createFieldCipher(process.env.DATA_ENCRYPTION_KEY ?? "");
+}
+
 function createAuthProvider(environment: Environment): AuthProvider {
   // Sin sustituto en memoria razonable para autenticación completa en dev —
   // se usa el proyecto real de Supabase también ahí (ADR-06 apartado 1). Solo los
@@ -256,14 +265,14 @@ function createExperienceRepository(environment: Environment): ExperienceReposit
     return new InMemoryExperienceRepository();
   }
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseExperienceRepository(url, serviceRoleKey);
+  return new SupabaseExperienceRepository(url, serviceRoleKey, fieldCipher());
 }
 
 /** RF-19: se escribe desde la ventana de ideas y se lee en Inicio (funciones distintas): base de datos real fuera de los tests. */
 function createEventRepository(environment: Environment): EventRepository {
   if (environment === "test") return new InMemoryEventRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseEventRepository(url, serviceRoleKey);
+  return new SupabaseEventRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createInspirationVideoRepository(environment: Environment): InspirationVideoRepository {
@@ -281,25 +290,25 @@ function createTripRepository(environment: Environment): TripRepository {
 function createMilestoneRepository(environment: Environment): MilestoneRepository {
   if (environment === "test") return new InMemoryMilestoneRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseMilestoneRepository(url, serviceRoleKey);
+  return new SupabaseMilestoneRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createDecisionRepository(environment: Environment): DecisionRepository {
   if (environment === "test") return new InMemoryDecisionRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseDecisionRepository(url, serviceRoleKey);
+  return new SupabaseDecisionRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createFinanceRepository(environment: Environment): FinanceRepository {
   if (environment === "test") return new InMemoryFinanceRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseFinanceRepository(url, serviceRoleKey);
+  return new SupabaseFinanceRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createLearningGoalRepository(environment: Environment): LearningGoalRepository {
   if (environment === "test") return new InMemoryLearningGoalRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseLearningGoalRepository(url, serviceRoleKey);
+  return new SupabaseLearningGoalRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createSportProfileRepository(environment: Environment): SportProfileRepository {
@@ -323,7 +332,7 @@ function createHobbyMarkRepository(environment: Environment): HobbyMarkRepositor
 function createRelationshipProfileRepository(environment: Environment): RelationshipProfileRepository {
   if (environment === "test") return new InMemoryRelationshipProfileRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseRelationshipProfileRepository(url, serviceRoleKey);
+  return new SupabaseRelationshipProfileRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createFamilyProfileRepository(environment: Environment): FamilyProfileRepository {
@@ -335,7 +344,7 @@ function createFamilyProfileRepository(environment: Environment): FamilyProfileR
 function createImportantDateRepository(environment: Environment): ImportantDateRepository {
   if (environment === "test") return new InMemoryImportantDateRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseImportantDateRepository(url, serviceRoleKey);
+  return new SupabaseImportantDateRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createVolunteerProfileRepository(environment: Environment): VolunteerProfileRepository {
@@ -353,31 +362,31 @@ function createFootprintRepository(environment: Environment): FootprintRepositor
 function createHealthHabitsRepository(environment: Environment): HealthHabitsRepository {
   if (environment === "test") return new InMemoryHealthHabitsRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseHealthHabitsRepository(url, serviceRoleKey);
+  return new SupabaseHealthHabitsRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createSleepRitualRepository(environment: Environment): SleepRitualRepository {
   if (environment === "test") return new InMemorySleepRitualRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseSleepRitualRepository(url, serviceRoleKey);
+  return new SupabaseSleepRitualRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createHabitCounterRepository(environment: Environment): HabitCounterRepository {
   if (environment === "test") return new InMemoryHabitCounterRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseHabitCounterRepository(url, serviceRoleKey);
+  return new SupabaseHabitCounterRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createWorkProfileRepository(environment: Environment): WorkProfileRepository {
   if (environment === "test") return new InMemoryWorkProfileRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseWorkProfileRepository(url, serviceRoleKey);
+  return new SupabaseWorkProfileRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createFavoriteRepository(environment: Environment): FavoriteRepository {
   if (environment === "test") return new InMemoryFavoriteRepository();
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseFavoriteRepository(url, serviceRoleKey);
+  return new SupabaseFavoriteRepository(url, serviceRoleKey, fieldCipher());
 }
 
 function createLandingContentDependencies(environment: Environment): { repository: LandingContentRepository; storage: LandingFileStorage } {
@@ -470,7 +479,7 @@ function createProfileRepository(environment: Environment): ProfileRepository {
     return new InMemoryProfileRepository();
   }
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseProfileRepository(url, serviceRoleKey);
+  return new SupabaseProfileRepository(url, serviceRoleKey, fieldCipher());
 }
 
 /**
@@ -534,7 +543,7 @@ function createAssessmentRepository(environment: Environment): AssessmentReposit
     return new InMemoryAssessmentRepository();
   }
   const { url, serviceRoleKey } = supabaseCredentials();
-  return new SupabaseAssessmentRepository(url, serviceRoleKey);
+  return new SupabaseAssessmentRepository(url, serviceRoleKey, fieldCipher());
 }
 
 /** Recomendaciones (RF-18, supabase/migrations/0007_recommendations.sql): real desde el principio, como evaluaciones. */

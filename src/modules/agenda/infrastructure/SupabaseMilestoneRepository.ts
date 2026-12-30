@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { Milestone, MilestoneCategory, MilestoneRepository } from "../domain/Milestone.js";
 
 interface MilestoneRow {
   id: string;
   user_id: string;
   category_key: MilestoneCategory;
+  /** Cifrado (SEC-06). */
   title: string;
   milestone_year: number;
   milestone_month: number | null;
@@ -16,8 +18,12 @@ interface MilestoneRow {
 export class SupabaseMilestoneRepository implements MilestoneRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<Milestone[]> {
@@ -27,7 +33,7 @@ export class SupabaseMilestoneRepository implements MilestoneRepository {
       id: row.id,
       userId: row.user_id,
       categoryKey: row.category_key,
-      title: row.title,
+      title: this.cipher.decrypt(row.title),
       year: row.milestone_year,
       ...(row.milestone_month !== null ? { month: row.milestone_month } : {}),
       createdAt: new Date(row.created_at),
@@ -39,7 +45,7 @@ export class SupabaseMilestoneRepository implements MilestoneRepository {
       id: milestone.id,
       user_id: milestone.userId,
       category_key: milestone.categoryKey,
-      title: milestone.title,
+      title: this.cipher.encrypt(milestone.title),
       milestone_year: milestone.year,
       milestone_month: milestone.month ?? null,
       created_at: milestone.createdAt.toISOString(),

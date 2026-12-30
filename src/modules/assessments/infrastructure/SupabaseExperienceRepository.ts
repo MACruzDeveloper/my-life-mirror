@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { Locale } from "#shared/domain/locales.js";
 import type { Experience, ExperienceRepository, SharedExperience } from "../domain/Experience.js";
 
@@ -16,12 +17,12 @@ interface ExperienceRow {
   source_assessment_id: string | null;
 }
 
-function experienceFromRow(row: ExperienceRow): Experience {
+function experienceFromRow(row: ExperienceRow, cipher: FieldCipher): Experience {
   return {
     id: row.id,
     userId: row.user_id,
     categoryId: row.category_id,
-    text: row.text,
+    text: cipher.decrypt(row.text),
     createdAt: new Date(row.created_at),
     ...(row.shared_at && { sharedAt: new Date(row.shared_at) }),
     ...(row.shared_locale && { sharedLocale: row.shared_locale }),
@@ -37,14 +38,18 @@ const COLUMNS = "id, user_id, category_id, text, created_at, shared_at, shared_l
 export class SupabaseExperienceRepository implements ExperienceRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<Experience[]> {
     const { data, error } = await this.client.from("experiences").select(COLUMNS).eq("user_id", userId);
     if (error) throw new Error(`No se pudieron leer las experiencias: ${error.message}`);
-    return (data as ExperienceRow[]).map(experienceFromRow);
+    return (data as ExperienceRow[]).map((row) => experienceFromRow(row, this.cipher));
   }
 
   async save(experience: Experience): Promise<void> {
@@ -52,7 +57,7 @@ export class SupabaseExperienceRepository implements ExperienceRepository {
       id: experience.id,
       user_id: experience.userId,
       category_id: experience.categoryId,
-      text: experience.text,
+      text: this.cipher.encrypt(experience.text),
       created_at: experience.createdAt.toISOString(),
       shared_at: experience.sharedAt?.toISOString() ?? null,
       shared_locale: experience.sharedLocale ?? null,
@@ -88,7 +93,7 @@ export class SupabaseExperienceRepository implements ExperienceRepository {
       .order("shared_at", { ascending: false })
       .limit(limit);
     if (error) throw new Error(`No se pudieron leer las experiencias compartidas: ${error.message}`);
-    return (data as SharedExperience[]).map(({ id, text }) => ({ id, text }));
+    return (data as SharedExperience[]).map(({ id, text }) => ({ id, text: this.cipher.decrypt(text) }));
   }
 
   async report(experienceId: string, reporterId: string, at: Date): Promise<boolean> {

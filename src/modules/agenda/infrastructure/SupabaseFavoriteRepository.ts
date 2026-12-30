@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "#shared/infrastructure/supabaseServiceClient.js";
+import type { FieldCipher } from "#shared/infrastructure/crypto/fieldCipher.js";
 import type { Favorite, FavoriteKind, FavoriteRepository } from "../domain/Favorite.js";
 
 interface FavoriteRow {
@@ -7,6 +8,7 @@ interface FavoriteRow {
   user_id: string;
   kind: FavoriteKind;
   category_key: string;
+  /** Cifrado (SEC-06): a menudo, el nombre de otra persona. */
   name: string;
   every_days: Favorite["everyDays"] | null;
   last_met_on: string | null;
@@ -20,8 +22,12 @@ const UUID = /^[0-9a-f-]{36}$/i;
 export class SupabaseFavoriteRepository implements FavoriteRepository {
   private readonly client: SupabaseClient;
 
-  constructor(url: string, serviceRoleKey: string) {
+  /** SEC-06: lo íntimo se guarda cifrado. */
+  private readonly cipher: FieldCipher;
+
+  constructor(url: string, serviceRoleKey: string, cipher: FieldCipher) {
     this.client = createServiceClient(url, serviceRoleKey);
+    this.cipher = cipher;
   }
 
   async findByUserId(userId: string): Promise<Favorite[]> {
@@ -32,7 +38,7 @@ export class SupabaseFavoriteRepository implements FavoriteRepository {
       userId: row.user_id,
       kind: row.kind,
       categoryKey: row.category_key,
-      name: row.name,
+      name: this.cipher.decrypt(row.name),
       everyDays: row.every_days ?? undefined,
       lastMetOn: row.last_met_on ?? undefined,
       createdAt: new Date(row.created_at),
@@ -45,7 +51,7 @@ export class SupabaseFavoriteRepository implements FavoriteRepository {
       user_id: favorite.userId,
       kind: favorite.kind,
       category_key: favorite.categoryKey,
-      name: favorite.name,
+      name: this.cipher.encrypt(favorite.name),
       every_days: favorite.everyDays ?? null,
       last_met_on: favorite.lastMetOn ?? null,
       created_at: favorite.createdAt.toISOString(),

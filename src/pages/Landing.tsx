@@ -3,12 +3,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import VolumeOffIcon from "@mui/icons-material/VolumeOff";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { alpha } from "@mui/material/styles";
+import { alpha, type SxProps, type Theme } from "@mui/material/styles";
 import { Trans, useTranslation } from "react-i18next";
 import { Navigate, Link as RouterLink } from "react-router";
 import { isRecoveryHash } from "@modules/accounts/ui/extractTokenFromHash";
@@ -23,7 +24,7 @@ import secondMobile from "../assets/backgrounds/portada-b-828.webp";
 import { LAYOUT } from "@shared/ui/layout";
 import { PageMeta } from "@shared/ui/components/PageMeta";
 import { useMirrorAllowed, useTunnelAllowed } from "./landing/useMirrorAllowed";
-import { HERO_SEAM } from "./landing/mirrorGeometry";
+import { HERO_GLASS_CENTER, HERO_SEAM } from "./landing/mirrorGeometry";
 import { MirrorTunnel, TUNNEL_VOICES_ON } from "./landing/MirrorTunnel";
 import { HERO_VEILS, veilGradient } from "./landing/tunnelGeometry";
 import { VISUALLY_HIDDEN } from "@shared/ui/visuallyHidden";
@@ -48,8 +49,9 @@ const MirrorCanvas = lazy(async (): Promise<{ default: ComponentType<{ image: st
  */
 const OVERLAY = veilGradient(HERO_VEILS.first);
 /**
- * La de la segunda parte (el amanecer), más clara arriba: el cielo queda detrás de los enlaces de la
- * cabecera, que con el velo de la primera se quedaban en 4,3:1 (medido el 29 dic.).
+ * La de la segunda parte (el amanecer), más densa arriba: el cielo queda detrás de los enlaces de la
+ * cabecera. Con la imagen de la mujer centrada (30 dic.), el cielo es más claro: con 0,3 se quedaban en
+ * 4,3:1; con 0,4, 5,4:1 en escritorio y 5,7:1 en móvil (medido en la zona más clara).
  */
 const SECOND_OVERLAY = veilGradient(HERO_VEILS.second);
 
@@ -63,8 +65,6 @@ export function Landing() {
   const signedIn = useOptionalSession()?.authenticated === true;
   const mirrorAllowed = useMirrorAllowed();
   const tunnelAllowed = useTunnelAllowed();
-  // La flecha parpadea hasta que la persona la encuentra (pasa el ratón o llega con el teclado) o baja.
-  const [nudging, setNudging] = useState(true);
   // El sonido del túnel, apagado hasta que la persona lo pide.
   const [sound, setSound] = useState(false);
 
@@ -75,15 +75,6 @@ export function Landing() {
     return () => document.documentElement.classList.remove("mlm-no-scrollbar");
   }, []);
 
-  useEffect(() => {
-    if (!nudging) return;
-    const stop = () => {
-      if (window.scrollY > 0) setNudging(false);
-    };
-    window.addEventListener("scroll", stop, { passive: true });
-    return () => window.removeEventListener("scroll", stop);
-  }, [nudging]);
-
   // RF-38: un enlace de recuperación que acaba aquí sigue hasta su pantalla, con su token (o su error).
   if (isRecoveryHash(window.location.hash)) {
     return <Navigate to={{ pathname: "/restablecer-password", hash: window.location.hash }} replace />;
@@ -92,93 +83,173 @@ export function Landing() {
   return (
     <>
       <PageMeta fullTitle={t("seo.portada")} description={t("seo.descripcion")} path="/" />
-      {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). Sin nombre de región:
+      {/* Recorta los fondos fijos a la portada: con el túnel, el de la primera pantalla va sin recortar (se ve a
+          través del túnel al empezar) y, sin esto, asomaba también detrás del pie de página. */}
+      <Box sx={{ clipPath: "inset(0)" }}>
+        {/* UX-08: primera vista a pantalla completa. La imagen es decorativa (no se anuncia). Sin nombre de región:
           el lector de pantalla repetía el lema al entrar en ella; basta con el h1 (auditoría de accesibilidad, 26 dic.). */}
-      <Box component="section" sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }]}>
-        <FixedBackdrop mobile={heroMobile} desktop={heroDesktop} overlay={OVERLAY} fallbackColor={PALETTE.midnight}>
-          {/* Plan de la portada, fase 6: el espejo responde al ratón. Solo en escritorio y después de cargar. */}
-          {mirrorAllowed && (
-            <Suspense fallback={null}>
-              <MirrorCanvas image={heroDesktop} />
-            </Suspense>
-          )}
-          {/* La línea de luz, sobre el canto del espejo: se enciende desde el centro al cargar (skin.css). */}
-          <Box className="mlm-seam" sx={{ left: { xs: seamLeft(HERO_SEAM.mobile), sm: seamLeft(HERO_SEAM.desktop) } }} />
-        </FixedBackdrop>
-        <Box sx={{ maxWidth: LAYOUT.prose }}>
-          {/* La presentación en audio, encima del lema: voz generada con IA, solo al pulsar. */}
-          <PresentationAudio />
-          {/* UX-15: el lema, grande y en dos líneas, con una palabra de cada una en cursiva con serifa. */}
-          {/* Sin la entrada de los títulos (tema): aquí se veía dos veces, al cargar y al montarse la app sobre el HTML ya pintado. */}
-          <Typography variant="display" component="h1" className="mlm-still" sx={{ mb: "0.2em" }}>
-            <Trans i18nKey="landing.lema" components={{ em: <span className="mlm-serif-em" />, br: <br /> }} />
-          </Typography>
-          <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.narrow, mx: "auto" }}>
-            {t("landing.subtitulo")}
-          </Typography>
-          {/* Crear la cuenta o entrar (también en la cabecera). */}
-          <Stack direction="row" spacing={2} sx={{ justifyContent: "center", mt: { xs: 2.5, sm: 3 } }}>
-            {signedIn ? (
-              <Button component={RouterLink} to="/inicio" variant="onImage" color="secondary">
-                {t("landing.irAInicio")}
-              </Button>
-            ) : (
-              <>
-                <Button component={RouterLink} to="/registro" variant="onImage" color="secondary">
-                  {t("landing.crearCuenta")}
-                </Button>
-                <Button component={RouterLink} to="/login" variant="onImage">
-                  {t("landing.iniciarSesion")}
-                </Button>
-              </>
-            )}
-          </Stack>
-          {/* La flecha lleva a la parte siguiente. Es un enlace: funciona con el teclado y sin JavaScript. */}
-          <IconButton
-            component="a"
-            href={`#${NEXT_ID}`}
-            aria-label={t("landing.seguir")}
-            onClick={scrollToNext}
-            size="small"
-            // Parpadea suave para que se vea que se puede pulsar (skin.css), hasta que se usa o se baja.
-            className={nudging ? "mlm-nudge" : undefined}
-            onPointerEnter={() => setNudging(false)}
-            onFocus={() => setNudging(false)}
-            sx={{ mt: { xs: 2, sm: 2.5 }, color: "common.white", border: "1px solid rgba(255, 255, 255, 0.85)", "&:hover": { bgcolor: "rgba(255, 255, 255, 0.12)" } }}
+        {/* Con el túnel, sin recortar su fondo: se ve a través del túnel hasta que este empieza a moverse (MirrorTunnel). */}
+        <Box
+          component="section"
+          id={TOP_ID}
+          sx={[SECTION, { height: "100svh", alignItems: "flex-end", pb: { xs: 2.5, sm: 3 }, color: "common.white", textAlign: "center" }, tunnelAllowed && { clipPath: "none" }]}
+        >
+          {/* Sin túnel, al bajar la foto se acerca al cristal mientras sube la segunda imagen (skin.css). */}
+          <FixedBackdrop
+            mobile={heroMobile}
+            desktop={heroDesktop}
+            overlay={OVERLAY}
+            fallbackColor={PALETTE.midnight}
+            layerClassName={tunnelAllowed ? undefined : "mlm-dive"}
+            layerSx={{ transformOrigin: { xs: coverPoint(HERO_GLASS_CENTER.mobile), sm: coverPoint(HERO_GLASS_CENTER.desktop) } }}
           >
-            <KeyboardArrowDownIcon fontSize="small" />
-          </IconButton>
+            {/* Plan de la portada, fase 6: el espejo responde al ratón. Solo en escritorio y después de cargar. */}
+            {mirrorAllowed && (
+              <Suspense fallback={null}>
+                <MirrorCanvas image={heroDesktop} />
+              </Suspense>
+            )}
+            {/* La línea de luz, sobre el canto del espejo: se enciende desde el centro al cargar (skin.css). */}
+            <Box className="mlm-seam" sx={{ left: { xs: seamLeft(HERO_SEAM.mobile), sm: seamLeft(HERO_SEAM.desktop) } }} />
+          </FixedBackdrop>
+          <Box sx={{ maxWidth: LAYOUT.prose }}>
+            {/* La presentación en audio, encima del lema: voz generada con IA, solo al pulsar. */}
+            <PresentationAudio />
+            {/* UX-15: el lema, grande y en dos líneas, con una palabra de cada una en cursiva con serifa. */}
+            {/* Sin la entrada de los títulos (tema): aquí se veía dos veces, al cargar y al montarse la app sobre el HTML ya pintado. */}
+            <Typography variant="display" component="h1" className="mlm-still" sx={{ mb: "0.2em" }}>
+              <Trans i18nKey="landing.lema" components={{ em: <span className="mlm-serif-em" />, br: <br /> }} />
+            </Typography>
+            <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.narrow, mx: "auto" }}>
+              {t("landing.subtitulo")}
+            </Typography>
+            {/* Crear la cuenta o entrar (también en la cabecera). */}
+            <Stack direction="row" spacing={2} sx={{ justifyContent: "center", mt: { xs: 2.5, sm: 3 } }}>
+              {signedIn ? (
+                <Button component={RouterLink} to="/inicio" variant="onImage" color="secondary">
+                  {t("landing.irAInicio")}
+                </Button>
+              ) : (
+                <>
+                  <Button component={RouterLink} to="/registro" variant="onImage" color="secondary">
+                    {t("landing.crearCuenta")}
+                  </Button>
+                  <Button component={RouterLink} to="/login" variant="onImage">
+                    {t("landing.iniciarSesion")}
+                  </Button>
+                </>
+              )}
+            </Stack>
+            {/* La flecha lleva a la parte siguiente. Es un enlace: funciona con el teclado y sin JavaScript. */}
+            <NudgeArrow direction="down" target={NEXT_ID} label={t("landing.seguir")} sx={{ mt: { xs: 2, sm: 2.5 } }} />
+          </Box>
+        </Box>
+        {/* Plan de la portada, fase 7: al bajar se cruza el espejo. Sin él («reducir movimiento», sin WebGL2), la cortina. */}
+        {tunnelAllowed && (
+          <>
+            <MirrorTunnel first={{ mobile: heroMobile, desktop: heroDesktop }} second={{ mobile: secondMobile, desktop: secondDesktop }} secondOverlay={SECOND_OVERLAY} sound={sound} />
+            <SoundToggle on={sound} onToggle={() => setSound((current) => !current)} />
+          </>
+        )}
+        {/* Al bajar, esta parte sube sobre su propia imagen, que no se mueve: la primera queda tapada como por una cortina. */}
+        {/* Con el túnel, encima de su última pantalla y sin fondo propio: el amanecer es el final del túnel. */}
+        <Box id={NEXT_ID} sx={[SECTION, { minHeight: "100svh", alignItems: "flex-end", pt: { xs: 6, sm: 8 }, pb: { xs: 8, sm: 9 } }, tunnelAllowed && { mt: "-100vh" }]}>
+          {!tunnelAllowed && <FixedBackdrop mobile={secondMobile} desktop={secondDesktop} overlay={SECOND_OVERLAY} fallbackColor={PALETTE.midnight} layerClassName="mlm-arrive" />}
+          <DockedCaption />
+          {/* Y la de vuelta, abajo en el centro: sube igual de despacio (con el túnel, al revés). Centrada con márgenes,
+              no con `translate`: el parpadeo lo pisaba y la dejaba a un lado, encima del aviso de la imagen en el móvil. */}
+          <NudgeArrow direction="up" target={TOP_ID} label={t("landing.volverArriba")} sx={{ position: "absolute", left: 0, right: 0, mx: "auto", width: "fit-content", bottom: { xs: 8, sm: 12 } }} />
         </Box>
       </Box>
-      {/* Plan de la portada, fase 7: en escritorio, al bajar se cruza el espejo. Sin él (móvil, «reducir movimiento»), la cortina. */}
-      {tunnelAllowed && (
-        <>
-          <MirrorTunnel first={heroDesktop} second={secondDesktop} secondOverlay={SECOND_OVERLAY} sound={sound} />
-          <SoundToggle on={sound} onToggle={() => setSound((current) => !current)} />
-        </>
-      )}
-      {/* Al bajar, esta parte sube sobre su propia imagen, que no se mueve: la primera queda tapada como por una cortina. */}
-      {/* Con el túnel, encima de su última pantalla y sin fondo propio: el amanecer es el final del túnel. */}
-      <Box id={NEXT_ID} sx={[SECTION, { minHeight: "100svh", alignItems: "flex-end", py: { xs: 6, sm: 8 } }, tunnelAllowed && { mt: "-100vh" }]}>
-        {!tunnelAllowed && <FixedBackdrop mobile={secondMobile} desktop={secondDesktop} overlay={SECOND_OVERLAY} fallbackColor={PALETTE.midnight} />}
-        <DockedCaption />
-      </Box>
       {/* Uno solo para las dos imágenes, fijo en la esquina: no se repite en cada parte. */}
-      <AiNote />
+      <AiNote sound={tunnelAllowed && sound} />
     </>
   );
 }
 
 const NEXT_ID = "seguir";
 
+/**
+ * Para el parpadeo sin salto: al quitar la animación, la flecha volvía de golpe a su sitio (hasta 5 px) y a
+ * su opacidad. Se queda donde estaba y vuelve en un momento.
+ */
+function settle(element: HTMLElement, stop: () => void) {
+  const { translate, opacity } = getComputedStyle(element);
+  element.style.transition = "none";
+  element.style.translate = translate;
+  element.style.opacity = opacity;
+  stop();
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      element.style.transition = "translate 250ms ease-out, opacity 250ms ease-out, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+      element.style.translate = "";
+      element.style.opacity = "";
+      // Y la transición del tema (el fondo al pasar el ratón) vuelve a ser la suya.
+      window.setTimeout(() => (element.style.transition = ""), 300);
+    }),
+  );
+}
+const TOP_ID = "portada";
+
+/**
+ * La flecha de cada parte: un enlace a la otra, que baja (o sube) despacio con `slowScrollTo`. Parpadea suave
+ * para que se vea que se puede pulsar (skin.css) hasta que la persona llega con el teclado o se mueve hacia
+ * donde apunta (WCAG 2.2.2: lo que se mueve más de 5 s se tiene que poder parar). Al pasar el ratón sigue
+ * parpadeando y crece, como los demás botones sobre una imagen (`mlm-hover-grow`): el parpadeo mueve
+ * `translate` y la opacidad, y el crecimiento, `transform`; no se pisan.
+ */
+function NudgeArrow({ direction, target, label, sx }: { direction: "down" | "up"; target: string; label: string; sx: SxProps<Theme> }) {
+  const [nudging, setNudging] = useState(true);
+  const arrowRef = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (!nudging) return;
+    let last = window.scrollY;
+    const stop = () => {
+      const moved = window.scrollY - last;
+      last = window.scrollY;
+      if (direction === "down" ? moved > 0 : moved < 0) {
+        if (arrowRef.current) settle(arrowRef.current, () => setNudging(false));
+        else setNudging(false);
+      }
+    };
+    window.addEventListener("scroll", stop, { passive: true });
+    return () => window.removeEventListener("scroll", stop);
+  }, [nudging, direction]);
+  const Icon = direction === "down" ? KeyboardArrowDownIcon : KeyboardArrowUpIcon;
+  return (
+    <IconButton
+      component="a"
+      ref={arrowRef}
+      href={`#${target}`}
+      aria-label={label}
+      onClick={(event: React.MouseEvent) => slowScrollTo(event, target)}
+      size="small"
+      className={nudging ? `mlm-hover-grow mlm-nudge mlm-nudge-${direction}` : "mlm-hover-grow"}
+      onFocus={(event: React.FocusEvent<HTMLElement>) => nudging && settle(event.currentTarget, () => setNudging(false))}
+      sx={[{ color: "common.white", border: "1px solid rgba(255, 255, 255, 0.85)", "&:hover": { bgcolor: "rgba(255, 255, 255, 0.12)" } }, ...(Array.isArray(sx) ? sx : [sx])]}
+    >
+      <Icon fontSize="small" />
+    </IconButton>
+  );
+}
 
 /**
  * La posición de la línea en pantalla. Con `background-size: cover` la imagen se escala por el lado
- * que la hace cubrir la pantalla entera, así que la distancia al centro crece con la mayor de las dos escalas.
+ * que la hace cubrir la pantalla entera, así que la distancia al centro crece con la mayor de las dos escalas. La
+ * altura es la del fondo (`100vh`, ver `FixedBackdrop`).
  */
 function seamLeft({ x, width, height }: { x: number; width: number; height: number }) {
-  const offset = x - width / 2;
-  return `calc(50% + max(${offset} * 100vw / ${width}, ${offset} * 100svh / ${height}))`;
+  return `calc(50% + ${coverOffset(x - width / 2, width, height)})`;
+}
+
+/** Un punto de la imagen en pantalla, como `transform-origin` (ver `seamLeft`). */
+function coverPoint({ x, y, width, height }: { x: number; y: number; width: number; height: number }) {
+  return `calc(50% + ${coverOffset(x - width / 2, width, height)}) calc(50% + ${coverOffset(y - height / 2, width, height)})`;
+}
+
+/** Cuánto se aleja del centro, en pantalla, un punto a `offset` px del centro de la imagen: con la mayor escala. */
+function coverOffset(offset: number, width: number, height: number) {
+  return `${offset < 0 ? "min" : "max"}(${offset} * 100vw / ${width}, ${offset} * 100vh / ${height})`;
 }
 
 /** El fondo del texto de la segunda parte: oscuro y translúcido, para leerse en cualquier zona de la imagen. */
@@ -257,13 +328,13 @@ function DockedCaption() {
 const SCROLL_MAX_MS = 8000;
 
 /**
- * Baja a la segunda parte despacio (`MOTION.duration.scroll` por pantalla, con el túnel incluido), para
- * que se vea cómo una imagen tapa a la otra: el desplazamiento suave del navegador es demasiado rápido.
- * Quien pide menos movimiento salta directamente. Si la persona toca la rueda, una tecla o la pantalla
- * mientras baja, se para ahí: manda ella.
+ * Baja a la segunda parte (o vuelve a la primera) despacio (`MOTION.duration.scroll` por pantalla, con el
+ * túnel incluido), para que se vea cómo una imagen tapa a la otra: el desplazamiento suave del navegador es
+ * demasiado rápido. Quien pide menos movimiento salta directamente. Si la persona toca la rueda, una tecla o
+ * la pantalla mientras se mueve, se para ahí: manda ella.
  */
-function scrollToNext(event: React.MouseEvent) {
-  const target = document.getElementById(NEXT_ID);
+function slowScrollTo(event: React.MouseEvent, id: string) {
+  const target = document.getElementById(id);
   if (!target) return;
   event.preventDefault();
   const top = target.getBoundingClientRect().top + window.scrollY;
@@ -273,7 +344,7 @@ function scrollToNext(event: React.MouseEvent) {
   }
   const start = window.scrollY;
   const startedAt = performance.now();
-  const duration = Math.min(SCROLL_MAX_MS, MOTION.duration.scroll * Math.max(1, (top - start) / window.innerHeight));
+  const duration = Math.min(SCROLL_MAX_MS, MOTION.duration.scroll * Math.max(1, Math.abs(top - start) / window.innerHeight));
   let stopped = false;
   const stop = () => {
     stopped = true;
@@ -319,7 +390,8 @@ function SoundToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
         {on ? <VolumeUpIcon fontSize="small" /> : <VolumeOffIcon fontSize="small" />}
       </IconButton>
       {on && (
-        <Typography variant="caption" sx={{ opacity: 0.75 }}>
+        // En el móvil, junto al aviso de la imagen (`AiNote`): aquí cruzaba la flecha del centro.
+        <Typography variant="caption" sx={{ display: { xs: "none", sm: "inline" }, opacity: 0.75 }}>
           {t(TUNNEL_VOICES_ON ? "landing.sonido.vozIa" : "landing.sonido.musicaIa")}
         </Typography>
       )}
@@ -327,11 +399,29 @@ function SoundToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   );
 }
 
-function AiNote() {
+/**
+ * El aviso de la imagen generada con IA, en la esquina. En el móvil, con el sonido activado, dice también lo
+ * del sonido, en dos líneas: junto al altavoz no cabía sin cruzar la flecha del centro.
+ */
+function AiNote({ sound }: { sound: boolean }) {
   const { t } = useTranslation();
   return (
-    <Typography variant="caption" sx={{ position: "fixed", right: 12, bottom: 8, zIndex: 2, color: "common.white", opacity: 0.75, pointerEvents: "none" }}>
-      {t("landing.imagenIA")}
+    <Typography
+      variant="caption"
+      sx={{ position: "fixed", right: 12, bottom: 8, zIndex: 2, maxWidth: { xs: 150, sm: "none" }, textAlign: "right", color: "common.white", opacity: 0.75, pointerEvents: "none" }}
+    >
+      {sound ? (
+        <>
+          <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+            {t("landing.imagenIA")}
+          </Box>
+          <Box component="span" sx={{ display: { sm: "none" } }}>
+            {t(TUNNEL_VOICES_ON ? "landing.sonido.imagenVozIa" : "landing.sonido.imagenMusicaIa")}
+          </Box>
+        </>
+      ) : (
+        t("landing.imagenIA")
+      )}
     </Typography>
   );
 }
