@@ -224,7 +224,26 @@
     "titulo": "Privacy policy",
     "version": "Version {{version}} — draft for the master's thesis, not written by legal counsel.",
     "queDatosTitulo": "What data we collect",
-    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins). If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers. If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible. In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it). In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords. In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it. In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health. In Adventure, if you mark experiences with \"I want to try it\", we store which ones. In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them. In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation. In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates. If you add important dates, we store what you write, the type, the day and the month (never the year). In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to. In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address. In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses. In Work, your situation, where you see yourself in 5, 10 and 20 years (with any note you write) and your dream job; never your company or your salary. In Results, if you note down decisions, we store what you write, the day, the category if you choose one, your answers (what you took into account, how you decided, whether there were alternatives) and, when you review it, how it turned out and whether you'd do it again. Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
+    "queDatosTexto": "Your email, the name you give us when registering, and the entries you record in the categories you turn on (date of birth, gender, occupation and hobbies if you provide them, time zone, and your per-category check-ins).",
+    "queDatosLista": [
+      "If you add trips on the Adventure page, we store the country, the year and, if you give it, the month. The map is part of the app: it doesn't request anything from other servers.",
+      "If you add places, plans or contacts on a category page, we store the name or nickname you write, how often you'd like to meet and the last day you met: it may be information about other people, so write as little as possible.",
+      "In Spirituality, if you turn it on and give your consent, we also store your moments of calm (what feels good to you, how often and the last day you did it).",
+      "In Finances, if you fill in Your money, we store the names and amounts you write (income, expenses, what you own, what you owe and your goals): never account numbers or bank passwords.",
+      "In Learning, if you add your learning goals, we store what you write, the type, the date and whether you've achieved it.",
+      "In Sport, if you answer \"Where you're starting from\", we store your answers (whether you exercise, how many days you could, how you prefer it and what you're looking for): they're preferences, we never ask about your health.",
+      "In Adventure, if you mark experiences with \"I want to try it\", we store which ones.",
+      "In Social life, if you mark hobbies with \"I like it\" or \"Want to try\", we store which ones and how you marked them.",
+      "In Relationship, if you activate it and give your consent, your situation (single, in a relationship or rather not say) and, if you have a partner, the year you got together; never your partner's gender or your orientation.",
+      "In Family, if you answer “Your family”, we store whether you have children, their ages by band and whether there are pets at home; never names or birth dates.",
+      "If you add important dates, we store what you write, the type, the day and the month (never the year).",
+      "In Volunteering, if you answer “How you'd like to help”, we store the causes you pick and how you prefer to help; never which organisations you belong or donate to.",
+      "In “Your footprint”, the habits you mark, your home's energy rating and your car's label; never your number plate or address.",
+      "In Health, if you turn it on and give your consent, the habits you mark in “Your habits” (what you already do well and what you want to change) the steps and times of “Your bedtime ritual” and your “Days without” counters (since when, what you used to spend and the days you slipped); never diagnoses, medication or illnesses.",
+      "In Work, your situation, where you see yourself in 5, 10 and 20 years (with any note you write) and your dream job; never your company or your salary.",
+      "In Results, if you note down decisions, we store what you write, the day, the category if you choose one, your answers (what you took into account, how you decided, whether there were alternatives) and, when you review it, how it turned out and whether you'd do it again."
+    ],
+    "queDatosCierre": "Only you can see all of this, it isn't sent to the AI and it's deleted with your account. If you use your own song on a page, the file stays in your browser: we don't receive it.",
     "datosSensiblesTitulo": "Specially protected data categories",
     "datosSensiblesTexto": "Some categories (relationship, which includes intimacy, spirituality and health) count as special category data under GDPR (art. 9). They're only turned on and recorded with your explicit consent, which you can withdraw at any time by turning the category off.",
     "paraQueTitulo": "What we use it for",
@@ -232,7 +251,7 @@
     "tusDerechosTitulo": "Your rights",
     "tusDerechosTexto": "You can access, correct, or delete your data at any time from your profile. Turning a category off does not delete its history — use data export/deletion if you want to erase everything.",
     "contactoTitulo": "Contact",
-    "contactoTexto": "This is an academic project (master's thesis) — for any question about your data, contact the project's developer directly.",
+    "contactoTexto": "For any question about your data, write to <email>{{email}}</email>.",
     "iaTitulo": "AI-personalised ideas",
     "iaTexto": "It's optional and off by default. If you turn it on in Privacy & data, when you open an idea for a non-sensitive category, the following is sent to Anthropic, acting as data processor: the category, your latest score and whether it's going up or down, the options you ticked in \"What helps you?\", the occupation and hobbies in your profile if you set them (always options from a list, never your own text) and the app's ideas for that category. For these ideas, your name, your email, your private experiences and sensitive categories are never sent. The resulting idea is saved in your account so it isn't requested again. You can turn it off at any time and personalised ideas are deleted.",
     "iaSugerenciasTitulo": "AI suggestions from your experiences",
@@ -241,7 +260,9 @@
     "compartidasTexto": "If your latest score in a category is 8 or more, you can anonymously share an experience from your diary to help other people. Only the one you choose is shared, after you see how it will look. Other people using the app only read the text, among the ideas for that category and in your same language: never your name, your email, the date or your score. Before publishing it we check that it has no contact details, health or money advice, or insults. Experiences from sensitive categories or Relationship are never shared. Bear in mind that if you tell very personal details, someone who knows you might recognise you. You can stop sharing it whenever you like, in your diary or in Privacy and data; if someone reports it, it's hidden. It's deleted when you delete the experience or your account.",
     "iaLimiteTexto": "To prevent abuse, we count how many times a day you use these AI features (only the number, not what you ask or what is answered), and there is a daily maximum per person. If you go over it, you'll see the app's original ideas until the next day. That counter is deleted with your account.",
     "videosTitulo": "YouTube videos",
-    "videosTexto": "Some category pages include YouTube videos chosen by the app's author. Their thumbnails load from YouTube (Google) servers when you open the page, and the video only when you press play, in its no-tracking-cookies mode. When they load, YouTube receives your IP address and your browser's technical data, under its own privacy policy. The app sends it none of your data."
+    "videosTexto": "Some category pages include YouTube videos chosen by the app's author. Their thumbnails load from YouTube (Google) servers when you open the page, and the video only when you press play, in its no-tracking-cookies mode. When they load, YouTube receives your IP address and your browser's technical data, under its own privacy policy. The app sends it none of your data.",
+    "dondeTitulo": "Where it's stored and how it's protected",
+    "dondeTexto": "Your data is stored in the European Union: the database (Supabase) is in Ireland and the app runs on Vercel servers in Dublin. Your journal, your scores and notes, whatever you save in Relationship, Health, Spirituality and Finances, your dates, decisions and goals, the names of your places and contacts, and your profile details are stored encrypted (AES-256) with a key that isn't in the database: anyone who got hold of a copy of it would only see unreadable text. Your password is handled by the account service and is never stored as is. We don't use ads, analytics or trackers."
   },
   "entrevista": {
     "titulo": "Your interview",
@@ -2311,16 +2332,16 @@
     "botonNuevos_one": "Notifications: {{count}} new",
     "botonNuevos_other": "Notifications: {{count}} new",
     "ninguno": "You have no notifications.",
-    "fechaHoy": "{{tipo}}: “{{titulo}}”, today.",
-    "fechaManana": "{{tipo}}: “{{titulo}}”, tomorrow.",
-    "fechaDias": "{{tipo}}: “{{titulo}}”, in {{count}} days.",
-    "evento": "How did \"{{titulo}}\" go? If you like, review your score in {{categorias}}.",
-    "idea": "You planned to try an idea for {{categoria}} on {{fecha}}.",
-    "revisar_one": "{{categoria}} hasn't been reviewed for {{count}} week. Is it still the same?",
-    "revisar_other": "{{categoria}} hasn't been reviewed for {{count}} weeks. Is it still the same?",
-    "perfil": "Complete your profile: choose an avatar and, if you like, your occupation and hobbies, so ideas fit you better.",
-    "quedar": "How about meeting {{nombre}}? You'd like to meet {{frecuencia}} and there's nothing in your calendar.",
-    "decision": "How did “{{titulo}}” turn out?"
+    "fechaHoy": "{{tipo}}: “<strong>{{titulo}}</strong>”, <strong>today</strong>.",
+    "fechaManana": "{{tipo}}: “<strong>{{titulo}}</strong>”, <strong>tomorrow</strong>.",
+    "fechaDias": "{{tipo}}: “<strong>{{titulo}}</strong>”, in <strong>{{count}} days</strong>.",
+    "evento": "How did “<strong>{{titulo}}</strong>” go? If you like, review your score in <strong>{{categorias}}</strong>.",
+    "idea": "You planned to try an idea for <strong>{{categoria}}</strong> on <strong>{{fecha}}</strong>.",
+    "revisar_one": "<strong>{{categoria}}</strong> hasn't been reviewed for {{count}} week. Is it still the same?",
+    "revisar_other": "<strong>{{categoria}}</strong> hasn't been reviewed for {{count}} weeks. Is it still the same?",
+    "perfil": "<strong>Complete your profile</strong>: choose an avatar and, if you like, your occupation and hobbies, so ideas fit you better.",
+    "quedar": "How about meeting <strong>{{nombre}}</strong>? You'd like to meet {{frecuencia}} and there's nothing in your calendar.",
+    "decision": "How did “<strong>{{titulo}}</strong>” turn out?"
   },
   "perfilIa": {
     "titulo": "How the AI sees you",
@@ -5764,5 +5785,37 @@
         "alternatives": "{{grupo}}, in {{count}} there were alternatives."
       }
     }
+  },
+  "confianza": {
+    "titulo": "Your privacy in 5 seconds",
+    "puntos": {
+      "soloTu": {
+        "titulo": "Only you see it",
+        "texto": "We don't sell or share your data, and there are no ads or trackers."
+      },
+      "cifrado": {
+        "titulo": "The intimate stuff, encrypted",
+        "texto": "Your journal, your scores, Relationship, Health, Spirituality, your finances and your profile are stored encrypted, with a key that isn't in the database."
+      },
+      "ue": {
+        "titulo": "In the European Union",
+        "texto": "Your data is stored on servers in Ireland."
+      },
+      "nuncaPedimos": {
+        "titulo": "What we never ask for",
+        "texto": "Diagnoses, your partner's name, your orientation, account numbers or your address."
+      },
+      "ia": {
+        "titulo": "AI, only if you want it",
+        "texto": "It's off by default. It never receives your name, your email or anything from Relationship, Health or Spirituality."
+      },
+      "control": {
+        "titulo": "You decide",
+        "texto": "Download or delete everything whenever you like, from your profile."
+      }
+    },
+    "portada": "Private by default · Your data, in the EU · The intimate stuff, encrypted · Delete it whenever you like",
+    "registro": "What you share here is only seen by you: we don't sell or share it, the intimate stuff is stored encrypted and you can delete everything whenever you like.",
+    "entrevista": "Only you see your answers. Relationship, Health and Spirituality ask for your permission separately and never go to the AI."
   }
 }

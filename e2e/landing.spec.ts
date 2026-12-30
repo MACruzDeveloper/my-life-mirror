@@ -10,13 +10,16 @@ import { findMovingElements } from "./support/motion";
  * limpieza tras cada test) — no asumida aquí, ver AGENTS.md/pregunta al usuario.
  */
 test.describe("Landing pública", () => {
-  test("muestra el lema y enlaza a registro e inicio de sesión (en la cabecera, UX-15)", async ({ page }) => {
+  test("muestra el lema y enlaza a registro e inicio de sesión en la primera pantalla, no repetidos en la cabecera", async ({ page }) => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1, name: /Un espejo honesto/ })).toBeVisible();
+    const hero = page.locator("section", { has: page.getByRole("heading", { level: 1 }) });
+    await expect(hero.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
+    await expect(hero.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
     const header = page.getByRole("banner");
-    await expect(header.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
-    await expect(header.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
+    await expect(header.getByRole("link", { name: "Crear cuenta" })).toHaveCount(0);
+    await expect(header.getByRole("link", { name: "Iniciar sesión" })).toHaveCount(0);
   });
 
   test("el enlace de registro navega al formulario con los campos esperados", async ({ page }) => {
@@ -69,8 +72,10 @@ test.describe("UX-08: portada con imagen", () => {
       await expect(howItWorks).toHaveAttribute("href", "/como-funciona");
       // La cabecera (con el idioma) y el aviso de IA se quedan fijos al bajar: siguen a la vista sobre la segunda imagen, y el aviso no está repetido.
       await expect(page.getByRole("button", { name: "EN, English" })).toBeInViewport();
-      await expect(page.getByText("Imagen generada con IA")).toHaveCount(1);
-      await expect(page.getByText("Imagen generada con IA")).toBeInViewport();
+      // Con el sonido (activado por defecto, suena tras el primer gesto: aquí, la flecha), en el móvil el aviso dice también lo de la música.
+      const aiNote = page.getByText(/^Imagen (generada|y música generadas) con IA/).filter({ visible: true });
+      await expect(aiNote).toHaveCount(1);
+      await expect(aiNote).toBeInViewport();
 
       // Las dos imágenes, cada una en el tamaño de esta pantalla y no en el otro.
       // Distintas: en escritorio, la escena del espejo vuelve a pedir la primera como textura (de la caché).

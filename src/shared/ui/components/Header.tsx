@@ -253,7 +253,8 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
               <Box sx={{ display: "flex", alignItems: "center", px: 2, ...(signedIn ? {} : separatorSx(transparent, ["left"])) }}>
                 <LanguageSwitcher />
               </Box>
-              {!signedIn && !pending && (
+              {/* En la portada no: sus botones de entrar y crear la cuenta ya están en la primera pantalla. */}
+              {!signedIn && !pending && !onLanding && (
                 <Box sx={{ display: "flex", alignItems: "stretch", ...separatorSx(transparent, ["left"]) }}>
                   <Button component={RouterLink} to="/login" sx={FULL_HEIGHT_SX}>
                     {t("landing.iniciarSesion")}
