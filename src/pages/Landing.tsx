@@ -9,6 +9,8 @@ import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import Link from "@mui/material/Link";
 import { alpha, type SxProps, type Theme } from "@mui/material/styles";
 import { Trans, useTranslation } from "react-i18next";
 import { Navigate, Link as RouterLink } from "react-router";
@@ -65,8 +67,11 @@ export function Landing() {
   const signedIn = useOptionalSession()?.authenticated === true;
   const mirrorAllowed = useMirrorAllowed();
   const tunnelAllowed = useTunnelAllowed();
-  // El sonido del túnel, apagado hasta que la persona lo pide.
-  const [sound, setSound] = useState(false);
+  // El sonido del túnel, activado por defecto (decisión del autor), pero el navegador no deja sonar
+  // hasta el primer clic, toque o tecla: hasta entonces, el altavoz sale apagado.
+  const [sound, setSound] = useState(true);
+  const activated = useUserActivation();
+  const audible = sound && activated.active;
 
   // La portada se recorre con la flecha, la rueda, el dedo o el teclado, pero sin barra a la vista
   // (decisión del autor). Solo aquí: al salir de la portada vuelve.
@@ -147,8 +152,9 @@ export function Landing() {
         {/* Plan de la portada, fase 7: al bajar se cruza el espejo. Sin él («reducir movimiento», sin WebGL2), la cortina. */}
         {tunnelAllowed && (
           <>
-            <MirrorTunnel first={{ mobile: heroMobile, desktop: heroDesktop }} second={{ mobile: secondMobile, desktop: secondDesktop }} secondOverlay={SECOND_OVERLAY} sound={sound} />
-            <SoundToggle on={sound} onToggle={() => setSound((current) => !current)} />
+            <MirrorTunnel first={{ mobile: heroMobile, desktop: heroDesktop }} second={{ mobile: secondMobile, desktop: secondDesktop }} secondOverlay={SECOND_OVERLAY} sound={audible} />
+            {/* Si el primer gesto es pulsar el altavoz, lo enciende (se veía apagado), no lo apaga. */}
+            <SoundToggle on={audible} onPress={activated.markPress} onToggle={() => (activated.pressedBeforeActive() ? undefined : setSound((current) => !current))} />
           </>
         )}
         {/* Al bajar, esta parte sube sobre su propia imagen, que no se mueve: la primera queda tapada como por una cortina. */}
@@ -162,7 +168,7 @@ export function Landing() {
         </Box>
       </Box>
       {/* Uno solo para las dos imágenes, fijo en la esquina: no se repite en cada parte. */}
-      <AiNote sound={tunnelAllowed && sound} />
+      <AiNote sound={tunnelAllowed && audible} />
     </>
   );
 }
@@ -320,6 +326,12 @@ function DockedCaption() {
       <Button component={RouterLink} to="/como-funciona" variant="onImage" endIcon={<ArrowForwardIcon />}>
         {t("landing.verComoFunciona")}
       </Button>
+      {/* La confianza, en una línea discreta: el detalle, en la tarjeta de la política (PrivacyAtAGlance). */}
+      <Link component={RouterLink} to="/politica-privacidad" variant="caption" color="inherit" underline="hover" sx={{ display: "flex", alignItems: "flex-start", gap: 0.75, mt: 2 }}>
+        {/* A la altura de la primera línea, no del centro del bloque: medio interlineado por encima. */}
+        <LockOutlinedIcon fontSize="inherit" aria-hidden sx={{ flexShrink: 0, mt: "calc((1lh - 1em) / 2)" }} />
+        {t("confianza.portada")}
+      </Link>
     </Box>
   );
 }
@@ -382,11 +394,39 @@ const SECTION = {
  * El sonido del túnel (plan de la portada, fase 7): fijo en la esquina, apagado al entrar. Encendido, dice
  * que la música (y las voces, cuando estén) son de IA, como la presentación en audio.
  */
-function SoundToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+/**
+ * Si la persona ya ha hecho un gesto en la página (clic, toque o tecla): solo entonces deja el navegador
+ * que suene. Llegando desde otra pantalla de la app, ya lo hizo. `markPress`, al empezar a pulsar el
+ * altavoz, recuerda si ese era el primer gesto (`pressedBeforeActive`).
+ */
+function useUserActivation() {
+  const [active, setActive] = useState(() => (typeof navigator !== "undefined" && navigator.userActivation?.hasBeenActive) ?? false);
+  const firstPress = useRef(false);
+  useEffect(() => {
+    if (active) return;
+    const activate = () => setActive(true);
+    const events = ["pointerdown", "keydown"] as const;
+    events.forEach((type) => window.addEventListener(type, activate, { once: true }));
+    return () => events.forEach((type) => window.removeEventListener(type, activate));
+  }, [active]);
+  return {
+    active,
+    markPress: () => {
+      firstPress.current = !active;
+    },
+    pressedBeforeActive: () => {
+      const first = firstPress.current;
+      firstPress.current = false;
+      return first;
+    },
+  };
+}
+
+function SoundToggle({ on, onPress, onToggle }: { on: boolean; onPress: () => void; onToggle: () => void }) {
   const { t } = useTranslation();
   return (
     <Stack direction="row" spacing={1} sx={{ position: "fixed", left: 12, bottom: 8, zIndex: 2, alignItems: "center", color: "common.white" }}>
-      <IconButton size="small" aria-label={t("landing.sonido.activar")} aria-pressed={on} onClick={onToggle} sx={{ color: "inherit" }}>
+      <IconButton size="small" aria-label={t("landing.sonido.activar")} aria-pressed={on} onPointerDown={onPress} onKeyDown={onPress} onClick={onToggle} sx={{ color: "inherit" }}>
         {on ? <VolumeUpIcon fontSize="small" /> : <VolumeOffIcon fontSize="small" />}
       </IconButton>
       {on && (

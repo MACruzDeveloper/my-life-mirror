@@ -35,7 +35,7 @@ export function AboutPage() {
   const reviewedOn = new Intl.DateTimeFormat(i18n.language, { dateStyle: "long", timeZone: "UTC" }).format(new Date(CONTENT_REVIEWED));
 
   return (
-    <Box sx={{ maxWidth: LAYOUT.prose, mx: "auto", px: 2, py: { xs: 3, md: 5 } }}>
+    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2, "& > *": { maxWidth: LAYOUT.prose }, py: { xs: 3, md: 5 } }}>
       <PageMeta title={t("sobreProyecto.titulo")} description={t("seo.sobreProyecto")} path="/sobre-el-proyecto" />
       <Typography variant="h1" gutterBottom>
         {t("sobreProyecto.titulo")}

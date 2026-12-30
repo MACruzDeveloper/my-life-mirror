@@ -16,7 +16,7 @@ export const ENCRYPTED_COLUMNS = [
   { table: "milestones", key: "id", columns: ["title"] },
   { table: "learning_goals", key: "id", columns: ["title"] },
   { table: "finance_entries", key: "id", columns: ["name", "amount_cents", "monthly_payment_cents", "saved_cents"] },
-  { table: "work_profiles", key: "user_id", columns: ["dream_job"] },
+  { table: "work_profiles", key: "user_id", columns: ["dream_job", "future"] },
   { table: "relationship_profiles", key: "user_id", columns: ["status", "since_year"] },
   { table: "health_habits", key: "user_id", columns: ["doing", "changing"] },
   { table: "sleep_rituals", key: "user_id", columns: ["steps"] },

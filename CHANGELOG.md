@@ -5,6 +5,24 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+## [1.11.0] - 2026-12-30
+
+### Seguridad
+
+- **SEC-06: «¿Dónde te ves?» de Trabajo, cifrado.** Guardaba una nota libre por horizonte (5, 10 y 20 años) y se había quedado en claro. La migración `0067_cifrado_trabajo_futuro.sql` pasa la columna `work_profiles.future` a texto; el repositorio la cifra entera y está en `ENCRYPTED_COLUMNS`, así que `encrypt:existing` cifra lo que ya hubiera. El E2E de Trabajo comprueba que en la base no se lee la nota.
+
+### Añadido
+
+- **Textos de confianza.** "Tu privacidad en 5 segundos" (`PrivacyAtAGlance`): seis puntos con icono (solo lo ves tú, lo íntimo cifrado, en la UE, lo que nunca pedimos, la IA solo si quieres, lo descargas o lo borras), al principio de la política de privacidad y en "Cómo funciona", también en su HTML prerenderizado. Una línea discreta en la segunda pantalla de la portada, que lleva a la política; una frase bajo el botón de registro y otra al empezar la entrevista. La política gana el apartado "Dónde se guardan y cómo se protegen" (UE, cifrado de SEC-06, sin analítica). Cada frase está comprobada en el código: la IA puede recibir una experiencia que el usuario pida analizar (RF-45), así que no se dice que nunca reciba lo que se escribe.
+
+### Cambiado
+
+- **Política de privacidad:** "Qué datos recopilamos", en una introducción, una lista por categoría y un cierre (antes, un solo párrafo); en Contacto, el email de contacto (`CONTACT_EMAIL`, en `seo.ts`), con su enlace.
+- **Alineación:** la política, "Cómo funciona" y "Sobre el proyecto", a la izquierda dentro del ancho de página, como las demás, con las migas alineadas con el contenido.
+- **Sonido de la portada, activado por defecto.** El navegador no deja sonar hasta el primer clic, toque o tecla: hasta entonces el altavoz se ve apagado, y suena en cuanto la persona toca la página. Si el primer gesto es pulsar el altavoz, lo enciende en vez de apagarlo.
+- **Portada sin sesión:** la cabecera ya no repite "Iniciar sesión" y "Crear cuenta", que están en la primera pantalla. El candado de la línea de confianza, a la altura de la primera línea.
+- **Avisos:** lo importante en negrita (la categoría, el título, la fecha; lo escrito por el usuario sigue siendo texto), líneas más juntas (variante `compact` del tema) y barra de desplazamiento discreta, la misma de la entrevista, ahora en `skin.css` (`.mlm-soft-scrollbar`).
+
 ## [1.10.0] - 2026-12-30
 
 Los datos íntimos, cifrados en la base con una clave que vive en el servidor. Migración `0066`; variable nueva en Vercel: `DATA_ENCRYPTION_KEY`.
