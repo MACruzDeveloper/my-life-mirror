@@ -12,6 +12,6 @@ export default sessionHandler({
     summary: "Los avisos de la campana (`?today=AAAA-MM-DD`, el día del navegador)",
     // Opcional: sin él, el servidor cuenta el día en UTC.
     query: z.object({ today: z.string().max(10).optional() }),
-    execute: ({ context, user, query }) => context.getNotifications({ userId: user.id, today: query.today }),
+    execute: ({ context, user, query }) => context.getNotifications({ userId: user.id, today: query.today, rol: user.rol }),
   }),
 });

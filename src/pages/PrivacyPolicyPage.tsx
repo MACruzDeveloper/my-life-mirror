@@ -74,6 +74,13 @@ export function PrivacyPolicyPage() {
         </Typography>
 
         <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
+          {t("politicaPrivacidad.cuantoTiempoTitulo")}
+        </Typography>
+        <Typography variant="body1" sx={{ mb: 2 }}>
+          {t("politicaPrivacidad.cuantoTiempoTexto")}
+        </Typography>
+
+        <Typography variant="h3" component="h2" gutterBottom sx={{ mt: 3 }}>
           {t("politicaPrivacidad.iaTitulo")}
         </Typography>
         <Typography variant="body1" sx={{ mb: 2 }}>

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { RetentionMonths } from "@modules/accounts/domain/DataRetention";
 import type { Gender } from "@modules/accounts/domain/Profile";
 import { getJson } from "@shared/ui/api/getJson";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
@@ -41,4 +42,16 @@ export function useAiSuggestionsActive(): boolean {
   const available = session?.aiIdeasAvailable === true;
   const profile = useProfile(available);
   return available && profile.data?.aiSuggestionsEnabled === true;
+}
+
+/** SEC-07: el plazo de caducidad (`null`, «nunca») y, en las cuentas que ya existían, el día de su primer borrado (ISO). */
+export interface RetentionResponse {
+  months: RetentionMonths | null;
+  graceUntil?: string;
+}
+
+export const RETENTION_KEY = ["retention"] as const;
+
+export function useRetention() {
+  return useQuery({ queryKey: RETENTION_KEY, queryFn: ({ signal }) => getJson<RetentionResponse>("/api/accounts/retention", signal) });
 }

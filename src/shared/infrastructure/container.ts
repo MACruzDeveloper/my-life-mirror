@@ -127,6 +127,10 @@ import { type AiUsageLimiter, parseAiDailyLimit } from "#modules/recommendations
 import type { OptionSuggester } from "#modules/recommendations/domain/OptionSuggester.js";
 import { createSuggestExperienceOptions } from "#modules/recommendations/application/SuggestExperienceOptions.js";
 import { createSetAiSuggestions } from "#modules/accounts/application/SetAiSuggestions.js";
+import { createGetDataRetention, createRecordActivity, createSetDataRetention } from "#modules/accounts/application/DataRetention.js";
+import type { DataRetentionRepository } from "#modules/accounts/domain/DataRetentionRepository.js";
+import { InMemoryDataRetentionRepository } from "#modules/accounts/infrastructure/InMemoryDataRetentionRepository.js";
+import { SupabaseDataRetentionRepository } from "#modules/accounts/infrastructure/SupabaseDataRetentionRepository.js";
 import { InMemoryPersonalizedIdeaRepository } from "#modules/recommendations/infrastructure/InMemoryPersonalizedIdeaRepository.js";
 import { InMemoryExperienceRepository } from "#modules/assessments/infrastructure/InMemoryExperienceRepository.js";
 import { SupabaseExperienceRepository } from "#modules/assessments/infrastructure/SupabaseExperienceRepository.js";
@@ -495,6 +499,15 @@ function createConsentRepository(environment: Environment): ConsentRepository {
   return new SupabaseConsentRepository(url, serviceRoleKey);
 }
 
+/** SEC-07: el plazo de caducidad y la última actividad, en `profiles` (supabase/migrations/0068_caducidad_datos.sql). */
+function createDataRetentionRepository(environment: Environment): DataRetentionRepository {
+  if (environment === "test") {
+    return new InMemoryDataRetentionRepository();
+  }
+  const { url, serviceRoleKey } = supabaseCredentials();
+  return new SupabaseDataRetentionRepository(url, serviceRoleKey);
+}
+
 /** Registro de auditoría de acciones de administración (ADM-03, supabase/migrations/0006_admin_audit_log.sql). */
 function createAdminAuditRepository(environment: Environment): AdminAuditRepository {
   if (environment === "test") {
@@ -683,6 +696,9 @@ export interface AppContext {
   /** SEC-02: tope de intentos de los controladores públicos (inicio de sesión, registro…). */
   attemptLimiter: AttemptLimiter;
   setAiSuggestions: ReturnType<typeof createSetAiSuggestions>;
+  getDataRetention: ReturnType<typeof createGetDataRetention>;
+  setDataRetention: ReturnType<typeof createSetDataRetention>;
+  recordActivity: ReturnType<typeof createRecordActivity>;
   suggestExperienceOptions: ReturnType<typeof createSuggestExperienceOptions>;
   personalizeRecommendation: ReturnType<typeof createPersonalizeRecommendation>;
   setAiIdeas: ReturnType<typeof createSetAiIdeas>;
@@ -693,6 +709,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
   const clock = new SystemClock();
   const consentRepository = createConsentRepository(environment);
   const profileRepository = createProfileRepository(environment);
+  const dataRetentionRepository = createDataRetentionRepository(environment);
   const categoryRepository = createCategoryRepository(environment);
   const categoryCatalogRepository = createCategoryCatalogRepository(environment);
   const catalogUsageRepository = createCatalogUsageRepository(environment);
@@ -746,7 +763,7 @@ export function createAppContext(environment: Environment = detectEnvironment())
     registerUser,
     logIn: createLogIn(authProvider),
     resumeSession: createResumeSession(authProvider),
-    listUsers: createListUsers(authProvider, profileRepository),
+    listUsers: createListUsers(authProvider, profileRepository, { activity: dataRetentionRepository, clock }),
     adminUsers: createAdminUserActions({
       authProvider,
       profileRepository,
@@ -883,6 +900,9 @@ export function createAppContext(environment: Environment = detectEnvironment())
       getLatestScores: createGetLatestScores(assessmentRepository, categoryRepository),
       findCategories: (userId) => categoryRepository.findByUserId(userId),
       getProfile: createGetProfile(profileRepository),
+      getRetention: (userId) => dataRetentionRepository.getSettings(userId),
+      previewExpiring: (userId, at) => dataRetentionRepository.previewExpiring(userId, at),
+      countInactiveAccounts: (before) => dataRetentionRepository.countInactive(before),
       clock,
     }),
     addImportantDate: createAddImportantDate({ importantDateRepository, clock }),
@@ -910,6 +930,9 @@ export function createAppContext(environment: Environment = detectEnvironment())
     aiIdeasAvailable: ideaProvider.writer !== undefined,
     attemptLimiter: createAttemptLimiter(environment, clock),
     setAiSuggestions: createSetAiSuggestions({ profileRepository, clock }),
+    getDataRetention: createGetDataRetention(dataRetentionRepository),
+    setDataRetention: createSetDataRetention(dataRetentionRepository),
+    recordActivity: createRecordActivity({ dataRetentionRepository, clock }),
     suggestExperienceOptions: createSuggestExperienceOptions({
       experienceRepository,
       categoryRepository,

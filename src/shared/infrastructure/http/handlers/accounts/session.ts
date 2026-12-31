@@ -23,7 +23,7 @@ async function handler(req: IncomingMessage, res: ServerResponse) {
     return;
   }
   try {
-    const { resumeSession, getProfile, aiIdeasAvailable } = getAppContext();
+    const { resumeSession, getProfile, recordActivity, aiIdeasAvailable } = getAppContext();
     // SEC-05: si el token de acceso caducó, se renueva aquí también (es lo primero que pide cada pantalla protegida).
     const resumed = await resumeSession({ token: readCookie(req.headers.cookie, SESSION_COOKIE), refreshToken: readCookie(req.headers.cookie, REFRESH_COOKIE) });
     const result = resumed.ok ? { ok: true as const, value: resumed.value.user } : resumed;
@@ -44,11 +44,12 @@ async function handler(req: IncomingMessage, res: ServerResponse) {
     // RF-26: el avatar elegido, para la cabecera (misma lógica que el nombre: si falla, sin él).
     let avatarKey: string | undefined;
     try {
-      const profile = await getProfile(result.value.id);
+      // SEC-07: usar la app con la sesión abierta también es actividad (como mucho, una escritura al día).
+      const [profile] = await Promise.all([getProfile(result.value.id), recordActivity(result.value.id)]);
       name = profile.ok ? profile.value?.name : undefined;
       avatarKey = profile.ok ? profile.value?.avatarKey : undefined;
     } catch (error) {
-      logger.error("No se pudo obtener el perfil en /api/accounts/session (se ignora, no es crítico)", error, {
+      logger.error("No se pudo obtener el perfil o apuntar la actividad en /api/accounts/session (se ignora, no es crítico)", error, {
         route: "/api/accounts/session",
       });
     }

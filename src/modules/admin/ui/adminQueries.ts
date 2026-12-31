@@ -7,8 +7,11 @@ export interface AdminUserDto {
   name?: string;
   rol: "usuario" | "premium" | "admin";
   suspendido: boolean;
-  createdAt: string;
-  lastSignInAt?: string;
+  creadoEn: string;
+  /** SEC-07: la última actividad (o, si no hay, el último inicio de sesión). */
+  ultimoAcceso?: string;
+  /** SEC-07: sin actividad en 12 meses; el administrador puede borrarla. */
+  inactivo?: boolean;
 }
 
 export interface AuditEntryDto {

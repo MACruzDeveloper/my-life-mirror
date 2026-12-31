@@ -16,6 +16,7 @@ import { useNavigate } from "react-router";
 import { deleteAllOwnSongs } from "@modules/categories/ui/ownSongStore";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { AiIdeasSection, AiSuggestionsSection } from "./AiOptInSection";
+import { RetentionSection } from "./RetentionSection";
 import { SharedExperiencesSection } from "./SharedExperiencesSection";
 import { LAYOUT } from "@shared/ui/layout";
 
@@ -101,6 +102,7 @@ export function DataPrivacyPage() {
       <AiIdeasSection />
       <AiSuggestionsSection />
       <SharedExperiencesSection />
+      <RetentionSection />
       <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
         <Typography variant="h3" component="h2">
           {t("datos.exportarTitulo")}
