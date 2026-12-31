@@ -262,7 +262,9 @@
     "videosTitulo": "Vídeos de YouTube",
     "videosTexto": "En algunas páginas de categoría hay vídeos de YouTube elegidos por quien hace la app. Sus miniaturas se cargan desde los servidores de YouTube (Google) al abrir la página, y el vídeo solo cuando pulsas reproducir, en su modo sin cookies de seguimiento. Al cargarlos, YouTube recibe tu dirección IP y los datos técnicos de tu navegador, según su propia política de privacidad. La app no le envía ningún dato tuyo.",
     "dondeTitulo": "Dónde se guardan y cómo se protegen",
-    "dondeTexto": "Tus datos se guardan en la Unión Europea: la base de datos (Supabase) está en Irlanda y la app funciona en servidores de Vercel en Dublín. Tu diario, tus puntuaciones y notas, lo que guardes en Pareja, Salud, Espiritualidad y Finanzas, tus fechas, decisiones y retos, los nombres de tus sitios y contactos, y los datos de tu perfil se guardan cifrados (AES-256) con una clave que no está en la base de datos: quien consiguiera una copia de ella solo vería texto ilegible. Tu contraseña la gestiona el servicio de cuentas y nunca se guarda tal cual. No usamos publicidad, analítica ni rastreadores."
+    "dondeTexto": "Tus datos se guardan en la Unión Europea: la base de datos (Supabase) está en Irlanda y la app funciona en servidores de Vercel en Dublín. Tu diario, tus puntuaciones y notas, lo que guardes en Pareja, Salud, Espiritualidad y Finanzas, tus fechas, decisiones y retos, los nombres de tus sitios y contactos, y los datos de tu perfil se guardan cifrados (AES-256) con una clave que no está en la base de datos: quien consiguiera una copia de ella solo vería texto ilegible. Tu contraseña la gestiona el servicio de cuentas y nunca se guarda tal cual. No usamos publicidad, analítica ni rastreadores.",
+    "cuantoTiempoTitulo": "Cuánto tiempo se guardan",
+    "cuantoTiempoTexto": "Tus notas, las experiencias de tu diario y tus decisiones se borran solas pasado el plazo que elijas en «Privacidad y datos»: 3, 6 o 12 meses (12 por defecto), o nunca. Una semana antes te avisamos en la app, por si quieres descargarlas. De cada puntuación se borra solo la nota: la puntuación se queda. Lo demás (tu perfil, tus contactos, sitios y planes, las fechas importantes, tus hábitos, tus finanzas, tus retos y tus hitos) se guarda mientras tengas la cuenta. Si no usas la app en 12 meses, podemos borrar tu cuenta y todos tus datos."
   },
   "entrevista": {
     "titulo": "Tu entrevista",
@@ -745,7 +747,8 @@
       "errorCarga": "No se pudo cargar el gasto de IA.",
       "errorImporte": "Escribe el saldo en USD, por ejemplo 4,83.",
       "errorBorrar": "No se ha podido borrar. Inténtalo de nuevo."
-    }
+    },
+    "inactiva": "Inactiva"
   },
   "datos": {
     "titulo": "Privacidad y datos",
@@ -780,7 +783,20 @@
     "compartidasTexto": "Las experiencias de tu diario que has compartido de forma anónima para ayudar a otras personas. Solo ven el texto: ni tu nombre, ni la fecha, ni tu puntuación.",
     "compartidasNinguna": "No tienes ninguna experiencia compartida.",
     "errorCuentaDemo": "Esta es la cuenta de demostración del proyecto y no se puede eliminar. Si quieres probar el borrado, crea una cuenta propia: se elimina de verdad, con todos sus datos.",
-    "errorContrasena": "La contraseña no es correcta."
+    "errorContrasena": "La contraseña no es correcta.",
+    "caducidadTitulo": "Borrar lo antiguo",
+    "caducidadTexto": "Tus notas, las experiencias de tu diario y tus decisiones se borran solas pasado el plazo que elijas. Cuanto menos se guarda, menos hay que proteger.",
+    "caducidadEtiqueta": "Borrarlas pasados",
+    "caducidadOpciones": {
+      "3": "3 meses",
+      "6": "6 meses",
+      "12": "12 meses",
+      "nunca": "Nunca"
+    },
+    "caducidadQueSigue": "De cada puntuación se borra solo la nota: la puntuación se queda y tu evolución sigue completa. Lo que usas de forma continua (tu perfil, tus contactos, sitios y planes, las fechas importantes, tus hábitos, tus finanzas, tus retos y tus hitos) no caduca.",
+    "caducidadAviso": "Una semana antes de borrar algo te avisamos en la campana, por si quieres descargarlo. Si eliges un plazo más corto, no se borra nada en el momento.",
+    "caducidadDesde": "Tu primer borrado será el {{fecha}}.",
+    "caducidadInactiva": "Si no usas la app en 12 meses, podemos borrar tu cuenta y todos tus datos."
   },
   "recomendaciones": {
     "ocio": {
@@ -2341,7 +2357,17 @@
     "revisar_other": "<strong>{{categoria}}</strong> lleva {{count}} semanas sin revisarse. ¿Sigue igual?",
     "perfil": "<strong>Completa tu perfil</strong>: elige un avatar y, si quieres, tu profesión y tus aficiones, para que las ideas se ajusten más a ti.",
     "quedar": "¿Y si quedas con <strong>{{nombre}}</strong>? Os gustaría veros {{frecuencia}} y no hay nada en tu calendario.",
-    "decision": "¿Cómo salió «<strong>{{titulo}}</strong>»?"
+    "decision": "¿Cómo salió «<strong>{{titulo}}</strong>»?",
+    "caducidad": "Antes del <strong>{{fecha}}</strong> se borrarán <strong>{{cosas}}</strong> de antes del {{limite}}. Si quieres, descárgalas o cambia el plazo.",
+    "notas_one": "{{count}} nota",
+    "notas_other": "{{count}} notas",
+    "experiencias_one": "{{count}} experiencia",
+    "experiencias_other": "{{count}} experiencias",
+    "decisiones_one": "{{count}} decisión",
+    "decisiones_other": "{{count}} decisiones",
+    "plazoNuevo": "Para guardar lo mínimo, tus notas, experiencias y decisiones de hace más de <strong>{{meses}} meses</strong> se borrarán solas a partir del <strong>{{fecha}}</strong>. Puedes cambiar el plazo o elegir «nunca».",
+    "inactivas_one": "<strong>{{count}} cuenta</strong> lleva más de 12 meses sin actividad. Puedes revisarla en el panel.",
+    "inactivas_other": "<strong>{{count}} cuentas</strong> llevan más de 12 meses sin actividad. Puedes revisarlas en el panel."
   },
   "perfilIa": {
     "titulo": "Así te ve la IA",
@@ -5795,7 +5821,7 @@
       },
       "cifrado": {
         "titulo": "Lo íntimo, cifrado",
-        "texto": "Tu diario, tus puntuaciones, Pareja, Salud, Espiritualidad, tus finanzas y tu perfil se guardan cifrados, con una clave que no está en la base de datos."
+        "texto": "Tu diario, tus puntuaciones, categorías sensibles como Pareja, Salud y Espiritualidad, tus finanzas y tu perfil se guardan cifrados, con una clave que no está en la base de datos."
       },
       "ue": {
         "titulo": "En la Unión Europea",
@@ -5807,11 +5833,11 @@
       },
       "ia": {
         "titulo": "La IA, solo si quieres",
-        "texto": "Está desactivada por defecto. Nunca recibe tu nombre, tu email ni nada de Pareja, Salud o Espiritualidad."
+        "texto": "Está desactivada por defecto. Nunca recibe tu nombre, tu email ni nada de categorías sensibles como Pareja, Salud o Espiritualidad."
       },
       "control": {
         "titulo": "Tú decides",
-        "texto": "Lo descargas o lo borras todo cuando quieras, desde tu perfil."
+        "texto": "Lo descargas o lo borras todo cuando quieras. Lo antiguo se borra solo a los 12 meses, o en el plazo que elijas."
       }
     },
     "portada": "Privado por defecto · Tus datos, en la UE · Lo íntimo, cifrado · Lo borras cuando quieras",

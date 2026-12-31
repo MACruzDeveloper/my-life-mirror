@@ -9,6 +9,7 @@ import profile from "#shared/infrastructure/http/handlers/accounts/profile.js";
 import register from "#shared/infrastructure/http/handlers/accounts/register.js";
 import requestPasswordReset from "#shared/infrastructure/http/handlers/accounts/request-password-reset.js";
 import resetPassword from "#shared/infrastructure/http/handlers/accounts/reset-password.js";
+import retention from "#shared/infrastructure/http/handlers/accounts/retention.js";
 import session from "#shared/infrastructure/http/handlers/accounts/session.js";
 
 /**
@@ -27,5 +28,6 @@ export default createRouter("/api/accounts/", {
   register,
   "request-password-reset": requestPasswordReset,
   "reset-password": resetPassword,
+  retention,
   session,
 });

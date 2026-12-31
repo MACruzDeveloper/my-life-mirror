@@ -36,7 +36,7 @@ test.describe("Landing pública", () => {
     await page.goto("/politica-privacidad");
 
     await expect(page.getByRole("heading", { name: "Política de privacidad" })).toBeVisible();
-    await expect(page.getByText(/versión 2026-09/i)).toBeVisible();
+    await expect(page.getByText(/versión 2026-12/i)).toBeVisible();
   });
 });
 

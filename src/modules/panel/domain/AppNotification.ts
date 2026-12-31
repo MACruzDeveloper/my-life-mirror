@@ -19,4 +19,10 @@ export type AppNotification =
   | { kind: "meet"; id: string; name: string; everyDays: number; link: string }
   | { kind: "decision"; id: string; title: string; link: string }
   | { kind: "date"; id: string; title: string; dateKind: ImportantDateKind; daysUntil: number; link: string }
-  | { kind: "profile"; id: string; link: string };
+  | { kind: "profile"; id: string; link: string }
+  /** SEC-07: lo que se borrará hasta `until` (de antes de `before`), con el plazo elegido. */
+  | { kind: "expiry"; id: string; notes: number; experiences: number; decisions: number; until: string; before: string; link: string }
+  /** SEC-07: a una cuenta que ya existía, el plazo nuevo y el día de su primer borrado. */
+  | { kind: "retention"; id: string; months: number; from: string; link: string }
+  /** SEC-07: solo al administrador, cuántas cuentas llevan 12 meses sin actividad. */
+  | { kind: "inactive"; id: string; count: number; link: string };

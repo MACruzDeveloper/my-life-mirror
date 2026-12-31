@@ -77,6 +77,21 @@ export function NotificationsBell() {
       return { key: item.daysUntil === 0 ? "avisos.fechaHoy" : item.daysUntil === 1 ? "avisos.fechaManana" : "avisos.fechaDias", values };
     }
     if (item.kind === "idea") return { key: "avisos.idea", values: { categoria: name(item.category), fecha: formatDay(item.day, i18n.language) } };
+    if (item.kind === "inactive") return { key: "avisos.inactivas", values: { count: item.count } };
+    if (item.kind === "retention") return { key: "avisos.plazoNuevo", values: { meses: item.months, fecha: formatDay(item.from, i18n.language) } };
+    if (item.kind === "expiry") {
+      // El límite, siempre con el año (`new Date(0)`): a final de diciembre, «de antes del 7 de enero» se leería como el que viene.
+      const counts = { notas: item.notes, experiencias: item.experiences, decisiones: item.decisions };
+      const things = Object.entries(counts).flatMap(([key, count]) => (count > 0 ? [t(`avisos.${key}`, { count })] : []));
+      return {
+        key: "avisos.caducidad",
+        values: {
+          fecha: formatDay(item.until, i18n.language),
+          cosas: new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(things),
+          limite: formatDay(item.before, i18n.language, new Date(0)),
+        },
+      };
+    }
     return { key: "avisos.revisar", values: { categoria: name(item.category), count: item.weeks } };
   }
 

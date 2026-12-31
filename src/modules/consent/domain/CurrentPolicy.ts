@@ -5,4 +5,4 @@
  * publicación), no a mantenerse a mano como ahora
  * (docs/user-stories/RF-06-RF-07-categorias.md).
  */
-export const CURRENT_POLICY_VERSION = "2026-09";
+export const CURRENT_POLICY_VERSION = "2026-12";

@@ -59,6 +59,17 @@ describe("NotificationsBell", () => {
     expect([...link.querySelectorAll("strong")].map((bold) => bold.textContent)).toEqual(["<strong>Cena</strong> <0>x</0>", "Vida social"]);
   });
 
+  it("SEC-07: dice cuánto se borrará, hasta qué día y de antes de cuándo, y enlaza a Privacidad y datos", async () => {
+    serve([{ kind: "expiry", id: "expiry:2027-01-03", notes: 4, experiences: 1, decisions: 0, until: "2027-01-07", before: "2026-01-07", link: "/perfil/datos" }]);
+    renderBell();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Avisos: 1 nuevo" }));
+
+    const link = within(screen.getByRole("dialog", { name: "Avisos" })).getByRole("link");
+    expect(link).toHaveTextContent("Antes del 7 de enero de 2027 se borrarán 4 notas y 1 experiencia de antes del 7 de enero de 2026.");
+    expect(link).toHaveAttribute("href", "/perfil/datos");
+  });
+
   it("no repite la invitación de un evento que ya se cerró en Inicio (se guarda en este navegador); sin avisos, lo dice", async () => {
     window.localStorage.setItem("mlm.eventFollowUpsDismissed", JSON.stringify(["e1"]));
     serve([BODA]);

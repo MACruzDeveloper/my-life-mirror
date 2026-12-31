@@ -112,4 +112,25 @@ describe("GetNotifications (una sola llamada para la campana)", () => {
 
     expect(result.ok && result.value.map((item) => item.kind)).toEqual(["profile"]);
   });
+
+  it("SEC-07: suma el aviso de lo que va a caducar y, solo al administrador, el de las cuentas inactivas", async () => {
+    const asked: Date[] = [];
+    const withRetention = createGetNotifications({
+      ...sources,
+      getRetention: async (userId: string) => (userId === "u1" ? { months: 12 as const } : undefined),
+      previewExpiring: async (userId: string, at: Date) => {
+        asked.push(at);
+        return userId === "u1" ? { notes: 1, experiences: 0, decisions: 2, before: new Date("2025-10-21T10:00:00Z"), firstOn: new Date("2026-10-18T03:30:00Z") } : undefined;
+      },
+      countInactiveAccounts: async (before: Date) => (before.toISOString() === "2025-10-14T10:00:00.000Z" ? 3 : -1),
+    });
+
+    const user = await withRetention({ userId: "u1", today: TODAY });
+    expect(user.ok && user.value.map((item) => item.kind)).toEqual(["expiry", "event", "date"]);
+    expect(asked).toEqual([new Date("2026-10-21T10:00:00Z")]);
+
+    const admin = await withRetention({ userId: "u1", today: TODAY, rol: "admin" });
+    expect(admin.ok && admin.value.slice(0, 2)).toEqual([{ kind: "inactive", id: "inactive:3", count: 3, link: "/admin" }, expect.objectContaining({ kind: "expiry" })]);
+  });
 });
+

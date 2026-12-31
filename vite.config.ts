@@ -31,9 +31,9 @@ export default defineConfig({
         'src/**/{domain,application}/**': { statements: 90, branches: 80, functions: 95, lines: 95 },
         // CORE: lo que, si falla, expone datos, deja entrar a quien no debe o difunde un texto que no
         // debía salir (contraseñas, sesión, consentimiento, exportar y borrar datos, filtros de la IA y
-        // de lo que se comparte, líneas de ayuda, cifrado de los datos íntimos). Ninguna línea ni función sin ejecutar; las ramas que
+        // de lo que se comparte, líneas de ayuda, cifrado y caducidad de los datos íntimos). Ninguna línea ni función sin ejecutar; las ramas que
         // quedan son valores por defecto defensivos (`?? []`), que no se fuerzan con tests artificiales.
-        '{src/modules/accounts/domain/{Password,passwordPolicy,UserRole}.ts,src/modules/accounts/application/{ResumeSession,ResetPassword,RequestPasswordReset,DeleteAccount,EraseUser,ExportUserData,AdminUserActions}.ts,src/modules/consent/{domain,application}/*.ts,src/modules/recommendations/domain/{ideaSafety,offensiveTerms,shareableText,redactPersonalData}.ts,src/modules/wellbeing/{domain,application}/*.ts,src/shared/domain/AttemptLimiter.ts,src/shared/infrastructure/crypto/fieldCipher.ts,src/modules/agenda/application/Favorites.ts,src/modules/categories/application/checkStorable.ts,src/modules/relationship/application/RelationshipProfile.ts}':
+        '{src/modules/accounts/domain/{Password,passwordPolicy,UserRole,DataRetention}.ts,src/modules/accounts/application/{ResumeSession,ResetPassword,RequestPasswordReset,DeleteAccount,EraseUser,ExportUserData,AdminUserActions,DataRetention}.ts,src/modules/panel/domain/retentionNotices.ts,src/modules/consent/{domain,application}/*.ts,src/modules/recommendations/domain/{ideaSafety,offensiveTerms,shareableText,redactPersonalData}.ts,src/modules/wellbeing/{domain,application}/*.ts,src/shared/domain/AttemptLimiter.ts,src/shared/infrastructure/crypto/fieldCipher.ts,src/modules/agenda/application/Favorites.ts,src/modules/categories/application/checkStorable.ts,src/modules/relationship/application/RelationshipProfile.ts}':
           { functions: 100, lines: 100 },
       },
     },

@@ -204,10 +204,12 @@ export function AdminUsers() {
                 <TableCell>{user.email}</TableCell>
                 <TableCell>{user.rol}</TableCell>
                 <TableCell>
-                  {user.suspendido ? <Chip size="small" color="warning" label={t("admin.suspendida")} /> : t("admin.activa")}
+                  {user.suspendido ? <Chip size="small" color="warning" label={t("admin.suspendida")} /> : !user.inactivo && t("admin.activa")}
+                  {/* SEC-07: 12 meses sin actividad; se borra con «Eliminar», como cualquier cuenta. */}
+                  {user.inactivo && <Chip size="small" variant="outlined" label={t("admin.inactiva")} sx={{ ml: user.suspendido ? 0.5 : 0 }} />}
                 </TableCell>
-                <TableCell>{date(user.createdAt)}</TableCell>
-                <TableCell>{date(user.lastSignInAt)}</TableCell>
+                <TableCell>{date(user.creadoEn)}</TableCell>
+                <TableCell>{date(user.ultimoAcceso)}</TableCell>
                 <TableCell align="center">
                   <IconButton size="small" aria-label={t("admin.accionesDe", { email: user.email })} onClick={(e) => setMenu({ anchor: e.currentTarget, user: user })}>
                     <MoreVertIcon fontSize="small" />

@@ -27,8 +27,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe("AdminPage (ADM-01)", () => {
   it("muestra los usuarios registrados con su rol", async () => {
     stub(true, 200, [
-      { id: "1", email: "ana@ejemplo.com", rol: "usuario", createdAt: "2026-09-18T10:00:00.000Z", lastSignInAt: "2026-09-19T08:00:00.000Z" },
-      { id: "2", email: "admin@ejemplo.com", rol: "admin", createdAt: "2026-09-01T10:00:00.000Z" },
+      { id: "1", email: "ana@ejemplo.com", rol: "usuario", creadoEn: "2026-09-18T10:00:00.000Z", ultimoAcceso: "2026-09-19T08:00:00.000Z" },
+      { id: "2", email: "admin@ejemplo.com", rol: "admin", creadoEn: "2026-09-01T10:00:00.000Z" },
     ]);
     renderPage();
 
@@ -76,7 +76,7 @@ describe("AdminPage (ADM-01)", () => {
       Promise.resolve({
         ok: true,
         status: 200,
-        json: async () => (url === "/api/admin/categories" ? [{ id: "k1", key: "economia", translations: { es: { name: "Finanzas", description: "d" }, en: { name: "Finances", description: "d" } }, isSensitiveData: false }] : [{ id: "1", email: "ana@ejemplo.com", rol: "usuario", createdAt: "2026-09-18T10:00:00.000Z" }]),
+        json: async () => (url === "/api/admin/categories" ? [{ id: "k1", key: "economia", translations: { es: { name: "Finanzas", description: "d" }, en: { name: "Finances", description: "d" } }, isSensitiveData: false }] : [{ id: "1", email: "ana@ejemplo.com", rol: "usuario", creadoEn: "2026-09-18T10:00:00.000Z" }]),
       }),
     );
     vi.stubGlobal("fetch", fetchMock);

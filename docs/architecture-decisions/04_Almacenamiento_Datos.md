@@ -67,3 +67,14 @@ Esto no es un problema de `AuthProvider` porque ese puerto nunca usó memoria en
 ### 6.1 Migraciones SQL: archivos versionados, aplicación manual
 
 `supabase/migrations/*.sql` guarda el esquema como texto versionado en git (mismo espíritu que cualquier otro documento de este repo) — pero sin el CLI de Supabase instalado, aplicarlas es manual: copiar el contenido del archivo y ejecutarlo en el SQL Editor del dashboard de Supabase, una vez por proyecto (local/producción son el mismo proyecto de Supabase por ahora, ver `.env.example`). Suficiente para el ritmo actual (un desarrollador, cambios de esquema poco frecuentes); se revisita si hiciera falta un flujo más automático.
+
+### 6.2 Tareas programadas: `pg_cron`, no una función de Vercel
+
+El borrado diario de lo que caduca (SEC-07) es una función SQL, `public.expire_data()`, que `pg_cron` ejecuta cada día a las 03:30 UTC (migración `0068_caducidad_datos.sql`). Por qué en la base:
+
+- **No gasta una función de Vercel:** el plan Hobby permite 12 y están todas ocupadas (ADR-03, apartado 6.1); un cron de Vercel también necesitaría un endpoint propio.
+- **No necesita la clave de cifrado:** busca solo por fechas, que no van cifradas (SEC-06).
+- **Se prueba igual que en producción:** los E2E llaman a la misma función con una fecha adelantada, en vez de esperar al día siguiente.
+
+Las funciones de la migración solo las pueden llamar el servidor (service role) y `pg_cron`: se les quita el permiso a `anon` y `authenticated`, porque Supabase expone por la API toda función de `public`. Para ver el trabajo o sus ejecuciones: `select * from cron.job;` y `select * from cron.job_run_details order by start_time desc limit 10;`.
+

@@ -70,7 +70,7 @@ function policyText(section: (typeof PRIVACY_SECTIONS)[number]): string {
   return paragraph(policy[`${section}Texto`]);
 }
 
-const PRIVACY_SECTIONS = ["queDatos", "datosSensibles", "paraQue", "donde", "ia", "iaSugerencias", "compartidas", "videos", "tusDerechos", "contacto"] as const;
+const PRIVACY_SECTIONS = ["queDatos", "datosSensibles", "paraQue", "donde", "cuantoTiempo", "ia", "iaSugerencias", "compartidas", "videos", "tusDerechos", "contacto"] as const;
 
 function pages(): Record<string, PublicPage> {
   const result: Record<string, PublicPage> = {

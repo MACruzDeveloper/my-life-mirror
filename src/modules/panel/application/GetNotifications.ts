@@ -4,9 +4,12 @@ import type { ValidationError } from "#shared/domain/DomainError.js";
 import { isIsoDay, isoDayFrom } from "#shared/domain/isoDay.js";
 import { pendingFollowUps } from "#modules/agenda/domain/followUps.js";
 import { type MeetingContact, meetingStatus } from "#modules/agenda/domain/meetingReminders.js";
+import { type ExpiringData, type RetentionSettings, expiryHorizon, inactiveSince } from "#modules/accounts/domain/DataRetention.js";
+import type { UserRole } from "#modules/accounts/domain/UserRole.js";
 import { isPendingReview } from "#modules/decisions/domain/Decision.js";
 import { IMPORTANT_DATE_NOTICE_DAYS, type ImportantDateKind, nextOccurrence } from "#modules/family/domain/ImportantDate.js";
 import type { AppNotification, CategoryRef } from "../domain/AppNotification.js";
+import { retentionNotices } from "../domain/retentionNotices.js";
 import { type ScoredCategory, staleCategories } from "../domain/staleCategories.js";
 
 /** Lo que mira el aviso de completar el perfil; `null`, todavía sin perfil. */
@@ -121,6 +124,10 @@ interface Dependencies {
   /** Todas las categorías de la persona, también las inactivas (un evento puede llevar una). */
   findCategories: (userId: string) => Promise<readonly { id: string; catalogId?: string; name: string }[]>;
   getProfile: (userId: string) => Promise<Result<ProfileSummary | undefined, ValidationError>>;
+  /** SEC-07: el plazo de caducidad, lo que se borrará en la próxima semana y las cuentas inactivas (solo para `admin`). */
+  getRetention?: (userId: string) => Promise<RetentionSettings | undefined>;
+  previewExpiring?: (userId: string, at: Date) => Promise<ExpiringData | undefined>;
+  countInactiveAccounts?: (before: Date) => Promise<number>;
   clock: Clock;
 }
 
@@ -128,6 +135,8 @@ export interface GetNotificationsInput {
   userId: string;
   /** El día de hoy en el navegador; si no es real o está a más de un día del servidor, se usa el del servidor. */
   today?: string;
+  /** El rol de la sesión: el aviso de cuentas inactivas es solo para `admin`. */
+  rol?: UserRole;
 }
 
 /**
@@ -136,11 +145,11 @@ export interface GetNotificationsInput {
  * avisos. Lee lo de esa persona en paralelo y calcula los avisos con el día de su
  * navegador (las fechas se cuentan en su zona horaria; el servidor está en UTC).
  */
-export function createGetNotifications({ listEvents, listFavorites, listImportantDates, listIdeaReactions, listDecisions, getLatestScores, findCategories, getProfile, clock }: Dependencies) {
-  return async function getNotifications({ userId, today }: GetNotificationsInput): Promise<Result<AppNotification[], ValidationError>> {
+export function createGetNotifications({ listEvents, listFavorites, listImportantDates, listIdeaReactions, listDecisions, getLatestScores, findCategories, getProfile, getRetention, previewExpiring, countInactiveAccounts, clock }: Dependencies) {
+  return async function getNotifications({ userId, today, rol }: GetNotificationsInput): Promise<Result<AppNotification[], ValidationError>> {
     const now = clock.now();
     const nearServer = today !== undefined && isIsoDay(today) && today >= isoDayFrom(now, -1) && today <= isoDayFrom(now, 1);
-    const [events, favorites, importantDates, reactions, decisions, latestScores, categories, profile] = await Promise.all([
+    const [events, favorites, importantDates, reactions, decisions, latestScores, categories, profile, settings, expiring, inactiveAccounts] = await Promise.all([
       listEvents(userId),
       listFavorites(userId),
       listImportantDates(userId),
@@ -149,6 +158,9 @@ export function createGetNotifications({ listEvents, listFavorites, listImportan
       getLatestScores(userId),
       findCategories(userId),
       getProfile(userId),
+      getRetention?.(userId),
+      previewExpiring?.(userId, expiryHorizon(now)),
+      rol === "admin" ? countInactiveAccounts?.(inactiveSince(now)) : undefined,
     ]);
     if (!events.ok) return events;
     if (!favorites.ok) return favorites;
@@ -158,8 +170,9 @@ export function createGetNotifications({ listEvents, listFavorites, listImportan
     if (!latestScores.ok) return latestScores;
     if (!profile.ok) return profile;
 
-    return ok(
-      buildNotifications({
+    return ok([
+      ...retentionNotices({ settings, expiring, now, inactiveAccounts }),
+      ...buildNotifications({
         today: nearServer ? today : isoDayFrom(now),
         now,
         categories: Object.fromEntries(categories.map((category) => [category.id, { ...(category.catalogId ? { catalogId: category.catalogId } : {}), name: category.name }])),
@@ -171,6 +184,6 @@ export function createGetNotifications({ listEvents, listFavorites, listImportan
         latestScores: latestScores.value,
         profile: profile.value ?? null,
       }),
-    );
+    ]);
   };
 }
