@@ -14,7 +14,7 @@ describe("PrivacyPolicyPage (RNF-05)", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: /política de privacidad/i })).toBeInTheDocument();
-    expect(screen.getByText(/versión 2026-09/i)).toBeInTheDocument();
+    expect(screen.getByText(/versión 2026-12/i)).toBeInTheDocument();
   });
 
   it("explica las ideas con IA: opcionales, qué se envía a quién y qué nunca (RF-40)", () => {

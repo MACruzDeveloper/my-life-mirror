@@ -30,6 +30,7 @@ Comprobado en el código y en producción el 11 de octubre.
 | Entornos | Desarrollo y tests contra un Supabase local; los tests se niegan a arrancar contra la base real. | plan de V&V |
 | Cuenta | Exportación y borrado completos de los datos (RF-05). | RF-05 |
 | Datos íntimos | Cifrados por la app antes de guardarlos (texto libre, puntuaciones, categorías sensibles, finanzas y perfil), con una clave que no está en la base: una copia de la base, sola, no se puede leer. Desde el 30 dic. 2026. | [SEC-06](../user-stories/SEC-06-cifrado-de-datos-intimos.md) |
+| Caducidad | Las notas, experiencias y decisiones se borran solas pasado el plazo que elige cada persona (12 meses por defecto), con un aviso una semana antes; las cuentas sin actividad en 12 meses se avisan al administrador, que decide si las borra. Lo que no se guarda no se puede filtrar. | [SEC-07](../user-stories/SEC-07-caducidad-de-los-datos.md) |
 
 ## 2. Respuestas a las preguntas del autor
 

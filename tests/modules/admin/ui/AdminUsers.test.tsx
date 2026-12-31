@@ -5,10 +5,10 @@ import "@testing-library/jest-dom/vitest";
 import { AdminUsers } from "@modules/admin/ui/AdminUsers";
 import { withClient } from "../../../helpers/queryClient";
 
-const YO = { id: "u-admin", email: "admin@ejemplo.com", name: "Admin", rol: "admin", suspendido: false, createdAt: "2026-09-01T10:00:00.000Z" };
-const ANA = { id: "u-ana", email: "ana@ejemplo.com", name: "Ana", rol: "usuario", suspendido: false, createdAt: "2026-09-18T10:00:00.000Z", lastSignInAt: "2026-09-19T08:00:00.000Z" };
-const LUIS = { id: "u-luis", email: "luis@ejemplo.com", rol: "usuario", suspendido: true, createdAt: "2026-09-10T10:00:00.000Z" };
-const OTHER_ADMIN = { id: "u-admin2", email: "admin2@ejemplo.com", rol: "admin", suspendido: false, createdAt: "2026-09-05T10:00:00.000Z" };
+const YO = { id: "u-admin", email: "admin@ejemplo.com", name: "Admin", rol: "admin", suspendido: false, creadoEn: "2026-09-01T10:00:00.000Z" };
+const ANA = { id: "u-ana", email: "ana@ejemplo.com", name: "Ana", rol: "usuario", suspendido: false, creadoEn: "2026-09-18T10:00:00.000Z", ultimoAcceso: "2026-09-19T08:00:00.000Z" };
+const LUIS = { id: "u-luis", email: "luis@ejemplo.com", rol: "usuario", suspendido: true, inactivo: true, creadoEn: "2025-09-10T10:00:00.000Z", ultimoAcceso: "2025-10-01T10:00:00.000Z" };
+const OTHER_ADMIN = { id: "u-admin2", email: "admin2@ejemplo.com", rol: "admin", suspendido: false, creadoEn: "2026-09-05T10:00:00.000Z" };
 
 function stubFetch(post?: (url: string, init: RequestInit) => unknown) {
   const fetchMock: ReturnType<typeof vi.fn> = vi.fn((url: string, init?: RequestInit) => {
@@ -40,7 +40,7 @@ function postCalls(fetchMock: ReturnType<typeof vi.fn>, url: string) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("AdminUsers (ADM-03)", () => {
-  it("lista los usuarios con nombre, rol y si están suspendidos", async () => {
+  it("lista los usuarios con nombre, rol, si están suspendidos o inactivos (SEC-07) y su último acceso", async () => {
     stubFetch();
     renderUsers();
 
@@ -49,6 +49,9 @@ describe("AdminUsers (ADM-03)", () => {
     expect(within(rowAna).getByText("usuario")).toBeInTheDocument();
     const rowLuis = screen.getByText("luis@ejemplo.com").closest("tr")!;
     expect(within(rowLuis).getByText(/suspendida/i)).toBeInTheDocument();
+    expect(within(rowLuis).getByText("Inactiva")).toBeInTheDocument();
+    expect(within(rowLuis).getByText(new Date("2025-10-01T10:00:00.000Z").toLocaleDateString("es"))).toBeInTheDocument();
+    expect(within(rowAna).queryByText("Inactiva")).not.toBeInTheDocument();
   });
 
   it("suspender pide la contraseña del admin y no llama al servidor hasta confirmar", async () => {

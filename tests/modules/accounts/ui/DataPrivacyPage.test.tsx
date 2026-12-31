@@ -47,6 +47,21 @@ describe("DataPrivacyPage (RF-05)", () => {
     vi.restoreAllMocks();
   });
 
+  it("SEC-07: el plazo de caducidad sale marcado y se cambia al pulsar otro (también a «nunca»)", async () => {
+    const fetchMock = vi.fn((url: string, init?: RequestInit) =>
+      Promise.resolve({ ok: true, json: async () => (init?.method === "POST" ? JSON.parse(String(init.body)) : url === "/api/accounts/retention" ? { months: 12 } : null) }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    const group = await screen.findByRole("radiogroup", { name: "Borrarlas pasados" });
+    expect(within(group).getByRole("radio", { name: "12 meses" })).toBeChecked();
+    fireEvent.click(within(group).getByRole("radio", { name: "Nunca" }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/accounts/retention", expect.objectContaining({ method: "POST", body: JSON.stringify({ months: null }) })));
+    expect(within(group).getByRole("radio", { name: "Nunca" })).toBeChecked();
+  });
+
   it("descarga los datos del usuario como archivo al pulsar exportar", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(["{}"], { type: "application/json" }) });
     vi.stubGlobal("fetch", fetchMock);

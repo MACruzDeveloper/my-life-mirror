@@ -5,6 +5,14 @@ Este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/). Hasta 
 
 ## [Sin publicar]
 
+### Seguridad
+
+- **SEC-07: caducidad de los datos.** Las notas de las puntuaciones, las experiencias del diario (también las compartidas) y las decisiones se borran solas pasado el plazo que elige cada persona en "Privacidad y datos": 3, 6 o 12 meses (12 por defecto), o nunca. De una puntuación se borra solo la nota. Lo borra la base cada día (`public.expire_data`, con `pg_cron`; migración `0068_caducidad_datos.sql`), sin usar funciones de Vercel ni la clave de cifrado. Una semana antes avisa la campana; las cuentas que ya existían reciben el plazo con 30 días de margen y un aviso. Las cuentas sin actividad en 12 meses se avisan al administrador en su campana y salen como "Inactiva" en el panel; no se borran solas. La actividad cuenta también con la sesión renovada (`profiles.last_active_at`, como mucho una escritura al día). La política de privacidad pasa a la versión 2026-12 con el apartado "Cuánto tiempo se guardan".
+
+### Corregido
+
+- **Panel de administración:** "Alta" y "Último acceso" salían siempre vacías porque la interfaz leía campos que la API no envía (`createdAt`, `lastSignInAt` en vez de `creadoEn`, `ultimoAcceso`).
+
 ## [1.11.0] - 2026-12-30
 
 ### Seguridad
