@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { MemoryRouter } from "react-router";
 import { withClient } from "../../../../helpers/queryClient";
@@ -9,10 +9,11 @@ import { categoryLabelsFixture } from "../../../../helpers/categoryLabels";
 
 vi.mock("echarts/core", () => ({ use: vi.fn(), init: vi.fn(() => ({ setOption: vi.fn(), resize: vi.fn(), dispose: vi.fn() })) }));
 
-function stub(body: unknown, ok = true, recommendations: unknown = [], history: unknown = []) {
+function stub(body: unknown, ok = true, recommendations: unknown = [], history: unknown = [], categories?: unknown) {
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) => {
+      if (url === "/api/categories" && categories !== undefined) return Promise.resolve({ ok: true, json: async () => categories });
       if (url === "/api/recommendations") return Promise.resolve({ ok: true, json: async () => recommendations });
       if (url === "/api/assessments/history") return Promise.resolve({ ok: true, json: async () => history });
       if (url === "/api/categories/translations") return Promise.resolve({ ok: true, json: async () => categoryLabelsFixture() });
@@ -39,22 +40,28 @@ afterEach(() => {
 // Header/sesión/cerrar-sesión los cubre ProtectedLayout; Home solo decide
 // entre la bienvenida de primera vez y el panel (RF-14, por ahora los resultados).
 describe("Home (RF-39 / RF-14)", () => {
-  it("un usuario sin ninguna puntuación ve la bienvenida con un enlace grande a la entrevista", async () => {
-    stub([{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas" }]);
+  it("un usuario sin ninguna puntuación ve la bienvenida y, debajo, su primera entrevista, a la que baja el botón (desactivado hasta que está)", async () => {
+    stub([{ categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas" }], true, [], [], []);
     renderHome();
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
 
-    const link = await screen.findByRole("link", { name: /empezar mi entrevista/i });
-    expect(link).toHaveAttribute("href", "/perfil/entrevista");
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    // UX-01: justo después de registrarse, los mismos pasos que en la portada.
-    expect(screen.getByRole("region", { name: /cómo funciona/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: /conocerte/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /empezar mi entrevista/i })).toBeDisabled();
+    const firstStep = await screen.findByRole("region", { name: /tu entrevista/i });
+    await waitFor(() => expect(screen.getByRole("button", { name: /empezar mi entrevista/i })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: /empezar mi entrevista/i }));
+
+    expect(scrollIntoView.mock.contexts[0]).toBe(firstStep);
   });
 
-  it("un usuario que aún no tiene ninguna categoría también ve la bienvenida", async () => {
-    stub([]);
+  it("UX-01: «Cómo funciona», con los mismos pasos que la portada, se abre en una ventana", async () => {
+    stub([], true, [], [], []);
     renderHome();
 
-    expect(await screen.findByRole("link", { name: /empezar mi entrevista/i })).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: "Cómo funciona" }));
+
+    expect(within(await screen.findByRole("dialog")).getByRole("region", { name: /cómo funciona/i })).toBeInTheDocument();
   });
 
   it("un usuario con puntuaciones va directo al panel con sus resultados", async () => {

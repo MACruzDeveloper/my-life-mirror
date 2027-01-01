@@ -32,16 +32,17 @@ describe("Header", () => {
     expect(screen.queryByRole("link", { name: "MyLifeMirror" })).not.toBeInTheDocument();
   });
 
-  it("UX-15: sin sesión, Categorías y Cómo funciona, con Iniciar sesión y Crear cuenta; mientras se sabe, sin botones de cuenta", () => {
+  it("UX-15: sin sesión, Categorías y Acerca de (marcada en sus dos pestañas), con Iniciar sesión y Crear cuenta; mientras se sabe, sin botones de cuenta", () => {
     const { unmount } = render(
-      <MemoryRouter initialEntries={["/categorias"]}>
+      <MemoryRouter initialEntries={["/sobre-el-proyecto"]}>
         <Header />
       </MemoryRouter>,
     );
 
     const nav = within(screen.getByRole("navigation"));
     expect(nav.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/categorias");
-    expect(nav.getByRole("link", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
+    expect(nav.getByRole("link", { name: "Acerca de" })).toHaveAttribute("href", "/como-funciona");
+    expect(nav.getByRole("link", { name: "Acerca de" })).toHaveAttribute("aria-current", "page");
     expect(nav.queryByRole("link", { name: "Inicio" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/login");
     expect(screen.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", "/registro");
@@ -56,13 +57,14 @@ describe("Header", () => {
     expect(screen.queryByRole("link", { name: "Iniciar sesión" })).not.toBeInTheDocument();
   });
 
-  it("la navegación lleva a Inicio, Categorías y Entrevista", () => {
+  it("la navegación lleva a Inicio, Categorías, Entrevista y Acerca de", () => {
     renderHeader();
 
     const nav = within(screen.getByRole("navigation"));
     expect(nav.getByRole("link", { name: "Inicio" })).toHaveAttribute("href", "/inicio");
     expect(nav.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/categorias");
     expect(nav.getByRole("link", { name: "Entrevista" })).toHaveAttribute("href", "/perfil/entrevista");
+    expect(nav.getByRole("link", { name: "Acerca de" })).toHaveAttribute("href", "/como-funciona");
   });
 
   it("el nombre abre un menú con Mi perfil y Cerrar sesión; Administración, solo para un admin", () => {
@@ -72,7 +74,6 @@ describe("Header", () => {
     fireEvent.click(screen.getByRole("button", { name: /ana@ejemplo\.com/ }));
     let menu = within(screen.getByRole("menu"));
     expect(menu.getByRole("menuitem", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
-    expect(menu.getByRole("menuitem", { name: "Cómo funciona" })).toHaveAttribute("href", "/como-funciona");
     expect(menu.queryByRole("menuitem", { name: /administración/i })).not.toBeInTheDocument();
     fireEvent.click(menu.getByRole("menuitem", { name: "Cerrar sesión" }));
     expect(onLogout).toHaveBeenCalledTimes(1);

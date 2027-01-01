@@ -11,13 +11,14 @@ test.describe("primer uso: registro → entrevista → panel", () => {
     await new AccountPages(page).register(user);
 
     const home = new HomePage(page);
-    await expect(home.startInterviewLink()).toBeVisible();
-    await expect(page.getByRole("region", { name: "Cómo funciona" })).toBeVisible();
+    await expect(home.startInterviewButton()).toBeVisible();
+    await page.getByRole("button", { name: "Cómo funciona" }).click();
+    await expect(page.getByRole("dialog").getByRole("region", { name: "Cómo funciona" })).toBeVisible();
   });
 
   test("RF-10 + RF-14 + RF-15 + RF-18: puntuar tres áreas muestra el panel, el equilibrio y una idea para la más baja", { tag: "@mobile" }, async ({ page }) => {
     await new AccountPages(page).register(newUser());
-    await new HomePage(page).startInterviewLink().click();
+    await new HomePage(page).startInterviewButton().click();
 
     const interview = new InterviewPage(page);
     for (const name of ["Finanzas", "Familia", "Vida social"]) await interview.activate(name);

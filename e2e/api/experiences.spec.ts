@@ -28,7 +28,7 @@ test.describe("RF-41: experiencias por categoría", () => {
     const interview = new InterviewPage(page);
     await interview.open();
     await interview.activate("Familia");
-    await interview.goToQuestions();
+    await interview.goToQuestions("Familia");
     const question = interview.question("Familia");
 
     await question.getByRole("button", { name: /tus experiencias/i }).click();
@@ -39,7 +39,7 @@ test.describe("RF-41: experiencias por categoría", () => {
     await expect(question.getByRole("list", { name: /tus experiencias/i })).toContainText("Cenamos juntos el domingo");
 
     await page.reload();
-    await interview.goToQuestions();
+    await interview.goToQuestions("Familia");
     const diary = interview.question("Familia").getByRole("list", { name: /tus experiencias/i });
     await expect(diary).toContainText("Cenamos juntos el domingo");
 
@@ -47,7 +47,7 @@ test.describe("RF-41: experiencias por categoría", () => {
     await page.getByRole("dialog").getByRole("button", { name: "Borrar" }).click();
     await expect(interview.question("Familia").getByRole("list", { name: /tus experiencias/i })).toHaveCount(0);
     await page.reload();
-    await interview.goToQuestions();
+    await interview.goToQuestions("Familia");
     await expect(interview.question("Familia").getByText("Cenamos juntos el domingo")).toHaveCount(0);
   });
 });

@@ -32,7 +32,7 @@ test.describe("RF-46: profesión y aficiones", () => {
 test.describe("RF-47 y RF-48: fecha para una idea, eventos y calendario", () => {
   test("una idea guardada con fecha y un evento propio se ven en el calendario y en Inicio", async ({ page }) => {
     await new AccountPages(page).register(newUser());
-    await new HomePage(page).startInterviewLink().click();
+    await new HomePage(page).startInterviewButton().click();
     const interview = new InterviewPage(page);
     await interview.activate("Finanzas");
     await interview.score("Finanzas", 2);

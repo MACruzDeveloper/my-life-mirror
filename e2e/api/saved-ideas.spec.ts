@@ -8,7 +8,7 @@ import { newUser } from "./pages/users";
 test.describe("RF-19: guardar, hacer o descartar una idea", () => {
   test("una idea guardada en el carrusel aparece en Inicio, sigue tras recargar y sale al marcarla hecha", { tag: "@mobile" }, async ({ page }) => {
     await new AccountPages(page).register(newUser());
-    await new HomePage(page).startInterviewLink().click();
+    await new HomePage(page).startInterviewButton().click();
     const interview = new InterviewPage(page);
     await interview.activate("Finanzas");
     await interview.score("Finanzas", 2);
@@ -36,7 +36,7 @@ test.describe("RF-19: guardar, hacer o descartar una idea", () => {
 
   test("'No me gusta' quita esa idea del carrusel de la categoría", async ({ page }) => {
     await new AccountPages(page).register(newUser());
-    await new HomePage(page).startInterviewLink().click();
+    await new HomePage(page).startInterviewButton().click();
     const interview = new InterviewPage(page);
     await interview.activate("Finanzas");
     await interview.score("Finanzas", 2);

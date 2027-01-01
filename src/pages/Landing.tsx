@@ -64,7 +64,9 @@ const SECOND_OVERLAY = veilGradient(HERO_VEILS.second);
  */
 export function Landing() {
   const { t } = useTranslation();
-  const signedIn = useOptionalSession()?.authenticated === true;
+  const session = useOptionalSession();
+  // Mientras se comprueba, lo que había la última vez: los botones no saltan de «Crear cuenta» a «Ir a Inicio».
+  const signedIn = session?.authenticated === true || (session?.loading === true && session.lastKnown !== undefined);
   const mirrorAllowed = useMirrorAllowed();
   const tunnelAllowed = useTunnelAllowed();
   // El sonido del túnel, activado por defecto (decisión del autor), pero el navegador no deja sonar

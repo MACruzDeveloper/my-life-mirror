@@ -82,7 +82,8 @@
     "irALogin": "Log in",
     "errorGenerico": "Could not complete the registration",
     "errorEmail": "We couldn't create the account with this email. If you already have one, log in or reset your password.",
-    "despues": "We only ask for what's needed to get started. Later, in “My profile”, you can choose your avatar and, if you like, add your occupation and hobbies."
+    "despues": "We only ask for what's needed to get started. Later, in “My profile”, you can choose your avatar and, if you like, add your occupation and hobbies.",
+    "premiumProximamente": "Premium accounts coming soon. Creating your account now is free."
   },
   "login": {
     "titulo": "Log in",
@@ -139,9 +140,10 @@
     "bienvenidaSinNombre": "Welcome",
     "bienvenida": "Welcome",
     "cerrarSesion": "Log out",
-    "bienvenidaTitulo": "Let's start by getting to know you",
+    "bienvenidaTitulo": "Let’s start by<br/><em>getting to know you</em>",
     "bienvenidaTexto": "The first step is a relaxed interview: you choose what to talk about and rate yourself from 1 to 10. No judgment, at your own pace.",
-    "empezar": "Start my interview"
+    "empezar": "Start my interview",
+    "bienvenidaEtiqueta": "Welcome"
   },
   "perfil": {
     "titulo": "Your profile",
@@ -327,7 +329,6 @@
     "pasoIntro": "Introduction",
     "pasoCategorias": "Categories",
     "pasoPreguntas": "Questions",
-    "pasosAria": "Interview steps",
     "empezar": "Start",
     "irAPreguntas": "Go to the questions",
     "atras": "Back",
@@ -336,7 +337,6 @@
     "elegirTodas": "Choose all",
     "quitarTodas": "Remove all",
     "eligeUna": "Choose at least one to continue.",
-    "releerIntro": "Read the introduction again",
     "queTeLoPoneDificil": "What makes it hard?",
     "queTeLoPoneDificilMarcadas": "What makes it hard? ({{count}})",
     "queTeLoPoneDificilTexto": "Optional. We won't suggest ideas that clash with what you mark.",
@@ -410,7 +410,19 @@
       "recognize": "{{categoria}} is going well for you right now. What is helping? You can note it in your diary.",
       "congratulateCompartir": "Well done: a {{puntuacion}} in {{categoria}}. What is helping? You can note it in your diary or share it anonymously.",
       "congratulate": "Well done: a {{puntuacion}} in {{categoria}}. What is helping? You can note it in your diary."
-    }
+    },
+    "pasoDe": "Step {{paso}} of 3 · {{nombre}}",
+    "tituloCapitulo": "Your <em>interview</em>",
+    "verPanel": "See my dashboard",
+    "preguntasTexto": "One category at a time, no rush. Tap a number from 1 to 10 and save; everything else is optional.",
+    "categoriaDe": "{{categoria}} · {{n}} of {{total}}",
+    "guardarYSeguir": "Save and continue",
+    "guardarYTerminar": "Save and finish",
+    "seguir": "Continue",
+    "terminar": "Finish",
+    "saltar": "Skip for now",
+    "terminadoTitulo": "All done",
+    "terminadoSaltadas": "The ones you skipped are still in the list: you can come back to them whenever you like."
   },
   "resultados": {
     "titulo": "Your results",
@@ -1011,7 +1023,8 @@
       "“{{idea}}” appears on categories with a low score: tap it to see a suggestion.",
       "When something changes in your life, use “{{actualizar}}”."
     ],
-    "entendido": "Got it"
+    "entendido": "Got it",
+    "acercaDe": "About"
   },
   "experiencias": {
     "economia": {
@@ -5843,5 +5856,9 @@
     "portada": "Private by default · Your data, in the EU · The intimate stuff, encrypted · Delete it whenever you like",
     "registro": "What you share here is only seen by you: we don't sell or share it, the intimate stuff is stored encrypted and you can delete everything whenever you like.",
     "entrevista": "Only you see your answers. Relationship, Health and Spirituality ask for your permission separately and never go to the AI."
+  },
+  "acercaDe": {
+    "titulo": "About MyLifeMirror",
+    "pestanas": "About sections"
   }
 }

@@ -2,13 +2,46 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { MemoryRouter, Route, Routes } from "react-router";
+import { lazy, Suspense } from "react";
+import { Link, MemoryRouter, Route, Routes } from "react-router";
+import { PageLoader } from "@shared/ui/components/PageLoader";
 import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { SessionProvider, useSession } from "@shared/ui/context/SessionContext";
+
+function OtherFrame({ children }: { children: React.ReactNode }) {
+  return <ProtectedLayout wide>{children}</ProtectedLayout>;
+}
 
 describe("ProtectedLayout", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("al cambiar de página, la anterior se queda a la vista hasta que llega la nueva, sin indicador de carga", async () => {
+    let arrive: (module: { default: () => React.JSX.Element }) => void = () => {};
+    const NextPage = lazy(() => new Promise<{ default: () => React.JSX.Element }>((resolve) => (arrive = resolve)));
+    // Como App.tsx: una sola espera, encima de todas las rutas.
+    render(
+      <MemoryRouter initialEntries={["/a"]}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/a" element={<ProtectedLayout><Link to="/b">Ir a la siguiente</Link></ProtectedLayout>} />
+            {/* Otro marco alrededor, como de /inicio (HomeFrame) a /perfil (ProfileFrame): la cabecera se monta de nuevo. */}
+            <Route path="/b" element={<OtherFrame><NextPage /></OtherFrame>} />
+          </Routes>
+        </Suspense>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: "Ir a la siguiente" }));
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir a la siguiente" })).toBeInTheDocument();
+
+    arrive({ default: () => <p>Página nueva</p> });
+    expect(await screen.findByText("Página nueva")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 
   it("muestra el Header, las migas de pan (si se pasan) y el contenido", async () => {

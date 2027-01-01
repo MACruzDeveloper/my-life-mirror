@@ -7,7 +7,7 @@ import { newUser } from "./pages/users";
 // RF-50: con todo en verde, Inicio deja de proponer mejoras y ofrece ideas para disfrutar.
 test("con tres categorías en verde, Inicio enseña 'Todo va bien' y se puede pasar a otra idea; con una baja, desaparece", async ({ page }) => {
   await new AccountPages(page).register(newUser());
-  await new HomePage(page).startInterviewLink().click();
+  await new HomePage(page).startInterviewButton().click();
   const interview = new InterviewPage(page);
   for (const name of ["Finanzas", "Familia", "Aventura"]) await interview.activate(name);
   for (const name of ["Finanzas", "Familia"]) {

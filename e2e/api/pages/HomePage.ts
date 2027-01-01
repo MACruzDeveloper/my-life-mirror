@@ -12,8 +12,9 @@ export class HomePage {
     await this.page.goto("/inicio");
   }
 
-  startInterviewLink() {
-    return this.page.getByRole("link", { name: "Empezar mi entrevista" });
+  /** UX-07: la primera vez, baja a la entrevista, que va en la misma página. */
+  startInterviewButton() {
+    return this.page.getByRole("button", { name: "Empezar mi entrevista" });
   }
 
   categoryCard(name: string) {

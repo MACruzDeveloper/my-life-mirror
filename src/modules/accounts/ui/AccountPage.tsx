@@ -1,4 +1,4 @@
-import { Suspense, useState, type ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Drawer from "@mui/material/Drawer";
@@ -18,7 +18,6 @@ import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink, Outlet, useLocation } from "react-router";
 import { Breadcrumbs, type BreadcrumbItem } from "@shared/ui/components/Breadcrumbs";
-import { PageLoader } from "@shared/ui/components/PageLoader";
 import { NO_TRANSITION_IF_REDUCED } from "@shared/ui/motion";
 import { LAYOUT } from "@shared/ui/layout";
 
@@ -59,7 +58,14 @@ function saveCollapsed(collapsed: boolean) {
  * con un botón y se cierra al elegir. Rutas anidadas de verdad para que cada
  * sección sea recargable/enlazable directamente.
  */
-export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (a su altura), no sobre el menú. */ breadcrumbs?: BreadcrumbItem[] } = {}) {
+interface AccountPageProps {
+  /** Van sobre el contenido (a su altura), no sobre el menú. */
+  breadcrumbs?: BreadcrumbItem[];
+  /** La sección a toda la pantalla, sin menú, migas ni caja (`ProfileFrame`, la primera entrevista). */
+  fullScreen?: boolean;
+}
+
+export function AccountPage({ breadcrumbs = [], fullScreen = false }: AccountPageProps = {}) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -106,19 +112,24 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
 
   return (
     // En rejilla: arriba, las migas sobre el contenido; debajo, el menú y el contenido empezando a la misma altura.
+    // A toda pantalla se quitan las piezas pero no cambia la forma del árbol: la sección no se vuelve a montar.
     <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" },
-        gridTemplateAreas: { xs: '"crumbs" "content"', md: '". crumbs" "menu content"' },
-        columnGap: { md: 5 },
-        alignItems: "start",
-        px: 2,
-        mt: 2,
-        maxWidth: LAYOUT.wide,
-        mx: "auto",
-      }}
+      sx={[
+        {
+          display: "grid",
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" },
+          gridTemplateAreas: { xs: '"crumbs" "content"', md: '". crumbs" "menu content"' },
+          columnGap: { md: 5 },
+          alignItems: "start",
+          px: 2,
+          mt: 2,
+          maxWidth: LAYOUT.wide,
+          mx: "auto",
+        },
+        fullScreen && { display: "block", px: 0, mt: 0, maxWidth: "none" },
+      ]}
     >
+      {!fullScreen && (
       <Drawer
         variant="permanent"
         sx={{
@@ -137,13 +148,17 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
         </Box>
         {menu(isCollapsed)}
       </Drawer>
+      )}
+      {!fullScreen && (
       <Drawer open={isMobileOpen} onClose={() => setIsMobileOpen(false)} sx={{ display: { md: "none" } }}>
         {menu(false)}
       </Drawer>
-      <Box sx={{ gridArea: "crumbs", minWidth: 0 }}>{breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} align="inline" />}</Box>
-      <Box sx={{ gridArea: "content", minWidth: 0, maxWidth: 1180 }}>
-        <Box sx={{ bgcolor: "background.paper", border: 1, borderColor: "divider", p: { xs: 2, md: 4 }, minHeight: 360 }}>
+      )}
+      <Box sx={{ gridArea: "crumbs", minWidth: 0 }}>{!fullScreen && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} align="inline" />}</Box>
+      <Box sx={[{ gridArea: "content", minWidth: 0, maxWidth: 1180 }, fullScreen && { maxWidth: "none" }]}>
+        <Box sx={[{ bgcolor: "background.paper", border: 1, borderColor: "divider", p: { xs: 2, md: 4 }, minHeight: 360 }, fullScreen && { bgcolor: "transparent", border: 0, p: { xs: 0, md: 0 }, minHeight: 0 }]}>
         {/* Con el nombre de la sección actual: no se confunde con el menú de la cabecera. */}
+        {!fullScreen && (
         <Button
           variant="outlined"
           size="small"
@@ -154,10 +169,9 @@ export function AccountPage({ breadcrumbs = [] }: { /** Van sobre el contenido (
         >
           {t(currentSection.labelKey)}
         </Button>
-        {/* Cada pestaña llega en su propio archivo (App.tsx): el menú lateral no desaparece al cambiar. */}
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
+        )}
+        {/* Cada pestaña llega en su propio archivo (App.tsx); sin espera propia: al cambiar, la anterior se queda hasta que llega. */}
+        <Outlet />
         </Box>
       </Box>
     </Box>

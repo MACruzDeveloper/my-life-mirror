@@ -27,6 +27,25 @@ describe("SessionContext", () => {
     expect(result.current.name).toBe("Ana");
   });
 
+  it("recuerda en este navegador lo que pinta la cabecera (no el email), para no saltar al cargar; sin sesión, lo olvida", async () => {
+    window.localStorage.clear();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => ({ autenticado: true, email: "ana@ejemplo.com", name: "Ana", avatarKey: "roundGlasses", rol: "admin" }) }));
+    const signedIn = renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(signedIn.result.current.loading).toBe(false));
+    signedIn.unmount();
+
+    let never: (value: unknown) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise((resolve) => (never = resolve))));
+    const reloading = renderHook(() => useSession(), { wrapper });
+    expect(reloading.result.current.loading).toBe(true);
+    expect(reloading.result.current.lastKnown).toEqual({ name: "Ana", avatarKey: "roundGlasses", isAdmin: true });
+    expect(window.localStorage.getItem("mylifemirror.sesion")).not.toContain("ana@ejemplo.com");
+    never({ json: async () => ({ autenticado: false }) });
+    await waitFor(() => expect(reloading.result.current.loading).toBe(false));
+    expect(reloading.result.current.lastKnown).toBeUndefined();
+    expect(window.localStorage.getItem("mylifemirror.sesion")).toBeNull();
+  });
+
   it("expone el rol de la sesión, con 'usuario' si no llega", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => ({ autenticado: true, email: "a@b.c", rol: "admin" }) }));
     const admin = renderHook(() => useSession(), { wrapper });

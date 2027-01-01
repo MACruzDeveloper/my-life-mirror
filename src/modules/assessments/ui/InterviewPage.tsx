@@ -1,12 +1,13 @@
 import { isBalanced } from "@modules/recommendations/domain/leisureIdeas";
 import { PALE_TINT } from "@shared/ui/theme";
+import { CHAPTERS, DISABLED_ON_IMAGE_SX } from "@shared/ui/chapters";
+import { usePageFrame } from "@shared/ui/context/PageFrame";
+import { ChapterSection } from "@shared/ui/components/ChapterSection";
+import { NumberedRows } from "@shared/ui/components/NumberedRows";
 import { ScrollToTopButton } from "@shared/ui/components/ScrollToTopButton";
 import { prefersReducedMotion } from "@shared/ui/motion";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import Accordion from "@mui/material/Accordion";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import AccordionSummary from "@mui/material/AccordionSummary";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -18,10 +19,10 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@shared/ui/api/apiErrorMessage";
 import interviewerAvatar from "../../../assets/avatars/interviewer.webp";
 import { useCategoryLabel } from "@modules/categories/ui/categoryLabels";
@@ -33,8 +34,10 @@ import { Bubble } from "./interview/Bubble";
 import { QuestionsBar } from "./interview/QuestionsBar";
 import { CategoryPicker } from "./interview/CategoryPicker";
 import { CategorySelection } from "./interview/CategorySelection";
-import { InterviewSteps, type InterviewStep } from "./interview/InterviewSteps";
+import { FIRST_INTERVIEW_SECTIONS, scrollToSection } from "./interview/firstInterviewSections";
 import { CategoryQuestion, type CategorySaveStatus, type LastUpdate, type TagFeedback } from "./interview/CategoryQuestion";
+import { QuestionCard, QuestionsDone } from "./interview/QuestionCard";
+import { QuestionSteps } from "./interview/QuestionSteps";
 import { InterviewProgress, type ProgressStatus } from "./interview/InterviewProgress";
 import { SavedIdeaDialog } from "./interview/SavedIdeaDialog";
 import type { SuggestionsAnswer } from "./interview/ExperienceJournal";
@@ -76,6 +79,10 @@ function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
 /** Cada bloque de la columna principal (introducción, preguntas): mismo marco, distinto fondo. */
 const MODULE_STYLES = { p: { xs: 2, sm: 4 }, borderRadius: 0, display: "flex", flexDirection: "column", gap: 3 } as const;
 
+/** La primera entrevista, tras la última categoría. */
+const FLOW_DONE = "done";
+const QUESTION_CARD_ID = "entrevista-tarjeta";
+
 const isOpenRecommendation = (recommendation: RecommendationDto) => recommendation.status === "pending" || recommendation.status === "postponed";
 
 const categoryRequest = (categoryId: string) => ({
@@ -100,9 +107,12 @@ const categoryRequest = (categoryId: string) => ({
  * valor por defecto (un 5 preseleccionado sesgaría los datos).
  * UX-05: cada categoría se guarda con su propio botón; si el guardado abre una
  * idea nueva, se enseña en una ventana. Cada pregunta es un `CategoryQuestion`.
+ * UX-07: la primera vez, sus tres pasos van seguidos, cada uno con su foto (los «capítulos»): la introducción,
+ * las categorías y las preguntas; cada botón baja al siguiente. `embedded`: dentro de Inicio, que ya tiene el `h1`;
+ * `onReady`, para avisar a Inicio de que ya se ha pintado (su botón «Empezar mi entrevista» baja hasta aquí).
  * Ver docs/user-stories/RF-10-entrevista.md y UX-05-respuesta-inmediata-entrevista.md.
  */
-export function InterviewPage() {
+export function InterviewPage({ embedded = false, onReady }: { embedded?: boolean; onReady?: () => void } = {}) {
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const { categoryLabel, isPending: labelsPending } = useCategoryLabel();
@@ -127,7 +137,10 @@ export function InterviewPage() {
   const [ideasPulses, setIdeasPulses] = useState<Record<string, number>>({});
   // UX-07: ¿primera entrevista (sin respuestas al abrirla)? Se fija al cargar; y en qué paso va.
   const [firstInterview, setFirstInterview] = useState<boolean | null>(null);
-  const [step, setStep] = useState<InterviewStep>("intro");
+  // La primera entrevista, una categoría cada vez: la que se ve (por su id) o el final ("done"); sin elegir, la primera.
+  const [flowStep, setFlowStep] = useState<string | null>(null);
+  // La primera entrevista, a toda la pantalla y sin el menú de Mi perfil; con la foto de un capítulo, la cabecera encima.
+  usePageFrame({ fullScreen: firstInterview === true, overlayHeader: firstInterview === true });
   // Última puntuación de las categorías desactivadas en esta visita, para devolverla al reactivarlas.
   /** Las activaciones en curso, por categoría: guardar su nota espera a que terminen. */
   const activationsRef = useRef(new Map<string, Promise<boolean>>());
@@ -495,18 +508,20 @@ export function InterviewPage() {
   }
 
   // UX-12: la barra de accesos queda "pegada" cuando sale por arriba, bajo la cabecera compactada (50 px):
-  // entonces se pinta la compacta fija. Sin IntersectionObserver (jsdom), nunca se pega.
+  // entonces se pinta la compacta fija. La primera vez la cabecera no se queda fija (va sobre las fotos): arriba
+  // del todo. Sin IntersectionObserver (jsdom), nunca se pega.
+  const barTop = firstInterview === true ? 0 : 50;
   const [questionsBar, setQuestionsBar] = useState<HTMLElement | null>(null);
   const [isBarStuck, setIsBarStuck] = useState(false);
   useEffect(() => {
     if (!questionsBar || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setIsBarStuck(!entry.isIntersecting && entry.boundingClientRect.top < 50), { rootMargin: "-50px 0px 0px 0px" });
+    const observer = new IntersectionObserver(([entry]) => setIsBarStuck(!entry.isIntersecting && entry.boundingClientRect.top < barTop), { rootMargin: `-${barTop}px 0px 0px 0px` });
     observer.observe(questionsBar);
     return () => {
       observer.disconnect();
       setIsBarStuck(false);
     };
-  }, [questionsBar]);
+  }, [questionsBar, barTop]);
   const questionsBarProps = {
     items: activeCategories.map((category) => ({ id: category.id, name: categoryLabel(category.catalogId).name, isUnanswered: scores[category.id] === undefined })),
     unsavedCount: unsavedIds.length,
@@ -616,38 +631,27 @@ export function InterviewPage() {
     <CategorySelection categories={categories} categoryLabel={categoryLabel} pendingCategoryIds={pendingCategoryIds} onToggle={toggleCategory} onToggleAllRegular={() => void toggleAllRegular()} />
   );
 
-  if (categoriesQuery.isPending || latestScoresQuery.isPending || labelsPending) {
+  const isPending = categoriesQuery.isPending || latestScoresQuery.isPending || labelsPending;
+  useEffect(() => {
+    if (!isPending) onReady?.();
+  }, [isPending, onReady]);
+
+  if (isPending) {
     return (
       <PageLoader />
     );
   }
 
   // UX-07: se decide una vez, al cargar (estado ajustado durante el render, como recomienda React para
-  // recordar algo de renders anteriores). Guardar la primera categoría no saca al usuario de sus pasos.
+  // recordar algo de renders anteriores). Guardar la primera categoría no saca al usuario de la primera entrevista.
   if (firstInterview === null) setFirstInterview(!hasSavedAnswers);
   const isFirstInterview = firstInterview ?? !hasSavedAnswers;
-  const showQuestions = !isFirstInterview || step === "questions";
-  // UX-06: las categorías, en la columna derecha en escritorio y encima de las preguntas en móvil (un solo ejemplar).
-  const selectionInAside = showQuestions && isDesktop;
-
-  function goToStep(next: InterviewStep) {
-    setStep(next);
-    document.getElementById("entrevista-titulo")?.scrollIntoView?.({ block: "start" });
-  }
+  // UX-06: al actualizar, las categorías van en la columna derecha en escritorio y encima de las preguntas en móvil (un solo ejemplar).
+  const selectionInAside = !isFirstInterview && isDesktop;
 
   const introBubble = (
     <Bubble side="left" avatar={interviewerAvatar} alt={t("entrevista.entrevistador")}>
-      <Typography variant="body1">{isFirstInterview ? t("entrevista.descripcion") : t("entrevista.descripcionActualizar")}</Typography>
-      {/* UX-01: la primera vez, los pasos concretos de esta pantalla; al actualizar ya se conocen. */}
-      {isFirstInterview && (
-        <Box component="ol" aria-label={t("entrevista.pasosTitulo")} sx={{ mt: 1.5, mb: 0, pl: 2.5, display: "flex", flexDirection: "column", gap: 0.5 }}>
-          {(t("entrevista.pasosPrimeraVez", { returnObjects: true, boton: t("entrevista.guardar") }) as string[]).map((text) => (
-            <Typography component="li" variant="body2" key={text}>
-              {text}
-            </Typography>
-          ))}
-        </Box>
-      )}
+      <Typography variant="body1">{t("entrevista.descripcionActualizar")}</Typography>
       <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
         {t("entrevista.escala")}
       </Typography>
@@ -657,102 +661,65 @@ export function InterviewPage() {
     </Bubble>
   );
 
-  return (
-    <Box sx={{ display: "grid", gap: 3, gridTemplateColumns: { xs: "1fr", lg: showQuestions ? "minmax(0, 1fr) 280px" : "minmax(0, 1fr)" }, alignItems: "start" }}>
-    {/* Dos bloques con fondo distinto (UX-06): la introducción y, debajo, las preguntas. */}
-    <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 1.5, sm: 2 }, minWidth: 0 }}>
-    <Box component="section" aria-labelledby="entrevista-titulo" sx={{ ...MODULE_STYLES, bgcolor: PALE_TINT, scrollMarginTop: 72 }}>
-      {/* La entrevista es la primera vez; con respuestas guardadas, la misma pantalla se presenta como "actualizarlas". */}
-      <Typography id="entrevista-titulo" variant="h1">
-        {isFirstInterview ? t("entrevista.titulo") : t("entrevista.tituloActualizar")}
-      </Typography>
-      {isFirstInterview && <InterviewSteps active={step} />}
-
-      {/* Sin reintentos automáticos (ver createQueryClient), pero el usuario puede pedirlo: si no, el error se quedaba hasta volver a entrar. */}
+  // Sin reintentos automáticos (ver createQueryClient), pero el usuario puede pedirlo: si no, el error se quedaba hasta volver a entrar.
+  const errors = (
+    <>
       {(categoriesQuery.isError || latestScoresQuery.isError) && (
-        <Alert
-          severity="error"
-          action={
-            <Button
-              color="inherit"
-              size="small"
-              onClick={() => {
-                if (categoriesQuery.isError) void categoriesQuery.refetch();
-                if (latestScoresQuery.isError) void latestScoresQuery.refetch();
-              }}
-            >
-              {t("comun.reintentar")}
-            </Button>
-          }
-        >
-          {t("entrevista.errorCarga")}
-        </Alert>
-      )}
-      {pageError && <Alert severity="error">{pageError}</Alert>}
-
-      {isFirstInterview && step === "intro" && (
-        <>
-          {introBubble}
-          <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
-            <Button variant="contained" size="large" onClick={() => goToStep("categories")}>
-              {t("entrevista.empezar")}
-            </Button>
-          </Box>
-        </>
-      )}
-
-      {isFirstInterview && step === "categories" && (
-        <>
-          <Box>
-            <Typography variant="h2">
-              {t("entrevista.queHablarTitulo")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {t("entrevista.queHablarTexto")}
-            </Typography>
-          </Box>
-          <CategoryPicker categories={categories} categoryLabel={categoryLabel} pendingCategoryIds={pendingCategoryIds} onToggle={toggleCategory} onToggleAllRegular={() => void toggleAllRegular()} />
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1 }}>
-            <Button onClick={() => goToStep("intro")}>{t("entrevista.atras")}</Button>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap", justifyContent: "flex-end" }}>
-              {activeCategories.length === 0 && (
-                <Typography variant="caption" color="text.secondary">
-                  {t("entrevista.eligeUna")}
-                </Typography>
-              )}
-              <Button variant="contained" size="large" disabled={activeCategories.length === 0} onClick={() => goToStep("questions")}>
-                {t("entrevista.irAPreguntas")}
+          <Alert
+            severity="error"
+            action={
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => {
+                  if (categoriesQuery.isError) void categoriesQuery.refetch();
+                  if (latestScoresQuery.isError) void latestScoresQuery.refetch();
+                }}
+              >
+                {t("comun.reintentar")}
               </Button>
-            </Box>
-          </Box>
-        </>
-      )}
+            }
+          >
+            {t("entrevista.errorCarga")}
+          </Alert>
+        )}
+      {pageError && <Alert severity="error">{pageError}</Alert>}
+    </>
+  );
 
-      {showQuestions &&
-        (isFirstInterview ? (
-          // En la primera entrevista ya se leyó en el paso 1: queda plegada, por si se quiere releer.
-          <Accordion disableGutters elevation={0} sx={{ bgcolor: "rgba(255, 255, 255, 0.6)", borderRadius: 0, "&::before": { display: "none" } }}>
-            <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Typography variant="subtitle1" component="span">
-                {t("entrevista.releerIntro")}
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails>{introBubble}</AccordionDetails>
-          </Accordion>
-        ) : (
-          introBubble
-        ))}
-      {showQuestions && !selectionInAside && categorySelection}
-    </Box>
+  // La primera entrevista, una categoría cada vez (UX-07).
+  const flowIds = activeCategories.map((category) => category.id);
+  const currentFlowCategory = flowStep === FLOW_DONE ? undefined : (activeCategories.find((category) => category.id === flowStep) ?? activeCategories[0]);
+  const nextFlowStep = (categoryId: string) => flowIds[flowIds.indexOf(categoryId) + 1] ?? FLOW_DONE;
+  function goToFlowStep(step: string) {
+    setFlowStep(step);
+    // Si la tarjeta que se deja era larga y su principio ha quedado arriba, fuera de la vista, se sube a ella.
+    const card = document.getElementById(QUESTION_CARD_ID);
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView?.({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  }
 
-    {showQuestions && (
-    <Box component="section" aria-labelledby="entrevista-preguntas" sx={{ ...MODULE_STYLES, bgcolor: "background.default", pt: { xs: 1, sm: 1.5 } }}>
-      {activeCategories.length > 0 && (
-        <Typography id="entrevista-preguntas" variant="h2">
-          {t("entrevista.preguntasTitulo")}
-        </Typography>
-      )}
+  /** Los datos que recibe cada pregunta, en la lista (al actualizar) o en la tarjeta (la primera vez). */
+  const questionData = (category: CategoryDto) => ({
+    category,
+    justAdded: justAddedIds.includes(category.id),
+    label: categoryLabel(category.catalogId),
+    score: scores[category.id],
+    scoreChanged: scores[category.id] !== savedScores[category.id],
+    lastUpdate: lastUpdateByCategory.get(category.id),
+    saveStatus: saveStatuses[category.id],
+    recommendation: recommendations.find((recommendation) => recommendation.categoryId === category.id && isOpenRecommendation(recommendation)),
+    personalizeIdeas,
+    experiences: experiences.filter((experience) => experience.categoryId === category.id),
+    justAddedExperienceId,
+    suggestionsAvailable,
+    savedScore: savedScores[category.id],
+    tagFeedback: tagFeedback[category.id]?.kind,
+    ideasPulse: ideasPulses[category.id],
+  });
 
+  // Al actualizar: todas las preguntas, una debajo de otra, con la barra de accesos y "Guardar todo" (UX-12).
+  const questions = (
+    <>
       {activeCategories.length > 0 && (
         // UX-12: los accesos a cada pregunta y "Guardar todo". Al bajar, cuando esta barra queda bajo la
         // cabecera, la sustituye una compacta fija (abajo); esta se oculta para que no haya dos botones.
@@ -767,7 +734,7 @@ export function InterviewPage() {
             sx={{
               position: "fixed",
               // Debajo de la cabecera ya compactada (48 px más su borde de 2), de lado a lado.
-              top: 50,
+              top: barTop,
               left: 0,
               right: 0,
               zIndex: (theme) => theme.zIndex.appBar - 1,
@@ -787,29 +754,15 @@ export function InterviewPage() {
       {activeCategories.map((category) => (
         <CategoryQuestion
           key={category.id}
-          category={category}
-          justAdded={justAddedIds.includes(category.id)}
-          label={categoryLabel(category.catalogId)}
-          score={scores[category.id]}
-          scoreChanged={scores[category.id] !== savedScores[category.id]}
-          lastUpdate={lastUpdateByCategory.get(category.id)}
-          saveStatus={saveStatuses[category.id]}
-          recommendation={recommendations.find((recommendation) => recommendation.categoryId === category.id && isOpenRecommendation(recommendation))}
-          personalizeIdeas={personalizeIdeas}
-          experiences={experiences.filter((experience) => experience.categoryId === category.id)}
-          justAddedExperienceId={justAddedExperienceId}
+          {...questionData(category)}
           onAddExperience={addExperience}
           onDeleteExperience={(experience) => void deleteExperience(experience)}
           onSuggestOptions={suggestionsActive ? suggestOptions : undefined}
-          suggestionsAvailable={suggestionsAvailable}
-          savedScore={savedScores[category.id]}
           onShareExperience={(experience) => experienceSharing.share(experience, i18n.language)}
           onUnshareExperience={(experience) => void unshareExperience(experience)}
           onScore={(categoryId, score) => setDraftScores((current) => ({ ...current, [categoryId]: score }))}
           onToggleTag={(target, tag) => void toggleExperienceTag(target, tag)}
           onToggleDifficulty={(target, situation) => void toggleDifficultyTag(target, situation)}
-          tagFeedback={tagFeedback[category.id]?.kind}
-          ideasPulse={ideasPulses[category.id]}
           onSave={saveCategory}
         />
       ))}
@@ -820,40 +773,55 @@ export function InterviewPage() {
         </Typography>
       )}
 
-    </Box>
-    )}
+    </>
+  );
 
-    <SavedIdeaDialog
-      recommendation={newIdea}
-      categoryName={newIdea ? categoryLabel(newIdea.catalogId).name : ""}
-      categoryKey={newIdea ? categoryLabel(newIdea.catalogId).key : undefined}
-      personalize={personalizeIdeas}
-      onClose={() => setNewIdea(null)}
-    />
-
-    <ScoreFeedbackToast feedback={highScoreFeedback} onClose={() => setHighScoreFeedback(undefined)} />
-    <Dialog open={categoryAwaitingConsent !== null} onClose={() => setCategoryAwaitingConsent(null)}>
-      <DialogTitle>{t("categorias.modalTitulo")}</DialogTitle>
-      <DialogContent>
-        <DialogContentText>{t("categorias.modalTexto", { categoria: categoryAwaitingConsent ? categoryLabel(categoryAwaitingConsent.catalogId).name : "" })}</DialogContentText>
-        <Link href="/politica-privacidad" target="_blank" rel="noopener noreferrer">
-          {t("categorias.leerPolitica")}
-          <NewTabNotice />
-        </Link>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={() => setCategoryAwaitingConsent(null)}>{t("categorias.modalCancelar")}</Button>
-        <Button onClick={confirmConsent} variant="contained" disabled={isSendingConsent}>
-          {t("categorias.modalAceptar")}
-        </Button>
-      </DialogActions>
-    </Dialog>
+  const questionsSection = (
+    <Box component="section" aria-labelledby="entrevista-preguntas" sx={{ ...MODULE_STYLES, bgcolor: "background.default", pt: { xs: 1, sm: 1.5 } }}>
+      {activeCategories.length > 0 && (
+        <Typography id="entrevista-preguntas" variant="h2">
+          {t("entrevista.preguntasTitulo")}
+        </Typography>
+      )}
+      {questions}
     </Box>
-    {/* Columna derecha (escritorio): categorías al actualizar y, debajo, el progreso. Fija entera al
-        desplazarse, bajo la cabecera compacta (48 px); si no cabe en la pantalla, se desplaza por dentro. */}
-    {showQuestions && (
+  );
+
+  const dialogs = (
+    <>
+      <SavedIdeaDialog
+        recommendation={newIdea}
+        categoryName={newIdea ? categoryLabel(newIdea.catalogId).name : ""}
+        categoryKey={newIdea ? categoryLabel(newIdea.catalogId).key : undefined}
+        personalize={personalizeIdeas}
+        onClose={() => setNewIdea(null)}
+      />
+
+      <ScoreFeedbackToast feedback={highScoreFeedback} onClose={() => setHighScoreFeedback(undefined)} />
+      <Dialog open={categoryAwaitingConsent !== null} onClose={() => setCategoryAwaitingConsent(null)}>
+        <DialogTitle>{t("categorias.modalTitulo")}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>{t("categorias.modalTexto", { categoria: categoryAwaitingConsent ? categoryLabel(categoryAwaitingConsent.catalogId).name : "" })}</DialogContentText>
+          <Link href="/politica-privacidad" target="_blank" rel="noopener noreferrer">
+            {t("categorias.leerPolitica")}
+            <NewTabNotice />
+          </Link>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setCategoryAwaitingConsent(null)}>{t("categorias.modalCancelar")}</Button>
+          <Button onClick={confirmConsent} variant="contained" disabled={isSendingConsent}>
+            {t("categorias.modalAceptar")}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+
+  // Columna derecha (escritorio): las categorías al actualizar y, debajo, el progreso. Fija entera al
+  // desplazarse, bajo la cabecera compacta (48 px); si no cabe en la pantalla, se desplaza por dentro.
+  const aside = (
     <Box sx={{ display: { xs: "none", lg: "block" }, alignSelf: "stretch" }}>
-      <Box sx={{ position: "sticky", top: 64, maxHeight: "calc(100vh - 80px)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }} className="mlm-soft-scrollbar">
+      <Box sx={{ position: "sticky", top: isFirstInterview ? 16 : 64, maxHeight: isFirstInterview ? "calc(100vh - 32px)" : "calc(100vh - 80px)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }} className="mlm-soft-scrollbar">
         {selectionInAside && categorySelection}
         {activeCategories.length > 0 && (
           <InterviewProgress
@@ -863,8 +831,131 @@ export function InterviewPage() {
         )}
       </Box>
     </Box>
-    )}
-    {showQuestions && <ScrollToTopButton />}
-    </Box>
+  );
+
+  if (!isFirstInterview) {
+    return (
+      <Box sx={{ display: "grid", gap: 3, gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 280px" }, alignItems: "start" }}>
+        {/* Dos bloques con fondo distinto (UX-06): la introducción y, debajo, las preguntas. */}
+        <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 1.5, sm: 2 }, minWidth: 0 }}>
+          <Box component="section" aria-labelledby="entrevista-titulo" sx={{ ...MODULE_STYLES, bgcolor: PALE_TINT }}>
+            {/* Con respuestas guardadas, la entrevista se presenta como "actualizarlas". */}
+            <Typography id="entrevista-titulo" variant="h1">
+              {t("entrevista.tituloActualizar")}
+            </Typography>
+            {errors}
+            {introBubble}
+            {!selectionInAside && categorySelection}
+          </Box>
+          {questionsSection}
+          {dialogs}
+        </Box>
+        {aside}
+        <ScrollToTopButton />
+      </Box>
+    );
+  }
+
+  // UX-07: la primera vez, sus tres pasos seguidos, cada uno con su capítulo (foto y texto en blanco, como la portada).
+  // Sin «Tu progreso» al lado: en la primera entrevista aún no hay nada que seguir, y así la foto se ve más.
+  // Las preguntas, al mismo margen que ellos: el ancho de página más el relleno de su sección (32 px a cada lado).
+  return (
+    <>
+      <ChapterSection id={FIRST_INTERVIEW_SECTIONS.intro} chapter={CHAPTERS.interviewIntro} labelledBy="entrevista-titulo" eyebrow={t("entrevista.pasoDe", { paso: 1, nombre: t("entrevista.pasoIntro") })}>
+        <Typography id="entrevista-titulo" variant="display" component={embedded ? "h2" : "h1"} className="mlm-still" sx={{ mb: 2 }}>
+          <Trans i18nKey="entrevista.tituloCapitulo" components={{ em: <span className="mlm-serif-em" /> }} />
+        </Typography>
+        <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.prose }}>
+          {t("entrevista.descripcion")}
+        </Typography>
+        <NumberedRows label={t("entrevista.pasosTitulo")} items={t("entrevista.pasosPrimeraVez", { returnObjects: true, boton: t("entrevista.guardar") }) as string[]} />
+        <Typography variant="caption" component="p" sx={{ maxWidth: LAYOUT.prose }}>
+          {t("entrevista.escala")}
+        </Typography>
+        <Typography variant="caption" component="p" sx={{ maxWidth: LAYOUT.prose, mt: 0.5 }}>
+          {t("confianza.entrevista")}
+        </Typography>
+        <Button variant="onImage" color="secondary" size="large" endIcon={<ArrowDownwardIcon />} onClick={() => scrollToSection(FIRST_INTERVIEW_SECTIONS.categories)} sx={{ mt: { xs: 3, sm: 4 } }}>
+          {t("entrevista.empezar")}
+        </Button>
+      </ChapterSection>
+
+      <ChapterSection id={FIRST_INTERVIEW_SECTIONS.categories} chapter={CHAPTERS.interviewCategories} labelledBy="entrevista-categorias" eyebrow={t("entrevista.pasoDe", { paso: 2, nombre: t("entrevista.pasoCategorias") })} placement="top">
+        <Typography id="entrevista-categorias" variant="h1" component="h2" sx={{ mb: 1 }}>
+          {t("entrevista.queHablarTitulo")}
+        </Typography>
+        <Typography variant="body1" sx={{ mb: 3, maxWidth: LAYOUT.prose }}>
+          {t("entrevista.queHablarTexto")}
+        </Typography>
+        {errors}
+        <CategoryPicker categories={categories} categoryLabel={categoryLabel} pendingCategoryIds={pendingCategoryIds} onToggle={toggleCategory} onToggleAllRegular={() => void toggleAllRegular()} onImage />
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 1.5, flexWrap: "wrap", mt: 3 }}>
+          {activeCategories.length === 0 && <Typography variant="caption">{t("entrevista.eligeUna")}</Typography>}
+          <Button variant="onImage" color="secondary" size="large" endIcon={<ArrowDownwardIcon />} disabled={activeCategories.length === 0} onClick={() => scrollToSection(FIRST_INTERVIEW_SECTIONS.questions)} sx={DISABLED_ON_IMAGE_SX}>
+            {t("entrevista.irAPreguntas")}
+          </Button>
+        </Box>
+      </ChapterSection>
+
+      <ChapterSection id={FIRST_INTERVIEW_SECTIONS.questions} chapter={CHAPTERS.interviewQuestions} labelledBy="entrevista-preguntas" eyebrow={t("entrevista.pasoDe", { paso: 3, nombre: t("entrevista.pasoPreguntas") })}>
+        {/* En escritorio, a la izquierda el título y la lista de categorías, y a la derecha la tarjeta; en móvil, la lista debajo.
+            La sección se apoya abajo (`placement` por defecto): al abrir un desplegable, la tarjeta crece hacia arriba y su
+            botón no se mueve; si es más baja que la columna de la izquierda, se apoya abajo también. */}
+        <Box
+          sx={{
+            display: "grid",
+            columnGap: 6,
+            rowGap: 3,
+            gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1.4fr)" },
+            gridTemplateAreas: { xs: '"intro" "card" "steps"', md: '"intro card" "steps card"' },
+            gridTemplateRows: { md: "auto 1fr" },
+            alignItems: "start",
+          }}
+        >
+          <Box sx={{ gridArea: "intro" }}>
+            <Typography id="entrevista-preguntas" variant="h1" component="h2" sx={{ mb: 1 }}>
+              {t("entrevista.preguntasTitulo")}
+            </Typography>
+            <Typography variant="body1" className="mlm-pretty" sx={{ maxWidth: LAYOUT.prose }}>
+              {t("entrevista.preguntasTexto")}
+            </Typography>
+          </Box>
+          <Box id={QUESTION_CARD_ID} sx={{ gridArea: "card", alignSelf: { md: "end" }, scrollMarginTop: 16 }}>
+            {currentFlowCategory ? (
+              <QuestionCard
+                key={currentFlowCategory.id}
+                {...questionData(currentFlowCategory)}
+                onAddExperience={addExperience}
+                onDeleteExperience={(experience) => void deleteExperience(experience)}
+                onSuggestOptions={suggestionsActive ? suggestOptions : undefined}
+                onShareExperience={(experience) => experienceSharing.share(experience, i18n.language)}
+                onUnshareExperience={(experience) => void unshareExperience(experience)}
+                onScore={(categoryId, score) => setDraftScores((current) => ({ ...current, [categoryId]: score }))}
+                onToggleTag={(target, tag) => void toggleExperienceTag(target, tag)}
+                onToggleDifficulty={(target, situation) => void toggleDifficultyTag(target, situation)}
+                onSave={saveCategory}
+                position={flowIds.indexOf(currentFlowCategory.id) + 1}
+                total={flowIds.length}
+                onNext={() => goToFlowStep(nextFlowStep(currentFlowCategory.id))}
+              />
+            ) : activeCategories.length > 0 ? (
+              <QuestionsDone pending={activeCategories.some((category) => scores[category.id] === undefined)} />
+            ) : (
+              <Typography variant="body2">{t("entrevista.elegirAlgo")}</Typography>
+            )}
+          </Box>
+          {activeCategories.length > 0 && (
+            <Box sx={{ gridArea: "steps" }}>
+              <QuestionSteps
+                steps={activeCategories.map((category) => ({ id: category.id, name: categoryLabel(category.catalogId).name, score: scores[category.id] }))}
+                currentId={currentFlowCategory?.id ?? null}
+                onSelect={goToFlowStep}
+              />
+            </Box>
+          )}
+        </Box>
+        {dialogs}
+      </ChapterSection>
+    </>
   );
 }

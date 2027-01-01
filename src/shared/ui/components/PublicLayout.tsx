@@ -1,9 +1,8 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { Outlet } from "react-router";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
-import { PageLoader } from "./PageLoader";
 import { MAIN_CONTENT_ID, SkipLink } from "./SkipLink";
 
 /**
@@ -20,9 +19,9 @@ export function PublicLayout({ children }: { children?: ReactNode }) {
       <SkipLink />
       <Box sx={{ flexGrow: 1 }}>
         <Header />
-        {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera se queda. */}
+        {/* Sin espera propia (ver ProtectedLayout): al navegar, la página anterior se queda hasta que llega la nueva. */}
         <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ outline: "none" }}>
-          <Suspense fallback={<PageLoader />}>{children ?? <Outlet />}</Suspense>
+          {children ?? <Outlet />}
         </Box>
       </Box>
       <HelpFooter />

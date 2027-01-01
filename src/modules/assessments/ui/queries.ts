@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 
 export interface LatestScoreDto {
@@ -31,12 +31,16 @@ export const LATEST_SCORES_KEY = ["assessments", "latest"] as const;
 export const HISTORY_KEY = ["assessments", "history"] as const;
 
 /** Última puntuación por categoría activa (Entrevista, Resultados e Inicio comparten esta caché). */
+export const latestScoresQuery = queryOptions({ queryKey: LATEST_SCORES_KEY, queryFn: ({ signal }) => getJson<LatestScoreDto[]>("/api/assessments", signal) });
+
 export function useLatestScores() {
-  return useQuery({ queryKey: LATEST_SCORES_KEY, queryFn: ({ signal }) => getJson<LatestScoreDto[]>("/api/assessments", signal) });
+  return useQuery(latestScoresQuery);
 }
 
+export const historyQuery = queryOptions({ queryKey: HISTORY_KEY, queryFn: ({ signal }) => getJson<HistorySessionDto[]>("/api/assessments/history", signal) });
+
 export function useAssessmentHistory() {
-  return useQuery({ queryKey: HISTORY_KEY, queryFn: ({ signal }) => getJson<HistorySessionDto[]>("/api/assessments/history", signal) });
+  return useQuery(historyQuery);
 }
 
 /** RF-44: una experiencia del diario (privada salvo que se comparta, RF-43). */
@@ -55,8 +59,10 @@ export interface ExperienceDto {
 export const EXPERIENCES_KEY = ["experiences"] as const;
 
 /** Las del usuario, la más reciente primero. */
+export const experiencesQuery = queryOptions({ queryKey: EXPERIENCES_KEY, queryFn: ({ signal }) => getJson<ExperienceDto[]>("/api/categories/diary", signal) });
+
 export function useExperiences() {
-  return useQuery({ queryKey: EXPERIENCES_KEY, queryFn: ({ signal }) => getJson<ExperienceDto[]>("/api/categories/diary", signal) });
+  return useQuery(experiencesQuery);
 }
 
 /** RF-43: los motivos por los que el servidor no deja compartir (más "error", si no se pudo preguntar). */

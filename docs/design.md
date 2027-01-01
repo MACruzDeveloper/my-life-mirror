@@ -36,6 +36,7 @@ La escala está en el tema (`TYPOGRAPHY`, `theme.ts`) y crece con la pantalla (`
 | `h3` | 18 → 20 px | El título de una tarjeta, aunque su etiqueta sea `h2` (tarjetas de Categorías, de Inicio) |
 | `subtitle2` | 15 px | El título de una tarjeta pequeña (`InfoCard`) |
 | `stat` | 36 → 48 px, negrita | Una cifra grande: la nota, los días, un temporizador |
+| `figure` | 72 → 192 px según el ancho de su contenedor, normal (400) | La cifra protagonista: la nota que se está eligiendo en la entrevista |
 | `quote` | 18 → 21 px, Georgia | El texto de una idea |
 | `body1` / `body2` / `caption` | 17 / 15 / 13 px | Texto, texto de tarjeta, notas |
 

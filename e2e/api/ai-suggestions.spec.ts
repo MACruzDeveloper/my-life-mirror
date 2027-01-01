@@ -21,6 +21,8 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
     await interview.save("Vida social");
     // Con un 3 se abre una idea nueva y, con ella, "Cambios guardados".
     await interview.savedIdeaDialog().getByRole("button", { name: "Seguir aquí" }).click();
+    // La primera vez, guardar pasa la tarjeta a la siguiente: se vuelve a la suya desde la lista.
+    await interview.showQuestion("Vida social");
     const question = interview.question("Vida social");
     await question.getByRole("button", { name: /tus experiencias/i }).click();
     await question.getByLabel("Nueva experiencia").fill("Me agobian los sitios con mucha gente");
@@ -43,7 +45,7 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
     const interview = new InterviewPage(page);
     await interview.open();
     await interview.activate("Vida social");
-    await interview.goToQuestions();
+    await interview.goToQuestions("Vida social");
     const question = interview.question("Vida social");
     await question.getByRole("button", { name: /tus experiencias/i }).click();
     await question.getByLabel("Nueva experiencia").fill("Me agobian los sitios con mucha gente");
@@ -67,7 +69,7 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
     await interview.categoryOption("Pareja").click();
     await interview.consentDialog().getByRole("button", { name: "Aceptar y activar" }).click();
     await expect(interview.categoryOption("Pareja")).toHaveAttribute("aria-pressed", "true");
-    await interview.goToQuestions();
+    await interview.goToQuestions("Pareja");
     const question = interview.question("Pareja");
     await question.getByRole("button", { name: /tus experiencias/i }).click();
     await question.getByLabel("Nueva experiencia").fill("Nos cuesta hablar de las cosas");

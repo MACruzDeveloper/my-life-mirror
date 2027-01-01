@@ -4,6 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { StyleProviders } from '@shared/ui/StyleProviders'
 import { createQueryClient } from '@shared/ui/api/queryClient'
 // La fuente (shared/ui/fonts.ts), solo con los pesos que se usan.
+import '@fontsource/titillium-web/300.css'
 import '@fontsource/titillium-web/400.css'
 import '@fontsource/titillium-web/600.css'
 import '@fontsource/titillium-web/700.css'

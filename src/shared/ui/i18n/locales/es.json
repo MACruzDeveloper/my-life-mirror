@@ -82,7 +82,8 @@
     "irALogin": "Iniciar sesión",
     "errorGenerico": "No se pudo completar el registro",
     "errorEmail": "No se ha podido crear la cuenta con este email. Si ya tienes una, inicia sesión o recupera tu contraseña.",
-    "despues": "Solo te pedimos lo justo para empezar. Después, en «Mi perfil», podrás elegir tu avatar y, si quieres, añadir tu profesión y tus aficiones."
+    "despues": "Solo te pedimos lo justo para empezar. Después, en «Mi perfil», podrás elegir tu avatar y, si quieres, añadir tu profesión y tus aficiones.",
+    "premiumProximamente": "Próximamente, cuentas Premium. Crear tu cuenta ahora es gratis."
   },
   "login": {
     "titulo": "Iniciar sesión",
@@ -139,9 +140,10 @@
     "bienvenidaSinNombre": "Te damos la bienvenida",
     "bienvenida": "Bienvenido",
     "cerrarSesion": "Cerrar sesión",
-    "bienvenidaTitulo": "Empecemos por conocerte",
+    "bienvenidaTitulo": "Empecemos por<br/><em>conocerte</em>",
     "bienvenidaTexto": "El primer paso es una entrevista tranquila: eliges de qué hablar y te puntúas de 1 a 10. Sin juicios, a tu ritmo.",
-    "empezar": "Empezar mi entrevista"
+    "empezar": "Empezar mi entrevista",
+    "bienvenidaEtiqueta": "Te damos la bienvenida"
   },
   "perfil": {
     "titulo": "Tu perfil",
@@ -327,7 +329,6 @@
     "pasoIntro": "Introducción",
     "pasoCategorias": "Categorías",
     "pasoPreguntas": "Preguntas",
-    "pasosAria": "Pasos de la entrevista",
     "empezar": "Empezar",
     "irAPreguntas": "Ir a las preguntas",
     "atras": "Atrás",
@@ -336,7 +337,6 @@
     "elegirTodas": "Elegir todas",
     "quitarTodas": "Quitar todas",
     "eligeUna": "Elige al menos una para seguir.",
-    "releerIntro": "Releer la introducción",
     "queTeLoPoneDificil": "¿Qué te lo pone difícil?",
     "queTeLoPoneDificilMarcadas": "¿Qué te lo pone difícil? ({{count}})",
     "queTeLoPoneDificilTexto": "Opcional. No te propondremos ideas que choquen con lo que marques.",
@@ -410,7 +410,19 @@
       "recognize": "{{categoria}} te va bien ahora. ¿Qué te está ayudando? Puedes anotarlo en tu diario.",
       "congratulateCompartir": "Enhorabuena: un {{puntuacion}} en {{categoria}}. ¿Qué te está ayudando? Puedes anotarlo en tu diario o compartirlo de forma anónima.",
       "congratulate": "Enhorabuena: un {{puntuacion}} en {{categoria}}. ¿Qué te está ayudando? Puedes anotarlo en tu diario."
-    }
+    },
+    "pasoDe": "Paso {{paso}} de 3 · {{nombre}}",
+    "tituloCapitulo": "Tu <em>entrevista</em>",
+    "verPanel": "Ver mi panel",
+    "preguntasTexto": "Una categoría cada vez, sin prisa. Toca un número del 1 al 10 y guarda; lo demás es opcional.",
+    "categoriaDe": "{{categoria}} · {{n}} de {{total}}",
+    "guardarYSeguir": "Guardar y seguir",
+    "guardarYTerminar": "Guardar y terminar",
+    "seguir": "Seguir",
+    "terminar": "Terminar",
+    "saltar": "Saltar por ahora",
+    "terminadoTitulo": "Ya está",
+    "terminadoSaltadas": "Las que has saltado siguen en la lista: puedes volver a ellas cuando quieras."
   },
   "resultados": {
     "titulo": "Tus resultados",
@@ -1011,7 +1023,8 @@
       "«{{idea}}» aparece en las categorías con una puntuación baja: tócala para ver una sugerencia.",
       "Cuando algo cambie en tu vida, usa «{{actualizar}}»."
     ],
-    "entendido": "Entendido"
+    "entendido": "Entendido",
+    "acercaDe": "Acerca de"
   },
   "experiencias": {
     "economia": {
@@ -5843,5 +5856,9 @@
     "portada": "Privado por defecto · Tus datos, en la UE · Lo íntimo, cifrado · Lo borras cuando quieras",
     "registro": "Lo que cuentes aquí solo lo ves tú: no lo vendemos ni lo compartimos, lo íntimo se guarda cifrado y puedes borrarlo todo cuando quieras.",
     "entrevista": "Tus respuestas solo las ves tú. Pareja, Salud y Espiritualidad te piden permiso aparte y nunca pasan por la IA."
+  },
+  "acercaDe": {
+    "titulo": "Acerca de MyLifeMirror",
+    "pestanas": "Secciones de Acerca de"
   }
 }

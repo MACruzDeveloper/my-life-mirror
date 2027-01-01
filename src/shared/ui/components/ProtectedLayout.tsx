@@ -1,10 +1,9 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { useNavigate } from "react-router";
 import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
 import { Header } from "./Header";
 import { HelpFooter } from "./HelpLink";
-import { PageLoader } from "./PageLoader";
 import { MAIN_CONTENT_ID, SkipLink } from "./SkipLink";
 import { useOptionalSession } from "../context/SessionContext";
 import { LAYOUT } from "../layout";
@@ -35,6 +34,8 @@ export interface ProtectedLayoutProps {
 export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = false, children }: ProtectedLayoutProps) {
   const session = useOptionalSession();
   const navigate = useNavigate();
+  // Mientras se comprueba la sesión, la cabecera que tenía la última vez (sin saltar de una versión a otra).
+  const lastKnown = session?.loading ? session.lastKnown : undefined;
 
   async function handleLogout() {
     await fetch("/api/accounts/logout", { method: "POST" });
@@ -54,14 +55,20 @@ export function ProtectedLayout({ breadcrumbs, wide = false, overlayHeader = fal
         {/* UX-15: también en las páginas que se ven sin sesión (categorías, cómo funciona); ahí, la cabecera pública. */}
         {session?.authenticated ? (
           <Header displayName={session.name ?? session.email} avatarKey={session.avatarKey} onLogout={handleLogout} isAdmin={session.rol === "admin"} overlay={overlayHeader} />
+        ) : lastKnown ? (
+          <Header displayName={lastKnown.name} avatarKey={lastKnown.avatarKey} onLogout={handleLogout} isAdmin={lastKnown.isAdmin} overlay={overlayHeader} />
         ) : (
           <Header pending={session?.loading ?? false} overlay={overlayHeader} />
         )}
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} align="start" maxWidth={wide ? LAYOUT.wide : LAYOUT.page} /> : null}
-        {/* Cada pantalla llega en su propio archivo (App.tsx): mientras, la cabecera y las migas se quedan. */}
         {/* El contenido de la pantalla, sin la cabecera ni las migas: lo que anuncia el lector de pantalla como principal. */}
         <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ outline: "none" }}>
-          <Suspense fallback={<PageLoader />}>{children}</Suspense>
+          {/*
+            Sin espera propia: la de App.tsx, encima de todas las rutas. Al navegar, React mantiene la página
+            anterior entera (cabecera incluida) hasta que la nueva está lista; una espera aquí se montaría de
+            nuevo con cada marco y enseñaría medio marco con el indicador de carga.
+          */}
+          {children}
         </Box>
       </Box>
       {/* RF-30: en toda pantalla protegida, igual para todo el mundo. */}

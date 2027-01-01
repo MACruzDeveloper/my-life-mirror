@@ -37,7 +37,7 @@ export function PrivacyAtAGlance({ id }: { id?: string }) {
       aria-labelledby="privacidad-resumen-titulo"
       sx={{ p: 2, border: 1, borderColor: "divider", borderTop: 3, borderTopColor: "secondary.main", bgcolor: "background.paper" }}
     >
-      <Typography id="privacidad-resumen-titulo" variant="h3" component="h2" sx={{ mb: 1.5 }}>
+      <Typography id="privacidad-resumen-titulo" variant="h3" component="h2" sx={{ mb: 3 }}>
         {t("confianza.titulo")}
       </Typography>
       <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>

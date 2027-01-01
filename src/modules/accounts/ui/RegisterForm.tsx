@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import { useTranslation } from "react-i18next";
 import { PublicFormBox } from "@shared/ui/components/PublicFormBox";
 import { Link as RouterLink, useNavigate } from "react-router";
@@ -113,6 +116,11 @@ export function RegisterForm() {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           {t("registro.despues")}
         </Typography>
+        {/* RN-11: el plan Premium aún no existe; solo se anuncia. */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, px: 1.5, py: 1, mb: 2, color: "accent.text", bgcolor: (theme) => alpha(theme.palette.secondary.main, 0.08) }}>
+          <WorkspacePremiumOutlinedIcon fontSize="small" aria-hidden />
+          <Typography variant="body2">{t("registro.premiumProximamente")}</Typography>
+        </Box>
         <Stack spacing={2}>
           {formState.kind === "error" && <Alert severity="error">{formState.message}</Alert>}
           <TextField

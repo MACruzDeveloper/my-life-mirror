@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLoader } from "@shared/ui/components/PageLoader";
 import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
@@ -6,8 +6,8 @@ import { useOptionalSession } from "@shared/ui/context/SessionContext";
 import { HeroPlaceholder } from "./landing/HeroPlaceholder";
 
 /*
- * Las rutas de Categorías, fuera de los archivos de sus pantallas: así la cabecera y lo que
- * se ve mientras carga se pintan al instante, y solo el contenido espera a descargarse.
+ * Las rutas de Categorías, fuera de los archivos de sus pantallas: en la primera carga, la cabecera
+ * y el hueco de la imagen se pintan al instante, y solo el contenido espera a descargarse.
  */
 const CategoriesPage = lazy(() => import("./CategoriesPage").then((module) => ({ default: module.CategoriesPage })));
 const CategoryPage = lazy(() => import("./CategoryPage").then((module) => ({ default: module.CategoryPage })));
@@ -35,7 +35,8 @@ export function CategoryPageRoute() {
   const session = useOptionalSession();
   return (
     <ProtectedLayout overlayHeader>
-      <Suspense fallback={<HeroPlaceholder />}>{session?.loading ? <HeroPlaceholder /> : session?.authenticated ? <CategoryPage /> : <PublicCategoryPage />}</Suspense>
+      {/* Sin espera propia (ver ProtectedLayout): al llegar, la página anterior se queda hasta que esta está lista. */}
+      {session?.loading ? <HeroPlaceholder /> : session?.authenticated ? <CategoryPage /> : <PublicCategoryPage />}
     </ProtectedLayout>
   );
 }

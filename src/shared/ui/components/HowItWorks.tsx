@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
  * UX-01. "Cómo funciona" en pasos numerados. Lo usan su página pública (UX-15,
  * antes de tener cuenta; ahí el título es el de la página: `titled={false}`) y la
  * bienvenida de Inicio (justo después de registrarse): los dos momentos en los que
- * la validación mostró que hacía falta explicarlo.
+ * la validación mostró que hacía falta explicarlo. Los números, en el azul de acento.
  */
 export function HowItWorks({ titled = true }: { titled?: boolean }) {
   const { t } = useTranslation();
@@ -31,8 +31,8 @@ export function HowItWorks({ titled = true }: { titled?: boolean }) {
                 width: 28,
                 height: 28,
                 borderRadius: "50%",
-                bgcolor: "primary.main",
-                color: "primary.contrastText",
+                bgcolor: "secondary.main",
+                color: "secondary.contrastText",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

@@ -35,7 +35,7 @@ export const CATEGORIES_KEY = ["categories"] as const;
 /** Bajo `["categories"]`: añadir o retirar una categoría (admin) invalida también los textos. */
 export const CATEGORY_LABELS_KEY = ["categories", "labels"] as const;
 
-const categoriesQuery = queryOptions({ queryKey: CATEGORIES_KEY, queryFn: ({ signal }) => getJson<CategoryDto[]>("/api/categories", signal) });
+export const categoriesQuery = queryOptions({ queryKey: CATEGORIES_KEY, queryFn: ({ signal }) => getJson<CategoryDto[]>("/api/categories", signal) });
 
 /** Categorías del usuario (RF-06), en caché compartida entre pantallas. */
 export function useCategories() {
@@ -47,9 +47,11 @@ export function ensureCategories(client: QueryClient): Promise<CategoryDto[]> {
   return client.ensureQueryData(categoriesQuery);
 }
 
+export const categoryLabelsQuery = queryOptions({ queryKey: CATEGORY_LABELS_KEY, queryFn: ({ signal }) => getJson<CatalogLabelDto[]>("/api/categories/translations", signal) });
+
 /** Textos de todas las categorías del catálogo en cada idioma (RNF-10). */
 export function useCategoryLabelsQuery() {
-  return useQuery({ queryKey: CATEGORY_LABELS_KEY, queryFn: ({ signal }) => getJson<CatalogLabelDto[]>("/api/categories/translations", signal) });
+  return useQuery(categoryLabelsQuery);
 }
 
 /** RF-49 / ADM-04: un vídeo o podcast de inspiración, como lo ve la pantalla. */

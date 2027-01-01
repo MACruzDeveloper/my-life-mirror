@@ -1,6 +1,5 @@
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
-import { BandBackground } from "../BandBackground";
 import type { ScoreBand } from "../scoreBand";
 import { PENDING_COLORS } from "./pendingColors";
 import { NEUTRAL } from "@shared/ui/theme";
@@ -18,7 +17,8 @@ export function PendingBadge({ label }: { label: string }) {
 }
 
 /**
- * Burbuja de conversación — el entrevistador a la izquierda, el usuario a la derecha. En móvil el avatar
+ * Burbuja de conversación — el entrevistador a la izquierda, el usuario a la derecha. La respuesta, plana:
+ * sin relleno ni esquinas redondeadas, solo su borde (la banda de la puntuación queda en `data-band`). En móvil el avatar
  * va encima de su burbuja, para no quitarle ancho: la pregunta ocupa el 90 % y la respuesta, el 100 %.
  */
 export function Bubble({ children, side, avatar, alt, band }: { children: React.ReactNode; side: "left" | "right"; avatar: string; alt: string; band?: ScoreBand }) {
@@ -38,10 +38,12 @@ export function Bubble({ children, side, avatar, alt, band }: { children: React.
         sx={{
           position: "relative",
           overflow: "hidden",
-          bgcolor: isLeft ? "background.paper" : NEUTRAL[100],
+          bgcolor: isLeft ? "background.paper" : "transparent",
+          // Su propio color de texto: encima de la foto de un capítulo, lo de alrededor va en blanco.
+          color: "text.primary",
           border: "1px solid",
           borderColor: isLeft ? "divider" : NEUTRAL[300],
-          borderRadius: isLeft ? "4px 20px 20px 20px" : "20px 4px 20px 20px",
+          borderRadius: isLeft ? "4px 20px 20px 20px" : 0,
           px: 2,
           py: 1.5,
           minWidth: 0,
@@ -50,7 +52,6 @@ export function Bubble({ children, side, avatar, alt, band }: { children: React.
           flex: { xs: "none", sm: isLeft ? "0 1 auto" : 1 },
         }}
       >
-        <BandBackground band={band} />
         <Box sx={{ position: "relative" }}>{children}</Box>
       </Box>
     </Box>

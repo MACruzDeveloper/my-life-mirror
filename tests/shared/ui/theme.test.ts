@@ -13,7 +13,7 @@ function contrast(a: string, b: string): number {
 
 describe("paleta de la app (Black Mirror, 14 oct.)", () => {
   it("el texto se lee sobre los fondos claros (AA, 4,5:1), también el secundario", () => {
-    for (const background of [PALETTE.antiFlash, "#FFFFFF"]) {
+    for (const background of [PALETTE.linen, "#FFFFFF"]) {
       expect(contrast(theme.palette.text.primary, background)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(theme.palette.text.secondary, background)).toBeGreaterThanOrEqual(4.5);
     }
@@ -26,7 +26,7 @@ describe("paleta de la app (Black Mirror, 14 oct.)", () => {
   it("la línea de los gráficos es un color vivo, distinto del de marca, que se distingue sobre la tarjeta blanca (3:1)", () => {
     expect(CHART_ACCENT).not.toBe(PALETTE.richBlack);
     expect(contrast(CHART_ACCENT, "#FFFFFF")).toBeGreaterThanOrEqual(3);
-    expect(contrast(CHART_ACCENT, PALETTE.antiFlash)).toBeGreaterThanOrEqual(3);
+    expect(contrast(CHART_ACCENT, PALETTE.linen)).toBeGreaterThanOrEqual(3);
   });
 
   it("el acento con texto blanco encima (botones de acción) llega a AA (4,5:1)", () => {
@@ -42,7 +42,7 @@ describe("escala del acento y colores con significado", () => {
   });
 
   it("el acento como texto o contorno (enlaces, botones de contorno) se lee sobre los fondos claros", () => {
-    for (const background of [PALETTE.antiFlash, "#FFFFFF", PALE_TINT]) expect(contrast(ACCENT_TEXT, background)).toBeGreaterThanOrEqual(4.5);
+    for (const background of [PALETTE.linen, "#FFFFFF", PALE_TINT]) expect(contrast(ACCENT_TEXT, background)).toBeGreaterThanOrEqual(4.5);
     expect(theme.palette.accent.text).toBe(ACCENT_TEXT);
   });
 

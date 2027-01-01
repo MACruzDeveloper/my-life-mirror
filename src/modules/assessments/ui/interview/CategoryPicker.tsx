@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
+import { type Theme, alpha } from "@mui/material/styles";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import { useTranslation } from "react-i18next";
@@ -17,6 +18,8 @@ interface CategoryPickerProps {
   pendingCategoryIds: ReadonlySet<string>;
   onToggle: (category: CategoryDto) => void;
   onToggleAllRegular: () => void;
+  /** Sobre la foto oscura de un capítulo: títulos en blanco y el bloque de sensibles sin fondo. */
+  onImage?: boolean;
 }
 
 /**
@@ -25,7 +28,7 @@ interface CategoryPickerProps {
  * una la activa al momento (RF-07); las sensibles van aparte y piden su
  * consentimiento al elegirlas (RF-04), como en la entrevista de siempre.
  */
-export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, onToggle, onToggleAllRegular }: CategoryPickerProps) {
+export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, onToggle, onToggleAllRegular, onImage = false }: CategoryPickerProps) {
   const { t } = useTranslation();
   const regularCategories = categories.filter((category) => !category.isSensitiveData);
   const sensitiveCategories = categories.filter((category) => category.isSensitiveData);
@@ -45,6 +48,7 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
           textAlign: "left",
           gap: 1.25,
           p: 1.5,
+          color: "text.primary",
           border: "1px solid",
           borderColor: isActive ? "primary.main" : NEUTRAL[300],
           bgcolor: isActive ? PALE_TINT : "background.paper",
@@ -78,17 +82,17 @@ export function CategoryPicker({ categories, categoryLabel, pendingCategoryIds, 
           <Typography variant="h3">
             {t("entrevista.elegirTitulo")}
           </Typography>
-          <Button size="small" onClick={onToggleAllRegular}>
+          <Button size="small" color={onImage ? "inherit" : "primary"} onClick={onToggleAllRegular}>
             {allRegularActive ? t("entrevista.quitarTodas") : t("entrevista.elegirTodas")}
           </Button>
         </Box>
         {optionsGrid(regularCategories)}
       </Box>
-      <Box sx={{ bgcolor: NEUTRAL[50], borderRadius: 0, p: { xs: 1.5, sm: 2 } }}>
+      <Box sx={[{ bgcolor: NEUTRAL[50], borderRadius: 0, p: { xs: 1.5, sm: 2 } }, onImage && { bgcolor: "transparent", border: "1px solid", borderColor: (theme: Theme) => alpha(theme.palette.common.white, 0.35) }]}>
         <Typography variant="h3">
           {t("entrevista.sensiblesTitulo")}
         </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 1 }}>
+        <Typography variant="caption" color={onImage ? "inherit" : "text.secondary"} sx={{ display: "block", mb: 1 }}>
           {t("entrevista.sensiblesExplicacion")}
         </Typography>
         {optionsGrid(sensitiveCategories)}

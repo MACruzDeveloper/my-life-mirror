@@ -1,4 +1,3 @@
-import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -6,39 +5,23 @@ import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
 import { HowItWorks } from "@shared/ui/components/HowItWorks";
-import { ProtectedLayout } from "@shared/ui/components/ProtectedLayout";
 import { useOptionalSession } from "@shared/ui/context/SessionContext";
-import { LAYOUT } from "@shared/ui/layout";
 import { PageMeta } from "@shared/ui/components/PageMeta";
 import { PrivacyAtAGlance } from "@shared/ui/components/PrivacyAtAGlance";
 
-/** La ruta `/como-funciona`, con o sin sesión; sin ella, las migas vuelven a la portada. */
-export function HowItWorksRoute() {
-  const { t } = useTranslation();
-  const signedIn = useOptionalSession()?.authenticated === true;
-  return (
-    <ProtectedLayout breadcrumbs={[{ label: t("breadcrumbs.inicio"), path: signedIn ? "/inicio" : "/" }, { label: t("guia.comoFunciona") }]}>
-      <HowItWorksPage />
-    </ProtectedLayout>
-  );
-}
-
 /**
- * UX-15: «Cómo funciona», en su propia página (antes, la segunda parte de la portada):
+ * UX-15: «Cómo funciona», la primera pestaña de «Acerca de» (antes, la segunda parte de la portada):
  * qué es la app, sus pasos y que los datos son de cada cual. Pública; con sesión,
  * el botón lleva a Inicio en vez de a crear la cuenta.
  */
-export function HowItWorksPage() {
+export function HowItWorksTab() {
   const { t } = useTranslation();
   const signedIn = useOptionalSession()?.authenticated === true;
   const faq = t("comoFunciona.preguntas", { returnObjects: true }) as { pregunta: string; respuesta: string }[];
 
   return (
-    <Box sx={{ maxWidth: LAYOUT.page, mx: "auto", px: 2, "& > *": { maxWidth: LAYOUT.prose }, py: { xs: 3, md: 5 } }}>
+    <>
       <PageMeta title={t("guia.comoFunciona")} description={t("seo.comoFunciona")} path="/como-funciona" />
-      <Typography variant="h1" gutterBottom>
-        {t("guia.comoFunciona")}
-      </Typography>
       <Typography variant="body1" className="mlm-pretty" sx={{ mb: 3 }}>
         {t("landing.descripcion")}
       </Typography>
@@ -78,6 +61,6 @@ export function HowItWorksPage() {
           {t("landing.verCategorias")}
         </Button>
       </Stack>
-    </Box>
+    </>
   );
 }

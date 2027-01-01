@@ -204,14 +204,8 @@ export function complaintAnchor({ glass }: TunnelFrame, { level, x, y }: TunnelC
  * dónde acaba. Si se cambian, se vuelve a medir el contraste.
  */
 export const HERO_VEILS = { first: [0.18, 0.3, 0.72], second: [0.4, 0.3, 0.72] } as const;
-/** El color de los velos (casi negro, azulado), en 0-255. */
-export const VEIL_RGB = [8, 14, 20] as const;
-
-/** Un velo como degradado de CSS, con su tramo de arriba hasta el 45 % de la altura. */
-export function veilGradient([top, middle, bottom]: readonly [number, number, number]): string {
-  const color = (alpha: number) => `rgba(${VEIL_RGB.join(", ")}, ${alpha})`;
-  return `linear-gradient(${color(top)} 0%, ${color(middle)} 45%, ${color(bottom)} 100%)`;
-}
+// El color y el degradado de los velos se comparten con los «capítulos» (`shared/ui/veil.ts`).
+export { VEIL_RGB, veilGradient } from "@shared/ui/veil";
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));

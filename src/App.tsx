@@ -1,15 +1,19 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
 import { Landing } from '@pages/Landing'
 import { RequireSession, SessionRoute } from '@modules/accounts/ui/ProtectedRoute'
 import { AdminRoute } from '@modules/admin/ui/AdminRoute'
 import { CategoriesRoute, CategoryPageRoute } from '@modules/categories/ui/routes'
 import { ScrollToTopOnNavigate } from '@shared/ui/components/ScrollToTopOnNavigate'
 import { ProtectedLayout } from '@shared/ui/components/ProtectedLayout'
+import { HomeFrame } from '@modules/panel/ui/home/HomeFrame'
+import { ProfileFrame } from '@modules/accounts/ui/ProfileFrame'
 import { PublicLayout } from '@shared/ui/components/PublicLayout'
 import { AppErrorBoundary } from '@shared/ui/components/AppErrorBoundary'
 import { PageLoader } from '@shared/ui/components/PageLoader'
+import { RoutePreloader } from './RoutePreloader'
+import { SCREENS } from './routePreload'
 
 /**
  * Cada pantalla, en su propio archivo: se descarga al entrar en ella, no con la portada
@@ -21,24 +25,21 @@ function lazyNamed<K extends string, P extends object>(load: () => Promise<Recor
   return lazy(async () => ({ default: (await load())[name] }))
 }
 
-const PrivacyPolicyPage = lazyNamed(() => import('@pages/PrivacyPolicyPage'), 'PrivacyPolicyPage')
-const RegisterForm = lazyNamed(() => import('@modules/accounts/ui/RegisterForm'), 'RegisterForm')
-const LoginForm = lazyNamed(() => import('@modules/accounts/ui/LoginForm'), 'LoginForm')
-const RequestPasswordResetForm = lazyNamed(() => import('@modules/accounts/ui/RequestPasswordResetForm'), 'RequestPasswordResetForm')
-const ResetPasswordForm = lazyNamed(() => import('@modules/accounts/ui/ResetPasswordForm'), 'ResetPasswordForm')
-const DataPrivacyPage = lazyNamed(() => import('@modules/accounts/ui/DataPrivacyPage'), 'DataPrivacyPage')
-const ProfileForm = lazyNamed(() => import('@modules/accounts/ui/ProfileForm'), 'ProfileForm')
-// Con su propio `lazy()`: su parámetro opcional (`= {}`) no deja inferir las props a `lazyNamed`.
-const AccountPage = lazy(() => import('@modules/accounts/ui/AccountPage').then((m) => ({ default: m.AccountPage })))
-const Home = lazyNamed(() => import('@modules/panel/ui/home/Home'), 'Home')
-const InterviewPage = lazyNamed(() => import('@modules/assessments/ui/InterviewPage'), 'InterviewPage')
-const ResultsPage = lazyNamed(() => import('@modules/assessments/ui/ResultsPage'), 'ResultsPage')
-const CalendarPage = lazyNamed(() => import('@modules/agenda/ui/CalendarPage'), 'CalendarPage')
-const HowItWorksRoute = lazyNamed(() => import('@pages/HowItWorksPage'), 'HowItWorksRoute')
-const AboutRoute = lazyNamed(() => import('@pages/AboutPage'), 'AboutRoute')
-const NotFoundPage = lazyNamed(() => import('@pages/NotFoundPage'), 'NotFoundPage')
-const AdminPage = lazyNamed(() => import('@modules/admin/ui/AdminPage'), 'AdminPage')
-const HelpRoute = lazyNamed(() => import('@modules/wellbeing/ui/HelpPage'), 'HelpRoute')
+const PrivacyPolicyPage = lazyNamed(SCREENS.privacyPolicy, 'PrivacyPolicyPage')
+const RegisterForm = lazyNamed(SCREENS.register, 'RegisterForm')
+const LoginForm = lazyNamed(SCREENS.login, 'LoginForm')
+const RequestPasswordResetForm = lazyNamed(SCREENS.requestPasswordReset, 'RequestPasswordResetForm')
+const ResetPasswordForm = lazyNamed(SCREENS.resetPassword, 'ResetPasswordForm')
+const DataPrivacyPage = lazyNamed(SCREENS.dataPrivacy, 'DataPrivacyPage')
+const ProfileForm = lazyNamed(SCREENS.profile, 'ProfileForm')
+const Home = lazyNamed(SCREENS.home, 'Home')
+const InterviewPage = lazyNamed(SCREENS.interview, 'InterviewPage')
+const ResultsPage = lazyNamed(SCREENS.results, 'ResultsPage')
+const CalendarPage = lazyNamed(SCREENS.calendar, 'CalendarPage')
+const AboutRoute = lazyNamed(SCREENS.about, 'AboutRoute')
+const NotFoundPage = lazyNamed(SCREENS.notFound, 'NotFoundPage')
+const AdminPage = lazyNamed(SCREENS.admin, 'AdminPage')
+const HelpRoute = lazyNamed(SCREENS.help, 'HelpRoute')
 
 function App() {
   const { t } = useTranslation()
@@ -48,7 +49,12 @@ function App() {
       <ScrollToTopOnNavigate />
       {/* UX-14: si una pantalla falla al pintarse, un aviso en lugar de una pantalla en blanco. */}
       <AppErrorBoundary>
-        {/* Para las rutas sin layout (ayuda, página de categoría); las demás esperan dentro del suyo. */}
+        {/*
+          La única espera de las pantallas (07_UI.md, apartado 8): en la primera carga, el indicador a pantalla
+          completa; al navegar (el router lo hace como transición), React deja la página anterior entera a la
+          vista hasta que la nueva está lista. Ningún marco (ProtectedLayout, PublicLayout, AccountPage) tiene la
+          suya: se montaría de nuevo al cambiar de marco y enseñaría medio marco con el indicador.
+        */}
         <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Páginas de cuenta sin sesión, con la cabecera pública (UX-15). */}
@@ -64,7 +70,14 @@ function App() {
             remonta al navegar). Las de arriba cambian con ella (UX-15: con sesión, la cabecera de la cuenta;
             sin ella, la pública); las de `RequireSession`, solo con sesión.
           */}
-          <Route element={<SessionRoute />}>
+          <Route
+            element={
+              <SessionRoute>
+                <RoutePreloader />
+                <Outlet />
+              </SessionRoute>
+            }
+          >
             {/* UX-08: la portada ocupa toda la pantalla; la cabecera va transparente encima. */}
             <Route
               path="/"
@@ -76,7 +89,8 @@ function App() {
             />
             {/* RF-30: pública, con la cabecera de la app si hay sesión. */}
             <Route path="/ayuda" element={<HelpRoute />} />
-            <Route path="/como-funciona" element={<HowItWorksRoute />} />
+            {/* «Acerca de»: una página, una pestaña por dirección. */}
+            <Route path="/como-funciona" element={<AboutRoute />} />
             <Route path="/sobre-el-proyecto" element={<AboutRoute />} />
             <Route path="/categorias" element={<CategoriesRoute />} />
             <Route path="/categorias/:key" element={<CategoryPageRoute />} />
@@ -93,18 +107,14 @@ function App() {
               <Route
                 path="/inicio"
                 element={
-                  <ProtectedLayout>
+                  <HomeFrame>
                     <Home />
-                  </ProtectedLayout>
+                  </HomeFrame>
                 }
               />
               <Route
                 path="/perfil"
-                element={
-                  <ProtectedLayout wide>
-                    <AccountPage breadcrumbs={[{ label: t('breadcrumbs.inicio'), path: '/inicio' }, { label: t('breadcrumbs.miPerfil') }]} />
-                  </ProtectedLayout>
-                }
+                element={<ProfileFrame breadcrumbs={[{ label: t('breadcrumbs.inicio'), path: '/inicio' }, { label: t('breadcrumbs.miPerfil') }]} />}
               >
                 <Route index element={<ProfileForm />} />
                 <Route path="entrevista" element={<InterviewPage />} />

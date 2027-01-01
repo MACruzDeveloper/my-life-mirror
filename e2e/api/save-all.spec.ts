@@ -4,13 +4,18 @@ import { HomePage } from "./pages/HomePage";
 import { InterviewPage } from "./pages/InterviewPage";
 import { newUser } from "./pages/users";
 
-// UX-12: "Guardar todo" en la barra fija de la entrevista: varias categorías de una vez.
+// UX-12: "Guardar todo" en la barra fija de la entrevista: varias categorías de una vez. Solo al actualizar: la
+// primera entrevista va una categoría cada vez (UX-07), sin barra.
 test("dos notas cambiadas se guardan de una vez, siguen tras recargar, y la barra queda a la vista al bajar", { tag: "@mobile" }, async ({ page }) => {
   await new AccountPages(page).register(newUser());
-  await new HomePage(page).startInterviewLink().click();
+  await new HomePage(page).startInterviewButton().click();
   const interview = new InterviewPage(page);
   for (const name of ["Finanzas", "Familia", "Aventura"]) await interview.activate(name);
+  await interview.score("Aventura", 8);
+  await interview.save("Aventura");
 
+  // Con algo guardado, la entrevista es la de actualizar: todas las preguntas, con la barra.
+  await interview.open();
   await interview.goToQuestions();
   // El de la barra que se ve: al bajar, la normal se oculta y aparece la compacta fija (en móvil, con las
   // burbujas más altas, pasa ya al puntuar). Si coinciden un instante, la compacta, que es la que queda.

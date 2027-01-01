@@ -462,3 +462,63 @@ a.mlm-card-link:focus-visible {
   font-style: italic;
   font-weight: 400;
 }
+
+/* Capítulos (ChapterSection): al entrar, la foto se acerca despacio durante 5 s, desde un fundido;
+   con «reducir movimiento», quieta. Solo la capa de la foto: el velo no se mueve. */
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-chapter-in {
+    animation: mlm-chapter-in 5s ease-out both;
+  }
+}
+@keyframes mlm-chapter-in {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Un indicador de carga, solo si la espera se nota (PageLoader): las cortas no parpadean.
+   Oculto también para el lector de pantalla mientras tanto. No es movimiento: vale igual con «reducir movimiento». */
+.mlm-delayed-in {
+  animation: mlm-delayed-in 0s linear 400ms both;
+}
+@keyframes mlm-delayed-in {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+/* La escala de la entrevista (ScoreScale), plana: sin relleno, solo el borde; la elegida sigue en el acento (tema). */
+.mlm-scale .MuiToggleButton-root:not(.Mui-selected) {
+  background-color: transparent;
+}
+.mlm-scale .MuiToggleButton-root:not(.Mui-selected):hover {
+  background-color: var(--mlm-accent-soft);
+}
+
+/* La tarjeta de cada categoría en la primera entrevista: entra desde abajo, breve. Con «reducir movimiento», aparece sin más. */
+@media (prefers-reduced-motion: no-preference) {
+  .mlm-step-in {
+    animation: mlm-step-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes mlm-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

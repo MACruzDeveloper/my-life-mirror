@@ -13,8 +13,10 @@ import { FONT, FONT_QUOTE } from "./fonts";
 export const PALETTE = {
   /** Midnight Black: el texto. */
   midnight: "#00020C",
-  /** Anti-Flash White: el fondo de las páginas. */
+  /** Anti-Flash White: el texto claro sobre la cabecera y los botones oscuros. */
   antiFlash: "#F3F1F4",
+  /** Linen: el fondo de las páginas (1 ene. 2027), cálido y más claro que Anti-Flash; con el blanco de las tarjetas se distingue sin línea. */
+  linen: "#FAF6F0",
   /** Loblolly: bordes, separadores y tierras del mapa. */
   loblolly: "#BBC9D2",
   /** Country Blue: el color vivo (acento). */
@@ -174,6 +176,15 @@ export function fluid(min: number, max: number) {
 }
 
 /**
+ * El tamaño de `figure`: crece con el ancho de su contenedor (`container-type: inline-size`), no con el de la
+ * pantalla, y solo hasta donde quepa junto a la escala del 1 al 10 (unos 26 rem): de 72 a 192 px. Se exporta
+ * para que el componente reserve ese mismo ancho.
+ * Sus cifras van muy juntas (−0,08 em); como ese espaciado se aplica también tras la última, un relleno igual a
+ * la derecha la devuelve a su margen.
+ */
+export const FIGURE_SIZE = "clamp(4.5rem, 100cqi - 26rem, 12rem)";
+
+/**
  * Los títulos de página (`h1` y `display`) entran de izquierda a derecha al llegar. La animación
  * (`mlm-rise`) está en skin.css; con «reducir movimiento», aparecen quietos.
  */
@@ -187,6 +198,7 @@ const TITLE_ENTRANCE = {
  * - `h1`: el título de cada página. `h2`: el de un bloque. `h3`: el de una tarjeta.
  * - `subtitle2`: el de una tarjeta pequeña (`InfoCard`). h4-h6 se quedan como en MUI (casos sueltos).
  * - `stat`: una cifra grande (la nota de una categoría, los días, un temporizador).
+ * - `figure`: una cifra protagonista, a tamaño de cartel (la nota que se está eligiendo en la entrevista).
  * - `quote`: el texto de una idea, con voz propia (`FONT_QUOTE`).
  * - `bubble`: un pensamiento en un bocadillo (el túnel de la portada): pequeño y con las líneas juntas.
  * - `compact`: el texto de una lista densa (los avisos de la campana): como `body2`, con las líneas más juntas.
@@ -194,6 +206,7 @@ const TITLE_ENTRANCE = {
  */
 const TYPOGRAPHY = {
   fontFamily: FONT.family,
+  fontWeightLight: FONT.weights.light,
   fontWeightRegular: FONT.weights.regular,
   fontWeightMedium: FONT.weights.medium,
   fontWeightBold: FONT.weights.bold,
@@ -204,6 +217,7 @@ const TYPOGRAPHY = {
   subtitle1: { fontSize: "1rem", lineHeight: 1.5 },
   subtitle2: { fontSize: "0.9375rem", lineHeight: 1.5, fontWeight: FONT.weights.medium },
   stat: { fontFamily: FONT.family, fontSize: fluid(2.25, 3), lineHeight: 1, fontWeight: FONT.weights.bold, fontVariantNumeric: "tabular-nums" },
+  figure: { fontFamily: FONT.family, fontSize: FIGURE_SIZE, lineHeight: 1, letterSpacing: "-0.08em", paddingRight: "0.08em", fontWeight: FONT.weights.regular, fontVariantNumeric: "tabular-nums" },
   quote: { fontFamily: FONT_QUOTE, fontSize: fluid(1.125, 1.3), lineHeight: 1.4 },
   bubble: { fontSize: "0.875rem", letterSpacing: FONT.body.letterSpacing, lineHeight: 1.25 },
   compact: { fontSize: "0.9375rem", letterSpacing: FONT.body.letterSpacing, lineHeight: 1.35 },
@@ -218,6 +232,7 @@ declare module "@mui/material/styles" {
   interface TypographyVariants {
     display: React.CSSProperties;
     stat: React.CSSProperties;
+    figure: React.CSSProperties;
     quote: React.CSSProperties;
     bubble: React.CSSProperties;
     compact: React.CSSProperties;
@@ -225,6 +240,7 @@ declare module "@mui/material/styles" {
   interface TypographyVariantsOptions {
     display?: React.CSSProperties;
     stat?: React.CSSProperties;
+    figure?: React.CSSProperties;
     quote?: React.CSSProperties;
     bubble?: React.CSSProperties;
     compact?: React.CSSProperties;
@@ -270,7 +286,7 @@ export const theme = createTheme({
     secondary: { main: ACCENT, dark: ACCENT_SCALE[800], light: ACCENT_SCALE[300], contrastText: "#FFFFFF" },
     accent: { ...ACCENT_SCALE, text: ACCENT_TEXT },
     text: { primary: PALETTE.midnight, secondary: TEXT_SECONDARY },
-    background: { default: PALETTE.antiFlash, paper: "#FFFFFF" },
+    background: { default: PALETTE.linen, paper: "#FFFFFF" },
     divider: SOFT_BORDER,
   },
   components: {
@@ -366,6 +382,7 @@ declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
     display: true;
     stat: true;
+    figure: true;
     quote: true;
     bubble: true;
     compact: true;

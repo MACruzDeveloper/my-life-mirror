@@ -35,7 +35,8 @@ export function FixedBackdrop({
 }: {
   mobile: string;
   desktop: string;
-  overlay: string;
+  /** Un degradado CSS, o uno por tamaño de pantalla (`{ xs, md }`). */
+  overlay: string | { xs: string; md: string };
   fallbackColor: string;
   children?: ReactNode;
   layerClassName?: string;

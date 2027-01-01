@@ -1,13 +1,15 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { EventDto } from "./calendarMonth";
 
 /** Fuera de `["assessments"]`: un evento no cambia ninguna puntuación. Cada cambio actualiza esta caché a mano. */
 export const EVENTS_KEY = ["agenda", "events"] as const;
 
+export const eventsQuery = queryOptions({ queryKey: EVENTS_KEY, queryFn: ({ signal }) => getJson<EventDto[]>("/api/agenda/events", signal) });
+
 /** RF-48: los eventos propios, por día. El calendario e Inicio comparten esta caché. */
 export function useEvents() {
-  return useQuery({ queryKey: EVENTS_KEY, queryFn: ({ signal }) => getJson<EventDto[]>("/api/agenda/events", signal) });
+  return useQuery(eventsQuery);
 }
 
 /** Añadir y borrar: la caché se actualiza con la respuesta del servidor, sin volver a pedir la lista. */

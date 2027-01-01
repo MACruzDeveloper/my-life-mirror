@@ -19,7 +19,7 @@ export function LanguageSwitcher() {
       aria-pressed={selected}
       aria-label={`${short}, ${name}`}
       lang={code}
-      sx={{ minWidth: 28, minHeight: 44, px: 0.5, typography: "body2", fontWeight: selected ? 700 : 400, opacity: selected ? 1 : 0.7, textDecoration: selected ? "underline" : "none", textUnderlineOffset: "4px" }}
+      sx={{ minWidth: 28, minHeight: 44, px: 0.5, typography: "body2", fontWeight: selected ? "fontWeightBold" : "fontWeightRegular", opacity: selected ? 1 : 0.7 }}
     >
       {short}
     </ButtonBase>

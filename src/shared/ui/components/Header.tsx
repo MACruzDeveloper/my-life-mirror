@@ -10,7 +10,6 @@ import MenuItem from "@mui/material/MenuItem";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LogoutIcon from "@mui/icons-material/Logout";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import Toolbar from "@mui/material/Toolbar";
@@ -50,13 +49,17 @@ const PAGES = [
   { path: "/inicio", labelKey: "breadcrumbs.inicio" },
   { path: "/categorias", labelKey: "breadcrumbs.categorias" },
   { path: "/perfil/entrevista", labelKey: "breadcrumbs.entrevista" },
+  { path: "/como-funciona", labelKey: "guia.acercaDe" },
 ] as const;
 
 /** UX-15: sin sesión, lo que se puede ver antes de crear una cuenta. */
 const PUBLIC_PAGES = [
   { path: "/categorias", labelKey: "breadcrumbs.categorias" },
-  { path: "/como-funciona", labelKey: "guia.comoFunciona" },
+  { path: "/como-funciona", labelKey: "guia.acercaDe" },
 ] as const;
+
+/** «Acerca de» tiene dos pestañas, cada una con su dirección (pages/AboutPage.tsx): en las dos, la página actual. */
+const ABOUT_PATHS = ["/como-funciona", "/sobre-el-proyecto"];
 
 /** Separación entre grupos: una línea fina clara sobre el fondo oscuro. */
 const GROUP_BORDER = alpha(PALETTE.antiFlash, 0.28);
@@ -75,9 +78,11 @@ const FULL_HEIGHT_SX = { alignSelf: "stretch", borderRadius: 0, px: 2, minWidth:
 const LOGO_SX = { alignSelf: "center", fontWeight: "fontWeightBold", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } as const;
 
 /** La página en la que se está: el mismo fondo que al pasar el ratón (el de los botones de texto de MUI). */
-const CURRENT_PAGE_SX = { "&[aria-current='page']": { bgcolor: (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.action.hoverOpacity) } };
+const CURRENT_PAGE_SX = { "&[aria-current='page']": { fontWeight: "fontWeightRegular", bgcolor: (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.action.hoverOpacity) } };
 /** Sobre la imagen de una landing, el fondo no queda bien: solo negrita. */
-const CURRENT_PAGE_OVERLAY_SX = { "&[aria-current='page']": { fontWeight: 700 } };
+const CURRENT_PAGE_OVERLAY_SX = { "&[aria-current='page']": { fontWeight: "fontWeightRegular" } };
+/** Los enlaces de la cabecera, finos; el de la página actual, algo más (arriba). */
+const NAV_LINK_SX = { fontWeight: "fontWeightLight" };
 
 /** Separador entre grupos: de arriba abajo con fondo; sobre la imagen de una landing, una línea corta, de la altura del texto. */
 function separatorSx(transparent: boolean, sides: ("left" | "right")[]) {
@@ -108,10 +113,13 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
   const isCompact = useScrollTrigger({ disableHysteresis: true, threshold: 16 });
   const { pathname } = useLocation();
   // Activa también dentro de la página (una categoría, dentro de Categorías).
-  const isCurrent = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  const isCurrent = (path: string) => pathname === path || pathname.startsWith(`${path}/`) || (ABOUT_PATHS.includes(path) && ABOUT_PATHS.includes(pathname));
   // En la portada, sin fondo también al bajar: va siempre sobre sus imágenes.
   const onLanding = pathname === "/";
-  const transparent = overlay && (!isCompact || onLanding);
+  // Sobre una foto, como en la portada: sin fondo también al bajar. Fuera de la portada, además, no se queda
+  // fija: se va con la página, y así nunca queda transparente sobre un fondo claro (Inicio, la primera vez).
+  const transparent = overlay;
+  const floating = overlay && !onLanding;
   const signedIn = onLogout !== undefined;
   const pages = signedIn ? PAGES : PUBLIC_PAGES;
 
@@ -133,13 +141,6 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
           </MenuItem>,
         ]
       : []),
-    // Cómo funciona (UX-15), también con sesión.
-    <MenuItem key="about" component={RouterLink} to="/como-funciona" onClick={closeMenu}>
-      <ListItemIcon>
-        <InfoOutlinedIcon fontSize="small" />
-      </ListItemIcon>
-      {t("guia.comoFunciona")}
-    </MenuItem>,
     <Divider key="divider" />,
     <MenuItem
       key="logout"
@@ -173,7 +174,7 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
         al bajar 1 o 2 px). Fija no ocupa sitio: el hueco lo guarda el espaciador de abajo, de altura constante.
       */}
       <AppBar
-        position="fixed"
+        position={floating ? "absolute" : "fixed"}
         elevation={isCompact && !transparent ? 4 : 0}
         data-compact={isCompact}
         data-transparent={transparent}
@@ -230,7 +231,7 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
             <Box sx={{ display: "flex", alignItems: "stretch" }}>
               <Box component="nav" aria-label={t("comun.paginas")} sx={{ display: "flex", alignItems: "stretch" }}>
                 {pages.map((page) => (
-                  <Button key={page.path} component={RouterLink} to={page.path} aria-current={isCurrent(page.path) ? "page" : undefined} sx={{ ...FULL_HEIGHT_SX, ...(transparent ? CURRENT_PAGE_OVERLAY_SX : CURRENT_PAGE_SX) }}>
+                  <Button key={page.path} component={RouterLink} to={page.path} aria-current={isCurrent(page.path) ? "page" : undefined} sx={{ ...FULL_HEIGHT_SX, ...NAV_LINK_SX, ...(transparent ? CURRENT_PAGE_OVERLAY_SX : CURRENT_PAGE_SX) }}>
                     {t(page.labelKey)}
                   </Button>
                 ))}
@@ -241,7 +242,7 @@ export function Header({ displayName, avatarKey, onLogout, pending = false, isAd
                   aria-expanded={menuAnchor ? "true" : undefined}
                   onClick={(event) => setMenuAnchor(event.currentTarget)}
                   endIcon={<ExpandMoreIcon />}
-                  sx={{ ...FULL_HEIGHT_SX, gap: 1, color: "text.secondary" }}
+                  sx={{ ...FULL_HEIGHT_SX, gap: 1, color: "inherit" }}
                 >
                   {avatarKey ? <UserAvatar avatarKey={avatarKey} size={32} /> : null}
                   {displayName ?? ""}

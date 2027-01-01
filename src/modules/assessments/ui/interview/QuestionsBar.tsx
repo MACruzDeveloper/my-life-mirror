@@ -24,14 +24,22 @@ interface QuestionsBarProps {
 
 /**
  * UX-12: los accesos a cada pregunta y "Guardar todo". En móvil los accesos se desplazan en horizontal
- * y el botón queda a la derecha; en escritorio, los accesos pasan a varias líneas (solo en la normal:
+ * y el botón va en su propia línea, debajo (al lado, los accesos quedaban pegados a él); en escritorio, los accesos pasan a varias líneas (solo en la normal:
  * la compacta se queda en una, para ocupar poco).
  */
 export function QuestionsBar({ items, unsavedCount, saving, error, onGoTo, onSaveAll, compact = false }: QuestionsBarProps) {
   const { t } = useTranslation();
   return (
     // La compacta, centrada: el grupo de accesos no se estira (sigue desplazándose si no cabe, sin cortarse).
-    <Box sx={{ display: "flex", alignItems: "center", justifyContent: compact ? "center" : undefined, gap: compact ? 1 : 1.5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: compact ? "row" : { xs: "column", sm: "row" },
+        alignItems: compact ? "center" : { xs: "stretch", sm: "center" },
+        justifyContent: compact ? "center" : undefined,
+        gap: compact ? 1 : 1.5,
+      }}
+    >
       <Box
         component="nav"
         aria-label={t("entrevista.irA")}

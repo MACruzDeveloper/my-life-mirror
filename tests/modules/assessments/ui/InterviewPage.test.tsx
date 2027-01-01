@@ -193,7 +193,7 @@ describe("InterviewPage (RF-10)", () => {
 
   });
 
-  describe("primera entrevista por pasos (UX-07)", () => {
+  describe("primera entrevista seguida (UX-07): sus tres pasos, uno debajo de otro", () => {
     // Sin respuestas guardadas: Finanzas y Deporte activas pero sin puntuar.
     const FIRST_TIME = [
       { categoryId: "c1", catalogId: "k-economia", categoryName: "Finanzas" },
@@ -201,7 +201,8 @@ describe("InterviewPage (RF-10)", () => {
     ];
 
     function categoryButton(name: string) {
-      return screen.getByRole("button", { name: new RegExp(`^${name}`, "i") });
+      const categoriesStep = screen.getByRole("region", { name: "¿De qué quieres hablar?" });
+      return within(categoriesStep).getByRole("button", { name: new RegExp(`^${name}`, "i") });
     }
 
     async function openFirstTime() {
@@ -211,40 +212,39 @@ describe("InterviewPage (RF-10)", () => {
       return fetchMock;
     }
 
-    function currentStep() {
-      return document.querySelector('[aria-current="step"]');
-    }
-
-    it("paso 1: la introducción con la escala y 'Empezar'; ni categorías ni preguntas todavía", async () => {
+    it("la introducción con la escala, las categorías como botones y las preguntas, en la misma página", async () => {
       await openFirstTime();
 
-      expect(currentStep()).toHaveTextContent("Introducción");
+      expect(screen.getByText("Paso 1 de 3 · Introducción")).toBeInTheDocument();
       expect(screen.getByText(/1 = muy mal/)).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Empezar" })).toBeInTheDocument();
-      expect(screen.queryByRole("checkbox", { name: /pareja/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole("button", { name: /^pareja/i })).not.toBeInTheDocument();
-      expect(screen.queryByText("¿Cómo te sientes con Finanzas?")).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "¿De qué quieres hablar?" })).toBeInTheDocument();
+      expect(categoryButton("finanzas")).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByText("¿Cómo te sientes con Finanzas?")).toBeInTheDocument();
     });
 
-    it("paso 2: cada categoría es un botón que se marca al tocarlo y la activa al momento", async () => {
-      const fetchMock = await openFirstTime();
-      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
+    it("'Empezar' baja a las categorías e 'Ir a las preguntas', a las preguntas", async () => {
+      await openFirstTime();
+      const scrollIntoView = vi.fn();
+      Element.prototype.scrollIntoView = scrollIntoView;
 
-      expect(screen.getByRole("heading", { name: "¿De qué quieres hablar?" })).toBeInTheDocument();
-      expect(currentStep()).toHaveTextContent("Categorías");
-      expect(categoryButton("finanzas")).toHaveAttribute("aria-pressed", "true");
-      expect(categoryButton("pareja")).toHaveAttribute("aria-pressed", "false");
+      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
+      fireEvent.click(screen.getByRole("button", { name: "Ir a las preguntas" }));
+
+      expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole("heading", { name: "¿De qué quieres hablar?" }).closest("section"));
+      expect(scrollIntoView.mock.contexts[1]).toBe(screen.getByRole("heading", { name: "¿Cómo te sientes en cada una?" }).closest("section"));
+    });
+
+    it("cada categoría es un botón que se marca al tocarlo y la activa al momento", async () => {
+      const fetchMock = await openFirstTime();
 
       fireEvent.click(categoryButton("pareja"));
 
       expect(categoryButton("pareja")).toHaveAttribute("aria-pressed", "true");
       await waitFor(() => expect(postCalls(fetchMock, "/api/categories/activate")).toHaveLength(1));
-      expect(screen.queryByText("¿Cómo te sientes con Pareja?")).not.toBeInTheDocument();
     });
 
-    it("paso 2: sin ninguna categoría elegida no se puede seguir", async () => {
+    it("sin ninguna categoría elegida no se puede seguir", async () => {
       await openFirstTime();
-      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
 
       fireEvent.click(categoryButton("finanzas"));
       fireEvent.click(categoryButton("deporte"));
@@ -252,39 +252,52 @@ describe("InterviewPage (RF-10)", () => {
       await waitFor(() => expect(screen.getByRole("button", { name: "Ir a las preguntas" })).toBeDisabled());
     });
 
-    it("paso 2: una categoría sensible pide consentimiento antes de activarse", async () => {
+    it("una categoría sensible pide consentimiento antes de activarse", async () => {
       await openFirstTime();
-      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
 
       fireEvent.click(categoryButton("salud"));
 
       expect(await screen.findByText(/se necesita tu consentimiento/i)).toBeInTheDocument();
     });
 
-    it("paso 3: las preguntas, las categorías elegidas en su acordeón y la introducción plegada", async () => {
-      await openFirstTime();
-      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
-      fireEvent.click(screen.getByRole("button", { name: "Ir a las preguntas" }));
+    it("una categoría cada vez: 'Guardar y seguir' guarda esa y pasa a la siguiente, sin barra de accesos ni panel de progreso", async () => {
+      const fetchMock = await openFirstTime();
 
-      expect(currentStep()).toHaveTextContent("Preguntas");
       expect(screen.getByText("¿Cómo te sientes con Finanzas?")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /^tus categorías/i })).toHaveAttribute("aria-expanded", "false");
-      expect(screen.getByText("Releer la introducción").closest("[aria-expanded]")).toHaveAttribute("aria-expanded", "false");
-      expect(screen.queryByRole("button", { name: "Empezar" })).not.toBeInTheDocument();
-    });
-
-    it("paso 3: guardar la primera categoría no cambia la pantalla", async () => {
-      await openFirstTime();
-      fireEvent.click(screen.getByRole("button", { name: "Empezar" }));
-      fireEvent.click(screen.getByRole("button", { name: "Ir a las preguntas" }));
+      expect(screen.queryByText("¿Cómo te sientes con Deporte?")).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /guardar todo/i })).not.toBeInTheDocument();
+      expect(screen.queryByText("Tu progreso")).not.toBeInTheDocument();
 
       chooseScore("finanzas", 7);
-      fireEvent.click(saveButton("Finanzas"));
+      fireEvent.click(screen.getByRole("button", { name: "Guardar y seguir" }));
 
-      expect(await within(question("c1")).findByRole("status")).toHaveTextContent(/guardado ahora/i);
+      expect(await screen.findByText("¿Cómo te sientes con Deporte?")).toBeInTheDocument();
+      expect(screen.queryByText("¿Cómo te sientes con Finanzas?")).not.toBeInTheDocument();
+      expect(JSON.parse(postCalls(fetchMock, "/api/assessments")[0][1].body).entries).toEqual([expect.objectContaining({ categoryId: "c1", score: 7 })]);
+    });
+
+    it("'Saltar por ahora' pasa sin guardar, y la lista de categorías deja volver a ella", async () => {
+      const fetchMock = await openFirstTime();
+
+      fireEvent.click(screen.getByRole("button", { name: "Saltar por ahora" }));
+      expect(screen.getByText("¿Cómo te sientes con Deporte?")).toBeInTheDocument();
+      expect(postCalls(fetchMock, "/api/assessments")).toHaveLength(0);
+
+      fireEvent.click(within(screen.getByRole("list", { name: "Tus categorías" })).getByRole("button", { name: /finanzas/i }));
+      expect(screen.getByText("¿Cómo te sientes con Finanzas?")).toBeInTheDocument();
+    });
+
+    it("al terminar la última, la página sigue igual y ofrece ir al panel", async () => {
+      await openFirstTime();
+
+      chooseScore("finanzas", 7);
+      fireEvent.click(screen.getByRole("button", { name: "Guardar y seguir" }));
+      await screen.findByText("¿Cómo te sientes con Deporte?");
+      chooseScore("deporte", 5);
+      fireEvent.click(screen.getByRole("button", { name: "Guardar y terminar" }));
+
+      expect(await screen.findByRole("link", { name: "Ver mi panel" })).toHaveAttribute("href", "/inicio");
       expect(screen.getByRole("heading", { level: 1, name: /tu entrevista/i })).toBeInTheDocument();
-      expect(currentStep()).toHaveTextContent("Preguntas");
-      expect(screen.queryByRole("button", { name: "Empezar" })).not.toBeInTheDocument();
     });
 
     it("con respuestas guardadas no hay pasos", async () => {
@@ -292,7 +305,7 @@ describe("InterviewPage (RF-10)", () => {
       renderPage();
       await screen.findByRole("heading", { level: 1, name: /actualiza tus respuestas/i });
 
-      expect(currentStep()).toBeNull();
+      expect(screen.queryByText(/Paso 1 de 3/)).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Empezar" })).not.toBeInTheDocument();
     });
   });

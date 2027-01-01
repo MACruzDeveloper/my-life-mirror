@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
@@ -32,13 +31,18 @@ import { LAYOUT } from "@shared/ui/layout";
 const BalanceCard = lazy(() => import("@modules/assessments/ui/balance/BalanceCard").then((module) => ({ default: module.BalanceCard })));
 const EvolutionPanel = lazy(() => import("@modules/assessments/ui/evolution/EvolutionPanel").then((module) => ({ default: module.EvolutionPanel })));
 
-function ChartsFallback() {
-  return (
-    <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
-      <CircularProgress size={24} />
-    </Box>
-  );
+/**
+ * Mientras llega un gráfico, su hueco, sin indicador de carga (07_UI.md, apartado 8): al volver a Inicio
+ * el código ya está descargado y el hueco dura un instante; un indicador ahí sería un parpadeo, y sin
+ * hueco, lo de debajo saltaría. La altura, la del gráfico que va a llegar.
+ */
+function ChartsFallback({ minHeight }: { minHeight: { xs: number; sm: number } }) {
+  return <Box aria-busy="true" sx={{ minHeight }} />;
 }
+
+/** Alturas de los gráficos (RadarChart y TimeLineChart, por defecto). */
+const RADAR_HEIGHT = { xs: 250, sm: 320 };
+const TIMELINE_HEIGHT = { xs: 170, sm: 190 };
 
 /**
  * El panel (RF-14 + RF-15 + RF-16): primero el equilibrio de hoy (radar) y
@@ -61,7 +65,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
   // Los gráficos reciben el nombre ya en el idioma de la interfaz: no saben nada de traducciones.
   const displayedScores = latestScores.map((latestScore) => ({ ...latestScore, categoryName: categoryLabel(latestScore.catalogId).name }));
 
-  if (labelsPending) return <ChartsFallback />;
+  if (labelsPending) return <ChartsFallback minHeight={RADAR_HEIGHT} />;
   // «¿Tienes que decidir algo?» va junto a «Hace tiempo que no miras» si se ve; si no, junto al radar.
   const hasReminder = staleCategories(displayedScores, new Date()).length > 0;
   const categoryNames = Object.fromEntries(displayedScores.map((latestScore) => [latestScore.categoryId, latestScore.categoryName]));
@@ -98,9 +102,9 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
       <Box className="mlm-bento">
         <Box className="mlm-bento-main">
           {recommendationsQuery.isPending ? (
-            <ChartsFallback />
+            <ChartsFallback minHeight={RADAR_HEIGHT} />
           ) : (
-            <Suspense fallback={<ChartsFallback />}>
+            <Suspense fallback={<ChartsFallback minHeight={RADAR_HEIGHT} />}>
               <BalanceCard latestScores={displayedScores} sessions={history.data} />
             </Suspense>
           )}
@@ -130,7 +134,7 @@ export function Dashboard({ latestScores }: { latestScores: LatestScoreDto[] }) 
           {t("evolucion.descripcion")}
         </Typography>
       </Box>
-      <Suspense fallback={<ChartsFallback />}>
+      <Suspense fallback={<ChartsFallback minHeight={TIMELINE_HEIGHT} />}>
         <EvolutionPanel
           latestScores={displayedScores}
           sessions={history.data}

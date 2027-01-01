@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { getJson } from "@shared/ui/api/getJson";
 import type { AiNotice } from "@modules/recommendations/domain/OptionSuggester";
 
@@ -19,8 +19,10 @@ export interface RecommendationDto {
  */
 export const RECOMMENDATIONS_KEY = ["assessments", "recommendations"] as const;
 
+export const recommendationsQuery = queryOptions({ queryKey: RECOMMENDATIONS_KEY, queryFn: ({ signal }) => getJson<RecommendationDto[]>("/api/recommendations", signal) });
+
 export function useRecommendations() {
-  return useQuery({ queryKey: RECOMMENDATIONS_KEY, queryFn: ({ signal }) => getJson<RecommendationDto[]>("/api/recommendations", signal) });
+  return useQuery(recommendationsQuery);
 }
 
 /** `notice`: se ve la idea original y se dice por qué: el tope diario de IA agotado (RF-40b) o la IA no disponible. */
