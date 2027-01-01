@@ -11,8 +11,7 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
     const privacy = new DataPrivacyPage(page);
     await privacy.open();
     await expect(privacy.aiSuggestionsSwitch()).not.toBeChecked();
-    await privacy.aiSuggestionsSwitch().click();
-    await expect(privacy.aiSuggestionsSwitch()).toBeChecked();
+    await privacy.setAiSuggestions(true);
 
     const interview = new InterviewPage(page);
     await interview.open();
@@ -59,8 +58,7 @@ test.describe("RF-45: la IA propone opciones a partir de una experiencia", () =>
     await new AccountPages(page).register(newUser());
     const privacy = new DataPrivacyPage(page);
     await privacy.open();
-    await privacy.aiSuggestionsSwitch().click();
-    await expect(privacy.aiSuggestionsSwitch()).toBeChecked();
+    await privacy.setAiSuggestions(true);
 
     const interview = new InterviewPage(page);
     await interview.open();

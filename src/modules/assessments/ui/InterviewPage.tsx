@@ -509,13 +509,15 @@ export function InterviewPage({ embedded = false, onReady }: { embedded?: boolea
 
   // UX-12: la barra de accesos queda "pegada" cuando sale por arriba, bajo la cabecera compactada (50 px):
   // entonces se pinta la compacta fija. La primera vez la cabecera no se queda fija (va sobre las fotos): arriba
-  // del todo. Sin IntersectionObserver (jsdom), nunca se pega.
+  // del todo. La zona vigilada llega sin límite hacia abajo: así, estar debajo de la pantalla cuenta como «dentro» y
+  // solo salir por arriba como «fuera». Con la pantalla sola, un salto de debajo a encima (al tocar un número lejano)
+  // no cruzaba nada y no avisaba. Sin IntersectionObserver (jsdom), nunca se pega.
   const barTop = firstInterview === true ? 0 : 50;
   const [questionsBar, setQuestionsBar] = useState<HTMLElement | null>(null);
   const [isBarStuck, setIsBarStuck] = useState(false);
   useEffect(() => {
     if (!questionsBar || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setIsBarStuck(!entry.isIntersecting && entry.boundingClientRect.top < barTop), { rootMargin: `-${barTop}px 0px 0px 0px` });
+    const observer = new IntersectionObserver(([entry]) => setIsBarStuck(!entry.isIntersecting && entry.boundingClientRect.top < barTop), { rootMargin: `-${barTop}px 0px 100000px 0px` });
     observer.observe(questionsBar);
     return () => {
       observer.disconnect();

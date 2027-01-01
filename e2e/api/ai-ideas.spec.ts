@@ -21,8 +21,7 @@ test.describe("RF-40: ideas personalizadas con IA", () => {
     const privacy = new DataPrivacyPage(page);
     await privacy.open();
     await expect(privacy.aiIdeasSwitch()).not.toBeChecked();
-    await privacy.aiIdeasSwitch().click();
-    await expect(privacy.aiIdeasSwitch()).toBeChecked();
+    await privacy.setAiIdeas(true);
 
     const home = new HomePage(page);
     await home.open();
@@ -51,8 +50,7 @@ test.describe("RF-40: ideas personalizadas con IA", () => {
     await page.getByRole("dialog").getByRole("button", { name: /cerrar/i }).click();
 
     await privacy.open();
-    await privacy.aiIdeasSwitch().click();
-    await expect(privacy.aiIdeasSwitch()).not.toBeChecked();
+    await privacy.setAiIdeas(false);
     await home.open();
     await home.ideasSummary().getByRole("button", { name: "Idea para Finanzas" }).click();
     await expect(page.getByRole("dialog")).toContainText(/en qué se va tu dinero/i);

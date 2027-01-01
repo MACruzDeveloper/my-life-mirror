@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Privacidad y datos: exportar y eliminar la cuenta (RF-05). */
 export class DataPrivacyPage {
@@ -20,6 +20,24 @@ export class DataPrivacyPage {
   /** RF-45: sugerencias de la IA a partir de las experiencias. */
   aiSuggestionsSwitch() {
     return this.page.getByRole("switch", { name: /sugerencias de la ia a partir de tus experiencias/i });
+  }
+
+  /** RF-40: activa o desactiva las ideas personalizadas con IA y espera a que se guarde. */
+  setAiIdeas(enabled: boolean) {
+    return this.toggle(this.aiIdeasSwitch(), "/api/accounts/ai-ideas", enabled);
+  }
+
+  /** RF-45: activa o desactiva las sugerencias de la IA y espera a que se guarde. */
+  setAiSuggestions(enabled: boolean) {
+    return this.toggle(this.aiSuggestionsSwitch(), "/api/accounts/ai-suggestions", enabled);
+  }
+
+  /** El interruptor es optimista (se marca antes de guardar): sin esperar la respuesta, cambiar de página la cortaba. */
+  private async toggle(control: Locator, endpoint: string, enabled: boolean) {
+    const saved = this.page.waitForResponse((response) => new URL(response.url()).pathname === endpoint && response.ok());
+    await control.click();
+    await (enabled ? expect(control).toBeChecked() : expect(control).not.toBeChecked());
+    await saved;
   }
 
   /** RF-43: la sección de experiencias compartidas. */

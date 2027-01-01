@@ -32,7 +32,7 @@ export class InterviewPage {
     // Antes, a que la entrevista termine de cargar (tras recargar o llegar desde Inicio aún sale el
     // indicador de carga). Por su título: el h1 de Inicio también vale para "un h1" mientras se navega.
     await expect(this.title()).toBeVisible();
-    const start = this.page.getByRole("button", { name: "Empezar" });
+    const start = this.page.getByRole("button", { name: "Empezar", exact: true });
     if (await start.isVisible()) await start.click();
   }
 
@@ -59,8 +59,11 @@ export class InterviewPage {
   /** UX-07: la primera vez, pasa la tarjeta a la pregunta de una categoría (desde la lista); al actualizar, ya están todas. */
   async showQuestion(name: string) {
     const step = this.steps().getByRole("button", { name: new RegExp(`^${name}`, "i") });
-    if ((await step.count()) > 0 && !(await this.question(name).isVisible())) await step.click();
-    await expect(this.question(name)).toBeVisible();
+    // Reintenta: justo tras guardar, la tarjeta aún enseña esa pregunta y un instante después pasa a la siguiente.
+    await expect(async () => {
+      if ((await step.count()) > 0 && !(await this.question(name).isVisible())) await step.click();
+      await expect(this.question(name)).toBeVisible({ timeout: 1000 });
+    }).toPass();
   }
 
   /** RF-42: abre "¿Qué te lo pone difícil?" de una categoría (con puntuación baja) y devuelve su grupo de situaciones. */
